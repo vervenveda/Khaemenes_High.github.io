@@ -17,7 +17,29 @@
 <meta property="og:title" content="Khaemenes Academy High School | Grades 9–12">
 <meta property="og:description" content="Grades 9–12 courses, student and family tools, career preparation, health, research, and connected Verve N Veda resources.">
 <meta property="og:url" content="https://vervenveda.com/Khaemenes_High.github.io/">
-<style>
+
+<!-- High School landing intentionally does not load the global parchment skin.
+     Its charcoal-dominant campus theme is owned locally; shared navigation remains canonical. -->
+
+
+
+
+
+
+
+
+<!-- Legacy standalone ecosystem dropdown CSS retired on High School home. Official shared VNV header owns the menu. -->
+
+
+
+
+
+
+
+
+<style id="high-school-main-style">
+/* High School homepage presentation. Single pre-paint stylesheet; shared VNV widgets retain their own component CSS. */
+
 :root{
   --paper:#f4f0e7;
   --paper-bright:#fbf9f4;
@@ -310,10 +332,8 @@ footer{padding:36px 20px;color:rgba(255,255,255,.64);background:#030a11;border-t
 #grades .grade-card-actions>a:not(:first-child){background:#faf9f4;color:#19342d;border-color:#bcc7bd}
 #grades .grade-language-actions>a,#grades .grade-language-actions>button{box-sizing:border-box;min-width:0;min-height:42px;padding:8px 6px;font:400 16px/1.3 "Brandon Grotesque","Avenir Next",Arial,sans-serif;white-space:normal;letter-spacing:0}
 @media(max-width:600px){#grades .grade-card-actions{grid-template-columns:1fr}}
-</style>
-<!-- High School landing intentionally does not load the global parchment skin.
-     Its charcoal-dominant campus theme is owned locally; shared navigation remains canonical. -->
-<style id="khaemenes-typography-standard">
+
+
 /* Khaemenes High presentation typography · 55 / 33 / 24 / 14 px.
    All public pages receive this local, embedded policy for offline use.
    Only presentation changes. Existing grids, gates, learner records, assessments and STOS are preserved.
@@ -365,8 +385,8 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
 @media print {
   html:root:root body { font-size: 16px !important; }
 }
-</style>
-<style id="khaemenes-campus-hero-readability-20261014">
+
+
 /* Presentation only: keep navigation, cards, assessments, learner state, and STOS unchanged. */
 .hero{min-height:0}
 .hero-inner{min-height:0;padding:clamp(44px,6vw,76px) 0 clamp(42px,5vw,66px)}
@@ -379,8 +399,8 @@ html:root:root body .hero .hero-lead{font-size:clamp(18px,2vw,24px)!important;li
   html:root:root body .hero .eyebrow{font-size:clamp(26px,7vw,36px)!important}
   html:root:root body .hero .hero-lead{font-size:18px!important}
 }
-</style>
-<style id="vnv-sacred-balance-20261014">
+
+
 /* Source-preserving visual repair: 7px radius, 14/24/33/55px typography, symmetrical grid. */
 :root{--radius:7px;--radius-lg:7px;--paper:#faf8f3;--paper2:#fffdf8}
 html:root:root body{background:#faf8f3;color:#17251f}
@@ -395,9 +415,8 @@ html:root:root body .hero h1{;line-height:1.22!important;letter-spacing:.01em!im
 html:root:root body .hero .hero-lead{font-size:clamp(16px,2vw,24px)!important;line-height:1.65!important;margin-inline:auto}
 @media(max-width:650px){html:root:root body :is(.grade-grid,.course-grid,.department-grid,.pathway-grid,.network-grid){grid-template-columns:repeat(2,minmax(0,1fr))}html:root:root body :is(.grade-card,.course-card,.department-card,.pathway-card,.network-card){padding:16px 11px}}
 @media(max-width:400px){html:root:root body :is(.grade-grid,.course-grid,.department-grid,.pathway-grid,.network-grid){grid-template-columns:1fr}}
-</style>
 
-<style id="khaemenes-high-frontdesk-parity-20261015">
+
 /* High School front-door parity with the Khaemenes Academy home.
    Presentation only: course data, learner records, gates, routes and STOS remain unchanged. */
 html:root:root body .site-header{
@@ -605,10 +624,8 @@ html:root:root body #grades{padding-top:52px}
   html:root:root body .high-quick-grid{grid-template-columns:1fr}
   html:root:root body .high-quick-grid a{min-height:0;padding:17px}
 }
-</style>
 
 
-<style id="khaemenes-grade-hall-card-repair">
 #grades{padding:clamp(48px,5vw,68px) 20px;scroll-margin-top:95px}
 #grades .heading{margin-bottom:28px}
 #grades .grade-grid{align-items:stretch}
@@ -632,9 +649,8 @@ html:root:root body #grades{padding-top:52px}
 .grade-language-note{margin:0!important;color:var(--muted)!important;font-size:16px!important;line-height:1.45!important}
 @media(max-width:1120px){#grades .grade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#grades{padding:44px 12px 52px}#grades .grade-grid{grid-template-columns:1fr}.grade-card-actions,.grade-language-actions{grid-template-columns:1fr}}
-</style>
-<!-- Legacy standalone ecosystem dropdown CSS retired on High School home. Official shared VNV header owns the menu. -->
-<style id="high-home-layout-symmetry-20261025">
+
+
 /* High School front desk: single header, fluid edges, compact utility controls */
 :root{--sticky-stack:calc(var(--ticker-height) + var(--header-height))}
 .site-header .header-inner{width:100%;max-width:none;padding-inline:clamp(12px,2vw,32px);grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px}
@@ -656,10 +672,162 @@ body :is(p,li,small,label,button,input,select,textarea,figcaption,caption,td,th,
 .hero h1{}
 .hero h1 .high-hero-school{}
 @media(max-width:560px){.hero h1{}}
-</style>
-<link rel="stylesheet" href="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-landing-standard.css">
 
-<style id="high-legacy-family-tools-v1">.legacy-family-tools{margin-top:14px;border:1px solid var(--line,#d7d2c4);border-radius:7px;padding:10px 12px;background:rgba(255,255,255,.48)}.legacy-family-tools>summary{cursor:pointer;font-size:16px;font-weight:600}.legacy-family-tools .portal-links{margin-top:10px}</style><style id="high-home-approved-design-20261029">
+/* Khaemenes Academy · campus landing standard · derived verbatim from Academy Home.
+   Campus-specific hero, body, curriculum and student-grade lessons remain unchanged. */
+
+/* Homepage only. Match Verve N Veda's compact ticker -> identity/nav/menu -> tools.
+   Overrides legacy grid CSS; keeps all original links and menu authority. */
+:root{--khae-header-height:60px!important;--khae-sticky-stack:calc(var(--khae-ticker-height) + var(--khae-header-height))}
+header[data-khae-header]{
+ min-height:60px!important;height:auto!important;padding:0!important;
+ position:sticky!important;top:var(--khae-ticker-height)!important;
+ z-index:2147480000!important
+}
+header[data-khae-header] [data-khae-header-inner]{
+ display:grid!important;
+ grid-template-columns:minmax(185px,auto) minmax(0,1fr) minmax(0,auto) 42px!important;
+ grid-template-rows:minmax(60px,auto)!important;
+ width:calc(100% - 24px)!important;max-width:none!important;margin:0 12px!important;
+ min-height:60px!important;padding:4px 0!important;gap:8px!important;
+ align-items:center!important
+}
+header[data-khae-header] [data-khae-brand]{
+ grid-column:1!important;grid-row:1!important;justify-self:start!important;
+ display:flex!important;align-items:center!important;gap:8px!important;
+ min-width:0!important;max-width:100%!important
+}
+header[data-khae-header] [data-khae-brand-mark]{
+ width:32px!important;height:32px!important;flex:0 0 32px!important;
+ font:400 16px/1 var(--khae-serif)!important
+}
+header[data-khae-header] [data-khae-brand-name]{
+ font:400 clamp(16px,1.12vw,16px)/1.15 var(--khae-serif)!important;
+ letter-spacing:.025em!important;white-space:nowrap!important
+}
+header[data-khae-header] [data-khae-brand-sub]{
+ display:block!important;margin-top:2px!important;
+ font:400 16px/1.15 var(--khae-sans)!important;
+ letter-spacing:0!important;text-transform:none!important;
+ white-space:nowrap!important
+}
+header[data-khae-header] [data-khae-nav]{
+ grid-column:2!important;grid-row:1!important;justify-self:center!important;
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+ gap:4px!important;width:100%!important;min-width:0!important;
+ padding:0!important;border:0!important;
+ overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin
+}
+header[data-khae-header] [data-khae-nav] a{
+ display:inline-flex!important;flex:0 0 auto!important;
+ min-height:32px!important;padding:6px 8px!important;
+ font:400 16px/1.15 var(--khae-sans)!important;
+ letter-spacing:.025em!important;white-space:nowrap!important;
+ border:0!important;border-radius:7px!important;background:transparent!important;
+ text-transform:uppercase!important
+}
+header[data-khae-header] [data-khae-actions]{
+ grid-column:3!important;grid-row:1!important;justify-self:end!important;
+ display:flex!important;flex-wrap:nowrap!important;
+ align-items:center!important;gap:5px!important;width:auto!important;
+ min-width:0!important;padding:0!important
+}
+header[data-khae-header] [data-khae-actions] a{
+ display:inline-flex!important;flex:0 0 auto!important;
+ width:auto!important;min-width:0!important;min-height:32px!important;
+ padding:7px 8px!important;font:400 16px/1.2 var(--khae-sans)!important;
+ letter-spacing:.015em!important;white-space:nowrap!important;
+ overflow-wrap:normal!important;border-radius:7px!important
+}
+header[data-khae-header] [data-vnv-ecosystem-slot]{
+ grid-column:4!important;grid-row:1!important;justify-self:end!important;
+ align-self:center!important;width:40px!important;min-width:40px!important;height:40px!important;
+ display:grid!important;place-items:center!important
+}
+header[data-khae-header] #vnvEcosystemMenuButton{
+ width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;
+ padding:0!important;display:grid!important;place-items:center!important
+}
+@media(max-width:1150px){
+ header[data-khae-header] [data-khae-header-inner]{
+  grid-template-columns:minmax(176px,auto) minmax(0,1fr) minmax(0,auto) 42px!important
+ }
+ header[data-khae-header] [data-khae-actions] a{font-size:16px!important;padding:6px!important}
+}
+@media(max-width:900px){
+ header[data-khae-header] [data-khae-header-inner]{
+  grid-template-columns:minmax(0,1fr) auto 42px!important;
+  grid-template-rows:50px auto!important;gap:0 7px!important
+ }
+ header[data-khae-header] [data-khae-brand]{grid-column:1!important;grid-row:1!important}
+ header[data-khae-header] [data-vnv-ecosystem-slot]{grid-column:3!important;grid-row:1!important}
+ header[data-khae-header] [data-khae-nav]{
+  grid-column:1/-1!important;grid-row:2!important;
+  justify-content:center!important;min-height:34px!important;
+  border-top:1px solid var(--khae-line)!important
+ }
+ header[data-khae-header] [data-khae-actions]{
+  grid-column:2!important;grid-row:1!important;justify-self:end!important
+ }
+ header[data-khae-header] [data-khae-actions] a{display:none!important}
+ header[data-khae-header] [data-khae-actions] a:first-child{display:inline-flex!important}
+}
+@media(max-width:520px){
+ header[data-khae-header] [data-khae-header-inner]{
+  width:calc(100% - 16px)!important;margin:0 8px!important;
+  grid-template-columns:minmax(0,1fr) auto 40px!important
+ }
+ header[data-khae-header] [data-khae-brand-mark]{
+  width:30px!important;height:30px!important;flex-basis:30px!important
+ }
+ header[data-khae-header] [data-khae-brand-name]{font-size:16px!important}
+ header[data-khae-header] [data-khae-brand-sub]{display:none!important}
+ header[data-khae-header] [data-khae-nav]{justify-content:flex-start!important}
+}
+
+/* Front Desk polish: smaller regular-weight account navigation. */
+header[data-khae-header] [data-khae-actions]{
+  gap:5px!important;align-items:center!important
+}
+header[data-khae-header] [data-khae-actions] a,
+header[data-khae-header] [data-khae-actions] a:not([data-khae-secondary]){
+  min-height:30px!important;max-height:none!important;
+  padding:5px 9px!important;
+  font:400 16px/1.22 "Brandon Grotesque","Avenir Next","Segoe UI",Arial,sans-serif!important;
+  letter-spacing:0!important;text-transform:none!important;
+  border:1px solid rgba(16,43,67,.29)!important;
+  border-radius:7px!important;
+  background:#fffdf8!important;color:#233e34!important;
+  box-shadow:none!important;white-space:nowrap!important
+}
+header[data-khae-header] [data-khae-actions] a:hover,
+header[data-khae-header] [data-khae-actions] a:focus-visible{
+  background:#f0ede4!important;border-color:#6d8374!important;
+  color:#172b24!important
+}
+@media(max-width:1150px){
+  header[data-khae-header] [data-khae-actions] a{font-size:16px!important;padding:5px 6px!important}
+}
+
+/* Existing High School directory button stays available while the Academy's
+   single far-right hamburger belongs to the ecosystem menu. */
+header[data-khae-header].site-header [data-khae-nav] #menuButton {
+ display:inline-flex!important; width:auto!important; min-width:0!important; height:auto!important;
+ min-height:32px!important; padding:6px 8px!important; white-space:nowrap!important;
+ font:400 16px/1.15 var(--khae-sans)!important; color:#2c3933!important;
+ background:transparent!important; border:0!important; border-radius:7px!important;
+ text-transform:uppercase!important; letter-spacing:.025em!important
+}
+header[data-khae-header].site-header [data-khae-nav] #menuButton .menu-lines {display:none!important}
+header[data-khae-header].site-header [data-khae-actions] #installButton:disabled,
+header[data-khae-header].site-header [data-khae-actions] #installButton[hidden]{display:none!important}
+/* Do not allow old campus header declarations to shrink or hide the Academy identity. */
+header[data-khae-header] [data-khae-brand-name] strong,
+header[data-khae-header] [data-khae-brand-name]{font-weight:400!important}
+@media print{header[data-khae-header]{position:static!important}}
+
+.legacy-family-tools{margin-top:14px;border:1px solid var(--line,#d7d2c4);border-radius:7px;padding:10px 12px;background:rgba(255,255,255,.48)}.legacy-family-tools>summary{cursor:pointer;font-size:16px;font-weight:600}.legacy-family-tools .portal-links{margin-top:10px}
+
 /* High School homepage only: Academy Front Desk typography and centered visual rhythm. */
 :root{--paper:#f4f0e7;--paper-bright:#fffdf8;--ink-soft:#384b42}
 body{font-family:"Brandon Grotesque",Nunito,"Avenir Next",Arial,sans-serif}
@@ -688,16 +856,16 @@ body main .high-desk{width:min(100%,980px);margin-inline:auto}
 body main .high-desk .high-quick-grid>a{min-height:120px}
 body main .high-frontdesk-hero .hero-actions{gap:10px;justify-content:center}
 @media(max-width:600px){body main>.section,body main>.high-frontdesk{padding:48px 12px!important}body main #grades .grade-card-actions{grid-template-columns:1fr}}
-</style>
-<style id="high-final-authoritative-style">
+
+
 /* Single authoritative closing-section definition, present before first paint. */
 html body main > section.section.final{background:#f4f0e7!important;background-image:none!important;color:#243038!important}
 html body main > section.section.final .section-inner :is(.kicker,h2,p){color:#243038!important;-webkit-text-fill-color:#243038!important;opacity:1!important;text-shadow:none!important}
 html body main > section.section.final .section-inner p:not(.kicker){color:#384b42!important;-webkit-text-fill-color:#384b42!important}
 html body main > section.section.final .section-inner .button-primary{background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;border:1px solid #243038!important}
 html body main > section.section.final .section-inner .button-secondary{background:#fffdf8!important;color:#243038!important;-webkit-text-fill-color:#243038!important;border:1px solid #b48b45!important}
-</style>
-<style id="high-section-title-hierarchy-20261029">
+
+
 /* Major High School section headings are 44px Cinzel.
    Preserve card headings and the independent directory drawer sizes. */
 html:root:root body main > .section .heading h2,
@@ -710,8 +878,8 @@ html:root:root body main > .high-offline-aside h2 {
   font-weight:400!important;
   text-wrap:balance;
 }
-</style>
-<style id="high-typography-header-refresh-20261101">
+
+
 /* High School-only typography and canonical-header presentation; never change shared scripts. */
 body main .section>.section-inner>.heading>h2{font-size:clamp(32px,4vw,52px)!important;line-height:1.16!important;font-weight:400!important}
 body main .section>.section-inner>.heading>.kicker{font-size:16px!important;font-weight:400!important;line-height:1.4!important}
@@ -729,7 +897,8 @@ body[data-khae-campus-front-desk="true"] #vnvHeaderAutoPopulate .vnv-header-acti
 /* Readable shared chrome labels, without changing hero or card geometry. */
 body[data-khae-campus-front-desk="true"] :is(#vnv333NetworkTicker,#vnvTickerAutoPopulate) :is(a,button,span,strong,small){font-size:16px!important}
 body[data-khae-campus-front-desk="true"] #vnvHeaderAutoPopulate :is(.vnv-header-logo,.vnv-header-title,.vnv-header-subtitle){font-size:16px!important}
-</style><style id="high-frontdesk-grades-color-separation-20261101">
+
+
 /* Two adjacent sections, clearly separated without changing campus hero or app UI. */
 body main>.high-frontdesk{background:linear-gradient(135deg,#225b50 0%,#194c59 55%,#173c5c 100%)!important;border-top:3px solid #c9a044!important;border-bottom:3px solid #c9a044!important;padding-block:clamp(32px,4vw,58px)!important}
 body main>.high-frontdesk .high-desk{background:#fffdf7!important;border:1px solid #c9a044!important;border-top:5px solid #7e344d!important;box-shadow:0 15px 34px rgba(19,49,49,.12)!important;border-radius:7px!important}
@@ -741,7 +910,8 @@ body main>#grades .grade-card{background:#fffdf8!important;border:1px solid #d4b
 body main>#grades .grade-card :is(h3,p,strong,small){color:#283d46!important;opacity:1!important}
 body main>.high-frontdesk .high-quick-grid a{min-width:0!important}\nbody main>#grades .heading>.kicker{color:#f6c85f!important}\nbody main>#grades .grade-card:nth-child(1){border-top-color:#28634e!important}\nbody main>#grades .grade-card:nth-child(2){border-top-color:#315e94!important}\nbody main>#grades .grade-card:nth-child(3){border-top-color:#863e54!important}\nbody main>#grades .grade-card:nth-child(4){border-top-color:#c49a37!important}
 @media(max-width:650px){body main>.high-frontdesk{padding-block:28px!important}}
-</style><style id="high-offline-departments-and-official-chrome-20261101">
+
+
 /* Offline: dark scholarly band and explicit button ink (including Safari text fill). */
 html:root:root body .high-offline-aside{background:#183d32!important;background-image:none!important;color:#fffaf0!important;border:2px solid #bb9b62!important;box-shadow:0 12px 30px rgba(15,25,33,.18)!important}
 html:root:root body .high-offline-aside h2,html:root:root body .high-offline-aside p{color:#fffaf1!important;-webkit-text-fill-color:#fffaf1!important;opacity:1!important}
@@ -755,7 +925,8 @@ html:root:root body #departments .department-card p{font-size:16px!important;lin
 html:root:root body #departments .department-card .department-link{margin-top:auto!important;font-size:16px!important;min-height:44px!important}
 @media(max-width:940px){html:root:root body #departments .department-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:540px){html:root:root body #departments .department-grid{grid-template-columns:1fr!important}}
-</style><style id="high-whole-student-even-cards-20261101">
+
+
 /* Only the four Whole-Student Federation cards; retain all link destinations. */
 html:root:root body main #whole-student .whole-grid{align-items:stretch!important}
 html:root:root body main #whole-student .whole-card{min-height:350px!important;height:100%!important;padding:24px 18px!important;display:flex!important;flex-direction:column!important}
@@ -775,7 +946,8 @@ html:root:root body main #whole-student .whole-card:nth-child(4)>a{background:#7
 html:root:root body main #whole-student .whole-card>a:hover{filter:brightness(1.13)}
 html:root:root body main #whole-student .whole-card>a:focus-visible{outline:3px solid #edc979!important;outline-offset:3px!important}
 @media(max-width:620px){html:root:root body main #whole-student .whole-card{min-height:310px!important}}
-</style><style id="high-pathways-accessible-connectivity-20261101">
+
+
 /* Linked, equal-height pathways; grounded existing campus destinations. */
 html:root:root body main #pathways{background:linear-gradient(135deg,#eee7d8 0%,#e5ece7 51%,#e6e2ed 100%)!important;border-top:2px solid #b2a388!important;border-bottom:2px solid #9faeac!important}
 html:root:root body main #pathways .heading h2{color:#243947!important}
@@ -798,7 +970,8 @@ html:root:root body main #pathways .pathway-link:focus-visible{outline:4px solid
 @media(max-width:950px){html:root:root body main #pathways .pathway-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:560px){html:root:root body main #pathways .pathway-grid{grid-template-columns:1fr!important}html:root:root body main #pathways .pathway-link{min-height:310px!important}}
 @media(prefers-reduced-motion:reduce){html:root:root body main #pathways .pathway-link:hover{transform:none}}
-</style><style id="high-crisp-parchment-departments-pathways-20261101">
+
+
 /* Scholarly cream, no pastel wash. Restrict changes to three established campus sections. */
 html:root:root body main #departments{background:#f7f1e4!important;background-image:none!important;border-top:3px solid #c49a37!important;border-bottom:2px solid #cdbb9a!important}
 html:root:root body main #departments .department-card{background:#fff9ef!important;border:1px solid #d8c6a3!important;min-height:350px!important;height:100%!important;padding:23px 15px!important}
@@ -826,10 +999,12 @@ html:root:root body main #pathways .pathway-link{background:#fff9ef!important;bo
 html:root:root body main #pathways .pathway-link :is(p,li){font-size:16px!important;line-height:1.55!important}
 html:root:root body main #whole-student .whole-card>a{min-height:60px!important;width:100%!important;font-size:16px!important}
 @media(max-width:540px){html:root:root body main #departments .department-card{min-height:300px!important}html:root:root body main #pathways .pathway-link{min-height:310px!important}}
-</style><style id="high-closing-heading-hierarchy-20261101">
+
+
 html:root:root body main>.section.final .section-inner>h2{font-size:44px!important;line-height:1.16!important;font-family:var(--ceremonial)!important;color:#243038!important}
 html:root:root body main>.section.final .section-inner>.kicker{font-size:16px!important;line-height:1.5!important;letter-spacing:.055em!important;text-transform:none!important;color:#6b5031!important;margin:0 auto 12px!important}
-</style><style id="high-school-hero-title-authority-v1">
+
+
 /* High School hero size authority. Approved large title with controlled fluid scaling.
    Targets ONLY the main landing hero; no grade/course headings or shared header. */
 html:root:root body[data-khae-campus-front-desk="true"] main#main .high-frontdesk-hero h1 {
@@ -849,8 +1024,177 @@ html:root:root body[data-khae-campus-front-desk="true"] main#main .high-frontdes
   font-size:clamp(43px,10vw,55px)!important;
  }
 }
+
+:root{--vnv-333-ticker-height:33px;--vnv-autopopulate-ticker-height:33px;--high-shell-radius:7px}
+body > #vnv333NetworkTicker{top:0!important;margin:0!important;box-shadow:none!important}
+body > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important;margin:0!important}
+body > #vnvHeaderAutoPopulate{top:calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px))!important;margin-top:0!important}
+body[data-high-universal-shell="true"] .hero{background:#243038!important;background-image:none!important;color:#fff8e9!important}
+body[data-high-universal-shell="true"] .hero .eyebrow{margin:0!important;color:#fff8e9!important;font:400 33px/1.15 Cinzel,Georgia,serif!important;letter-spacing:.03em!important;text-transform:none!important}
+body[data-high-universal-shell="true"] .hero h1{margin:8px auto 0!important;color:#fff8e9!important;font:400 66px/1.05 Cinzel,Georgia,serif!important;letter-spacing:.02em!important}
+body[data-high-universal-shell="true"] .hero :is(.grade-title,.high-hero-sub){margin:8px auto 0!important;color:#fff8e9!important;font:400 24px/1.35 "Brandon Grotesque",Nunito,Arial,sans-serif!important;letter-spacing:.015em!important}
+body[data-high-universal-shell="true"] .hero .hero-lead{max-width:760px!important;color:#e8dfcf!important;font-size:16px!important;line-height:1.65!important}
+body[data-high-universal-shell="true"] .hero-actions{width:min(100%,760px)!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:11px!important;margin:20px auto 0!important}
+body[data-high-universal-shell="true"] .hero-actions :is(a,button){box-sizing:border-box!important;width:100%!important;min-height:48px!important;padding:11px 14px!important;border:1px solid #fff8e9!important;border-radius:7px!important;background:#fff8e9!important;color:#243038!important;-webkit-text-fill-color:#243038!important;font:400 16px/1.3 "Brandon Grotesque",Nunito,Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;text-align:center!important}
+body[data-high-universal-shell="true"] .hero-actions :is(a,button):first-child{background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important}
+body[data-high-universal-shell="true"] footer{background:#243038!important;color:#fff8e9!important;text-align:center!important;border-radius:0!important}
+body[data-high-universal-shell="true"] footer :is(div,small,p,a){color:#fff8e9!important}
+body[data-high-universal-shell="true"] :where(.btn,.button,button,input,select,textarea,.front-card,.course-card,.support-card,.portal-card,.grade-card,.course-card,.department-card,.pathway-card,.network-card,.tool-card,.catalog,.note,details,summary){border-radius:7px!important}
+@media(max-width:720px){body[data-high-universal-shell="true"] .hero-actions{grid-template-columns:1fr!important}body[data-high-universal-shell="true"] .hero h1{font-size:clamp(48px,15vw,66px)!important}body[data-high-universal-shell="true"] .hero .eyebrow{font-size:clamp(24px,8vw,33px)!important}body[data-high-universal-shell="true"] .hero :is(.grade-title,.high-hero-sub){font-size:clamp(20px,6vw,24px)!important}}
+
+/* High School Portal Center — verified contrast and card legibility. */
+html body main #portals.section{background:#27343c!important;background-image:linear-gradient(135deg,#303e45,#18272f)!important;color:#f7f3e9!important;border-block:1px solid #53636a!important}
+html body main #portals .heading h2{color:#fff9ed!important;text-shadow:none!important}
+html body main #portals .heading .kicker{color:#ebca8b!important}
+html body main #portals .heading p:not(.kicker){color:#e4e8e5!important;opacity:1!important}
+html body main #portals .portal-grid{align-items:stretch;justify-content:center;gap:16px}
+html body main #portals .portal-card{min-width:0;height:100%;background:#fffdf8!important;color:#17251f!important;border:1px solid #aebcb5!important;border-top:4px solid var(--portal-accent,#315b7b)!important;border-radius:7px!important;box-shadow:0 9px 26px rgba(0,0,0,.19)!important}
+html body main #portals .portal-card h3{color:#193d32!important}
+html body main #portals .portal-card :is(p,.portal-note,.profile-summary){color:#42564d!important;opacity:1!important;line-height:1.55}
+html body main #portals .portal-links{align-items:stretch}
+html body main #portals .portal-links :is(a,button){box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;height:auto;padding:9px 10px;border:1px solid #aebdb5;border-radius:7px;background:#f5f1e8;color:#17392f!important;font:400 16px/1.32 "Brandon Grotesque","Avenir Next",Arial,sans-serif!important;letter-spacing:0;white-space:normal;overflow-wrap:normal;text-align:center}
+html body main #portals .portal-links :is(a,button):hover{background:#e9eee7;border-color:#597867}
+html body main #portals .legacy-family-tools>summary{color:#193d32;cursor:pointer}
+@media(max-width:740px){html body main #portals .portal-grid{grid-template-columns:1fr}html body main #portals .portal-card{padding:22px 16px}}
+
+/* High School only: parchment / charcoal section rhythm, scoped to section containers. */
+#grades,#departments,#pathways,#transition{background:#f4f0e7;color:#17211d}
+#portals,#library{background:linear-gradient(135deg,#29343b,#1b2931);color:#f6f0e5;border-block:1px solid #53616a}
+#portals .heading h2,#library .heading h2{color:#fff9ef!important}
+#portals .heading>p,#library .heading>p{color:#e2dfd7!important}
+#portals .heading .kicker,#library .heading .kicker{color:#e9c88f!important}
+#portals .portal-card,#library .catalog{color:#17211d;background:#fffdf8;border-radius:7px}
+#portals .portal-card p,#library .catalog p{color:#405149}
+#library .catalog :is(input,select,button){color:#17211d;background:#fffdf8}
+#library .catalog :is(.status,.empty){color:#34473c}
+#portals .portal-card a,#library .catalog a{color:#17392f}
+#portals .portal-card :is(a,button):focus-visible,#library .catalog :is(a,button,input,select):focus-visible{outline:3px solid #b48b45;outline-offset:2px}
+
+
+/* Uniform dark breadcrumb band and deliberate space before the High School Front Desk. */
+/* Only the High School breadcrumb strip; global header and translation UI are unchanged. */
+html:root:root body > .breadcrumb-bar{background:#202724!important;background-image:none!important;border-bottom:1px solid #384951!important;color:#fff8e9!important}
+html:root:root body > .breadcrumb-bar .breadcrumbs,
+html:root:root body > .breadcrumb-bar .breadcrumbs a,
+html:root:root body > .breadcrumb-bar .breadcrumbs span{color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;font-weight:400!important}
+html:root:root body > .breadcrumb-bar .breadcrumbs a{margin-inline:2px!important}
+html:root:root body > .breadcrumb-bar .breadcrumbs a:hover,
+html:root:root body > .breadcrumb-bar .breadcrumbs a:focus-visible{color:#f1cc84!important;-webkit-text-fill-color:#f1cc84!important}
+html:root:root body #vnvHeaderAutoPopulate .vnv-header-actions a{margin-inline:2px!important}
+html:root:root body .high-frontdesk{margin-top:28px!important;padding-top:0!important;position:relative}
+html:root:root body .high-desk{border-radius:7px;box-shadow:0 9px 24px rgba(10,27,33,.09)}
+/* The family-school bridge keeps learner continuity active, but its floating notice duplicates the header and Front Desk on this homepage. */
+body[data-khae-campus-front-desk="true"] #khaemenesFamilyBridge{display:none!important}
+/* Old beta/learner rails are retained by their scripts, but never compete with the canonical homepage dock. */
+
+
+/* Offline-learning announcement: charcoal with fully readable parchment text. */
+body main .high-offline-aside{background:#25313a!important;color:#fff8e9!important;border:1px solid #b48b45!important;border-radius:7px!important;box-shadow:0 9px 24px rgba(10,27,33,.12)}
+body main .high-offline-aside :is(h2,p){color:#fff8e9!important;opacity:1!important}
+body main .high-offline-aside a{color:#ffe1a3!important;text-decoration:underline;text-underline-offset:3px}
+/* Academic and Applied Departments: consistent charcoal buttons. */
+body main #departments .department-card :is(a.department-link,button.department-link){background:#25313a!important;color:#fff8e9!important;border:1px solid #25313a!important;border-radius:7px!important}
+body main #departments .department-card :is(a.department-link,button.department-link):hover{background:#344a55!important;border-color:#b48b45!important}
+body main #departments .department-card :is(a.department-link,button.department-link):focus-visible{outline:3px solid #b48b45!important;outline-offset:3px}
+
+
+/* Accessible connected-hall fallback, with the same cards upgraded by the existing renderer. */
+html:root:root body main #network .network-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+html:root:root body main #network .network-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;min-height:200px;padding:23px 16px;background:#fffdf8!important;border:1px solid #aebcb5!important;border-radius:7px;color:#243038!important}
+html:root:root body main #network .network-card :is(h3,p,small){color:#243038!important;opacity:1!important}
+html:root:root body main #network .network-card small{margin-top:auto;color:#67522f!important}
+html:root:root body main #network .network-card:hover{border-color:#b48b45!important;box-shadow:0 8px 25px rgba(0,0,0,.19)}
+/* Compact voluntary-support card (the shared component retains its original functionality). */
+html:root:root body #vnv-global-support{width:min(calc(100% - 32px),680px)!important;margin:24px auto!important;padding:19px 23px!important;background:#243038!important;background-image:none!important;border:1px solid #b48b45!important;border-radius:7px!important;color:#fff8e9!important;box-shadow:0 8px 24px rgba(15,25,37,.13)!important}
+html:root:root body #vnv-global-support :is(h2,p,small,.vnv-support-kicker){color:#fff8e9!important;opacity:1!important}
+html:root:root body #vnv-global-support .vnv-support-button{background:#f4f0e7!important;color:#243038!important;border:1px solid #e1c994!important;border-radius:7px!important}
+@media(max-width:850px){html:root:root body main #network .network-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){html:root:root body main #network .network-grid{grid-template-columns:1fr}html:root:root body #vnv-global-support{padding:17px 15px!important}}
+
+
+/* Whole Student: opaque parchment cards and readable charcoal typography. */
+html:root:root body main #whole-student .whole-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+html:root:root body main #whole-student .whole-card{
+  box-sizing:border-box;display:flex;flex-direction:column;min-width:0;height:100%;
+  background:#fffdf8!important;background-image:none!important;opacity:1!important;
+  color:#243038!important;border:1px solid #b7c3b9!important;border-top:4px solid var(--accent,#b48b45)!important;
+  border-radius:7px!important;padding:22px 17px!important;box-shadow:0 8px 22px rgba(0,0,0,.13)!important
+}
+html:root:root body main #whole-student .whole-card :is(h3,p,small){color:#243038!important;opacity:1!important;text-shadow:none!important}
+html:root:root body main #whole-student .whole-card h3{font-weight:400!important}
+html:root:root body main #whole-student .whole-card a{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  margin-top:auto!important;padding:10px 9px!important;min-height:44px!important;
+  color:#fff8e9!important;background:#243038!important;border:1px solid #243038!important;border-radius:7px!important;
+  text-decoration:none!important;font:400 16px/1.3 "Brandon Grotesque",Nunito,Arial,sans-serif!important
+}
+/* Single centered charcoal footer; preserve navigation and inquiry companion links. */
+html:root:root body footer.high-school-footer{background:#243038!important;background-image:none!important;color:#fff8e9!important;border-top:1px solid #b48b45!important;padding:26px 16px 32px!important;text-align:center!important}
+html:root:root body footer.high-school-footer .footer-inner{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:13px!important;width:min(100%,1100px)!important;margin:0 auto!important;text-align:center!important}
+html:root:root body footer.high-school-footer .high-footer-attribution{display:flex;flex-direction:column;gap:5px;align-items:center;color:#fff8e9!important;font:400 16px/1.4 Cinzel,Georgia,serif!important}
+html:root:root body footer.high-school-footer .high-footer-attribution small{color:#e5d6ba!important;font:400 16px/1.5 "Brandon Grotesque",Nunito,Arial,sans-serif!important}
+html:root:root body footer.high-school-footer .footer-links{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:8px 16px!important;margin:0 auto!important}
+html:root:root body footer.high-school-footer a{color:#fff8e9!important;opacity:1!important;text-decoration:none!important;font-weight:400!important}
+html:root:root body footer.high-school-footer a:hover{text-decoration:underline!important;text-underline-offset:3px}
+html:root:root body footer.high-school-footer .high-footer-inquiry{font-size:16px!important;color:#e5d6ba!important}
+@media(max-width:860px){html:root:root body main #whole-student .whole-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){html:root:root body main #whole-student .whole-grid{grid-template-columns:1fr}}
+
+
+/* Approved high-school palette retained elsewhere: focus only on family buttons,
+   adjacent offline/departments parchment, and readable campus content. */
+html:root:root body main #parent-portal>.portal-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;align-items:stretch!important;width:100%!important}
+html:root:root body main #parent-portal>.portal-links>a{box-sizing:border-box;display:flex!important;align-items:center!important;justify-content:center!important;min-height:52px!important;padding:10px 12px!important;white-space:normal!important;overflow-wrap:anywhere;text-align:center!important}
+html:root:root body main #parent-portal #highFamilyToolsShortcut{background:#f0e4d5!important;color:#263c46!important;border:1px solid #a99180!important}
+html:root:root body main #parent-portal .legacy-family-tools{width:100%!important;margin-top:13px!important}
+html:root:root body .high-offline-aside{box-sizing:border-box!important;width:min(calc(100% - 32px),1050px)!important;max-width:1050px!important;background:#183d32!important;background-image:none!important;border:2px solid #bb9b62!important;color:#fffaf0!important;box-shadow:0 10px 26px rgba(28,41,50,.1)!important;padding:29px 30px!important;margin:25px auto!important}
+html:root:root body .high-offline-aside :is(h2,p){color:#fffaf0!important;-webkit-text-fill-color:#fffaf0!important;opacity:1!important;font-size:16px!important;line-height:1.6!important}
+html:root:root body .high-offline-aside h2{font-size:clamp(24px,2.8vw,34px)!important;line-height:1.24!important}
+html:root:root body .high-offline-aside a{display:inline-flex;align-items:center;justify-content:center;background:#243038!important;color:#fffaf0!important;-webkit-text-fill-color:#fffaf0!important;border:1px solid #dfc08c!important;border-radius:7px;padding:10px 16px;text-decoration:none!important;min-height:44px!important}
+html:root:root body main #departments{background:#eee3d1!important;background-image:linear-gradient(140deg,#f2e9da,#e9dfcf)!important;border-top:2px solid #bba58b!important}
+html:root:root body main #departments .heading :is(h2,p){color:#293b41!important;opacity:1!important}
+html:root:root body main :is(.section,.high-frontdesk) :is(p:not(.kicker),li,small:not(.eyebrow),label,summary,td,th,.portal-note,.profile-summary,.pinned-chip,.grade-range,.course-status,.department-status,.high-quick-grid small,.high-quick-mark,.destination,.tool-card small,.tool-card p){font-size:16px!important;line-height:1.55!important}
+html:root:root body main :is(.section,.high-frontdesk,.hero) :is(a.button,.button,.btn,button,.portal-button,.portal-links a,.portal-links button,.course-actions a,.card-link,.department-link,.tool-link,.grade-actions a,.high-quick-grid a small){font-size:16px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:break-word}
+html:root:root body main .section .kicker{font-size:16px!important;line-height:1.4!important}
+html:root:root body main #whole-student .whole-card a{font-size:16px!important}
+html:root:root body footer.high-school-footer :is(a,small,.high-footer-inquiry){font-size:16px!important;line-height:1.5!important}
+@media(max-width:620px){html:root:root body main #parent-portal>.portal-links{gap:7px!important}html:root:root body .high-offline-aside{padding:23px 17px!important}}
+
+
+/* Closing-campus finishing pass. No shared component or academic logic changes. */
+html:root:root body footer.high-school-footer{background:#172832!important;background-image:none!important;color:#fff8eb!important;border-top:4px solid #be963b!important;text-align:center!important;padding:35px 18px 45px!important}
+html:root:root body footer.high-school-footer .footer-inner{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:13px!important;margin:0 auto!important;max-width:1120px!important;text-align:center!important}
+html:root:root body footer.high-school-footer :is(span,small,a,.high-footer-inquiry){color:#fff8eb!important;-webkit-text-fill-color:#fff8eb!important;font-size:16px!important;line-height:1.6!important;opacity:1!important}
+html:root:root body footer.high-school-footer .footer-links{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:9px 20px!important}
+html:root:root body footer.high-school-footer nav.footer-links{box-sizing:border-box!important;width:100%!important;max-width:1050px!important;margin:0 auto!important;padding:10px 16px!important;background:#172832!important;background-image:none!important;border:0!important;box-shadow:none!important;color:#fff8eb!important}
+html:root:root body footer.high-school-footer nav.footer-links a{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:5px 7px!important;background:transparent!important;background-image:none!important;color:#fff8eb!important;-webkit-text-fill-color:#fff8eb!important;font-size:16px!important;border:0!important;opacity:1!important}
+html:root:root body footer.high-school-footer a:hover{color:#f3cc77!important;-webkit-text-fill-color:#f3cc77!important}
+html:root:root body footer.high-school-footer a:focus-visible{outline:3px solid #f3cc77!important;outline-offset:3px!important}
+/* Page copy and controls: readable 16px floor. Scope excludes the ecosystem header and ticker. */
+html:root:root body main :is(p,li,small,summary,label,td,th,figcaption,blockquote,.profile-summary,.portal-note,.department-status,.grade-range,.status,.card-description,.tool-description){font-size:max(16px,1rem)!important;line-height:1.55!important}
+html:root:root body main :is(a.button,.button,.btn,button:not(.pinned-chip button),.portal-links a,.department-link,.grade-actions a,.course-actions a,.transition-actions a,.tool-link,.high-quick-grid a){font-size:max(16px,1rem)!important;line-height:1.35!important;white-space:normal!important}
+html:root:root body main :is(input,select,textarea){font-size:16px!important}
+html:root:root body main :is(.kicker,.eyebrow){font-size:16px!important;line-height:1.4!important}
+/* Canonical six-control dock stays six controls; High School color treatment only. */
+html:root:root body #vnvEcosystemUtilityDock{background:#172832!important;border:1px solid #be963b!important;box-shadow:0 11px 32px rgba(0,0,0,.3)!important;width:min(396px,calc(100vw - 24px))!important}
+html:root:root body #vnvEcosystemUtilityDock>a,html:root:root body #vnvEcosystemUtilityDock>button{box-sizing:border-box!important;min-height:52px!important;height:auto!important;max-height:none!important;font:400 16px/1.15 Nunito,Arial,sans-serif!important;white-space:normal!important;overflow-wrap:break-word!important;padding:8px 5px!important;color:#fffaf0!important;-webkit-text-fill-color:#fffaf0!important;background:#284653!important;border-color:#66808a!important}
+html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="profile"]{background:#315e86!important;border-color:#8aa5b9!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="updates"]{background:#63394f!important;border-color:#aa8299!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="mentor"]{background:#765626!important;border-color:#c29a4e!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="support"]{background:#28634e!important;border-color:#6c9986!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="beta"]{background:#1e263b!important;border-color:#b29a58!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+@media(max-width:390px){html:root:root body #vnvEcosystemUtilityDock{width:min(354px,calc(100vw - 16px))!important;padding:7px!important;gap:5px!important}html:root:root body #vnvEcosystemUtilityDock>a,html:root:root body #vnvEcosystemUtilityDock>button{font-size:16px!important;padding:6px 3px!important}}
+/* High School local directory and breadcrumb readability: scoped outside shared chrome. */
+html:root:root body .breadcrumb-bar .breadcrumbs{
+  font-size:16px!important;line-height:1.45!important;
+  letter-spacing:.02em!important;text-transform:none!important;
+}
+html:root:root body #drawerBg .drawer :is(p,.menu-group,.menu-link strong,.menu-link small,.menu-link i,.drawer-search){
+  font-size:16px!important;line-height:1.45!important;
+}
+html:root:root body #drawerBg .drawer .menu-link{min-height:52px}
+
 </style>
-<link rel="stylesheet" href="./assets/high-school-main-landing-shell-v1.css" data-high-main-landing-shell="v1">
 </head>
 <body id="top" data-khae-campus-front-desk="true" data-high-universal-shell="true">
 
@@ -1864,52 +2208,8 @@ window.addEventListener("storage",e=>{
 </script>
 <script src="assets/high-navigation-v1.js?v=20261104-profile-yearbook" defer></script>
 
-<style id="high-school-alternating-section-bands">
-/* High School Portal Center — verified contrast and card legibility. */
-html body main #portals.section{background:#27343c!important;background-image:linear-gradient(135deg,#303e45,#18272f)!important;color:#f7f3e9!important;border-block:1px solid #53636a!important}
-html body main #portals .heading h2{color:#fff9ed!important;text-shadow:none!important}
-html body main #portals .heading .kicker{color:#ebca8b!important}
-html body main #portals .heading p:not(.kicker){color:#e4e8e5!important;opacity:1!important}
-html body main #portals .portal-grid{align-items:stretch;justify-content:center;gap:16px}
-html body main #portals .portal-card{min-width:0;height:100%;background:#fffdf8!important;color:#17251f!important;border:1px solid #aebcb5!important;border-top:4px solid var(--portal-accent,#315b7b)!important;border-radius:7px!important;box-shadow:0 9px 26px rgba(0,0,0,.19)!important}
-html body main #portals .portal-card h3{color:#193d32!important}
-html body main #portals .portal-card :is(p,.portal-note,.profile-summary){color:#42564d!important;opacity:1!important;line-height:1.55}
-html body main #portals .portal-links{align-items:stretch}
-html body main #portals .portal-links :is(a,button){box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;height:auto;padding:9px 10px;border:1px solid #aebdb5;border-radius:7px;background:#f5f1e8;color:#17392f!important;font:400 16px/1.32 "Brandon Grotesque","Avenir Next",Arial,sans-serif!important;letter-spacing:0;white-space:normal;overflow-wrap:normal;text-align:center}
-html body main #portals .portal-links :is(a,button):hover{background:#e9eee7;border-color:#597867}
-html body main #portals .legacy-family-tools>summary{color:#193d32;cursor:pointer}
-@media(max-width:740px){html body main #portals .portal-grid{grid-template-columns:1fr}html body main #portals .portal-card{padding:22px 16px}}
 
-/* High School only: parchment / charcoal section rhythm, scoped to section containers. */
-#grades,#departments,#pathways,#transition{background:#f4f0e7;color:#17211d}
-#portals,#library{background:linear-gradient(135deg,#29343b,#1b2931);color:#f6f0e5;border-block:1px solid #53616a}
-#portals .heading h2,#library .heading h2{color:#fff9ef!important}
-#portals .heading>p,#library .heading>p{color:#e2dfd7!important}
-#portals .heading .kicker,#library .heading .kicker{color:#e9c88f!important}
-#portals .portal-card,#library .catalog{color:#17211d;background:#fffdf8;border-radius:7px}
-#portals .portal-card p,#library .catalog p{color:#405149}
-#library .catalog :is(input,select,button){color:#17211d;background:#fffdf8}
-#library .catalog :is(.status,.empty){color:#34473c}
-#portals .portal-card a,#library .catalog a{color:#17392f}
-#portals .portal-card :is(a,button):focus-visible,#library .catalog :is(a,button,input,select):focus-visible{outline:3px solid #b48b45;outline-offset:2px}
-</style>
-<style id="high-campus-topology-polish">
-/* Uniform dark breadcrumb band and deliberate space before the High School Front Desk. */
-/* Only the High School breadcrumb strip; global header and translation UI are unchanged. */
-html:root:root body > .breadcrumb-bar{background:#202724!important;background-image:none!important;border-bottom:1px solid #384951!important;color:#fff8e9!important}
-html:root:root body > .breadcrumb-bar .breadcrumbs,
-html:root:root body > .breadcrumb-bar .breadcrumbs a,
-html:root:root body > .breadcrumb-bar .breadcrumbs span{color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;font-weight:400!important}
-html:root:root body > .breadcrumb-bar .breadcrumbs a{margin-inline:2px!important}
-html:root:root body > .breadcrumb-bar .breadcrumbs a:hover,
-html:root:root body > .breadcrumb-bar .breadcrumbs a:focus-visible{color:#f1cc84!important;-webkit-text-fill-color:#f1cc84!important}
-html:root:root body #vnvHeaderAutoPopulate .vnv-header-actions a{margin-inline:2px!important}
-html:root:root body .high-frontdesk{margin-top:28px!important;padding-top:0!important;position:relative}
-html:root:root body .high-desk{border-radius:7px;box-shadow:0 9px 24px rgba(10,27,33,.09)}
-/* The family-school bridge keeps learner continuity active, but its floating notice duplicates the header and Front Desk on this homepage. */
-body[data-khae-campus-front-desk="true"] #khaemenesFamilyBridge{display:none!important}
-/* Old beta/learner rails are retained by their scripts, but never compete with the canonical homepage dock. */
-</style>
+
 
 <script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
 
@@ -1925,115 +2225,13 @@ body[data-khae-campus-front-desk="true"] #khaemenesFamilyBridge{display:none!imp
 <script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-main-landing"></script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js?v=1.0.3"></script>
 <!-- High School landing-only navigation and contrast repair; no shared ecosystem files modified. -->
-<style id="high-home-priority-repair-20261029">
-/* Offline-learning announcement: charcoal with fully readable parchment text. */
-body main .high-offline-aside{background:#25313a!important;color:#fff8e9!important;border:1px solid #b48b45!important;border-radius:7px!important;box-shadow:0 9px 24px rgba(10,27,33,.12)}
-body main .high-offline-aside :is(h2,p){color:#fff8e9!important;opacity:1!important}
-body main .high-offline-aside a{color:#ffe1a3!important;text-decoration:underline;text-underline-offset:3px}
-/* Academic and Applied Departments: consistent charcoal buttons. */
-body main #departments .department-card :is(a.department-link,button.department-link){background:#25313a!important;color:#fff8e9!important;border:1px solid #25313a!important;border-radius:7px!important}
-body main #departments .department-card :is(a.department-link,button.department-link):hover{background:#344a55!important;border-color:#b48b45!important}
-body main #departments .department-card :is(a.department-link,button.department-link):focus-visible{outline:3px solid #b48b45!important;outline-offset:3px}
-</style>
-<style id="high-network-final-support-20261029">
-/* Accessible connected-hall fallback, with the same cards upgraded by the existing renderer. */
-html:root:root body main #network .network-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
-html:root:root body main #network .network-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;min-height:200px;padding:23px 16px;background:#fffdf8!important;border:1px solid #aebcb5!important;border-radius:7px;color:#243038!important}
-html:root:root body main #network .network-card :is(h3,p,small){color:#243038!important;opacity:1!important}
-html:root:root body main #network .network-card small{margin-top:auto;color:#67522f!important}
-html:root:root body main #network .network-card:hover{border-color:#b48b45!important;box-shadow:0 8px 25px rgba(0,0,0,.19)}
-/* Compact voluntary-support card (the shared component retains its original functionality). */
-html:root:root body #vnv-global-support{width:min(calc(100% - 32px),680px)!important;margin:24px auto!important;padding:19px 23px!important;background:#243038!important;background-image:none!important;border:1px solid #b48b45!important;border-radius:7px!important;color:#fff8e9!important;box-shadow:0 8px 24px rgba(15,25,37,.13)!important}
-html:root:root body #vnv-global-support :is(h2,p,small,.vnv-support-kicker){color:#fff8e9!important;opacity:1!important}
-html:root:root body #vnv-global-support .vnv-support-button{background:#f4f0e7!important;color:#243038!important;border:1px solid #e1c994!important;border-radius:7px!important}
-@media(max-width:850px){html:root:root body main #network .network-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){html:root:root body main #network .network-grid{grid-template-columns:1fr}html:root:root body #vnv-global-support{padding:17px 15px!important}}
-</style>
-<style id="high-final-contrast-footer-20261029">
-/* Whole Student: opaque parchment cards and readable charcoal typography. */
-html:root:root body main #whole-student .whole-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
-html:root:root body main #whole-student .whole-card{
-  box-sizing:border-box;display:flex;flex-direction:column;min-width:0;height:100%;
-  background:#fffdf8!important;background-image:none!important;opacity:1!important;
-  color:#243038!important;border:1px solid #b7c3b9!important;border-top:4px solid var(--accent,#b48b45)!important;
-  border-radius:7px!important;padding:22px 17px!important;box-shadow:0 8px 22px rgba(0,0,0,.13)!important
-}
-html:root:root body main #whole-student .whole-card :is(h3,p,small){color:#243038!important;opacity:1!important;text-shadow:none!important}
-html:root:root body main #whole-student .whole-card h3{font-weight:400!important}
-html:root:root body main #whole-student .whole-card a{
-  display:flex!important;justify-content:center!important;align-items:center!important;
-  margin-top:auto!important;padding:10px 9px!important;min-height:44px!important;
-  color:#fff8e9!important;background:#243038!important;border:1px solid #243038!important;border-radius:7px!important;
-  text-decoration:none!important;font:400 16px/1.3 "Brandon Grotesque",Nunito,Arial,sans-serif!important
-}
-/* Single centered charcoal footer; preserve navigation and inquiry companion links. */
-html:root:root body footer.high-school-footer{background:#243038!important;background-image:none!important;color:#fff8e9!important;border-top:1px solid #b48b45!important;padding:26px 16px 32px!important;text-align:center!important}
-html:root:root body footer.high-school-footer .footer-inner{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:13px!important;width:min(100%,1100px)!important;margin:0 auto!important;text-align:center!important}
-html:root:root body footer.high-school-footer .high-footer-attribution{display:flex;flex-direction:column;gap:5px;align-items:center;color:#fff8e9!important;font:400 16px/1.4 Cinzel,Georgia,serif!important}
-html:root:root body footer.high-school-footer .high-footer-attribution small{color:#e5d6ba!important;font:400 16px/1.5 "Brandon Grotesque",Nunito,Arial,sans-serif!important}
-html:root:root body footer.high-school-footer .footer-links{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:8px 16px!important;margin:0 auto!important}
-html:root:root body footer.high-school-footer a{color:#fff8e9!important;opacity:1!important;text-decoration:none!important;font-weight:400!important}
-html:root:root body footer.high-school-footer a:hover{text-decoration:underline!important;text-underline-offset:3px}
-html:root:root body footer.high-school-footer .high-footer-inquiry{font-size:16px!important;color:#e5d6ba!important}
-@media(max-width:860px){html:root:root body main #whole-student .whole-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){html:root:root body main #whole-student .whole-grid{grid-template-columns:1fr}}
-</style>
 
-<style id="high-family-parchment-text-audit-20261101">
-/* Approved high-school palette retained elsewhere: focus only on family buttons,
-   adjacent offline/departments parchment, and readable campus content. */
-html:root:root body main #parent-portal>.portal-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;align-items:stretch!important;width:100%!important}
-html:root:root body main #parent-portal>.portal-links>a{box-sizing:border-box;display:flex!important;align-items:center!important;justify-content:center!important;min-height:52px!important;padding:10px 12px!important;white-space:normal!important;overflow-wrap:anywhere;text-align:center!important}
-html:root:root body main #parent-portal #highFamilyToolsShortcut{background:#f0e4d5!important;color:#263c46!important;border:1px solid #a99180!important}
-html:root:root body main #parent-portal .legacy-family-tools{width:100%!important;margin-top:13px!important}
-html:root:root body .high-offline-aside{box-sizing:border-box!important;width:min(calc(100% - 32px),1050px)!important;max-width:1050px!important;background:#183d32!important;background-image:none!important;border:2px solid #bb9b62!important;color:#fffaf0!important;box-shadow:0 10px 26px rgba(28,41,50,.1)!important;padding:29px 30px!important;margin:25px auto!important}
-html:root:root body .high-offline-aside :is(h2,p){color:#fffaf0!important;-webkit-text-fill-color:#fffaf0!important;opacity:1!important;font-size:16px!important;line-height:1.6!important}
-html:root:root body .high-offline-aside h2{font-size:clamp(24px,2.8vw,34px)!important;line-height:1.24!important}
-html:root:root body .high-offline-aside a{display:inline-flex;align-items:center;justify-content:center;background:#243038!important;color:#fffaf0!important;-webkit-text-fill-color:#fffaf0!important;border:1px solid #dfc08c!important;border-radius:7px;padding:10px 16px;text-decoration:none!important;min-height:44px!important}
-html:root:root body main #departments{background:#eee3d1!important;background-image:linear-gradient(140deg,#f2e9da,#e9dfcf)!important;border-top:2px solid #bba58b!important}
-html:root:root body main #departments .heading :is(h2,p){color:#293b41!important;opacity:1!important}
-html:root:root body main :is(.section,.high-frontdesk) :is(p:not(.kicker),li,small:not(.eyebrow),label,summary,td,th,.portal-note,.profile-summary,.pinned-chip,.grade-range,.course-status,.department-status,.high-quick-grid small,.high-quick-mark,.destination,.tool-card small,.tool-card p){font-size:16px!important;line-height:1.55!important}
-html:root:root body main :is(.section,.high-frontdesk,.hero) :is(a.button,.button,.btn,button,.portal-button,.portal-links a,.portal-links button,.course-actions a,.card-link,.department-link,.tool-link,.grade-actions a,.high-quick-grid a small){font-size:16px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:break-word}
-html:root:root body main .section .kicker{font-size:16px!important;line-height:1.4!important}
-html:root:root body main #whole-student .whole-card a{font-size:16px!important}
-html:root:root body footer.high-school-footer :is(a,small,.high-footer-inquiry){font-size:16px!important;line-height:1.5!important}
-@media(max-width:620px){html:root:root body main #parent-portal>.portal-links{gap:7px!important}html:root:root body .high-offline-aside{padding:23px 17px!important}}
-</style>
+
+
+
+
 <script id="high-family-tools-shortcut-binding-20261101">
 (()=>{const shortcut=document.getElementById('highFamilyToolsShortcut'),details=document.getElementById('legacyFamilyTools');if(!shortcut||!details)return;shortcut.addEventListener('click',event=>{event.preventDefault();details.open=true;shortcut.setAttribute('aria-expanded','true');details.scrollIntoView({behavior:'smooth',block:'nearest'});});details.addEventListener('toggle',()=>shortcut.setAttribute('aria-expanded',String(details.open)));})();
-</script><style id="high-footer-dark-and-legibility-20261101">
-/* Closing-campus finishing pass. No shared component or academic logic changes. */
-html:root:root body footer.high-school-footer{background:#172832!important;background-image:none!important;color:#fff8eb!important;border-top:4px solid #be963b!important;text-align:center!important;padding:35px 18px 45px!important}
-html:root:root body footer.high-school-footer .footer-inner{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:13px!important;margin:0 auto!important;max-width:1120px!important;text-align:center!important}
-html:root:root body footer.high-school-footer :is(span,small,a,.high-footer-inquiry){color:#fff8eb!important;-webkit-text-fill-color:#fff8eb!important;font-size:16px!important;line-height:1.6!important;opacity:1!important}
-html:root:root body footer.high-school-footer .footer-links{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:9px 20px!important}
-html:root:root body footer.high-school-footer nav.footer-links{box-sizing:border-box!important;width:100%!important;max-width:1050px!important;margin:0 auto!important;padding:10px 16px!important;background:#172832!important;background-image:none!important;border:0!important;box-shadow:none!important;color:#fff8eb!important}
-html:root:root body footer.high-school-footer nav.footer-links a{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:5px 7px!important;background:transparent!important;background-image:none!important;color:#fff8eb!important;-webkit-text-fill-color:#fff8eb!important;font-size:16px!important;border:0!important;opacity:1!important}
-html:root:root body footer.high-school-footer a:hover{color:#f3cc77!important;-webkit-text-fill-color:#f3cc77!important}
-html:root:root body footer.high-school-footer a:focus-visible{outline:3px solid #f3cc77!important;outline-offset:3px!important}
-/* Page copy and controls: readable 16px floor. Scope excludes the ecosystem header and ticker. */
-html:root:root body main :is(p,li,small,summary,label,td,th,figcaption,blockquote,.profile-summary,.portal-note,.department-status,.grade-range,.status,.card-description,.tool-description){font-size:max(16px,1rem)!important;line-height:1.55!important}
-html:root:root body main :is(a.button,.button,.btn,button:not(.pinned-chip button),.portal-links a,.department-link,.grade-actions a,.course-actions a,.transition-actions a,.tool-link,.high-quick-grid a){font-size:max(16px,1rem)!important;line-height:1.35!important;white-space:normal!important}
-html:root:root body main :is(input,select,textarea){font-size:16px!important}
-html:root:root body main :is(.kicker,.eyebrow){font-size:16px!important;line-height:1.4!important}
-/* Canonical six-control dock stays six controls; High School color treatment only. */
-html:root:root body #vnvEcosystemUtilityDock{background:#172832!important;border:1px solid #be963b!important;box-shadow:0 11px 32px rgba(0,0,0,.3)!important;width:min(396px,calc(100vw - 24px))!important}
-html:root:root body #vnvEcosystemUtilityDock>a,html:root:root body #vnvEcosystemUtilityDock>button{box-sizing:border-box!important;min-height:52px!important;height:auto!important;max-height:none!important;font:400 16px/1.15 Nunito,Arial,sans-serif!important;white-space:normal!important;overflow-wrap:break-word!important;padding:8px 5px!important;color:#fffaf0!important;-webkit-text-fill-color:#fffaf0!important;background:#284653!important;border-color:#66808a!important}
-html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="profile"]{background:#315e86!important;border-color:#8aa5b9!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="updates"]{background:#63394f!important;border-color:#aa8299!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="mentor"]{background:#765626!important;border-color:#c29a4e!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="support"]{background:#28634e!important;border-color:#6c9986!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="beta"]{background:#1e263b!important;border-color:#b29a58!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-@media(max-width:390px){html:root:root body #vnvEcosystemUtilityDock{width:min(354px,calc(100vw - 16px))!important;padding:7px!important;gap:5px!important}html:root:root body #vnvEcosystemUtilityDock>a,html:root:root body #vnvEcosystemUtilityDock>button{font-size:16px!important;padding:6px 3px!important}}
-/* High School local directory and breadcrumb readability: scoped outside shared chrome. */
-html:root:root body .breadcrumb-bar .breadcrumbs{
-  font-size:16px!important;line-height:1.45!important;
-  letter-spacing:.02em!important;text-transform:none!important;
-}
-html:root:root body #drawerBg .drawer :is(p,.menu-group,.menu-link strong,.menu-link small,.menu-link i,.drawer-search){
-  font-size:16px!important;line-height:1.45!important;
-}
-html:root:root body #drawerBg .drawer .menu-link{min-height:52px}
-</style>
+</script>
 </body>
 </html>
