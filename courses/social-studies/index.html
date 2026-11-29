@@ -313,9 +313,36 @@ body[data-social-studies-grade-shell="v1"] :is(.academy-evidence-portal-link,.kh
 .department-donation a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;text-decoration:none}
 @media(max-width:700px){.department-intro h1{font-size:clamp(33px,9vw,66px)}.department-intro .department-academy{font-size:24px}.department-access{grid-template-columns:1fr}}
 @media print{.department-access,.department-shortcuts,.department-donation{display:none!important}.department-intro{background:#fff;color:#000}.department-intro :is(h1,p){color:#000}}
+
+/* Top stack geometry: use actual first ticker height, not combined stack height. */
+body > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important}
+body > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important}
+body > #vnv333NetworkTicker{top:0!important}
 </style>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script id="department-top-stack">
+document.addEventListener("DOMContentLoaded",function(){
+ const anchor=document.getElementById("departmentChromeAnchor");
+ if(!anchor||anchor.parentElement!==document.body)return;
+ try{
+  window.VNV333Ticker?.mount();
+  const first=document.getElementById("vnv333NetworkTicker");
+  if(first)document.body.insertBefore(first,anchor);
+  window.VNV_TICKER?.autoPopulate({label:"High School Social Studies Quick Links",max:14,before:"#departmentChromeAnchor"});
+  const second=document.getElementById("vnvTickerAutoPopulate");
+  if(second)document.body.insertBefore(second,anchor);
+  window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"High School · Social Studies",icon:"K",home:"https://vervenveda.com/",actions:[]});
+  const header=document.getElementById("vnvHeaderAutoPopulate");
+  if(header)document.body.insertBefore(header,anchor);
+  document.body.dataset.departmentChromeStatus=first&&second&&header?"ready":"incomplete";
+ }catch(error){document.body.dataset.departmentChromeStatus="incomplete";console.error("Department chrome initialization",error);}
+},{once:true});
+</script>
 </head>
 <body data-khae-hall-landing="true" data-high-subject-shell="true" data-social-studies-department-shell="v1">
+<div id="departmentChromeAnchor" hidden aria-hidden="true"></div>
 <main>
 <nav class="subject-breadcrumbs" aria-label="Breadcrumb">
  <a href="../../">High School</a><span aria-hidden="true">›</span><span>Social Studies</span>
@@ -390,11 +417,6 @@ document.querySelectorAll("[data-dialog]").forEach(button=>{
 document.querySelectorAll(".feature-dialog [data-close]").forEach(button=>button.addEventListener("click",()=>button.closest("dialog")?.close()));
 document.querySelectorAll(".feature-dialog").forEach(dialog=>dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close()}));
 </script>
-<script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
-<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script>VNV_TICKER.autoPopulate({label:"High School Social Studies",max:14});</script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
-<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"High School · Social Studies","icon":"K","home":"https://vervenveda.com/Khaemenes_High.github.io/","actions":[]});</script>
 <script src="../../assets/high-school-subject-landing-class-tools-v1.js?v=20261129-header-owner" defer data-high-subject-tools="v1"></script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
