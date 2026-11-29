@@ -62,6 +62,9 @@ function installStyles(){
  if($("#khaemenesAlgebra2FineTune"))return;
  const style=document.createElement("style");style.id="khaemenesAlgebra2FineTune";
  style.textContent=`
+/* Course-owned lesson headings; do not style shared VNV chrome. */
+.khaemenes-math-engine :is(.section-head h2,.lesson-section>h2,.visual-card>h2,.kme-completion-card h2,.kme-geometry-completion h2,.kme-algebra2-completion h2){text-align:center}
+
 html:root:root body{font-size:16px!important;line-height:1.68!important}
 html:root:root body :is(p,li,label,a,button,input,select,textarea,summary,.notice,.feedback,small){font-size:max(16px,1em)!important}
 html:root:root body :is(.eyebrow,.kicker,.algebra2-flow-kicker,.dialog-eyebrow,.dialog-kicker,.worksheet-kicker){font-size:14px!important;line-height:1.35!important;letter-spacing:.12em!important;text-transform:uppercase!important}
@@ -143,7 +146,15 @@ function bind(){
 function observeDynamic(){
  if(observer)return;
  const main=$("#main");if(!main)return;
- observer=new MutationObserver(()=>requestAnimationFrame(()=>{normalizeSections();ensureCompletion();renderChecklist();gateNext()}));
+ let scheduled=false;
+ observer=new MutationObserver(records=>{
+  if(scheduled||!records.some(r=>!r.target.closest?.("#algebra2LessonCompletion")&&[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.(".lesson-mastery-gate,.lesson-section,.algebra2-flow-card")||n.querySelector?.(".lesson-mastery-gate,.lesson-section,.algebra2-flow-card")))))return;
+  scheduled=true;
+  requestAnimationFrame(()=>{
+   observer?.disconnect();observer=null;
+   normalizeSections();ensureCompletion();renderChecklist();gateNext();
+  });
+ });
  observer.observe(main,{childList:true,subtree:true});
  setTimeout(()=>{observer?.disconnect();observer=null},3000);
 }
