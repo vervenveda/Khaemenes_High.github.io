@@ -22,12 +22,13 @@ function ensureFocusedAssessment(){
  script.dataset.algebra1Focused="v1";
  document.head.appendChild(script);
 }
-if(typeof document!=="undefined"){ensureResponsiveLayout();setTimeout(ensureFocusedAssessment,0)}
+const previewReadOnly=typeof document!=="undefined"&&document.documentElement.dataset.mathEntrancePreview==="true";
+if(typeof document!=="undefined"&&!previewReadOnly){ensureResponsiveLayout();setTimeout(ensureFocusedAssessment,0)}
 const MASTERY=80;
 const WEEKLY_KEY="khaemenes-algebra1-weekly-mastery-v2";
 const MIDTERM_KEY="khaemenes-algebra1-midterm-result-v1";
 const FINAL_KEY="khaemenes-algebra1-final-result-v1";
-const safe=(key,fallback=null)=>{try{const value=JSON.parse(localStorage.getItem(key)||"null");return value&&typeof value==="object"?value:fallback}catch{return fallback}};
+const safe=(key,fallback=null)=>{try{const contract=window.KhaemenesCourseEntryContract,profile=previewReadOnly?contract?.readAcademyProfile?.():null;const value=previewReadOnly?(profile?contract.readJSON(key,fallback,profile):fallback):JSON.parse(localStorage.getItem(key)||"null");return value&&typeof value==="object"?value:fallback}catch{return fallback}};
 const numeric=value=>{if(value===null||value===undefined||value==="")return null;const n=Number(value);return Number.isFinite(n)&&n>=0&&n<=100?n:null};
 const unitId=n=>String(Number(n)).padStart(2,"0");
 const lessonId=(u,l)=>`u${unitId(u)}-l${String(Number(l)).padStart(2,"0")}`;
@@ -154,7 +155,7 @@ window.KhaemenesAlgebra1MasteryAuthority={
 
 /* Shared mathematics storage/evidence hardening for assessment surfaces. */
 ;(()=>{
- if(window.KhaemenesMathHardeningLoader||document.getElementById("khaeMathHardeningAssessmentLoader"))return;
+ if(document.documentElement.dataset.mathEntrancePreview==="true"||window.KhaemenesMathHardeningLoader||document.getElementById("khaeMathHardeningAssessmentLoader"))return;
  const current=document.currentScript;
  const loader=document.createElement("script");
  loader.id="khaeMathHardeningAssessmentLoader";
