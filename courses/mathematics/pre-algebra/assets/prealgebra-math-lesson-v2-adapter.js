@@ -150,9 +150,23 @@
      }
    });
  }
+ function identify(label){const t=String(label||"").trim().toLowerCase();if(/learning goals|warm.up/.test(t))return "learning-goals-warmup";if(/your lesson record/.test(t))return "lesson-record";if(/concept development|concept study guide/.test(t))return "concept-development";if(/reading room/.test(t))return "reading-room";if(/quick check/.test(t))return "quick-check";if(/worked example/.test(t))return "worked-examples";if(/pathway support/.test(t))return "pathway-support";if(/vocabulary/.test(t))return "vocabulary-bridge";if(/global application/.test(t))return "global-application";if(/guided notes/.test(t))return "guided-notes";if(/lesson practice/.test(t))return "lesson-practice";if(/reflection/.test(t))return "reflection";if(/explorer|interactive|laboratory|\blab\b/.test(t))return "interactive-lab";return ""}
+ function numericScore(raw){if(raw===null||raw===undefined||typeof raw==="boolean"||(typeof raw==="string"&&!raw.trim())||!["string","number"].includes(typeof raw))return null;const n=Number(raw);return Number.isFinite(n)&&n>=0&&n<=100?n:null}
+ function inspectInstruction(){
+   const main=$("#main")||$("main");if(!main)return {status:"no-lesson-root",sections:[]};
+   const found=new Map();
+   const add=(key,node)=>{if(!key)return;const list=found.get(key)||new Set();list.add(node);found.set(key,list)};
+   for(const node of $$("details.kme-lesson-accordion",main))add(node.dataset.checklistSection||identify(node.querySelector(":scope > summary")?.textContent),node);
+   for(const node of $$("section",main)){
+     if(node.closest("details.kme-lesson-accordion")||node.querySelector("details.kme-lesson-accordion"))continue;
+     add(identify(headingText(node)),node);
+   }
+   const expected=[...ITEMS.map(([key,label])=>[key,label]),["concept-development","Concept Development"]];
+   return {status:"diagnostic-only",lessonId:lessonId(),sections:expected.map(([key,label])=>({key,label,present:found.has(key),count:found.get(key)?.size||0})),missing:expected.filter(([key])=>!found.has(key)).map(([key])=>key),masteryScore:score(),completion:"existing-policy-unchanged"};
+ }
  function score(){
    const p=readProgress(),raw=p.lessonScores?.[lessonId()];
-   return Number.isFinite(Number(raw))?Number(raw):null;
+   return numericScore(raw);
  }
  function itemComplete(key,mode){
    const p=ensureProgress(),id=lessonId();
@@ -271,7 +285,7 @@
    style.id="khaemenesPreAlgebraFineTune";
    style.textContent=`
 /* Course-owned lesson headings; do not style shared VNV chrome. */
-.khaemenes-math-engine :is(.section-head h2,.lesson-section>h2,.visual-card>h2,.kme-completion-card h2,.kme-geometry-completion h2,.kme-algebra2-completion h2){text-align:center}
+.khaemenes-math-engine :is(.card-title,.section-head h2,.lesson-section>h2,.visual-card>h2,.kme-completion-card h2,.kme-geometry-completion h2,.kme-algebra2-completion h2){text-align:center}
 
     html:root:root body{font-size:16px!important;line-height:1.68!important}
     html:root:root body :is(p,li,label,button,input,select,textarea,summary,.feedback,.notice){font-size:max(16px,1em)!important}\n    html:root:root body :is(.eyebrow,.kicker,.dialog-eyebrow,.dialog-kicker,.worksheet-kicker){font-size:16px!important;line-height:1.35!important;letter-spacing:.12em!important}\n    #main{max-width:100%;overflow-x:clip}
@@ -293,7 +307,7 @@
    renderChecklist();gateNext();bind();
    document.documentElement.dataset.khaemenesMathEngineActive=VERSION;
  }
- const api={version:VERSION,normalize,renderChecklist,gateNext};
+ const api={version:VERSION,normalize,renderChecklist,gateNext,inspectInstruction};
  window.KhaemenesPreAlgebraLessonV2=Object.freeze(api);
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",normalize,{once:true});else normalize();
 })();
