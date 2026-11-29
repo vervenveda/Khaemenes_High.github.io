@@ -5,6 +5,13 @@
 (()=>{"use strict";
  if(window.KhaemenesPreAlgebraLessonV2)return;
  let bound=false;
+ const rubricSource=document.currentScript?.src||location.href;
+ function registerRubric(){
+  const report=()=>window.KhaemenesMathRubric?.register("pre-algebra","pre-algebra-lesson-v2",()=>({lessonId:lessonId(),family:"standard",keys:[...document.querySelectorAll("[data-checklist-section]")].map(n=>n.dataset.checklistSection)}));
+  if(window.KhaemenesMathRubric){report();return;}
+  if(document.getElementById("khaeMathRubricContract"))return;
+  const s=document.createElement("script");s.id="khaeMathRubricContract";s.src=new URL("../../assets/math-rubric-contract-v1.js",rubricSource).href;s.onload=report;s.onerror=()=>console.warn("Mathematics rubric inspection unavailable");document.head.append(s);
+ }
  const VERSION="2.3.0";
  const MANUAL_KEY="sectionChecks";
  const QUICK_KEY="quickChecks";
@@ -306,6 +313,7 @@
    ensureCompletionCard();
    renderChecklist();gateNext();bind();
    document.documentElement.dataset.khaemenesMathEngineActive=VERSION;
+   registerRubric();
  }
  const api={version:VERSION,normalize,renderChecklist,gateNext,inspectInstruction};
  window.KhaemenesPreAlgebraLessonV2=Object.freeze(api);
