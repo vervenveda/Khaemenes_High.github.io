@@ -1470,6 +1470,21 @@ body > #vnv333NetworkTicker{top:0!important}
 @media(max-width:900px){#resources .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){#resources .resource-grid{grid-template-columns:1fr}}
 }
+
+/* Mathematics action symmetry: local sections only. */
+@media screen{
+#spyder .spyder-actions,#schedule .math-spaced-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+#schedule .math-spaced-actions{width:min(100%,540px);margin-inline:auto}
+#spyder .spyder-actions>.btn,#schedule .math-spaced-actions>.btn,#schedule .schedule-card>.btn,#games-tools .activity-card>em{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;height:100%;padding:8px 10px;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;text-transform:none;letter-spacing:0;text-align:center;white-space:normal;overflow-wrap:anywhere}
+#spyder .spyder-actions{grid-auto-rows:1fr}
+#schedule .math-spaced-actions{grid-auto-rows:1fr}
+#schedule .schedule-card>.btn,#games-tools .activity-card>em{height:auto;margin-top:auto}
+#games-tools .activity-card{display:flex;flex-direction:column;align-items:center;min-width:0;height:100%}
+#games-tools .activity-card>small{margin-bottom:16px}
+#spyder .spyder-actions>.btn:is(:hover,:focus-visible),#schedule .btn:is(:hover,:focus-visible),#games-tools .activity-card:is(:hover,:focus-visible)>em{background:#35434a;border-color:#b48b45;color:#fff8e9}
+@media(max-width:420px){#spyder .spyder-actions,#schedule .math-spaced-actions{grid-template-columns:1fr}}
+}
+
 </style>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
@@ -1828,14 +1843,14 @@ document.addEventListener("DOMContentLoaded",function(){
             <em>Launch tool</em>
           </button>
 
-          <button class="activity-card" type="button" data-launch-title="Sacred Geometry" data-launch-url="https://vervenveda.com/arcade.github.io/a_sacred_geometry_game_index.html">
+          <button class="activity-card" type="button" data-launch-title="Sacred Geometry" data-launch-url="https://vervenveda.com/arcade.github.io/Geometry/sacred_geometry_game_index.html">
             <span class="activity-symbol">◇</span>
             <strong>Sacred Geometry</strong>
             <small>Patterns, symmetry, proportion, geometric structure, and visual relationships.</small>
             <em>Launch game</em>
           </button>
 
-          <button class="activity-card" type="button" data-launch-title="Geometry Sanctuary" data-launch-url="https://vervenveda.com/arcade.github.io/a_geometry_sanctuary_game_index.html">
+          <button class="activity-card" type="button" data-launch-title="Geometry Sanctuary" data-launch-url="https://vervenveda.com/bazaarart.github.io/apps/Geometry_sancturay_index.html">
             <span class="activity-symbol">△</span>
             <strong>Geometry Sanctuary</strong>
             <small>Guided geometry exploration and visual-spatial reasoning.</small>
@@ -1882,7 +1897,7 @@ document.addEventListener("DOMContentLoaded",function(){
         </div>
         <div class="hero-actions math-spaced-actions">
           <a class="btn" href="https://artist1970.github.io/Archaemenes.github.io/high/">Ask Archaemenes to Help Plan</a>
-          <a class="btn" href="https://vervenveda.com/vervenveda.github.io/beta/">Open Beta Program</a>
+          <a class="btn" href="https://vervenveda.com/beta/">Open Beta Program</a>
         </div>
       </div>
     </section>
@@ -1905,7 +1920,7 @@ document.addEventListener("DOMContentLoaded",function(){
               <button class="btn primary" id="spyderScan" type="button">Run Spyder Scan</button>
               <button class="btn" id="spyderExport" type="button">Export Scan</button>
               <a class="btn" href="https://artist1970.github.io/Archaemenes.github.io/high/">Ask Archaemenes</a>
-              <a class="btn" href="https://vervenveda.com/vervenveda.github.io/beta/">Report Through Beta</a>
+              <a class="btn" href="https://vervenveda.com/beta/">Report Through Beta</a>
             </div>
           </div>
           <div class="spyder-console" aria-live="polite">
@@ -1995,7 +2010,7 @@ document.addEventListener("DOMContentLoaded",function(){
             <strong>Open mentor</strong>
           </a>
 
-          <a class="resource-card" href="https://vervenveda.com/vervenveda.github.io/beta/">
+          <a class="resource-card" href="https://vervenveda.com/beta/">
             <h3>Beta Program</h3>
             <p>Report a public-facing issue, broken pathway, confusing interface, or improvement idea through the ecosystem Beta surface.</p>
             <strong>Open Beta</strong>
