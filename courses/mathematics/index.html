@@ -1443,6 +1443,17 @@ body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuBut
 :is(#vnv333NetworkTicker,#vnvTickerAutoPopulate) :is(a,button,span,strong,small){font-size:16px!important}
 @media(max-width:720px){.high-subject-access{grid-template-columns:1fr}.hero .eyebrow{font-size:24px}}
 @media print{.high-subject-access,#vnv333NetworkTicker,#vnvTickerAutoPopulate,#vnvHeaderAutoPopulate,#vnvClassToolsToolbar,#vnvEcosystemUtilityDock{display:none!important}}
+
+/* Compact, native About accordion; closed on initial render. */
+.math-about{width:min(760px,100%);margin:20px auto 0;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);text-align:center}
+.math-about summary{cursor:pointer;padding:9px 16px;min-height:40px;box-sizing:border-box;font:400 16px/1.35 var(--sans);color:var(--navy);list-style:none;position:relative}
+.math-about summary::-webkit-details-marker{display:none}
+.math-about summary::after{content:"+";position:absolute;right:16px;font-size:20px;line-height:1}
+.math-about[open] summary::after{content:"−"}
+.math-about[open] summary{border-bottom:1px solid var(--line)}
+.math-about-content{padding:16px}
+.math-about .snapshot{margin:0 auto}
+.math-about .open-age-banner{margin:14px auto 0}
 </style>
 </head>
 
@@ -1486,7 +1497,10 @@ body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuBut
 
         <nav class="high-subject-access"><a href="../../#student-portal">Learner Profile</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Parent Profile</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/enroll/">Enrollment</a></nav>
 
-        <div class="snapshot" aria-label="Mathematics program overview">
+        <details class="math-about">
+          <summary>About Mathematics</summary>
+          <div class="math-about-content">
+            <div class="snapshot" aria-label="Mathematics program overview">
           <div class="snapshot-item"><strong>4</strong><span>Grade Entrances</span></div>
           <div class="snapshot-item"><strong>12</strong><span>Course Families</span></div>
           <div class="snapshot-item"><strong>6</strong><span>Complete Live Courses</span></div>
@@ -1499,6 +1513,8 @@ body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuBut
           sequence, not an age requirement.
         </div>
         <div class="open-age-banner"><strong>Advanced course home.</strong> Precalculus &amp; Trigonometry and Calculus I now open in Khaemenes Higher Learning; readiness, printables, assessments, and local records continue there.</div>
+          </div>
+        </details>
       </div>
     </section>
 
