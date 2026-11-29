@@ -12,6 +12,7 @@ const load=(src,key)=>{
 };
 
 function installReadableFloor(){
+  if(document.querySelector('style[data-geometry-support-static="true"]'))return;
   if(document.getElementById("geometry-readable-floor-v1"))return;
   const style=document.createElement("style");
   style.id="geometry-readable-floor-v1";
@@ -61,7 +62,7 @@ function compactLessonSupport(){
     card.replaceWith(details);
   });
 
-  if(!document.getElementById("geometry-support-grid-v1")){
+  if(!document.querySelector('style[data-geometry-support-static="true"]')&&!document.getElementById("geometry-support-grid-v1")){
     const style=document.createElement("style");
     style.id="geometry-support-grid-v1";
     style.textContent=`
