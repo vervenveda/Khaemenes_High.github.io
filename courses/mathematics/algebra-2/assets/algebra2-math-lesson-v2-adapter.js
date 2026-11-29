@@ -21,8 +21,20 @@ const unitNumber=()=>Number(lessonId().match(/^u(\d{2})-/)?.[1]||0);
 const lessonNumber=()=>Number(lessonId().match(/-l(\d{2})$/)?.[1]||0);
 const progress=()=>window.KhaemenesAlgebra2Progression||null;
 const lessonEvidence=()=>progress()?.lessonEvidence?.(lessonId())||{};
-const masteryScore=()=>{const e=lessonEvidence(),n=Number(e.best??e.bestScore??e.score);return Number.isFinite(n)?n:null};
-const mastered=()=>{const e=lessonEvidence(),s=masteryScore();return e.mastery===true||(s!==null&&s>=Number(progress()?.MASTERY||MASTERY))};
+function numericScore(raw){if(raw==null||!["number","string"].includes(typeof raw)||typeof raw==="string"&&!raw.trim())return null;const n=Number(raw);return Number.isFinite(n)&&n>=0&&n<=100?n:null}
+function authorityMastered(e){return e?.mastery===true}
+function stage(raw){return ["recall","see","worked","explain","guided","independent","error","transfer","feedback","reflect"].includes(raw)?raw:null}
+const masteryScore=()=>{const e=lessonEvidence();return numericScore(e.best??e.bestScore??e.score)};
+const mastered=()=>authorityMastered(lessonEvidence());
+function inspectInstruction(){
+ const main=$("#main");if(!main)return {status:"no-lesson-root"};
+ const expected=["recall","see","worked","explain","guided","independent","error","transfer","feedback","reflect"],counts=new Map();
+ for(const n of $$("[data-flow-step]",main)){const k=stage(n.dataset.flowStep);if(k)counts.set(k,(counts.get(k)||0)+1)}
+ const family=counts.size?"explicit-ten-stage":"legacy-or-unclassified";
+ const headings=$$("h2,h3,h4",main).map(n=>n.textContent.trim());
+ const indicators=[["representation",/representation|relationship|notation|graph/i],["domain-restrictions",/domain|restriction|boundary/i],["reasoning",/explain|reasoning|justify/i],["modelling",/model|application|context|capstone/i],["revision",/repair|revision|feedback|error/i]];
+ return {status:"diagnostic-only",lessonId:lessonId(),family,stages:family==="explicit-ten-stage"?expected.map(key=>({key,present:counts.has(key),count:counts.get(key)||0})):[],missingStages:family==="explicit-ten-stage"?expected.filter(k=>!counts.has(k)):[],indicators:indicators.map(([key,re])=>({key,present:headings.some(t=>re.test(t))})),masteryScore:masteryScore(),authorityMastered:mastered()};
+}
 const shellKey=()=>SHELL_PREFIX+":"+lessonId();
 const readShell=()=>{try{return JSON.parse(localStorage.getItem(shellKey())||"{}")||{}}catch{return {}}};
 const writeShell=v=>{try{const raw=JSON.stringify(v);localStorage.setItem(shellKey(),raw);return localStorage.getItem(shellKey())===raw}catch{return false}};
@@ -74,7 +86,7 @@ function installStyles(){
 
 html:root:root body{font-size:16px!important;line-height:1.68!important}
 html:root:root body :is(p,li,label,a,button,input,select,textarea,summary,.notice,.feedback,small){font-size:max(16px,1em)!important}
-html:root:root body :is(.eyebrow,.kicker,.algebra2-flow-kicker,.dialog-eyebrow,.dialog-kicker,.worksheet-kicker){font-size:14px!important;line-height:1.35!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+html:root:root body :is(.eyebrow,.kicker,.algebra2-flow-kicker,.dialog-eyebrow,.dialog-kicker,.worksheet-kicker){font-size:16px!important;line-height:1.35!important;letter-spacing:.12em!important;text-transform:uppercase!important}
 #main{max-width:100%;overflow-x:clip}
 #main.wrap,.lesson-shell{width:min(calc(100% - 33px),1180px)!important;margin-inline:auto!important}
 .lesson-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
@@ -171,7 +183,7 @@ function normalize(){
  document.documentElement.dataset.khaemenesMathEngineActive=VERSION;
    registerRubric();
 }
-window.KhaemenesAlgebra2LessonV2=Object.freeze({version:VERSION,normalize,renderChecklist,gateNext});
+window.KhaemenesAlgebra2LessonV2=Object.freeze({version:VERSION,normalize,renderChecklist,gateNext,inspectInstruction});
 const start=()=>{normalize();setTimeout(normalize,160);setTimeout(normalize,650)};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
