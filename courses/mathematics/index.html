@@ -1218,7 +1218,7 @@
     }
 
 
-    /* Open-age schedule builder + bounded Spyder */
+    /* Open-age schedule builder */
     .open-age-banner{
       max-width:1040px;margin:22px auto 0;padding:17px 20px;border:1px solid var(--gold);
       border-radius:var(--radius);background:#fffaf0;box-shadow:var(--shadow-soft);
@@ -1231,18 +1231,7 @@
     .schedule-card h3{font-size:22px;margin-bottom:9px}
     .schedule-card p{color:var(--muted);font-size:16px;line-height:1.6}
     .schedule-card .btn{margin-top:auto}
-    .spyder-panel{display:grid;grid-template-columns:.82fr 1.18fr;gap:18px;align-items:start;
-      padding:25px;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:var(--radius);
-      background:var(--paper);box-shadow:var(--shadow)}
-    .spyder-copy{text-align:left}.spyder-copy h3{font-size:clamp(28px,4vw,44px);margin-bottom:10px}
-    .spyder-copy p{color:var(--muted);font-size:16px}
-    .spyder-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
-    .spyder-console{padding:17px;border:1px solid var(--line);border-radius:var(--radius-small);background:var(--paper-soft);text-align:left}
-    .spyder-console pre{white-space:pre-wrap;word-break:break-word;margin:0;color:#25333b;font:16px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
-    .spyder-status{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}
-    .spyder-chip{padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--muted);font-size:16px}
-    .spyder-chip.good{border-color:#8fb49a;color:var(--success);background:#f2f8f3}
-    @media(max-width:900px){.schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.spyder-panel{grid-template-columns:1fr}}
+    @media(max-width:900px){.schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:620px){.schedule-grid{grid-template-columns:1fr}}
 
 
@@ -1473,16 +1462,15 @@ body > #vnv333NetworkTicker{top:0!important}
 
 /* Mathematics action symmetry: local sections only. */
 @media screen{
-#spyder .spyder-actions,#schedule .math-spaced-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+#schedule .math-spaced-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
 #schedule .math-spaced-actions{width:min(100%,540px);margin-inline:auto}
-#spyder .spyder-actions>.btn,#schedule .math-spaced-actions>.btn,#schedule .schedule-card>.btn,#games-tools .activity-card>em{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;height:100%;padding:8px 10px;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;text-transform:none;letter-spacing:0;text-align:center;white-space:normal;overflow-wrap:anywhere}
-#spyder .spyder-actions{grid-auto-rows:1fr}
+#schedule .math-spaced-actions>.btn,#schedule .schedule-card>.btn,#games-tools .activity-card>em{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;height:100%;padding:8px 10px;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;text-transform:none;letter-spacing:0;text-align:center;white-space:normal;overflow-wrap:anywhere}
 #schedule .math-spaced-actions{grid-auto-rows:1fr}
 #schedule .schedule-card>.btn,#games-tools .activity-card>em{height:auto;margin-top:auto}
 #games-tools .activity-card{display:flex;flex-direction:column;align-items:center;min-width:0;height:100%}
 #games-tools .activity-card>small{margin-bottom:16px}
-#spyder .spyder-actions>.btn:is(:hover,:focus-visible),#schedule .btn:is(:hover,:focus-visible),#games-tools .activity-card:is(:hover,:focus-visible)>em{background:#35434a;border-color:#b48b45;color:#fff8e9}
-@media(max-width:420px){#spyder .spyder-actions,#schedule .math-spaced-actions{grid-template-columns:1fr}}
+:focus-visible),#schedule .btn:is(:hover,:focus-visible),#games-tools .activity-card:is(:hover,:focus-visible)>em{background:#35434a;border-color:#b48b45;color:#fff8e9}
+@media(max-width:420px){#schedule .math-spaced-actions{grid-template-columns:1fr}}
 }
 
 </style>
@@ -1581,7 +1569,6 @@ document.addEventListener("DOMContentLoaded",function(){
         <a href="#pathways">Pathways</a>
         <a href="#games-tools">Games &amp; Tools</a>
         <a href="#schedule">Build Schedule</a>
-        <a href="#spyder">Spyder Coverage</a>
         <a href="#resources">Resources</a>
       </div>
     </nav>
@@ -1902,37 +1889,7 @@ document.addEventListener("DOMContentLoaded",function(){
       </div>
     </section>
 
-    <!-- =====================================================
-         SPYDER COVERAGE CRAWLER
-         ===================================================== -->
-    <section class="section section-alt" id="spyder">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Mentor + Beta supported observability</p>
-          <h2>Spyder Coverage Crawler</h2>
-          <p>The crawler inspects this Mathematics Hall’s public route structure and control wiring only when the learner or reviewer runs it. It does not read learner names, grades, answers, profile data, or course records.</p>
-        </div>
-        <div class="spyder-panel">
-          <div class="spyder-copy">
-            <h3>Observe the doorway, not the learner.</h3>
-            <p>Spyder checks empty links, duplicate destinations, required live math routes, schedule-home links, and launcher wiring. Same-origin course routes may be probed with a lightweight request when the page is hosted normally. Cross-origin resources are catalogued but not crawled for private content.</p>
-            <div class="spyder-actions">
-              <button class="btn primary" id="spyderScan" type="button">Run Spyder Scan</button>
-              <button class="btn" id="spyderExport" type="button">Export Scan</button>
-              <a class="btn" href="https://artist1970.github.io/Archaemenes.github.io/high/">Ask Archaemenes</a>
-              <a class="btn" href="https://vervenveda.com/beta/">Report Through Beta</a>
-            </div>
-          </div>
-          <div class="spyder-console" aria-live="polite">
-            <div class="spyder-status">
-              <span class="spyder-chip good">Privacy boundary: public routes only</span>
-              <span class="spyder-chip">Authority: observational</span>
-            </div>
-            <pre id="spyderOutput">Spyder is ready. Run a scan to inspect the Mathematics Hall public route surface.</pre>
-          </div>
-        </div>
-      </div>
-    </section>
+
 <!-- =====================================================
          RESOURCES
          ===================================================== -->
@@ -2530,126 +2487,7 @@ document.addEventListener("DOMContentLoaded",function(){
     });
 
 
-    /* =======================================================
-       08 · BOUNDED SPYDER COVERAGE CRAWLER
-       Public route/control observability only.
-       ======================================================= */
-    const SPYDER_REQUIRED_MATH = [
-      "pre-algebra/","algebra-1/","geometry/","algebra-2/",
-      "https://vervenveda.com/Khaemenes_Higher_Learning.github.io/courses/mathematics/precalculus-trigonometry/","https://vervenveda.com/Khaemenes_Higher_Learning.github.io/courses/mathematics/calculus-1/","tools/calculator"
-    ];
-    const SPYDER_SUBJECT_HOMES = [
-      "courses/language-arts/","courses/science/","courses/social-studies/"
-    ];
-    let lastSpyderReport = null;
-
-    function normalizeRoute(value){
-      try{
-        return new URL(value, location.href).href;
-      }catch{
-        return String(value || "");
-      }
-    }
-
-    async function runSpyderScan(){
-      const output = $("spyderOutput");
-      if(!output) return;
-
-      output.textContent = "Spyder scanning public route surface…";
-
-      const hrefNodes = [...document.querySelectorAll("a[href]")];
-      const launchNodes = [...document.querySelectorAll("[data-launch-url]")];
-      const hrefs = hrefNodes.map(a => a.getAttribute("href") || "");
-      const launches = launchNodes.map(n => n.dataset.launchUrl || "");
-      const allRoutes = [...hrefs, ...launches].filter(Boolean);
-
-      const empty = [...document.querySelectorAll("a[href=''],a:not([href])")].length;
-      const counts = new Map();
-      allRoutes.forEach(route => counts.set(normalizeRoute(route),(counts.get(normalizeRoute(route))||0)+1));
-      const duplicates = [...counts.entries()].filter(([,count])=>count>1).map(([route,count])=>({route,count}));
-
-      const source = document.documentElement.innerHTML;
-      const mathPresence = SPYDER_REQUIRED_MATH.map(route=>({route,present:source.includes(route)}));
-      const subjectPresence = SPYDER_SUBJECT_HOMES.map(route=>({route,present:source.includes(route)}));
-
-      const sameOriginCandidates = [...new Set(allRoutes)]
-        .map(route => {
-          try{return new URL(route,location.href)}catch{return null}
-        })
-        .filter(url => url && url.origin === location.origin && /^https?:$/.test(url.protocol))
-        .slice(0,24);
-
-      const probes = [];
-      if(location.protocol === "http:" || location.protocol === "https:"){
-        for(const url of sameOriginCandidates){
-          try{
-            const res = await fetch(url.href,{method:"HEAD",cache:"no-store",credentials:"same-origin"});
-            probes.push({url:url.href,status:res.status,ok:res.ok});
-          }catch{
-            probes.push({url:url.href,status:"unavailable",ok:null});
-          }
-        }
-      }
-
-      const missingMath = mathPresence.filter(x=>!x.present);
-      const missingSubjects = subjectPresence.filter(x=>!x.present);
-
-      lastSpyderReport = {
-        schema:"khaemenes-spyder-coverage-report",
-        version:1,
-        generatedAt:new Date().toISOString(),
-        scope:"public-route-surface-only",
-        authority:"observational",
-        privacy:{
-          learnerIdentityCollected:false,
-          gradesCollected:false,
-          answersCollected:false,
-          profileDataCollected:false
-        },
-        counts:{anchors:hrefNodes.length,launchers:launchNodes.length,emptyRoutes:empty},
-        requiredMath:mathPresence,
-        subjectHomes:subjectPresence,
-        duplicates,
-        sameOriginProbes:probes
-      };
-
-      const lines = [
-        "SPYDER COVERAGE REPORT",
-        "────────────────────────",
-        `Public anchors: ${hrefNodes.length}`,
-        `Activity launchers: ${launchNodes.length}`,
-        `Empty routes: ${empty}`,
-        `Required math routes: ${mathPresence.length-missingMath.length}/${mathPresence.length}`,
-        `Subject homes: ${subjectPresence.length-missingSubjects.length}/${subjectPresence.length}`,
-        `Duplicate destinations: ${duplicates.length}`,
-        `Same-origin probes attempted: ${probes.length}`,
-        "",
-        missingMath.length ? "MISSING MATH ROUTES:\n"+missingMath.map(x=>"• "+x.route).join("\n") : "Math spine: complete in page wiring.",
-        "",
-        missingSubjects.length ? "MISSING SUBJECT HOMES:\n"+missingSubjects.map(x=>"• "+x.route).join("\n") : "Schedule subject-home wiring: complete.",
-        "",
-        "Privacy boundary: no learner identity, grades, answers, or profile records inspected.",
-        "Authority boundary: observation only; mentor and Beta remain separate human-facing destinations."
-      ];
-      output.textContent = lines.join("\n");
-    }
-
-    function exportSpyderScan(){
-      if(!lastSpyderReport){
-        alert("Run the Spyder scan first.");
-        return;
-      }
-      const blob = new Blob([JSON.stringify(lastSpyderReport,null,2)],{type:"application/json"});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "khaemenes-math-spyder-coverage.json";
-      a.click();
-      setTimeout(()=>URL.revokeObjectURL(url),500);
-    }
-
-    $("spyderScan")?.addEventListener("click",runSpyderScan);
-    $("spyderExport")?.addEventListener("click",exportSpyderScan);
+    
 
     /* =======================================================
        09 · STARTUP
