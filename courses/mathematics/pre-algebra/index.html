@@ -792,7 +792,7 @@ body:before {
   text-transform:uppercase;
   letter-spacing:.19em;
   font-weight:900;
-  font-size:.76rem
+  font-size:max(16px,.76rem)
 }
 .hero h1 {
   font-family:Georgia,serif;
@@ -852,7 +852,7 @@ textarea {
 label {
   display:block;
   color:var(--muted);
-  font-size:.85rem;
+  font-size:max(16px,.85rem);
   margin:.35rem 0
 }
 a {
@@ -888,7 +888,7 @@ a {
 }
 .brand p,.small {
   color:var(--muted);
-  font-size:.88rem
+  font-size:max(16px,.88rem)
 }
 .panel h3,.card h3,.card h4 {
   margin:.1rem 0 .7rem;
@@ -982,7 +982,7 @@ a {
   padding:.25rem .58rem;
   margin:.15rem;
   color:var(--muted);
-  font-size:.78rem;
+  font-size:max(16px,.78rem);
   background:rgba(255,255,255,.03)
 }
 .good {
@@ -1180,10 +1180,10 @@ button:focus-visible,.button:focus-visible,a:focus-visible,input:focus-visible,s
   margin:.45rem 0 .8rem;
 }
 .hero p{line-height:1.78;font-size:1.04rem}
-.eyebrow{font-weight:700;font-size:.8rem}
+.eyebrow{font-weight:700;font-size:max(16px,.8rem)}
 .brand,.panel,.card{padding:22px;border-radius:21px}
 .brand h2{font-size:1.28rem;line-height:1.25;letter-spacing:-.015em}
-.brand p,.small{font-size:.94rem;line-height:1.58}
+.brand p,.small{font-size:max(16px,.94rem);line-height:1.58}
 .panel{margin:18px 0}
 .panel h3,.card h3,.card h4{margin:.1rem 0 .9rem}
 .card h3{font-size:1.3rem;letter-spacing:-.012em}
@@ -1198,9 +1198,9 @@ button:focus-visible,.button:focus-visible,a:focus-visible,input:focus-visible,s
 th,td{padding:.9rem .8rem}
 .toolGrid{gap:20px}
 .toolResult{padding:13px;min-height:48px}
-.section-note{color:var(--muted);font-size:.95rem;max-width:78ch}
+.section-note{color:var(--muted);font-size:max(16px,.95rem);max-width:78ch}
 .unit-link-card{border:1px solid rgba(96,165,250,.28);background:linear-gradient(135deg,rgba(96,165,250,.09),rgba(216,180,95,.05));padding:18px;border-radius:15px;margin:16px 0}
-.metric-label{display:block;color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}
+.metric-label{display:block;color:var(--muted);font-size:max(16px,.82rem);text-transform:uppercase;letter-spacing:.08em}
 .rubric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .rubric-item{border:1px solid var(--line);background:#0b0c0e;padding:14px;border-radius:12px}
 .feedback-list{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#08090b}
@@ -1226,9 +1226,9 @@ th,td{padding:.9rem .8rem}
 .hero-identity{display:flex;align-items:center;gap:14px;min-width:0}
 .hero-home-badge{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid rgba(216,180,95,.7);border-radius:13px;color:#171006;background:linear-gradient(145deg,#f7e5ae,#d8b45f);font:800 1.15rem/1 "Aptos Display","Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 24px rgba(216,180,95,.17);transition:transform .18s ease,box-shadow .18s ease}
 .hero-home-badge:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(216,180,95,.25)}
-.hero-route{margin-top:5px;color:var(--muted);font-size:.84rem;line-height:1.4}
+.hero-route{margin-top:5px;color:var(--muted);font-size:max(16px,.84rem);line-height:1.4}
 .header-tools{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
-.header-control,.course-menu>summary{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:.62rem .8rem;border:1px solid var(--line);border-radius:11px;color:var(--ink);background:rgba(7,7,7,.78);font-size:.78rem;font-weight:760;line-height:1.2;text-decoration:none;box-shadow:none;cursor:pointer;white-space:nowrap}
+.header-control,.course-menu>summary{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:.62rem .8rem;border:1px solid var(--line);border-radius:11px;color:var(--ink);background:rgba(7,7,7,.78);font-size:max(16px,.78rem);font-weight:760;line-height:1.2;text-decoration:none;box-shadow:none;cursor:pointer;white-space:nowrap}
 .header-control:hover,.course-menu>summary:hover{background:#20242b;border-color:rgba(216,180,95,.55);transform:none}
 .pin-control[aria-pressed="true"]{color:#171006;background:linear-gradient(135deg,var(--gold),#f4de9d);border-color:transparent}
 .course-menu{position:relative}
@@ -1236,9 +1236,9 @@ th,td{padding:.9rem .8rem}
 .course-menu>summary::-webkit-details-marker{display:none}
 .course-menu[open]>summary{border-color:rgba(216,180,95,.72);background:#20242b}
 .course-menu-panel{position:absolute;right:0;top:calc(100% + 9px);z-index:30;width:min(310px,calc(100vw - 42px));display:grid;gap:6px;padding:10px;border:1px solid rgba(216,180,95,.4);border-radius:13px;background:rgba(10,11,13,.98);box-shadow:0 22px 55px rgba(0,0,0,.55);backdrop-filter:blur(18px)}
-.course-menu-panel a,.course-menu-panel button{width:100%;min-height:43px;display:flex;align-items:center;justify-content:flex-start;padding:10px 12px;border:1px solid transparent;border-radius:9px;color:var(--ink);background:transparent;box-shadow:none;text-align:left;text-decoration:none;font-size:.82rem;font-weight:650}
+.course-menu-panel a,.course-menu-panel button{width:100%;min-height:43px;display:flex;align-items:center;justify-content:flex-start;padding:10px 12px;border:1px solid transparent;border-radius:9px;color:var(--ink);background:transparent;box-shadow:none;text-align:left;text-decoration:none;font-size:max(16px,.82rem);font-weight:650}
 .course-menu-panel a:hover,.course-menu-panel button:hover{transform:none;border-color:var(--line);background:#20242b}
-.course-menu-label{padding:7px 10px 4px;color:var(--gold);font-size:.67rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.course-menu-label{padding:7px 10px 4px;color:var(--gold);font-size:max(16px,.67rem);font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 .course-menu-divider{height:1px;margin:3px 5px;background:var(--line)}
 @media(max-width:820px){.hero-topline{align-items:stretch;flex-direction:column}.header-tools{justify-content:flex-start}.course-menu-panel{left:0;right:auto}}
 @media(max-width:520px){.header-tools{display:grid;grid-template-columns:1fr 1fr}.course-menu{grid-column:1/-1}.course-menu>summary{width:100%}.header-control{white-space:normal;text-align:center}.hero-home-badge{width:48px;height:48px;flex-basis:48px}}
@@ -1255,19 +1255,19 @@ body.activity-open{overflow:hidden}
 }
 .activity-card:hover{transform:translateY(-2px);border-color:rgba(216,180,95,.62);background:linear-gradient(145deg,#171b21,#0d0f12)}
 .activity-card strong{color:#ffe1a0;font-size:1.08rem}
-.activity-card small{color:var(--muted);font-size:.87rem;line-height:1.55}
-.activity-card em{margin-top:auto;color:var(--blue);font-size:.74rem;font-style:normal;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.activity-card small{color:var(--muted);font-size:max(16px,.87rem);line-height:1.55}
+.activity-card em{margin-top:auto;color:var(--blue);font-size:max(16px,.74rem);font-style:normal;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .activity-symbol{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(216,180,95,.45);border-radius:11px;color:#171006;background:linear-gradient(145deg,#f7e5ae,#d8b45f);font-weight:900}
-.course-menu-panel .menu-note{margin:2px 10px 6px;color:var(--muted);font-size:.74rem;line-height:1.45}
+.course-menu-panel .menu-note{margin:2px 10px 6px;color:var(--muted);font-size:max(16px,.74rem);line-height:1.45}
 .activity-dialog{width:min(1180px,calc(100vw - 28px));height:min(830px,calc(100vh - 28px));max-width:none;max-height:none;padding:0;border:1px solid rgba(216,180,95,.52);border-radius:21px;color:var(--ink);background:#090b0e;box-shadow:0 35px 110px rgba(0,0,0,.72);overflow:hidden}
 .activity-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}
 .activity-dialog-shell{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
 .activity-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 20px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#171a20,#0b0c0f)}
 .activity-dialog-header h2{margin:3px 0 0;color:var(--ink);font:650 clamp(1.25rem,2vw,1.72rem)/1.1 "Aptos Display","Segoe UI",sans-serif}
-.dialog-eyebrow{margin:0;color:var(--gold);font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.dialog-eyebrow{margin:0;color:var(--gold);font-size:max(16px,.68rem);font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .dialog-close{width:44px;height:44px;min-height:44px;flex:0 0 44px;padding:0;border:1px solid rgba(216,180,95,.38);border-radius:11px;color:var(--ink);background:#20242b;box-shadow:none;font-size:1.6rem;line-height:1}
 .dialog-close:hover{transform:none;background:#2a3039;border-color:rgba(216,180,95,.7)}
-.activity-dialog-toolbar{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 20px;border-bottom:1px solid rgba(216,180,95,.18);color:var(--muted);background:#101216;font-size:.78rem}
+.activity-dialog-toolbar{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 20px;border-bottom:1px solid rgba(216,180,95,.18);color:var(--muted);background:#101216;font-size:max(16px,.78rem)}
 .activity-dialog-toolbar a{color:var(--gold);font-weight:800;text-decoration:none}
 .activity-frame-wrap{min-height:0;background:#fff}
 .activity-frame-wrap iframe{width:100%;height:100%;display:block;border:0;background:#fff}
@@ -2378,6 +2378,9 @@ html:root:root body .app .hero>.pa-about{order:4!important;width:min(760px,100%)
 html:root:root body .app .hero>.pa-about p{padding:16px;margin:0;color:#243038!important;font-size:16px!important}
 html:root:root body .app .hero>.hero-topline{order:5!important}
 @media(max-width:520px){html:root:root body .app .hero>.pa-academy{font-size:24px!important}}
+
+@media screen{html:root:root body .math-support-card{box-sizing:border-box;width:min(calc(100% - 32px),760px);margin:33px auto;padding:24px;background:#fffdf8!important;color:#243038!important;border:1px solid #c9bea8!important;border-top:4px solid #b48b45!important;border-radius:7px!important;text-align:center;box-shadow:none!important}html:root:root body .math-support-card h2{font:400 33px/1.2 Cinzel,Georgia,serif!important;color:#243038!important;margin:0 0 14px}html:root:root body .math-support-card p{font-size:16px!important;color:#243038!important}html:root:root body .math-support-card a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #243038!important;border-radius:7px!important;background:#243038!important;color:#fff8e9!important;font:400 16px/1.25 Nunito,Arial,sans-serif!important;text-decoration:none}html:root:root body :is(footer.footer,footer.ka-course-footer){background:#243038!important;color:#fff8e9!important;text-align:center}html:root:root body :is(footer.footer,footer.ka-course-footer) :is(p,a,span,strong){color:#fff8e9!important;font-size:16px!important}}
+@media print{.math-support-card{display:none!important}}
 </style>
 </head>
 <body>
@@ -2533,6 +2536,7 @@ html:root:root body .app .hero>.hero-topline{order:5!important}
 </nav>
 <section id="content" tabindex="-1">
 </section>
+<section class="math-support-card no-print" aria-labelledby="math-support-title"><h2 id="math-support-title">Support Free Education</h2><p>Voluntary contributions help sustain free learning resources. Access never depends on donating.</p><a href="https://vervenveda.com/#support">Support Free Access</a></section>
 <footer class="ka-course-footer"><p>Khaemenes Academy · Open-Age Mathematics · Verve N Veda</p><nav aria-label="Academy footer links"><a href="https://vervenveda.com/Khaemenes_Academy.github.io/">Academy</a><a href="../../../index.html">High School</a><a href="records/">Student Records</a><a href="records/learner-archive.html?mode=course">Export Learning ZIP</a><a href="https://vervenveda.com/">Verve N Veda</a></nav></footer>
 </main>
 </div>
