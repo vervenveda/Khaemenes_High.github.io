@@ -14,16 +14,16 @@ function paint(){
  if(slug==="algebra-1"&&!A||slug==="algebra-2"&&!B)throw Error("Course authority unavailable");
  const unitRows=[...document.querySelectorAll("#units details.unit")];
  const evidence=map.units.map(u=>u.lessons.map((l,i)=>{
- if(slug==="algebra-1"){const e=A.lessonEvidence(u.number,i+1,l.id);return {mastery:e.mastery===true,best:score(e.best),open:false}}
+ if(slug==="algebra-1"){const e=A.lessonEvidence(u.number,i+1,l.id);return {mastery:e.mastery===true,best:score(e.best),open:decision.allow===true&&u.number>1&&A.lessonLaunchEligible?.(u.number,i+1)===true}}
  if(slug==="algebra-2"){const e=B.lessonEvidence(l.id);return {mastery:e.mastery===true,best:score(e.best),open:decision.allow===true&&B.lessonUnlocked(u.number,i+1)===true}}
  return {mastery:null,best:null,open:false};
  }));
  const signature=JSON.stringify([profile.learnerId,decision.allow,decision.pathway,evidence]);if(signature===last)return;last=signature;clear();
  status.textContent=decision.allow?"Existing entrance decision: eligible · "+profile.name:"Existing entrance decision: readiness review required · "+profile.name;
  if(slug==="geometry"){status.textContent+=". Geometry progress withheld pending unit/lesson authority reconciliation.";return}
- if(slug==="algebra-1")status.textContent+=". Recorded mastery shown; launch and resume remain with active entrance.";
+ if(slug==="algebra-1")status.textContent+=". Recorded mastery shown; eligible Units 02–13 link to existing lessons. Unit 01 and assessment resume remain with active entrance.";
  let next=null;
- map.units.forEach((u,ui)=>{const lis=[...unitRows[ui].querySelectorAll("ol > li")];u.lessons.forEach((l,li)=>{const e=evidence[ui][li],node=document.createElement("span");node.dataset.previewEvidence="true";node.textContent=e.mastery?" · Recorded mastery"+(e.best===null?"":" ("+e.best+"%)"):e.best===null?" · No recorded score":" · Recorded "+e.best+"%";lis[li].append(node);if(slug==="algebra-2"&&e.open){const href=u.path+"lessons/"+l.id+".html",a=link(e.mastery?"Review":"Open Lesson",href);a.dataset.previewEvidence="true";lis[li].append(" ",a);if(!e.mastery&&!next)next={href,label:"Continue Learning"}}})});
+ map.units.forEach((u,ui)=>{const lis=[...unitRows[ui].querySelectorAll("ol > li")];u.lessons.forEach((l,li)=>{const e=evidence[ui][li],node=document.createElement("span");node.dataset.previewEvidence="true";node.textContent=e.mastery?" · Recorded mastery"+(e.best===null?"":" ("+e.best+"%)"):e.best===null?" · No recorded score":" · Recorded "+e.best+"%";lis[li].append(node);if((slug==="algebra-2"||slug==="algebra-1")&&e.open){const href=slug==="algebra-1"?l.source_path:u.path+"lessons/"+l.id+".html";if(!/^units\/unit-\d{2}\/lessons\/[a-z0-9-]+\.html$/.test(href))return;const a=link(e.mastery?"Review":"Open Lesson",href);a.dataset.previewEvidence="true";lis[li].append(" ",a);if(!e.mastery&&!next)next={href,label:"Continue Learning"}}})});
  if(slug==="algebra-2"&&decision.allow&&next)$("previewResume").append(link(next.label,next.href));
  if(slug==="algebra-2"&&decision.allow&&!next)status.textContent+=". Use the active course for the next weekly, unit or cumulative assessment.";
  }catch(e){last=null;clear();status.textContent="Academic preview unavailable: "+e.message+". Use active course."}
