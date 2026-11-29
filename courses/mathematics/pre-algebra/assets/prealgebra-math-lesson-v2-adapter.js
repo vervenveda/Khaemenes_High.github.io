@@ -297,6 +297,9 @@
     html:root:root body{font-size:16px!important;line-height:1.68!important}
     html:root:root body :is(p,li,label,button,input,select,textarea,summary,.feedback,.notice){font-size:max(16px,1em)!important}\n    html:root:root body :is(.eyebrow,.kicker,.dialog-eyebrow,.dialog-kicker,.worksheet-kicker){font-size:16px!important;line-height:1.35!important;letter-spacing:.12em!important}\n    #main{max-width:100%;overflow-x:clip}
     #main .wrap{width:min(calc(100% - 33px),1180px);margin-inline:auto}
+    #main #khaeAppliedConnection{box-sizing:border-box;width:min(100%,1180px);max-width:100%;margin:16px auto;padding:24px;text-align:center;min-width:0}
+    #main #khaeAppliedConnection :is(p,h3){max-width:760px;margin-inline:auto;text-align:center;overflow-wrap:anywhere}
+    #main #khaeAppliedConnection .actions{justify-content:center}
     .actions,.side-actions,.kme-field-actions,.kme-practice-actions{display:flex;flex-wrap:wrap;gap:11px!important;align-items:center}
     .actions .btn,.side-actions .btn,.kme-field-actions .btn,.kme-practice-actions .btn{margin:0!important}
     textarea{min-height:180px;padding:14px!important}
@@ -305,10 +308,11 @@
    document.head.append(style);
  }
  function normalize(){
+   if(document.documentElement.dataset.prealgebraLessonAdmission==="blocked"||document.getElementById("academyUnit1Gate"))return;
    const main=$("#main")||$("main");if(main){main.classList.add("khaemenes-math-engine");main.dataset.khaemenesMathEngine=VERSION}
    installReadabilityFloor();
    normalizeOpening();
-   $$("section").forEach(section=>{normalizeHead(section);const key=keyFor(section);if(key)collapseSection(section,key)});
+   $("section",main||document).forEach(section=>{normalizeHead(section);const key=keyFor(section);if(key)collapseSection(section,key)});
    normalizeReset();
    ensureCompletionCard();
    renderChecklist();gateNext();bind();
