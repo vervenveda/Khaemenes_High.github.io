@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#725f82">
 <title>Khaemenes Academy · High School Electives Hall</title>
 <script src="/Khaemenes_High.github.io/assets/high-school-root-worker-recovery-v1.js" defer data-high-root-worker-recovery="v1"></script>
-<script src="../../assets/high-department-landing-shell-v1.js?v=1.0.0" defer data-high-department-shell="v1"></script>
+
 <script src="../../assets/high-school-elective-landing-features-v1.js" defer></script>
 
 <style id="electives-main-style">/* Khaemenes High School Elective Landing Contract v2
@@ -301,9 +301,36 @@ body[data-discovery-hall="true"] .elective-footer :is(a,div,span,p){font-size:16
 .department-donation a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;text-decoration:none}
 @media(max-width:700px){.department-intro h1{font-size:clamp(33px,9vw,66px)}.department-intro .department-academy{font-size:24px}.department-access{grid-template-columns:1fr}}
 @media print{.department-access,.department-shortcuts,.department-donation{display:none!important}.department-intro{background:#fff;color:#000}.department-intro :is(h1,p){color:#000}}
+
+/* Top stack geometry: use actual first ticker height, not combined stack height. */
+body > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important}
+body > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important}
+body > #vnv333NetworkTicker{top:0!important}
 </style>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script id="department-top-stack">
+document.addEventListener("DOMContentLoaded",function(){
+ const anchor=document.getElementById("departmentChromeAnchor");
+ if(!anchor||anchor.parentElement!==document.body)return;
+ try{
+  window.VNV333Ticker?.mount();
+  const first=document.getElementById("vnv333NetworkTicker");
+  if(first)document.body.insertBefore(first,anchor);
+  window.VNV_TICKER?.autoPopulate({label:"High School Electives Quick Links",max:14,before:"#departmentChromeAnchor"});
+  const second=document.getElementById("vnvTickerAutoPopulate");
+  if(second)document.body.insertBefore(second,anchor);
+  window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"High School · Electives",icon:"K",home:"https://vervenveda.com/",actions:[]});
+  const header=document.getElementById("vnvHeaderAutoPopulate");
+  if(header)document.body.insertBefore(header,anchor);
+  document.body.dataset.departmentChromeStatus=first&&second&&header?"ready":"incomplete";
+ }catch(error){document.body.dataset.departmentChromeStatus="incomplete";console.error("Department chrome initialization",error);}
+},{once:true});
+</script>
 </head>
 <body data-khae-hall-landing="true" data-discovery-hall="true" data-elective-landing="v1">
+<div id="departmentChromeAnchor" hidden aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main">
 <nav class="elective-breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">High School</a><span aria-hidden="true">›</span><span>Courses</span><span aria-hidden="true">›</span><strong aria-current="page">Electives</strong></nav>
@@ -364,5 +391,12 @@ body[data-discovery-hall="true"] .elective-footer :is(a,div,span,p){font-size:16
 
 <script src="discovery-hall.js" defer></script>
 
+<script src="../../assets/high-school-subject-landing-class-tools-v1.js?v=20261129-header-owner" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
 </body>
 </html>
