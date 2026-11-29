@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded",function(){
  }catch(error){document.body.dataset.mathChromeStatus="incomplete";console.error("Math course chrome initialization",error);}
 },{once:true});
 </script>
-<style id="algebra1-main-style">
+<style id="algebra1-main-style" data-math-shell-static="true">
 
 :root{
   --paper:#f4f0e7;--paper-bright:#fbf9f4;--white:#fff;--ink:#080b0f;--ink-soft:#30413d;--forest:#243d33;--forest-deep:#15251f;--gold:#b48b45;--gold-pale:#e7d7b6;--navy:#10243b;--blue:#426f91;--line:rgba(18,23,19,.14);--line-strong:rgba(18,23,19,.25);--muted:#66716c;--shadow:0 22px 55px rgba(27,34,29,.09);--shadow-small:0 11px 33px rgba(27,34,29,.07);--max:1240px;--radius:7px;--radius-lg:11px;--ticker-height:36px;--header-height:72px;--sticky-stack:calc(var(--ticker-height) + var(--header-height));--display:"Iowan Old Style","Palatino Linotype",Palatino,Baskerville,Georgia,serif;--ceremonial:Cinzel,Aboreto,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Brandon Grotesque","Avenir Next",Avenir,Montserrat,"Segoe UI",Arial,sans-serif
@@ -1348,6 +1348,17 @@ html:root:root body .hero .a1-about .snapshot-item :is(strong,span){color:#24303
 html:root:root body .hero .a1-about .snapshot-item span{font-size:16px!important}
 }
 @media screen and (max-width:520px){html:root:root body .hero>.shell>.eyebrow{font-size:24px!important}}
+
+/* Existing shared course navigation styling, now page-owned. */
+#khae-math-course-shell{width:100%;box-sizing:border-box;padding:14px 24px;background:#f4ecd9;border-top:1px solid #b39a6b;border-bottom:1px solid #b39a6b;position:relative;z-index:20}
+#khae-math-course-shell .khae-math-course-shell-grid{width:min(1100px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+#khae-math-course-shell button{appearance:none;width:100%;min-width:0;min-height:44px;padding:9px 12px;border:1px solid #b39a6b;border-radius:7px;background:#20282d;color:#f8f1df;font:400 16px/1.2 "Nunito","Avenir Next",Arial,sans-serif;text-align:center;cursor:pointer}
+#khae-math-course-shell button:hover,#khae-math-course-shell button:focus-visible{transform:translateY(-1px);outline:2px solid #9c7b3f;outline-offset:2px}
+@media(max-width:760px){#khae-math-course-shell{padding:11px 14px}#khae-math-course-shell .khae-math-course-shell-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}}
+@media(max-width:330px){#khae-math-course-shell .khae-math-course-shell-grid{grid-template-columns:1fr}}
+@media print{#khae-math-course-shell{display:none!important}}
+@media screen{html:root:root body .math-support-card{box-sizing:border-box;width:min(calc(100% - 32px),760px);margin:33px auto;padding:24px;background:#fffdf8!important;color:#243038!important;border:1px solid #c9bea8!important;border-top:4px solid #b48b45!important;border-radius:7px!important;text-align:center;box-shadow:none!important}html:root:root body .math-support-card h2{font:400 33px/1.2 Cinzel,Georgia,serif!important;color:#243038!important;margin:0 0 14px}html:root:root body .math-support-card p{font-size:16px!important;color:#243038!important}html:root:root body .math-support-card a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #243038!important;border-radius:7px!important;background:#243038!important;color:#fff8e9!important;font:400 16px/1.25 Nunito,Arial,sans-serif!important;text-decoration:none}html:root:root body :is(footer.footer,footer.ka-course-footer){background:#243038!important;color:#fff8e9!important;text-align:center}html:root:root body :is(footer.footer,footer.ka-course-footer) :is(p,a,span,strong){color:#fff8e9!important;font-size:16px!important}}
+@media print{.math-support-card{display:none!important}}
 </style>
 </head>
 <body>
@@ -1363,6 +1374,7 @@ html:root:root body .hero .a1-about .snapshot-item span{font-size:16px!important
 <section class="section section-alt" id="lessons"><div class="shell"><div class="section-head"><p class="eyebrow">Direct instructional access</p><h2>87 lessons · elegant unit drawers</h2><p>Open a unit drawer to reach the exact canonical lesson files. Locks mirror the course’s existing 80% mastery authority; these buttons never create an alternate path around the progression rules.</p></div><p class="library-status" id="libraryStatus" aria-live="polite">Loading canonical lesson maps…</p><p><a class="btn primary" id="courseResumeLink" href="#lessons">Find my next eligible lesson</a></p><p class="library-status" id="courseResumeHint" role="status" aria-live="polite">Checking lesson access for the current learner…</p><p class="notice">Practice pathways: Foundation provides additional supports; Core develops course skills; Extended challenges deeper reasoning. Practice supports learning but does not replace required lesson, weekly, or unit mastery evidence.</p><div class="lesson-library" id="lessonLibrary"></div></div></section>
 <section class="section" id="support"><div class="shell"><div class="section-head"><p class="eyebrow">Student support</p><h2>Tools stay close without crowding the lesson.</h2><p>Use these only when they support the mathematics. The learner should still show reasoning, units, verification, corrections, and model limitations where required.</p></div><div class="support-grid"><article class="support-card"><h3>Scientific Calculator</h3><p>For numerical exploration, graphing support, and verification when the lesson permits calculator use.</p><a class="btn" href="https://vervenveda.com/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/">Open Calculator</a></article><article class="support-card"><h3>Archaemenes</h3><p>Ask the mathematics mentor for a hint, an alternate explanation, or an error-analysis question without bypassing the required work.</p><a class="btn" href="https://artist1970.github.io/Archaemenes.github.io/high/?course=Algebra%20I">Ask Archaemenes</a></article><article class="support-card"><h3>Family &amp; Student Records</h3><p>Use the Academy profile and Family Hub for learner identity, family continuity, and supporting records outside the browser-local course evidence.</p><a class="btn" href="https://vervenveda.com/Khaemenes_Academy.github.io/student/">Student Profile</a> <a class="btn" href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Family Hub</a></article></div></div></section>
 </main>
+<section class="math-support-card no-print" aria-labelledby="math-support-title"><h2 id="math-support-title">Support Free Education</h2><p>Voluntary contributions help sustain free learning resources. Access never depends on donating.</p><a href="https://vervenveda.com/#support">Support Free Access</a></section>
 <footer class="footer"><div class="shell"><p><strong>Khaemenes Academy · Algebra I</strong></p><p>36 weeks · 87 lessons · strict 80% mastery · placement-based access</p><div class="footer-links"><a href="https://vervenveda.com/">Verve N Veda</a><a href="../">Mathematics Hall</a><a href="assessments/">Assessments</a><a href="teacher/">Teacher Portal</a><a href="#main">Return to top</a></div></div></footer>
 <script src="assets/mastery-authority-v1.js"></script>
 <script src="../../shared/math-entry-gate.js"></script>
@@ -1444,7 +1456,7 @@ async function buildLibrary(){if(!library)return;launchStatusMessage();Array.fro
 <script src="../assets/math-progress-contract-v1.js" defer></script>
 <script src="../assets/math-evidence-router-v1.js" defer></script>
 <script src="../assets/math-compatibility-v1.js" defer></script>
-<script src="../assets/math-course-shell-v1.js" defer></script>
+<script src="../assets/math-course-shell-v1.js?v=20261129-static-css" defer></script>
 <script>
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>{
