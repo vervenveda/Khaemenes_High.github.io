@@ -49,8 +49,8 @@ body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuBut
   background:var(--g10-charcoal);border:0;border-bottom:1px solid var(--g10-gold);
 }
 .grade10-local-links a{
-  display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;
-  padding:9px 12px;border:1px solid var(--g10-line);border-radius:var(--g10-radius);
+  display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:40px;
+  padding:7px 12px;border:1px solid var(--g10-line);border-radius:var(--g10-radius);
   background:var(--g10-cream);color:var(--g10-charcoal);
   font:400 16px/1.25 var(--g10-body);text-align:center;white-space:nowrap;
 }
