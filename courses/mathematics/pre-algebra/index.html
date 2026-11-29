@@ -11,10 +11,707 @@
 <meta content="#07111d" name="theme-color"/>
 <meta content="dark light" name="color-scheme"/>
 <link rel="manifest" href="manifest.webmanifest"/>
-<link rel="stylesheet" href="../assets/math-assessment-workspace-v1.css"/>
+
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Pre-Algebra</title>
-<style>
+
+<!-- Pre-Algebra uses its own scoped Academy parchment styling; global VNV parchment reset intentionally excluded. -->
+
+<script defer src="../../../assets/academy-unified-print-header.js"></script>
+
+<script defer src="../assets/math-student-journey-v1.js"></script>
+
+
+
+  <script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer data-official-vnv-header="true"></script>
+<script id="math-course-top-stack">
+document.addEventListener("DOMContentLoaded",function(){
+ const anchor=document.getElementById("mathCourseChromeAnchor");
+ if(!anchor||anchor.parentElement!==document.body)return;
+ try{
+  window.VNV333Ticker?.mount();
+  const first=document.getElementById("vnv333NetworkTicker");
+  if(first)document.body.insertBefore(first,anchor);
+  window.VNV_TICKER?.autoPopulate({label:"Pre-Algebra Quick Links",max:14,before:"#mathCourseChromeAnchor"});
+  const second=document.getElementById("vnvTickerAutoPopulate");
+  if(second)document.body.insertBefore(second,anchor);
+  window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Pre-Algebra",icon:"K",home:"https://vervenveda.com/",actions:[]});
+  const header=document.getElementById("vnvHeaderAutoPopulate");
+  if(header)document.body.insertBefore(header,anchor);
+  document.body.dataset.mathChromeStatus=first&&second&&header?"ready":"incomplete";
+ }catch(error){document.body.dataset.mathChromeStatus="incomplete";console.error("Math course chrome initialization",error);}
+},{once:true});
+</script>
+<style id="prealgebra-main-style">
+/* ../assets/math-assessment-workspace-v1.css — consolidated in original cascade order */
+/* Khaemenes Academy · Mathematics Assessment Workspace v1
+   Presentation only. One-column online worksheet treatment inspired by the
+   Academy printable progression. Does not alter scoring, mastery, identity,
+   learner records, assessment content, or persistence authority. */
+
+body.math-assessment-surface{
+  --assessment-paper:#fbf8f1;
+  --assessment-paper-2:#f3eee3;
+  --assessment-ink:#242725;
+  --assessment-muted:#5b605d;
+  --assessment-charcoal:#252b2b;
+  --assessment-gold:#b68a3e;
+  --assessment-line:#cdbf9f;
+  --assessment-soft:#e7ddc9;
+  margin:0!important;
+  background:linear-gradient(180deg,#fdfbf6 0,#f8f3e9 100%)!important;
+  color:var(--assessment-ink)!important;
+  font-family:"Brandon Grotesque","Avenir Next",Avenir,"Segoe UI",Arial,sans-serif!important;
+  font-size:18px!important;
+  font-weight:400!important;
+  line-height:1.6!important;
+}
+body.math-assessment-surface :is(button,input,select,textarea){
+  font-family:"Brandon Grotesque","Avenir Next",Avenir,"Segoe UI",Arial,sans-serif!important;
+  font-size:18px!important;
+  font-weight:400!important;
+}
+body.math-assessment-surface :is(h1,h2,h3,h4,legend){
+  font-family:Cinzel,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif!important;
+  font-weight:400!important;
+  color:var(--assessment-ink)!important;
+}
+body.math-assessment-surface > .algebra1-local-nav{display:none!important}
+body.math-assessment-surface > .site-header{
+  position:relative!important;
+  top:auto!important;
+  border:0!important;
+  border-bottom:3px solid var(--assessment-gold)!important;
+  background:var(--assessment-charcoal)!important;
+  backdrop-filter:none!important;
+}
+body.math-assessment-surface > .site-header .header-inner{
+  min-height:92px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:14px 18px!important;
+}
+body.math-assessment-surface > .site-header .brand{
+  justify-content:center!important;
+  text-align:center!important;
+  color:#fff8eb!important;
+}
+body.math-assessment-surface > .site-header .brand-mark{display:none!important}
+body.math-assessment-surface > .site-header .brand-copy{display:grid!important;justify-items:center!important}
+body.math-assessment-surface > .site-header .brand-copy strong{
+  color:#fff8eb!important;
+  font:400 30px/1.2 Cinzel,Georgia,serif!important;
+  letter-spacing:.04em!important;
+}
+body.math-assessment-surface > .site-header .brand-copy small{
+  margin-top:5px!important;
+  color:#ead9b7!important;
+  font-size:18px!important;
+}
+body.math-assessment-surface > .site-header :is(.header-nav,.icon-btn){display:none!important}
+body.math-assessment-surface .breadcrumb{
+  border:0!important;
+  border-bottom:1px solid var(--assessment-soft)!important;
+  background:#fffdf8!important;
+  color:var(--assessment-muted)!important;
+}
+body.math-assessment-surface .breadcrumb .wrap{
+  min-height:42px!important;
+  max-width:1040px!important;
+  justify-content:center!important;
+  padding:8px 18px!important;
+  font-size:18px!important;
+  text-transform:none!important;
+  letter-spacing:.01em!important;
+}
+body.math-assessment-surface .breadcrumb a{color:#4c514e!important}
+body.math-assessment-surface main#main{padding:0 0 104px!important;background:transparent!important}
+body.math-assessment-surface .hero{
+  min-height:0!important;
+  padding:34px 18px 24px!important;
+  margin:0!important;
+  border:0!important;
+  border-bottom:1px solid var(--assessment-soft)!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  text-align:center!important;
+  color:var(--assessment-ink)!important;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.94),rgba(251,248,241,.96)),
+    repeating-linear-gradient(0deg,transparent 0 31px,rgba(80,70,50,.035) 32px)!important;
+}
+body.math-assessment-surface .hero .wrap{width:min(960px,calc(100% - 30px))!important}
+body.math-assessment-surface .hero :is(.eyebrow,.kicker){
+  margin:0 0 9px!important;
+  color:#8b682d!important;
+  font:400 18px/1.4 Cinzel,Georgia,serif!important;
+  letter-spacing:.05em!important;
+  text-transform:none!important;
+}
+body.math-assessment-surface .hero h1{
+  max-width:900px!important;
+  margin:0 auto 8px!important;
+  color:var(--assessment-ink)!important;
+  font:400 clamp(30px,4vw,40px)/1.18 Cinzel,Georgia,serif!important;
+  letter-spacing:0!important;
+}
+body.math-assessment-surface .hero .lead{
+  max-width:820px!important;
+  margin:0 auto!important;
+  color:var(--assessment-muted)!important;
+  font-size:18px!important;
+  line-height:1.55!important;
+}
+body.math-assessment-surface .hero .actions{
+  justify-content:center!important;
+  gap:8px!important;
+  margin-top:16px!important;
+}
+body.math-assessment-surface :is(.btn,.button,button){
+  border-radius:7px!important;
+  box-shadow:none!important;
+}
+body.math-assessment-surface .hero :is(.btn,.button){
+  min-height:42px!important;
+  padding:8px 13px!important;
+  border:1px solid #9d8357!important;
+  background:#fffdf8!important;
+  color:#353a37!important;
+}
+body.math-assessment-surface .hero :is(.btn.primary,.button.primary){
+  border-color:var(--assessment-charcoal)!important;
+  background:var(--assessment-charcoal)!important;
+  color:#fffaf0!important;
+}
+body.math-assessment-surface .block{
+  padding:14px 0!important;
+  background:transparent!important;
+}
+body.math-assessment-surface .block>.wrap{
+  width:min(1020px,calc(100% - 30px))!important;
+}
+body.math-assessment-surface .notice{
+  max-width:960px!important;
+  margin:0 auto 10px!important;
+  padding:14px 18px!important;
+  border:1px solid var(--assessment-line)!important;
+  border-left:4px solid var(--assessment-gold)!important;
+  border-radius:7px!important;
+  background:#fffdf8!important;
+  color:#4a4e4b!important;
+  line-height:1.55!important;
+}
+body.math-assessment-surface .practice-layout{
+  width:100%!important;
+  max-width:1020px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:18px!important;
+  margin-inline:auto!important;
+}
+body.math-assessment-surface .practice-layout>.card{
+  width:100%!important;
+  min-width:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body.math-assessment-surface .practice-side{
+  order:-1!important;
+  position:static!important;
+  display:grid!important;
+  grid-template-columns:minmax(160px,1fr) minmax(180px,1fr)!important;
+  gap:10px 18px!important;
+  align-items:center!important;
+  padding:16px 18px!important;
+  border:1px solid var(--assessment-line)!important;
+  border-radius:7px!important;
+  background:#f6f0e5!important;
+  color:var(--assessment-ink)!important;
+}
+body.math-assessment-surface .practice-side h3{
+  grid-column:1/-1!important;
+  margin:0!important;
+  text-align:center!important;
+  font-size:22px!important;
+}
+body.math-assessment-surface .practice-side p{margin:0!important;color:#4e534f!important}
+body.math-assessment-surface .practice-side .actions{
+  grid-column:1/-1!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  gap:7px!important;
+  margin:4px 0!important;
+}
+body.math-assessment-surface .practice-side .actions button{
+  min-height:42px!important;
+  padding:8px 12px!important;
+  border:1px solid #9e895f!important;
+  background:#fffdf8!important;
+  color:#303533!important;
+}
+body.math-assessment-surface .practice-side .actions .primary{
+  background:var(--assessment-charcoal)!important;
+  color:#fffaf0!important;
+  border-color:var(--assessment-charcoal)!important;
+}
+body.math-assessment-surface .progress{
+  height:10px!important;
+  border:1px solid #b9a988!important;
+  background:#fffdf8!important;
+}
+body.math-assessment-surface .progress span{background:linear-gradient(90deg,#9e7938,#c8a459)!important}
+body.math-assessment-surface #questionHost{
+  width:100%!important;
+  max-width:980px!important;
+  margin:0 auto!important;
+}
+body.math-assessment-surface #questionHost>section{
+  margin:0 0 22px!important;
+}
+body.math-assessment-surface #questionHost>section>h2{
+  margin:6px 0 14px!important;
+  text-align:center!important;
+  font-size:24px!important;
+}
+body.math-assessment-surface #questionHost .question-list{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:16px!important;
+}
+body.math-assessment-surface #questionHost .question{
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:1px solid var(--assessment-line)!important;
+  border-left:4px solid var(--assessment-gold)!important;
+  border-radius:7px!important;
+  background:#fffefb!important;
+  color:var(--assessment-ink)!important;
+  box-shadow:0 6px 18px rgba(55,45,25,.055)!important;
+}
+body.math-assessment-surface #questionHost .question fieldset{
+  min-width:0!important;
+  margin:0!important;
+  padding:18px 20px 20px!important;
+  border:0!important;
+  background:transparent!important;
+}
+body.math-assessment-surface #questionHost .question legend{
+  width:100%!important;
+  padding:0 0 12px!important;
+  font-size:20px!important;
+  line-height:1.45!important;
+}
+body.math-assessment-surface #questionHost .options{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+  margin:0 0 14px!important;
+}
+body.math-assessment-surface #questionHost .option{
+  min-width:0!important;
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:9px!important;
+  margin:0!important;
+  padding:10px 12px!important;
+  border:1px solid #d8cdb7!important;
+  border-radius:7px!important;
+  background:#faf6ed!important;
+  color:#303431!important;
+  font-size:18px!important;
+}
+body.math-assessment-surface #questionHost .option input{width:auto!important;min-height:0!important;margin-top:5px!important}
+body.math-assessment-surface .math-work-label{
+  display:block!important;
+  margin:14px 0 6px!important;
+  color:#545955!important;
+  font-size:18px!important;
+}
+body.math-assessment-surface .math-workspace{
+  width:100%!important;
+  min-height:145px!important;
+  resize:vertical!important;
+  padding:14px 16px!important;
+  border:1px solid #bfb193!important;
+  border-radius:7px!important;
+  background:
+    repeating-linear-gradient(180deg,#fffefa 0,#fffefa 30px,#ece4d4 31px)!important;
+  color:#252927!important;
+  font:400 18px/31px "Brandon Grotesque","Avenir Next",Arial,sans-serif!important;
+}
+body.math-assessment-surface .math-workspace::placeholder{color:#8a8c86!important}
+body.math-assessment-surface #questionHost .feedback{
+  margin-top:12px!important;
+  padding:11px 13px!important;
+  border-radius:7px!important;
+}
+body.math-assessment-surface :is(.constructed-intro,.constructed-item,.evaluator-review){
+  border:1px solid var(--assessment-line)!important;
+  border-radius:7px!important;
+  background:#fffdf8!important;
+  color:var(--assessment-ink)!important;
+  box-shadow:none!important;
+}
+body.math-assessment-surface .constructed-intro{padding:16px 18px!important}
+body.math-assessment-surface .constructed-item{padding:18px!important}
+body.math-assessment-surface .constructed-item textarea,
+body.math-assessment-surface .evaluator-note textarea,
+body.math-assessment-surface .evaluator-identity :is(input,select),
+body.math-assessment-surface .evaluator-row input{
+  border:1px solid #bfb193!important;
+  border-radius:7px!important;
+  background:#fffefb!important;
+  color:var(--assessment-ink)!important;
+  font-size:18px!important;
+}
+body.math-assessment-surface .constructed-item textarea{min-height:180px!important}
+body.math-assessment-surface .diagnostic-question-navigation{
+  margin:0 0 18px!important;
+  padding:12px!important;
+  border:1px solid var(--assessment-line)!important;
+  border-radius:7px!important;
+  background:#f2eadb!important;
+  color:var(--assessment-ink)!important;
+}
+body.math-assessment-surface .diagnostic-page-label{
+  color:#313633!important;
+  font-size:18px!important;
+}
+body.math-assessment-surface .diagnostic-page-actions .btn{
+  min-height:42px!important;
+  border:1px solid #a69169!important;
+  border-radius:7px!important;
+  background:#fffdf8!important;
+  color:#303532!important;
+  font-size:18px!important;
+}
+body.math-assessment-surface .diagnostic-page-actions .btn.primary{
+  border-color:var(--assessment-charcoal)!important;
+  background:var(--assessment-charcoal)!important;
+  color:#fffaf0!important;
+}
+
+/* Pre-Algebra assessment view uses the same worksheet language. */
+body.math-assessment-surface .app{display:block!important;min-height:100vh!important}
+body.math-assessment-surface .app>.sidebar{display:none!important}
+body.math-assessment-surface .app>.main{
+  width:min(1080px,100%)!important;
+  max-width:1080px!important;
+  margin:0 auto!important;
+  padding:26px 18px 100px!important;
+}
+body.math-assessment-surface .app>.main>.tabs{display:none!important}
+body.math-assessment-surface .app>.main>.hero{
+  display:none!important;
+}
+body.math-assessment-surface #assessmentWorkspace{
+  padding:24px!important;
+  border:1px solid var(--assessment-line)!important;
+  border-radius:7px!important;
+  background:#fffdf8!important;
+  color:var(--assessment-ink)!important;
+  box-shadow:0 10px 26px rgba(55,45,25,.07)!important;
+}
+body.math-assessment-surface #assessmentWorkspace>.eyebrow{
+  color:#8b682d!important;
+  font:400 17px/1.4 Cinzel,Georgia,serif!important;
+  letter-spacing:.04em!important;
+  text-align:center!important;
+  text-transform:none!important;
+}
+body.math-assessment-surface #assessmentWorkspace>h3{
+  margin:2px 0 10px!important;
+  text-align:center!important;
+  font-size:30px!important;
+}
+body.math-assessment-surface #assessmentWorkspace>.section-note{
+  max-width:760px!important;
+  margin:0 auto 16px!important;
+  color:var(--assessment-muted)!important;
+  text-align:center!important;
+  font-size:18px!important;
+}
+body.math-assessment-surface #assessmentWorkspace>.tabs{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+  max-width:760px!important;
+  margin:14px auto!important;
+}
+body.math-assessment-surface #assessmentWorkspace>.tabs .tab{
+  min-height:44px!important;
+  border:1px solid #a68e62!important;
+  border-radius:7px!important;
+  background:#f7f1e5!important;
+  color:#333834!important;
+}
+body.math-assessment-surface #assessmentWorkspace>.tabs .tab.active{
+  background:var(--assessment-charcoal)!important;
+  color:#fffaf0!important;
+  border-color:var(--assessment-charcoal)!important;
+}
+body.math-assessment-surface #assessmentWorkspace .panel{
+  margin:16px 0!important;
+  padding:18px!important;
+  border:1px solid var(--assessment-line)!important;
+  border-radius:7px!important;
+  background:#fffefb!important;
+  color:var(--assessment-ink)!important;
+  box-shadow:none!important;
+}
+body.math-assessment-surface #assessmentWorkspace .panel>h4{
+  margin:0 0 12px!important;
+  text-align:center!important;
+  font-size:21px!important;
+}
+body.math-assessment-surface #assessmentWorkspace .q{
+  margin:14px 0!important;
+  padding:18px!important;
+  border:1px solid #d2c6ae!important;
+  border-left:4px solid var(--assessment-gold)!important;
+  border-radius:7px!important;
+  background:#fffdf8!important;
+  color:var(--assessment-ink)!important;
+}
+body.math-assessment-surface #assessmentWorkspace .q legend{
+  padding:0 0 10px!important;
+  font-size:20px!important;
+  line-height:1.45!important;
+}
+body.math-assessment-surface #assessmentWorkspace .choice{
+  display:block!important;
+  margin:7px 0!important;
+  padding:10px 12px!important;
+  border:1px solid #ddd2be!important;
+  border-radius:7px!important;
+  background:#f9f4ea!important;
+  color:#303431!important;
+  font-size:18px!important;
+}
+body.math-assessment-surface #assessmentWorkspace .choice input{width:auto!important}
+body.math-assessment-surface #assessmentWorkspace .actions{
+  justify-content:center!important;
+}
+
+/* Algebra I weekly mastery center */
+body.math-assessment-surface .weekly-shell{
+  width:100%!important;
+  max-width:1020px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:16px!important;
+  margin-inline:auto!important;
+}
+body.math-assessment-surface .weekly-shell>article.card{
+  order:2!important;
+  width:100%!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body.math-assessment-surface .weekly-side{
+  order:1!important;
+  position:static!important;
+  width:100%!important;
+  display:grid!important;
+  grid-template-columns:minmax(150px,1fr) minmax(220px,2fr)!important;
+  gap:8px 18px!important;
+  align-items:center!important;
+  padding:16px 18px!important;
+  border:1px solid var(--assessment-line)!important;
+  border-radius:7px!important;
+  background:#f6f0e5!important;
+  color:var(--assessment-ink)!important;
+  box-shadow:none!important;
+}
+body.math-assessment-surface .weekly-side>.eyebrow,
+body.math-assessment-surface .weekly-side>h2{
+  grid-column:1/-1!important;
+  margin:0!important;
+  text-align:center!important;
+}
+body.math-assessment-surface .weekly-side>p{margin:0!important}
+body.math-assessment-surface .weekly-side .dimension-grid{
+  grid-column:1/-1!important;
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:6px!important;
+  margin:4px 0!important;
+}
+body.math-assessment-surface .weekly-side .dimension-chip{
+  padding:8px!important;
+  border:1px solid #cdbf9f!important;
+  border-radius:7px!important;
+  background:#fffdf8!important;
+  color:#343936!important;
+  font-size:18px!important;
+}
+body.math-assessment-surface .weekly-side .side-actions{
+  grid-column:1/-1!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  gap:7px!important;
+  margin-top:4px!important;
+}
+body.math-assessment-surface .weekly-side .side-actions .btn{
+  width:auto!important;
+  min-width:150px!important;
+}
+body.math-assessment-surface .weekly-toolbar{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:end!important;
+  gap:8px!important;
+  margin-top:14px!important;
+}
+body.math-assessment-surface .weekly-toolbar label{
+  color:#4f5551!important;
+  font-size:18px!important;
+  text-align:left!important;
+}
+body.math-assessment-surface .weekly-toolbar select{
+  min-height:44px!important;
+  padding:8px 11px!important;
+  border:1px solid #b7a784!important;
+  border-radius:7px!important;
+  background:#fffdf8!important;
+  color:#2f3431!important;
+  font-size:18px!important;
+}
+body.math-assessment-surface .weekly-score{
+  color:#8b682d!important;
+  font:400 40px/1.1 Cinzel,Georgia,serif!important;
+}
+
+/* Generic Algebra I unit mastery questions generated by unit engines. */
+body.math-assessment-surface.algebra1-unit-mastery #main{
+  padding-bottom:104px!important;
+}
+body.math-assessment-surface.algebra1-unit-mastery #main>.hero{
+  padding:32px 18px 22px!important;
+}
+body.math-assessment-surface.algebra1-unit-mastery #main>.block{
+  padding:14px 0!important;
+}
+body.math-assessment-surface.algebra1-unit-mastery #main>.block>.wrap{
+  width:min(980px,calc(100% - 30px))!important;
+}
+body.math-assessment-surface.algebra1-unit-mastery #main .question{
+  margin:0 0 16px!important;
+  padding:18px 20px!important;
+  border:1px solid var(--assessment-line)!important;
+  border-left:4px solid var(--assessment-gold)!important;
+  border-radius:7px!important;
+  background:#fffefb!important;
+  color:var(--assessment-ink)!important;
+  box-shadow:0 6px 18px rgba(55,45,25,.055)!important;
+  text-align:left!important;
+}
+body.math-assessment-surface.algebra1-unit-mastery #main .question>strong{
+  display:block!important;
+  margin-bottom:10px!important;
+  color:var(--assessment-ink)!important;
+  font:400 20px/1.45 Cinzel,Georgia,serif!important;
+}
+body.math-assessment-surface.algebra1-unit-mastery #main .question .option{
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:9px!important;
+  margin:7px 0!important;
+  padding:10px 12px!important;
+  border:1px solid #d8cdb7!important;
+  border-radius:7px!important;
+  background:#faf6ed!important;
+  color:#303431!important;
+  font-size:18px!important;
+}
+body.math-assessment-surface.algebra1-unit-mastery #main .question .option input{
+  width:auto!important;
+  min-height:0!important;
+  margin-top:5px!important;
+}
+body.math-assessment-surface.algebra1-unit-mastery #main .actions{
+  justify-content:center!important;
+}
+body.math-assessment-surface.algebra1-unit-mastery #main #result{
+  max-width:900px!important;
+  margin:14px auto!important;
+  text-align:center!important;
+  font-size:18px!important;
+}
+
+@media(max-width:760px){
+  body.math-assessment-surface{font-size:18px!important}
+  body.math-assessment-surface .hero{padding:28px 12px 20px!important}
+  body.math-assessment-surface .hero h1{font-size:30px!important}
+  body.math-assessment-surface .practice-side{grid-template-columns:1fr!important}
+  body.math-assessment-surface #questionHost .options{grid-template-columns:1fr!important}
+  body.math-assessment-surface #questionHost .question fieldset{padding:16px!important}
+  body.math-assessment-surface #assessmentWorkspace{padding:18px 14px!important}
+  body.math-assessment-surface #assessmentWorkspace>.tabs{grid-template-columns:1fr!important}
+  body.math-assessment-surface .weekly-side{grid-template-columns:1fr!important}
+  body.math-assessment-surface .weekly-side .dimension-grid{grid-template-columns:1fr 1fr!important}
+  body.math-assessment-surface .weekly-toolbar{align-items:stretch!important;flex-direction:column!important}
+  body.math-assessment-surface .weekly-toolbar select{width:100%!important;min-width:0!important}
+}
+@media print{
+  body.math-assessment-surface{background:#fff!important;color:#111!important}
+  body.math-assessment-surface .breadcrumb,
+  body.math-assessment-surface .hero .actions,
+  body.math-assessment-surface .practice-side .actions,
+  body.math-assessment-surface .diagnostic-question-navigation,
+  body.math-assessment-surface #khae-math-tools{display:none!important}
+  body.math-assessment-surface .math-workspace{min-height:110px!important;background:#fff!important}
+}
+
+
+/* High-specificity override for legacy assessment pages that embed
+   html:root:root typography rules after their base stylesheet. */
+html:root:root body.math-assessment-surface{
+  font-family:"Brandon Grotesque","Avenir Next",Avenir,"Segoe UI",Arial,sans-serif!important;
+  font-size:18px!important;
+  font-weight:400!important;
+  line-height:1.6!important;
+}
+html:root:root body.math-assessment-surface :is(button,input,select,textarea){
+  font-family:"Brandon Grotesque","Avenir Next",Avenir,"Segoe UI",Arial,sans-serif!important;
+  font-size:18px!important;
+  font-weight:400!important;
+}
+html:root:root body.math-assessment-surface :is(h1,h2,h3,h4,h5,h6,.page-title,.hero-title,.brand-title,.display-title,.site-title){
+  font-family:Cinzel,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif!important;
+  font-weight:400!important;
+}
+html:root:root body.math-assessment-surface :is(.eyebrow,.kicker,.dialog-eyebrow,.dialog-kicker,.worksheet-kicker){
+  font-family:Cinzel,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif!important;
+  font-size:18px!important;
+  font-weight:400!important;
+  line-height:1.4!important;
+  letter-spacing:.05em!important;
+  text-transform:none!important;
+}
+html:root:root body.math-assessment-surface h1{
+  font-size:clamp(30px,4vw,40px)!important;
+  line-height:1.18!important;
+}
+html:root:root body.math-assessment-surface h2{
+  font-size:24px!important;
+  line-height:1.35!important;
+}
+html:root:root body.math-assessment-surface :is(p,li,label,a,button,input,select,textarea,small,.small,.qmeta,.trust-note,.dimension-chip){
+  font-size:18px!important;
+}
+
+
 :root {
   --black:#050505;
   --panel:#17191e;
@@ -513,7 +1210,7 @@ th,td{padding:.9rem .8rem}
   .sidebar{padding:18px}.main{padding:22px 16px 42px}.hero{padding:28px 22px}.rubric-grid{grid-template-columns:1fr}
 }
 @media(max-width:620px){
-  body{font-size:15.5px}.brand,.panel,.card{padding:18px}.lesson,.assignment,.q,.toolBox{padding:16px}.hero h1{font-size:clamp(2rem,11vw,3rem)}
+  body{font-size:16px}.brand,.panel,.card{padding:18px}.lesson,.assignment,.q,.toolBox{padding:16px}.hero h1{font-size:clamp(2rem,11vw,3rem)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -593,9 +1290,8 @@ button,.button,.header-control,.course-menu>summary,.course-menu-panel a,.course
 .seal,.hero-home-badge,.activity-symbol{font-weight:650}
 strong,th{font-weight:600}
 
-</style>
-<!-- Pre-Algebra uses its own scoped Academy parchment styling; global VNV parchment reset intentionally excluded. -->
-<style id="khaemenes-typography-standard">
+
+
 /* Khaemenes High presentation typography · 55 / 33 / 24 / 14 px.
    All public pages receive this local, embedded policy for offline use.
    Only presentation changes. Existing grids, gates, learner records, assessments and STOS are preserved.
@@ -618,7 +1314,7 @@ html:root:root body :is(h1, h2, h3, h4, h5, h6, .page-title, .hero-title, .brand
 }
 html:root:root body :is(.eyebrow, .kicker, .dialog-eyebrow, .dialog-kicker, .worksheet-kicker) {
   font-family: Cinzel, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-size: 14px !important;
+  font-size:16px !important;
   font-weight: 400 !important;
   line-height: 1.4 !important;
   letter-spacing: .02em !important;
@@ -645,14 +1341,680 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
   min-width: 0;
 }
 @media print {
-  html:root:root body { font-size: 14px !important; }
+  html:root:root body { font-size:16px !important; }
 }
-</style>
-<script defer src="../../../assets/academy-unified-print-header.js"></script><link rel="stylesheet" href="../assets/math-dashboard-parity-v1.css" data-math-dashboard-parity="v1">
-<link rel="stylesheet" href="../assets/math-student-journey-v1.css" data-math-student-journey="v1">
-<script defer src="../assets/math-student-journey-v1.js"></script>
-<link rel="stylesheet" href="../../../assets/high-navigation-v1.css" data-high-navigation-css>
-<style id="prealgebra-tablet-orientation-repair">
+
+/* ../assets/math-dashboard-parity-v1.css — consolidated in original cascade order */
+/* Khaemenes Academy Mathematics · dashboard component parity v1
+   Landing/dashboard presentation only. Existing course engines, mastery,
+   assessments, learner records, navigation state, and curriculum remain authoritative. */
+
+:root{
+  --kmd-bg:#07111d;
+  --kmd-bg2:#0a1624;
+  --kmd-panel:#101f31;
+  --kmd-panel2:#13263b;
+  --kmd-ink:#f5f1e8;
+  --kmd-muted:#b7c2cf;
+  --kmd-gold:#c9a35f;
+  --kmd-gold2:#ead7aa;
+  --kmd-blue:#78a9d0;
+  --kmd-green:#78b58a;
+  --kmd-line:rgba(234,215,170,.26);
+  --kmd-soft:rgba(224,232,241,.13);
+  --kmd-shadow:0 18px 44px rgba(0,0,0,.28);
+  --kmd-radius:7px;
+  --kmd-sans:"Brandon Grotesque","Avenir Next",Avenir,"Segoe UI",Arial,sans-serif;
+  --kmd-display:Cinzel,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+
+/* Academy-first typography */
+html:root:root body{font-family:var(--kmd-sans);font-weight:400}
+html:root:root body :is(h1,h2,h3,h4,.brand-name,.brand-copy strong,.brand h2,.section-head h2,.unit-summary-copy strong){
+  font-family:var(--kmd-display)!important;
+  font-weight:400!important;
+}
+html:root:root body :is(.eyebrow,.kicker,.network-ticker-label,.course-menu-label,.menu-label){
+  font-family:var(--kmd-display)!important;
+  font-weight:400!important;
+  letter-spacing:.12em!important;
+}
+html:root:root body :is(button,.button,.btn,.navBtn,.weekBtn,.tab,.header-control,.profile-button,.lesson-button,.quick-nav button){
+  font-family:var(--kmd-sans)!important;
+  font-weight:400!important;
+}
+
+/* Shared shape and rhythm */
+html:root:root body :is(button,.button,.btn,.navBtn,.weekBtn,.tab,input,select,textarea,.header-control,.profile-button,.portal-menu>summary,.course-menu>summary,.icon-btn){
+  border-radius:var(--kmd-radius)!important;
+}
+html:root:root body :is(.card,.panel,.brand,.notice,.snapshot,.snapshot-item,.start-card,.structure-card,.support-card,.unit-drawer,.lesson,.assignment,.q,.toolBox,.question,.day-card,.lesson-section,.pathway,.formula,.worked article,.game-card){
+  border-radius:var(--kmd-radius)!important;
+}
+
+/* Hero parity: prominent, but not oversized */
+html:root:root body .hero{
+  min-height:0!important;
+  padding:clamp(38px,5vw,66px) 0!important;
+}
+html:root:root body .hero h1{
+  max-width:1080px!important;
+  margin-inline:auto!important;
+  font-size:clamp(33px,5vw,55px)!important;
+  line-height:1.08!important;
+  letter-spacing:.01em!important;
+}
+html:root:root body .hero :is(.lead,p){
+  max-width:900px;
+  margin-left:auto;
+  margin-right:auto;
+}
+html:root:root body .hero :is(.actions,.hero-actions){gap:7px!important;margin-top:22px!important}
+
+/* Metrics/snapshot family */
+html:root:root body :is(.snapshot,.algebra1-dashboard-grid){
+  gap:9px!important;
+}
+html:root:root body :is(.snapshot-item,.metric,.kpi,.algebra1-dashboard-card){
+  min-height:104px;
+  border:1px solid var(--kmd-line)!important;
+  background:linear-gradient(145deg,rgba(16,31,49,.96),rgba(10,22,36,.96))!important;
+  box-shadow:var(--kmd-shadow)!important;
+}
+html:root:root body :is(.snapshot-item,.metric,.kpi,.algebra1-dashboard-card) strong{
+  color:var(--kmd-gold2)!important;
+  font-family:var(--kmd-display)!important;
+  font-weight:400!important;
+}
+html:root:root body :is(.snapshot-item,.metric,.kpi,.algebra1-dashboard-card) span{color:var(--kmd-muted)!important}
+
+/* Cards and dashboard sections */
+html:root:root body :is(.card,.panel,.brand,.start-card,.structure-card,.support-card,.unit-drawer,.lesson,.assignment,.q,.toolBox,.day-card,.lesson-section,.question){
+  border:1px solid var(--kmd-soft)!important;
+  box-shadow:var(--kmd-shadow);
+}
+html:root:root body :is(.card,.panel,.start-card,.structure-card,.support-card,.unit-drawer,.lesson,.assignment,.q,.toolBox,.day-card,.lesson-section) :is(p,li,small){
+  font-weight:400!important;
+}
+
+/* Unit and lesson navigation parity */
+html:root:root body :is(.navBtn,.weekBtn,.lesson-button,.unit-drawer>summary,.quick-nav button){
+  min-height:44px;
+}
+html:root:root body :is(.navBtn.active,.weekBtn.active,.tab.active,.quick-nav button.active){
+  border-color:var(--kmd-gold)!important;
+}
+html:root:root body .unit-number,
+html:root:root body .lesson-button .lesson-no{
+  border-radius:var(--kmd-radius)!important;
+  font-family:var(--kmd-display)!important;
+  font-weight:400!important;
+}
+html:root:root body .lesson-button{min-height:58px!important}
+html:root:root body .unit-drawer>summary{min-height:64px!important}
+
+/* Status language should be quiet but legible */
+html:root:root body :is(.pill,.drawer-status,.library-status,.small,.help-text,.algebra1-progress-chip){
+  font-weight:400!important;
+  letter-spacing:.02em;
+}
+html:root:root body :is(.good,.success){color:var(--kmd-green)!important}
+html:root:root body :is(.warn,.score){color:var(--kmd-gold2)!important}
+
+/* Support/tool cards */
+html:root:root body :is(.support-grid,.toolGrid,.games-grid,.resource-grid){gap:12px!important}
+html:root:root body :is(.support-card,.toolBox,.game-card){min-height:160px}
+html:root:root body :is(.support-card,.toolBox,.game-card) :is(h3,h4){color:var(--kmd-gold2)!important}
+
+/* Pre-Algebra keeps its dashboard/sidebar identity, with refined proportions only */
+html:root:root body .app{grid-template-columns:minmax(270px,320px) minmax(0,1fr)}
+html:root:root body .sidebar{padding:14px}
+html:root:root body .main{padding:20px}
+html:root:root body .sidebar :is(.brand,.panel){box-shadow:none}
+html:root:root body .seal{border-radius:var(--kmd-radius)!important}
+html:root:root body .hero:after{opacity:.78}
+
+/* Algebra I legacy light shell elements that sit outside its dark override */
+html:root:root body .site-header{
+  border-color:var(--kmd-soft)!important;
+}
+html:root:root body .breadcrumb{border-color:var(--kmd-soft)!important}
+html:root:root body .algebra1-student-dashboard{padding:30px 0 34px!important}
+html:root:root body .algebra1-dashboard-card{padding:18px!important}
+html:root:root body .algebra1-dashboard-actions{gap:7px!important}
+
+/* Geometry / Algebra II large-course dashboard rhythm */
+html:root:root body .wrap{width:min(calc(100% - 32px),1240px)!important}
+html:root:root body .header-inner{min-height:72px!important}
+html:root:root body .quick-nav{top:72px!important}
+html:root:root body .quick-nav-inner{min-height:50px!important}
+html:root:root body .section{padding:clamp(40px,5vw,66px) 0!important}
+html:root:root body .section-head{margin-bottom:26px!important}
+html:root:root body .section-head h2{font-size:clamp(27px,4vw,40px)!important}
+
+/* Tablet parity: the .app/.sidebar/.main shell belongs to Pre-Algebra.
+   Its content must remain full width in portrait and landscape, including
+   tablet-width viewports that exceed 700px. No lesson or record logic changes. */
+html:root:root body .app > .main{min-width:0;box-sizing:border-box}
+@media (max-width:1100px), (max-width:1366px) and (pointer:coarse){
+  html:root:root body .app{grid-template-columns:minmax(0,1fr)}
+  html:root:root body .app > .sidebar{
+    position:relative;height:auto;max-width:100%;overflow:visible;
+    border-right:0;border-bottom:1px solid var(--kmd-line);
+  }
+  html:root:root body .app > .main{
+    width:100%;min-width:0;max-width:100%;margin-inline:auto;
+    padding:clamp(14px,2.6vw,28px);
+  }
+}
+/* Narrow-screen parity, including the Academy 255 px stress condition */
+@media(max-width:700px){
+  html:root:root body .hero{padding:30px 0!important}
+  html:root:root body .hero h1{font-size:clamp(30px,10vw,40px)!important}
+  html:root:root body .wrap{width:min(calc(100% - 20px),1240px)!important}
+  html:root:root body .app{grid-template-columns:1fr}
+  html:root:root body .main{padding:10px}
+  html:root:root body .sidebar{padding:10px}
+}
+@media(max-width:320px){
+  html:root:root body{min-width:0!important}
+  html:root:root body :is(.actions,.hero-actions,.header-tools,.inline){gap:5px!important}
+  html:root:root body :is(button,.button,.btn,.header-control,.profile-button,.course-menu>summary){padding:8px 9px!important}
+  html:root:root body .wrap{width:min(calc(100% - 14px),1240px)!important}
+}
+
+/* Evidence pages stay paper-like when printed */
+@media print{
+  html:root:root body{background:#fff!important;color:#000!important}
+  html:root:root body :is(.card,.panel,.brand,.start-card,.structure-card,.support-card,.unit-drawer,.lesson,.assignment,.q,.toolBox,.question,.day-card,.lesson-section,.snapshot-item,.metric,.kpi,.algebra1-dashboard-card){
+    background:#fff!important;color:#000!important;box-shadow:none!important;
+  }
+  html:root:root body :is(.card,.panel,.brand,.start-card,.structure-card,.support-card,.unit-drawer,.lesson,.assignment,.q,.toolBox,.question,.day-card,.lesson-section,.snapshot-item,.metric,.kpi,.algebra1-dashboard-card) *{color:#000!important}
+}
+/* ../assets/math-student-journey-v1.css — consolidated in original cascade order */
+/* Khaemenes Academy Mathematics · student journey status v1 */
+.math-journey{
+  width:min(calc(100% - 32px),1240px);
+  margin:18px auto 0;
+  padding:18px;
+  border:1px solid var(--kmd-line,rgba(234,215,170,.26));
+  border-radius:7px;
+  background:linear-gradient(145deg,rgba(16,31,49,.97),rgba(8,20,33,.97));
+  box-shadow:var(--kmd-shadow,0 18px 44px rgba(0,0,0,.28));
+  color:var(--kmd-ink,#f5f1e8);
+  text-align:left;
+}
+.math-journey-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:18px;
+}
+.math-journey-kicker{
+  margin:0 0 5px;
+  color:var(--kmd-gold2,#ead7aa);
+  font:400 16px/1.35 Cinzel,"Iowan Old Style",Georgia,serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.math-journey h2{
+  margin:0;
+  color:var(--kmd-ink,#f5f1e8);
+  font:400 clamp(24px,3vw,33px)/1.15 Cinzel,"Iowan Old Style",Georgia,serif!important;
+}
+.math-journey-summary{
+  max-width:760px;
+  margin:8px 0 0;
+  color:var(--kmd-muted,#b7c2cf);
+  font-size:16px;
+  line-height:1.6;
+}
+.math-journey-state{
+  flex:0 0 auto;
+  min-width:120px;
+  padding:8px 10px;
+  border:1px solid var(--kmd-line,rgba(234,215,170,.26));
+  border-radius:7px;
+  color:var(--kmd-gold2,#ead7aa);
+  background:rgba(201,163,95,.08);
+  font-size:16px;
+  text-align:center;
+}
+.math-journey-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px;
+  margin-top:16px;
+}
+.math-journey-metric{
+  min-height:94px;
+  padding:12px;
+  border:1px solid var(--kmd-soft,rgba(224,232,241,.13));
+  border-radius:7px;
+  background:rgba(19,38,59,.72);
+}
+.math-journey-metric span{
+  display:block;
+  color:var(--kmd-muted,#b7c2cf);
+  font-size:16px;
+  line-height:1.3;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+}
+.math-journey-metric strong{
+  display:block;
+  margin-top:7px;
+  color:var(--kmd-ink,#f5f1e8);
+  font:400 17px/1.28 Cinzel,"Iowan Old Style",Georgia,serif;
+  overflow-wrap:anywhere;
+}
+.math-journey-metric strong.score{color:var(--kmd-gold2,#ead7aa)}
+.math-journey-next{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:14px;
+  align-items:center;
+  margin-top:10px;
+  padding:13px 14px;
+  border:1px solid var(--kmd-line,rgba(234,215,170,.26));
+  border-radius:7px;
+  background:rgba(7,17,29,.72);
+}
+.math-journey-next p{margin:0;color:var(--kmd-muted,#b7c2cf);font-size:16px;line-height:1.5}
+.math-journey-next strong{display:block;margin-bottom:3px;color:var(--kmd-ink,#f5f1e8);font-weight:400}
+.math-journey-action{
+  min-height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 13px;
+  border:1px solid var(--kmd-gold,#c9a35f);
+  border-radius:7px;
+  color:#fff!important;
+  background:linear-gradient(180deg,#1a3a5d,#10243b);
+  text-decoration:none!important;
+  font:400 16px/1.25 "Brandon Grotesque","Avenir Next","Segoe UI",Arial,sans-serif;
+  white-space:nowrap;
+}
+.math-journey-action:hover{border-color:var(--kmd-gold2,#ead7aa)}
+.math-journey-note{
+  margin:10px 0 0;
+  color:var(--kmd-muted,#b7c2cf);
+  font-size:16px;
+  line-height:1.45;
+}
+@media(max-width:900px){
+  .math-journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .math-journey-metric:last-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .math-journey{width:min(calc(100% - 20px),1240px);padding:14px}
+  .math-journey-head{display:block}
+  .math-journey-state{display:inline-flex;min-width:0;margin-top:10px}
+  .math-journey-grid{grid-template-columns:1fr}
+  .math-journey-metric:last-child{grid-column:auto}
+  .math-journey-next{grid-template-columns:1fr}
+  .math-journey-action{width:100%;white-space:normal;text-align:center}
+}
+@media(max-width:320px){
+  .math-journey{width:calc(100% - 12px);padding:10px}
+}
+@media print{.math-journey{display:none!important}}
+/* ../../../assets/high-navigation-v1.css — consolidated in original cascade order */
+/* Offline local mirror of Verve N Veda canonical ecosystem menu presentation. */
+/* Verve N Veda · Global Ecosystem Hamburger
+   Public GitHub navigation only. No STOS runtime dependency. */
+.vnv-ecosystem-nav{
+  position:fixed;
+  top:max(14px,env(safe-area-inset-top));
+  right:max(14px,env(safe-area-inset-right));
+  z-index:2147482000;
+  margin:0;
+  font-family:"Brandon Grotesque","Avenir Next","Segoe UI",Arial,sans-serif;
+  font-size:16px;
+  color:#172331;
+}
+.vnv-ecosystem-nav summary{
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  margin-left:auto;
+  padding:0;
+  list-style:none;
+  cursor:pointer;
+  border:1px solid rgba(183,148,82,.72);
+  border-radius:7px;
+  background:rgba(252,249,242,.97);
+  box-shadow:0 8px 24px rgba(8,21,34,.14);
+  -webkit-tap-highlight-color:transparent;
+}
+.vnv-ecosystem-nav summary::-webkit-details-marker{display:none}
+.vnv-ecosystem-nav summary::marker{content:""}
+.vnv-ecosystem-nav summary:hover,
+.vnv-ecosystem-nav summary:focus-visible{
+  border-color:#80642f;
+  outline:3px solid rgba(183,148,82,.28);
+  outline-offset:3px;
+}
+.vnv-ecosystem-lines{
+  width:21px;
+  display:grid;
+  gap:4px;
+}
+.vnv-ecosystem-lines span{
+  display:block;
+  width:21px;
+  height:2px;
+  border-radius:7px;
+  background:#172331;
+  transition:transform .18s ease,opacity .18s ease;
+}
+.vnv-ecosystem-nav[open] .vnv-ecosystem-lines span:nth-child(1){
+  transform:translateY(6px) rotate(45deg);
+}
+.vnv-ecosystem-nav[open] .vnv-ecosystem-lines span:nth-child(2){
+  opacity:0;
+}
+.vnv-ecosystem-nav[open] .vnv-ecosystem-lines span:nth-child(3){
+  transform:translateY(-6px) rotate(-45deg);
+}
+.vnv-ecosystem-dropdown{
+  width:min(320px,calc(100vw - 28px));
+  margin-top:7px;
+  padding:14px;
+  display:grid;
+  gap:7px;
+  border:1px solid rgba(16,34,56,.16);
+  border-radius:7px;
+  background:#fcf9f2;
+  box-shadow:0 18px 44px rgba(8,21,34,.16);
+}
+.vnv-ecosystem-dropdown .vnv-ecosystem-kicker{
+  margin:0 0 2px;
+  text-align:center;
+  color:#80642f;
+  font-size:16px;
+  font-weight:500;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.vnv-ecosystem-dropdown a{
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 14px;
+  text-align:center;
+  text-decoration:none;
+  color:#172331;
+  border:1px solid rgba(16,34,56,.15);
+  border-radius:7px;
+  background:#fffdf8;
+  font-size:16px;
+  font-weight:500;
+  line-height:1.35;
+}
+.vnv-ecosystem-dropdown a:hover,
+.vnv-ecosystem-dropdown a:focus-visible{
+  border-color:#b79452;
+  background:#f5f0e4;
+  outline:2px solid rgba(183,148,82,.25);
+  outline-offset:2px;
+}
+.vnv-ecosystem-dropdown a.vnv-ecosystem-primary{
+  color:#fffdf8;
+  border-color:#102238;
+  background:#102238;
+}
+.vnv-ecosystem-dropdown a.vnv-ecosystem-primary:hover,
+.vnv-ecosystem-dropdown a.vnv-ecosystem-primary:focus-visible{
+  background:#1a314b;
+}
+@media (prefers-color-scheme:dark){
+  .vnv-ecosystem-nav{color:#eee5d5}
+  .vnv-ecosystem-nav summary,
+  .vnv-ecosystem-dropdown{background:#101d2a;border-color:rgba(232,225,209,.22)}
+  .vnv-ecosystem-lines span{background:#eee5d5}
+  .vnv-ecosystem-dropdown a{color:#eee5d5;background:#142536;border-color:rgba(232,225,209,.16)}
+  .vnv-ecosystem-dropdown a:hover,
+  .vnv-ecosystem-dropdown a:focus-visible{background:#1a3144}
+  .vnv-ecosystem-dropdown a.vnv-ecosystem-primary{background:#b79452;border-color:#b79452;color:#101820}
+}
+@media (max-width:520px){
+  .vnv-ecosystem-nav{
+    top:max(8px,env(safe-area-inset-top));
+    right:max(8px,env(safe-area-inset-right));
+  }
+  .vnv-ecosystem-dropdown{width:min(300px,calc(100vw - 16px))}
+}
+@media print{.vnv-ecosystem-nav{display:none!important}}
+@media (prefers-reduced-motion:reduce){
+  .vnv-ecosystem-lines span{transition:none}
+}
+
+
+/* Canonical directory enhancement · 2026-10-14 */
+.vnv-ecosystem-dropdown{
+  width:min(420px,calc(100vw - 28px));
+  max-height:min(78vh,680px);
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+.vnv-ecosystem-search-wrap{
+  display:grid;
+  gap:7px;
+  margin:2px 0 4px;
+}
+.vnv-ecosystem-search{
+  width:100%;
+  min-height:44px;
+  padding:10px 12px;
+  border:1px solid rgba(16,34,56,.18);
+  border-radius:7px;
+  background:#fffdf8;
+  color:#172331;
+  font:500 16px/1.35 "Brandon Grotesque","Avenir Next","Segoe UI",Arial,sans-serif;
+  text-align:center;
+}
+.vnv-ecosystem-search:focus-visible{
+  border-color:#b79452;
+  outline:2px solid rgba(183,148,82,.25);
+  outline-offset:2px;
+}
+.vnv-ecosystem-status{
+  margin:0;
+  color:#59646d;
+  font-size:16px;
+  line-height:1.45;
+  text-align:center;
+}
+.vnv-ecosystem-results{
+  display:grid;
+  gap:11px;
+  margin-top:2px;
+}
+.vnv-ecosystem-group{
+  display:grid;
+  gap:7px;
+  padding-top:7px;
+  border-top:1px solid rgba(16,34,56,.10);
+}
+.vnv-ecosystem-group:first-child{
+  padding-top:0;
+  border-top:0;
+}
+.vnv-ecosystem-group-title{
+  margin:0;
+  color:#80642f;
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-align:center;
+  text-transform:uppercase;
+}
+.vnv-ecosystem-result{
+  min-height:44px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  padding:9px 12px;
+  text-align:center;
+}
+.vnv-ecosystem-result strong{
+  font-size:16px;
+  font-weight:600;
+  line-height:1.25;
+}
+.vnv-ecosystem-result small{
+  color:#66717a;
+  font-size:16px;
+  font-weight:400;
+  line-height:1.35;
+}
+.vnv-ecosystem-result[aria-current="page"]{
+  border-color:#b79452;
+  background:#f5f0e4;
+}
+.vnv-ecosystem-empty{
+  margin:7px 0 2px;
+  color:#59646d;
+  font-size:16px;
+  line-height:1.5;
+  text-align:center;
+}
+@media (prefers-color-scheme:dark){
+  .vnv-ecosystem-search{
+    color:#eee5d5;
+    background:#142536;
+    border-color:rgba(232,225,209,.18);
+  }
+  .vnv-ecosystem-status,
+  .vnv-ecosystem-result small,
+  .vnv-ecosystem-empty{color:#b8c2c9}
+  .vnv-ecosystem-group{border-top-color:rgba(232,225,209,.11)}
+  .vnv-ecosystem-result[aria-current="page"]{background:#1a3144}
+}
+@media(max-width:520px){
+  .vnv-ecosystem-dropdown{width:min(340px,calc(100vw - 16px));max-height:82vh}
+}
+
+
+/* Shared JS drawer presentation · v1.2.0
+   Canonical presentation for assets/vnv-ecosystem-menu.js.
+   The legacy <details> rules above remain for backward compatibility while
+   repository pages migrate to the shared runtime. */
+
+      #vnvEcosystemMenuButton{
+        min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+        padding:6px 10px;border:1px solid rgba(49,73,62,.24);border-radius:7px;
+        color:#233b32;background:rgba(255,253,248,.86);
+        box-shadow:none;font:500 16px/1.1 "Avenir Next","Segoe UI",Arial,sans-serif;
+        letter-spacing:.075em;text-transform:uppercase;white-space:nowrap;cursor:pointer;
+      }
+      #vnvEcosystemMenuButton:hover,#vnvEcosystemMenuButton:focus-visible{background:#fff;border-color:rgba(49,73,62,.48)}
+      #vnvEcosystemMenuButton.vnv-eco-text-only{
+        min-height:34px;padding:6px 9px;letter-spacing:.03em;
+        white-space:normal;text-align:center;
+      }
+      #vnvEcosystemMenuButton .vnv-eco-lines{width:14px;height:10px;display:grid;align-content:space-between}
+      #vnvEcosystemMenuButton .vnv-eco-lines::before,#vnvEcosystemMenuButton .vnv-eco-lines::after,#vnvEcosystemMenuButton .vnv-eco-lines span{
+        content:"";display:block;height:1px;background:currentColor
+      }
+      #vnvEcosystemMenuOverlay{
+        position:fixed;inset:0;z-index:2147483500;display:grid;justify-items:end;overflow:hidden;contain:layout paint;
+        visibility:hidden;opacity:0;background:rgba(9,15,13,.34);backdrop-filter:blur(4px);
+        transition:opacity .18s ease,visibility .18s ease
+      }
+      #vnvEcosystemMenuOverlay[data-open="true"]{visibility:visible;opacity:1}
+      #vnvEcosystemMenuOverlay:not([data-open="true"]) #vnvEcosystemMenuDrawer{display:none}
+      #vnvEcosystemMenuDrawer{
+        width:min(92vw,420px);max-width:100vw;height:100%;overflow:auto;box-sizing:border-box;padding:24px 20px 30px;
+        transform:translateX(102%);transition:transform .2s ease;
+        color:#202d28;background:#fbf8ef;border-left:1px solid rgba(49,73,62,.18);
+        box-shadow:-20px 0 54px rgba(20,30,25,.15)
+      }
+      #vnvEcosystemMenuOverlay[data-open="true"] #vnvEcosystemMenuDrawer{transform:none}
+      .vnv-eco-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+      .vnv-eco-kicker{margin:0 0 5px;color:#91733f;font:500 16px/1.2 "Avenir Next","Segoe UI",Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+      #vnvEcosystemMenuDrawer h2{margin:0;color:#233b32;font:500 29px/1.05 Georgia,"Times New Roman",serif}
+      .vnv-eco-close{width:38px;height:38px;flex:0 0 38px;border:1px solid rgba(49,73,62,.22);border-radius:7px;background:#fff;color:#243a32;font-size:21px;cursor:pointer}
+      .vnv-eco-intro{margin:13px 0 0;color:#69736e;font:400 16px/1.6 "Avenir Next","Segoe UI",Arial,sans-serif}
+      #vnvEcosystemMenuSearch{width:100%;min-height:42px;margin:17px 0 5px;padding:0 12px;border:1px solid rgba(49,73,62,.22);border-radius:7px;background:#fff;color:#202d28;font:400 16px/1.2 "Avenir Next","Segoe UI",Arial,sans-serif}
+      #vnvEcosystemMenuStatus{min-height:20px;margin:6px 0 0;color:#7b837f;font:400 16px/1.45 "Avenir Next","Segoe UI",Arial,sans-serif}
+      .vnv-eco-home{display:flex;justify-content:center;margin:12px 0 2px}
+      .vnv-eco-home a{min-height:34px;display:inline-flex;align-items:center;justify-content:center;padding:7px 11px;border:1px solid rgba(145,115,63,.28);border-radius:7px;color:#6f5935;background:#fff;text-decoration:none;font:500 16px/1.1 "Avenir Next","Segoe UI",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+      .vnv-eco-group{margin:20px 0 7px;color:#92743f;font:500 16px/1.2 "Avenir Next","Segoe UI",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+      .vnv-eco-list{display:grid;gap:6px}
+      .vnv-eco-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;padding:10px 11px;border:1px solid rgba(49,73,62,.12);border-radius:7px;color:#25362f;background:#fff;text-decoration:none}
+      .vnv-eco-link:hover,.vnv-eco-link:focus-visible{border-color:rgba(145,115,63,.46);background:#fffefb}
+      .vnv-eco-link strong{display:block;font:500 16px/1.3 "Avenir Next","Segoe UI",Arial,sans-serif}
+      .vnv-eco-link small{display:block;margin-top:2px;color:#7b837f;font:400 16px/1.35 "Avenir Next","Segoe UI",Arial,sans-serif}
+      .vnv-eco-arrow{color:#9a7b43;font-size:16px}
+      #vnvEcosystemMenuButton.vnv-eco-fixed{position:fixed;right:12px;top:12px;z-index:2147482500;box-shadow:0 6px 18px rgba(20,30,25,.08)}
+      @media(max-width:620px){
+        #vnvEcosystemMenuButton{font-size:16px;padding:6px 8px}
+        #vnvEcosystemMenuButton .vnv-eco-label{display:none}
+        #vnvEcosystemMenuButton .vnv-eco-lines{width:17px;height:12px}
+        #vnvEcosystemMenuDrawer{width:min(94vw,390px);padding:20px 15px 26px}
+      }
+      @media(prefers-reduced-motion:reduce){#vnvEcosystemMenuOverlay,#vnvEcosystemMenuDrawer{transition:none!important}}
+      @media print{#vnvEcosystemMenuButton,#vnvEcosystemMenuOverlay{display:none!important}}
+    
+
+/* Explicit header slot: icon-only, normal-flow placement.
+   Fixed positioning is reserved for pages without a recognized header slot. */
+[data-vnv-ecosystem-slot]{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  justify-self:end;
+}
+[data-vnv-ecosystem-slot] #vnvEcosystemMenuButton.vnv-eco-icon-only{
+  width:44px;
+  height:44px;
+  min-height:44px;
+  padding:0;
+  border-radius:7px;
+}
+@media(max-width:560px){
+  [data-vnv-ecosystem-slot] #vnvEcosystemMenuButton.vnv-eco-icon-only{
+    width:40px;
+    height:40px;
+    min-height:40px;
+  }
+}
+
+/* Khaemenes High routing, breadcrumb and fallback controls. */
+/* Khaemenes High navigation recovery. Only new controls; existing page controls unchanged. */
+.high-nav-skip{position:fixed!important;top:-120px;left:8px;z-index:2147483646;padding:10px 14px;background:#fff8e9;color:#192a37;border:2px solid #876a39;border-radius:7px}
+.high-nav-skip:focus{top:8px!important}
+#highNavigationBreadcrumbs{position:relative;z-index:2;box-sizing:border-box;width:min(100% - 16px,1200px);margin:12px auto;padding:9px 12px;background:#f7f0e3;color:#25323a;border:1px solid #c9b89a;border-radius:7px;font:400 16px/1.5 "Avenir Next",Arial,sans-serif}
+#highNavigationBreadcrumbs ol{list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;padding:0;margin:0}
+#highNavigationBreadcrumbs li{display:inline-flex;align-items:center;min-width:0;overflow-wrap:anywhere}
+#highNavigationBreadcrumbs li+li::before{content:"›";margin-right:9px;color:#6c6661}
+#highNavigationBreadcrumbs a{color:#294b68;text-decoration:underline;text-underline-offset:3px}
+#highNavigationBreadcrumbs [aria-current]{color:#25323a}
+#highNavigationBreadcrumbs a:focus-visible,.high-nav-menu :is(button,a):focus-visible{outline:3px solid #3a73a0;outline-offset:3px}
+.high-nav-menu{position:relative;z-index:2147481000;margin-left:auto}
+.high-nav-menu>button{width:44px;height:44px;min-width:44px;display:grid;place-items:center;border:1px solid #a58750;border-radius:7px;background:#f8f2e6;color:#1b2e41;font:400 24px/1 Arial;cursor:pointer}
+#khaeLocalEcosystemPanel{position:fixed;right:max(8px,env(safe-area-inset-right));top:64px;z-index:2147483000;width:min(320px,calc(100vw - 16px));max-height:calc(100dvh - 80px);overflow:auto;box-sizing:border-box;padding:10px;border:1px solid #af9873;border-radius:7px;background:#f8f2e6;color:#25323a;box-shadow:0 12px 32px #10172066;font:400 16px/1.4 Arial,sans-serif}
+#khaeLocalEcosystemPanel[hidden]{display:none!important}
+#khaeLocalEcosystemPanel p{margin:4px 0 10px;color:#25323a}
+#khaeLocalEcosystemPanel a{display:block;min-height:44px;box-sizing:border-box;padding:11px 8px;margin:3px 0;color:#25323a;background:#fffdf7;border:1px solid #c9b89a;border-radius:7px;text-decoration:none;overflow-wrap:anywhere}
+@media(max-width:320px){#highNavigationBreadcrumbs{font-size:16px}#khaeLocalEcosystemPanel{top:54px}}
+@media print{.high-nav-menu,.high-nav-skip,#highNavigationBreadcrumbs{display:none!important}}
+.high-nav-menu-fixed{position:fixed!important;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:2147481000}
+
+/* Contextual return shortcuts, independent of lesson assessment engines. */
+.high-nav-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid #cfbda4}
+#highNavigationBreadcrumbs .high-nav-shortcuts a{box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;padding:9px 12px;border:1px solid #b7a287;border-radius:7px;background:#fffdf7;color:#294b68;text-decoration:none}
+#highNavigationBreadcrumbs .high-nav-shortcuts a:focus-visible{outline:3px solid #3a73a0;outline-offset:3px}
+@media(max-width:255px){#highNavigationBreadcrumbs .high-nav-shortcuts a{width:100%;justify-content:center}}
+
+
 /* Course-scoped override for the higher-specificity shared mathematics dashboard.
    Portrait and landscape tablet support; no changes to course gates or storage. */
 html:root:root body .app > .main{min-width:0;max-width:100%;box-sizing:border-box}
@@ -689,29 +2051,334 @@ html:root:root body .app > .sidebar{min-width:0;box-sizing:border-box}
 body > #vnv333NetworkTicker{top:0!important}
 body > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important}
 body > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important}
+
+/* assets/prealgebra-vnv-ka-blueprint-v1.css — consolidated in original cascade order */
+/* VNV & Khaemenes Academy Canonical Blueprint v1.0 — Pre-Algebra landing page only.
+   Presentation-only. No learner storage, progression, assessment or app logic is altered. */
+html:root:root body .app{font-size:18px;line-height:1.65;color:#f8f1e5}
+html:root:root body .app .hero{border-radius:7px;padding:clamp(20px,3vw,36px);background:linear-gradient(135deg,#202a27,#181b1b);border-color:#b8995c}
+html:root:root body .app .hero-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+html:root:root body .app .hero-identity{display:flex;align-items:center;gap:14px;min-width:0}
+html:root:root body .app .hero-home-badge{border-radius:7px}
+html:root:root body .app .hero .eyebrow{font-family:Cinzel,Georgia,serif!important;font-size:33px!important;font-weight:400!important;line-height:1.25!important;letter-spacing:.02em!important;text-transform:none!important;color:#e6cb91!important}
+html:root:root body .app .hero h1{font-family:Cinzel,Georgia,serif!important;font-size:44px!important;font-weight:400!important;line-height:1.2!important;text-align:center!important;margin:24px 0 12px!important;color:#fff6e6}
+html:root:root body .app .hero>p{font-size:18px!important;text-align:center!important;max-width:920px;margin:0 auto 18px;color:#f6ead3}
+html:root:root body .app .hero>.actions{display:flex;justify-content:center;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:18px}
+html:root:root body .app .hero>.actions>*{min-height:46px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+html:root:root body .app .hero-route{font-size:16px!important;color:#f0ddbc!important}
+html:root:root body .app .header-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0;margin-left:auto}
+html:root:root body .app #courseMenu{order:99;margin-left:auto}
+html:root:root body .app #courseMenu>summary{min-height:46px;min-width:46px;display:flex;align-items:center;justify-content:center;padding:9px 12px;background:#292d2b;color:#fff8ea;border:1px solid #c6ab79;border-radius:7px;list-style:none;white-space:nowrap}
+html:root:root body .app #courseMenu>summary::-webkit-details-marker{display:none}
+html:root:root body .app #courseMenu>summary .course-menu-label-visible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+html:root:root body .app #courseMenu>summary .course-menu-icon{font-size:24px;line-height:1;color:#fff8ea}
+html:root:root body .app #courseMenu .course-menu-panel{right:0;left:auto;max-width:min(88vw,340px)}
+html:root:root body .app :is(.brand,.panel,.card,.toolBox,.activity-card,.tab,.navBtn,.weekBtn,.button,button,input,select,textarea,.activity-dialog){border-radius:7px}
+html:root:root body .app :is(button,.button,.header-control,.course-menu>summary,.course-menu-panel a,.course-menu-panel button,.tab,.navBtn,.weekBtn){font-size:16px!important;line-height:1.4!important;min-height:44px}
+html:root:root body .app :is(input,select,textarea,label,.small,.menu-note,.course-menu-label,.activity-card small,.brand p,.hero-route){font-size:16px!important;line-height:1.55!important}
+html:root:root body .app :is(.panel h3,.card h3,.card h4){font-family:Cinzel,Georgia,serif!important;font-size:24px!important;font-weight:400!important;line-height:1.35!important}
+html:root:root body .app .brand h2{font-family:Cinzel,Georgia,serif!important;font-size:24px!important;font-weight:400!important}
+html:root:root body .app :is(button:focus-visible,.button:focus-visible,a:focus-visible,summary:focus-visible){outline:3px solid #d9b96e;outline-offset:3px}
+html:root:root body .app .ka-course-footer{text-align:center;margin-top:25px;border-top:1px solid rgba(216,180,95,.35);padding:18px 12px;color:#f2e6d2;font-size:16px}
+html:root:root body .app .ka-course-footer a{color:#f3d99e;display:inline-block;margin:2px 9px}
+@media(max-width:900px){html:root:root body .app .hero-topline{flex-direction:column;align-items:stretch}html:root:root body .app .header-tools{margin-left:0;justify-content:flex-end;width:100%}html:root:root body .app #courseMenu{margin-left:auto}html:root:root body .app #courseMenu .course-menu-panel{right:0;left:auto}}
+@media(max-width:540px){html:root:root body .app .hero .eyebrow{font-size:24px!important}html:root:root body .app .hero h1{font-size:36px!important}html:root:root body .app .header-tools{display:flex;flex-wrap:wrap}html:root:root body .app #courseMenu{order:99;flex:0 0 auto}}
+@media print{html:root:root body .app .hero .eyebrow{font-size:20pt!important}html:root:root body .app .hero h1{font-size:26pt!important}}
+
+
+/* KA centered daily-lessons alignment v2 — replaces the old split-pane sidebar.
+   Course engine DOM IDs, learners, weekly scores, games and assessment UI remain intact. */
+html:root:root body{background:#f4f0e7!important;color:#27302d!important;color-scheme:light!important}
+html:root:root body::before,html:root:root body::after{display:none!important}
+html:root:root body .app{display:block!important;grid-template-columns:none!important;min-height:0!important;max-width:none!important;width:100%!important;margin:0 auto!important;background:#f4f0e7!important;color:#27302d!important}
+html:root:root body .app>.main{display:block!important;width:min(calc(100% - 32px),1120px)!important;max-width:1120px!important;margin:0 auto!important;padding:20px 0 52px!important;min-width:0!important}
+html:root:root body .app .hero{position:relative!important;background:#243038!important;color:#fff8e9!important;border:2px solid #b9a77e!important;border-radius:7px!important;padding:28px clamp(20px,3vw,42px)!important;min-height:0!important;margin:8px 0 18px!important;text-align:center!important;box-shadow:none!important}
+html:root:root body .app .hero::after{opacity:.10!important;pointer-events:none!important}
+html:root:root body .app .hero-topline{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0 0 18px!important}
+html:root:root body .app .hero .hero-identity{text-align:left!important}
+html:root:root body .app .hero .eyebrow{font-size:33px!important;color:#e9c989!important;text-align:left!important}
+html:root:root body .app .hero .hero-route{color:#f8e9d0!important;font-size:16px!important}
+html:root:root body .app .hero h1{font-size:clamp(40px,5.4vw,66px)!important;color:#fff8e9!important;text-align:center!important;margin:12px auto 8px!important;line-height:1.15!important}
+html:root:root body .app .hero>p{color:#fff8e9!important;font-size:18px!important;text-align:center!important;max-width:830px!important;margin:0 auto 20px!important}
+html:root:root body .app .hero .header-tools{margin-left:auto!important;justify-content:flex-end!important}
+html:root:root body .app .hero #courseMenu>summary{background:#292d2b!important;color:#fff8e9!important}
+html:root:root body .app .hero #courseMenu .course-menu-panel{background:#fffdf8!important;color:#27302d!important;border:1px solid #b9a77e!important;box-shadow:0 12px 24px rgba(0,0,0,.18)!important}
+html:root:root body .app .hero #courseMenu .course-menu-panel :is(a,button,p){color:#27302d!important}
+html:root:root body .app .hero .actions{justify-content:center!important;gap:10px!important}
+html:root:root body .app .hero .actions :is(button,.button){font-size:16px!important;background:#2c3431!important;color:#fff8e9!important;border:1px solid #baa27b!important;box-shadow:none!important}
+html:root:root body .app .sidebar{position:relative!important;inset:auto!important;height:auto!important;min-height:0!important;width:100%!important;max-width:none!important;overflow:visible!important;padding:0!important;margin:0 0 20px!important;background:transparent!important;border:0!important;backdrop-filter:none!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:stretch!important}
+html:root:root body .app .sidebar>.brand{grid-column:1/-1!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:12px!important;margin:0!important;padding:14px 20px!important}
+html:root:root body .app .sidebar>.brand .brand-home{display:flex!important}
+html:root:root body .app .sidebar>.brand :is(h2,p){margin:2px 10px 2px 0!important}
+html:root:root body .app .sidebar>.brand h2{font-size:24px!important}
+html:root:root body .app .sidebar>.panel{margin:0!important;min-width:0!important}
+html:root:root body .app .sidebar>nav.panel{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px!important;align-content:start!important}
+html:root:root body .app .sidebar>nav.panel>.navBtn{margin:0!important;width:100%!important;text-align:center!important;min-height:48px!important}
+html:root:root body .app .sidebar>.ka-week-drawer{grid-column:1/-1!important}
+html:root:root body .app .sidebar>.ka-week-drawer>summary{cursor:pointer;font-family:Cinzel,Georgia,serif!important;font-size:24px!important;color:#27302d!important;padding:5px 8px!important}
+html:root:root body .app .sidebar>.ka-week-drawer[open] #weekList{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;margin-top:12px!important}
+html:root:root body .app .sidebar>.ka-week-drawer .weekBtn{width:100%!important;margin:0!important;text-align:center!important}
+html:root:root body .app .sidebar :is(.brand,.panel),html:root:root body .app #content :is(.panel,.card,.lesson,.assignment,.q,.toolBox,.notice,.day-card){background:#fffdf8!important;border:1px solid #cdbf9f!important;color:#27302d!important;border-radius:7px!important;box-shadow:none!important}
+html:root:root body .app .sidebar :is(.brand,.panel) :is(p,small,label,h2,h3),html:root:root body .app #content :is(.panel,.card,.lesson,.assignment,.q,.toolBox,.notice,.day-card) :is(p,small,label,h2,h3,h4,li){color:#27302d!important}
+html:root:root body .app .sidebar :is(button,.navBtn,.weekBtn),html:root:root body .app .tabs>.tab{background:#2b3431!important;color:#fff8e9!important;border:1px solid #49534d!important;border-radius:7px!important;box-shadow:none!important;text-align:center!important}
+html:root:root body .app .sidebar :is(button,.navBtn,.weekBtn).active,html:root:root body .app .tabs>.tab.active{background:#66522d!important;color:#fff8e9!important;border-color:#b69a65!important}
+html:root:root body .app .sidebar :is(input,select,textarea),html:root:root body .app #content :is(input,select,textarea){color:#27302d!important;background:#fffefa!important;border:1px solid #a99f8a!important}
+html:root:root body .app .tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;margin:0 auto 18px!important;padding:0!important;background:transparent!important}
+html:root:root body .app #content{display:block!important;width:100%!important;max-width:100%!important;min-height:240px!important;margin:0 auto!important;padding:0!important;color:#27302d!important;background:transparent!important}
+html:root:root body .app #content :is(h1,h2,h3,h4){color:#27302d!important}
+html:root:root body .app #content :is(.kpi,.metric,.snapshot-item){background:#fffdf8!important;color:#27302d!important;border:1px solid #cdbf9f!important;box-shadow:none!important}
+html:root:root body .app #content :is(.kpi,.metric,.snapshot-item) :is(strong,span){color:#27302d!important}
+html:root:root body .app #content :is(button,.button){min-height:44px!important;border-radius:7px!important}
+html:root:root body .app .ka-course-footer{background:#243038!important;color:#fff8e9!important;border-radius:7px!important;border:0!important;padding:24px 16px!important;margin-top:28px!important;text-align:center!important}
+html:root:root body .app .ka-course-footer :is(p,a){color:#fff8e9!important;font-size:16px!important}
+html:root:root body .app .sidebar .seal{background:#b8995c!important;color:#1f2926!important;border-radius:7px!important}
+@media(max-width:800px){html:root:root body .app>.main{width:min(calc(100% - 24px),1120px)!important}html:root:root body .app .sidebar{grid-template-columns:minmax(0,1fr)!important}html:root:root body .app .sidebar>nav.panel,html:root:root body .app .tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}html:root:root body .app .sidebar>.ka-week-drawer[open] #weekList{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){html:root:root body .app .hero-topline{flex-direction:column!important;align-items:stretch!important}html:root:root body .app .hero .eyebrow{text-align:center!important;font-size:25px!important}html:root:root body .app .hero .hero-identity{justify-content:center!important}html:root:root body .app .hero h1{font-size:40px!important}html:root:root body .app .sidebar>nav.panel,html:root:root body .app .tabs{grid-template-columns:minmax(0,1fr)!important}html:root:root body .app .sidebar>.ka-week-drawer[open] #weekList{grid-template-columns:minmax(0,1fr)!important}}
+
+
+/* Pre-Algebra landing chrome cleanup v1.1
+   Presentation only. The recovered course index remains untouched.
+   Required visual order: dual tickers → official header → centered translator → hero. */
+html:root:root body #vnv333NetworkTicker,
+html:root:root body #vnvTickerAutoPopulate,
+html:root:root body #vnvHeaderAutoPopulate{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  box-sizing:border-box!important;
+}
+
+
+
+html:root:root body .app .hero{
+  display:flex!important;
+  flex-direction:column!important;
+}
+html:root:root body .app .hero h1{order:1!important}
+html:root:root body .app .hero>p{order:2!important}
+html:root:root body .app .hero>.actions{order:3!important}
+html:root:root body .app .hero>.hero-topline{
+  order:4!important;
+  margin:20px 0 0!important;
+  padding:16px 0 0!important;
+  border-top:1px solid rgba(233,201,137,.35)!important;
+  justify-content:center!important;
+  align-items:center!important;
+}
+html:root:root body .app .hero>.hero-topline .hero-identity,
+html:root:root body .app .hero>.hero-topline #courseMenu{
+  display:none!important;
+}
+html:root:root body .app .hero>.hero-topline .header-tools{
+  width:100%!important;
+  margin:0!important;
+  justify-content:center!important;
+}
+html:root:root body .app .hero>.hero-topline .header-tools>*{
+  flex:0 0 auto!important;
+}
+@media(max-width:620px){
+  
+  html:root:root body .app .hero>.hero-topline .header-tools{
+    display:flex!important;
+    justify-content:center!important;
+  }
+}
+
+
+/* Pre-Algebra landing shell v1.2
+   Viewport hierarchy:
+   1) full-width 333 ticker
+   2) full-width auto ticker
+   3) full-width official Academy header + hamburger
+   4) compact centered translator control
+   5) full-width responsive course hero
+   6) centered course workspace
+   Presentation only; no learner/course runtime is changed. */
+
+html:root:root,
+html:root:root body{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow-x:clip!important;
+}
+
+/* Tickers and official header own the viewport, never the centered course column. */
+html:root:root body #vnv333NetworkTicker,
+html:root:root body #vnvTickerAutoPopulate,
+html:root:root body #vnvHeaderAutoPopulate{
+  width:100vw!important;
+  max-width:100vw!important;
+  min-width:100vw!important;
+  margin:0!important;
+  inset-inline:0!important;
+  border-radius:0!important;
+  box-sizing:border-box!important;
+}
+
+/* Keep the official header directly below both tickers. */
+
+
+/* Translator is collapsed to one calm button-sized control.
+   Focusing/clicking into it expands the existing safe translation controls;
+   clicking elsewhere collapses it again. */
+
+
+
+
+
+
+
+
+
+
+
+
+/* Main becomes full-width only so the hero may span the viewport.
+   Everything after the hero returns to the centered Academy reading width. */
+html:root:root body .app>.main{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0 0 52px!important;
+}
+html:root:root body .app .hero{
+  width:100%!important;
+  max-width:none!important;
+  min-height:clamp(330px,42vh,560px)!important;
+  margin:0 0 22px!important;
+  padding:clamp(33px,6vw,72px) clamp(20px,6vw,88px)!important;
+  border-left:0!important;
+  border-right:0!important;
+  border-radius:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:center!important;
+  text-align:center!important;
+  box-sizing:border-box!important;
+}
+html:root:root body .app .hero h1{
+  width:100%!important;
+  max-width:1100px!important;
+  margin:0 auto 14px!important;
+  font-size:clamp(42px,7vw,66px)!important;
+}
+html:root:root body .app .hero>p{
+  width:min(100%,960px)!important;
+  max-width:960px!important;
+  margin:0 auto 22px!important;
+  font-size:clamp(16px,1.5vw,20px)!important;
+}
+html:root:root body .app .hero>.actions{
+  width:min(100%,960px)!important;
+  justify-content:center!important;
+  margin:0 auto!important;
+}
+html:root:root body .app .hero>.hero-topline{
+  width:min(100%,960px)!important;
+}
+
+/* Restore the centered reading/work width below the hero. */
+html:root:root body .app>.main>.sidebar,
+html:root:root body .app>.main>.tabs,
+html:root:root body .app>.main>#content,
+html:root:root body .app>.main>.ka-course-footer{
+  width:min(calc(100% - 32px),1120px)!important;
+  max-width:1120px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+
+@media(max-width:800px){
+  html:root:root body .app .hero{
+    min-height:auto!important;
+    padding:40px 20px!important;
+  }
+  html:root:root body .app>.main>.sidebar,
+  html:root:root body .app>.main>.tabs,
+  html:root:root body .app>.main>#content,
+  html:root:root body .app>.main>.ka-course-footer{
+    width:min(calc(100% - 24px),1120px)!important;
+  }
+}
+@media(max-width:520px){
+  
+  
+  html:root:root body .app .hero{
+    padding:33px 16px!important;
+  }
+  html:root:root body .app .hero h1{
+    font-size:clamp(36px,12vw,50px)!important;
+  }
+  html:root:root body .app .hero>.actions{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  html:root:root body .app .hero>.actions>*{
+    width:100%!important;
+  }
+}
+
+
+/* Pre-Algebra course/profile boundary v1.3
+   Student-profile presentation belongs only on grade student-profile pages.
+   Keep course learner records and academic progress; suppress profile-only chrome here. */
+
+/* Old course-to-profile controls */
+html:root:root body .app .header-tools > a[href="#student-profile"],
+html:root:root body .app #pinCourseButton,
+html:root:root body .app .course-menu-panel a[href="#student-profile"],
+html:root:root body .app .course-menu-panel a[href*="/student-profile/"],
+html:root:root body .app .course-menu-panel a[href*="/family/"]{
+  display:none!important;
+}
+
+/* Shared official header: do not surface student-profile/family shortcuts on a math course page. */
+html:root:root body #vnvHeaderAutoPopulate .vnv-header-actions a[href*="/student-profile/"],
+html:root:root body #vnvHeaderAutoPopulate .vnv-header-actions a[href*="/family/"],
+html:root:root body #vnvHeaderAutoPopulate .vnv-header-actions a[href*="#student-portal"]{
+  display:none!important;
+}
+
+/* The lower-right profile-style utility dock does not belong on this course landing page. */
+
+
+/* Defensive isolation: if a cached/shared profile module ever mounts on this route,
+   keep the math course free of profile photo-hero and profile-toolbar surfaces. */
+html:root:root body :is(
+  .student-profile-photo,
+  .student-profile-photo-hero,
+  .profile-photo-hero,
+  .student-profile-hero,
+  .profile-hero-editor,
+  .student-profile-toolbar,
+  .profile-toolbar,
+  [data-student-profile-photo],
+  [data-student-profile-hero],
+  [data-student-profile-toolbar],
+  [data-profile-toolbar]
+){
+  display:none!important;
+}
+
+/* Compact course entrance; existing interactive workspace rules retained. */
+html:root:root body .app .hero{min-height:0!important;padding:40px 20px!important;background:#243038!important}
+html:root:root body .app .hero>.pa-academy{order:0!important;font:400 33px/1.2 Cinzel,Georgia,serif!important;color:#ead9b8!important;margin:0 auto 10px!important}
+html:root:root body .app .hero>.pa-descriptor{order:2!important;font-size:24px!important}
+html:root:root body .app .hero>.actions :is(button,a){min-height:40px!important;padding:7px 12px!important;background:#fff8e9!important;color:#243038!important;border-radius:7px!important}
+html:root:root body .app .hero>.pa-about{order:4!important;width:min(760px,100%);margin:18px auto 0;background:#fffdf8;color:#243038;border:1px solid #c9bea8;border-radius:7px;text-align:center}
+.pa-about summary{cursor:pointer;padding:9px 16px;font-size:16px;list-style:none}
+.pa-about summary::-webkit-details-marker{display:none}
+.pa-about summary::after{content:"+";float:right}
+.pa-about[open] summary::after{content:"−"}
+html:root:root body .app .hero>.pa-about p{padding:16px;margin:0;color:#243038!important;font-size:16px!important}
+html:root:root body .app .hero>.hero-topline{order:5!important}
+@media(max-width:520px){html:root:root body .app .hero>.pa-academy{font-size:24px!important}}
 </style>
-<link rel="stylesheet" href="assets/prealgebra-vnv-ka-blueprint-v1.css" data-vnv-ka-blueprint="prealgebra-v1">
-  <script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
-<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer data-official-vnv-header="true"></script>
-<script id="math-course-top-stack">
-document.addEventListener("DOMContentLoaded",function(){
- const anchor=document.getElementById("mathCourseChromeAnchor");
- if(!anchor||anchor.parentElement!==document.body)return;
- try{
-  window.VNV333Ticker?.mount();
-  const first=document.getElementById("vnv333NetworkTicker");
-  if(first)document.body.insertBefore(first,anchor);
-  window.VNV_TICKER?.autoPopulate({label:"Pre-Algebra Quick Links",max:14,before:"#mathCourseChromeAnchor"});
-  const second=document.getElementById("vnvTickerAutoPopulate");
-  if(second)document.body.insertBefore(second,anchor);
-  window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Pre-Algebra",icon:"K",home:"https://vervenveda.com/",actions:[]});
-  const header=document.getElementById("vnvHeaderAutoPopulate");
-  if(header)document.body.insertBefore(header,anchor);
-  document.body.dataset.mathChromeStatus=first&&second&&header?"ready":"incomplete";
- }catch(error){document.body.dataset.mathChromeStatus="incomplete";console.error("Math course chrome initialization",error);}
-},{once:true});
-</script>
 </head>
 <body>
 <div id="mathCourseChromeAnchor" hidden aria-hidden="true"></div>
@@ -730,10 +2397,10 @@ document.addEventListener("DOMContentLoaded",function(){
 </div>
 
 </div>
+<p class="pa-academy">Khaemenes Academy</p>
 <h1>Pre-Algebra</h1>
-<p>
-    A complete, open-age 36-week pre-algebra pathway for arithmetic fluency, rational numbers, proportional reasoning, financial mathematics, exponents, equations, inequalities, functions, geometry, statistics, probability, modelling, and confident Algebra I readiness.
-   </p>
+<p class="pa-descriptor">Open-Age Foundations · Algebra I Readiness</p>
+
 <div class="actions">
 <button data-go="week">
      Enter Course
@@ -751,6 +2418,9 @@ document.addEventListener("DOMContentLoaded",function(){
      Progress Reports
     </button>
 </div>
+<details class="pa-about"><summary>About Pre-Algebra</summary><p>
+    A complete, open-age 36-week pre-algebra pathway for arithmetic fluency, rational numbers, proportional reasoning, financial mathematics, exponents, equations, inequalities, functions, geometry, statistics, probability, modelling, and confident Algebra I readiness.
+   </p></details>
 </section>
 <aside class="sidebar">
 <div class="brand">
