@@ -39,7 +39,8 @@ button{cursor:pointer}
 
 /* Official VNV header owns geometry and the embedded translator. */
 body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuButton,#vnvEcosystemMenuButton,#khaeLocalEcosystemToggle){display:none!important}
-#vnvHeaderAutoPopulate .vnv-header-logo{font-size:16px!important}
+#vnvHeaderAutoPopulate :is(.vnv-header-logo,.vnv-header-title,.vnv-header-subtitle){font-size:16px!important}
+#vnvClassToolsToolbar :is(button,a,label),#vnvEcosystemUtilityDock :is(a,button){font-size:16px!important}
 #vnvHeaderAutoPopulate .vnv-header-actions:empty{display:none!important}
 :is(#vnv333NetworkTicker,#vnvTickerAutoPopulate) :is(a,button,span,strong,small){font-size:16px!important}
 /* One symmetrical page-navigation row. */
