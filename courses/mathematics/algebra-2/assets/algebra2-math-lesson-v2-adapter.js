@@ -5,7 +5,14 @@
  */
 (()=>{"use strict";
 if(window.KhaemenesAlgebra2LessonV2)return;
-const VERSION="2.3.0",MASTERY=80,SHELL_PREFIX="khaemenes-algebra2-lesson-shell-v2";
+const rubricSource=document.currentScript?.src||location.href;
+ function registerRubric(){
+  const report=()=>window.KhaemenesMathRubric?.register("algebra-2","algebra-2-lesson-v2",()=>({lessonId:lessonId(),family:"standard",keys:[...document.querySelectorAll("[data-checklist-section]")].map(n=>n.dataset.checklistSection)}));
+  if(window.KhaemenesMathRubric){report();return;}
+  if(document.getElementById("khaeMathRubricContract"))return;
+  const s=document.createElement("script");s.id="khaeMathRubricContract";s.src=new URL("../../assets/math-rubric-contract-v1.js",rubricSource).href;s.onload=report;s.onerror=()=>console.warn("Mathematics rubric inspection unavailable");document.head.append(s);
+ }
+ const VERSION="2.3.0",MASTERY=80,SHELL_PREFIX="khaemenes-algebra2-lesson-shell-v2";
 let bound=false,observer=null;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const ensureSharedStyle=()=>{if(document.querySelector('link[data-khaemenes-math-engine-style]'))return;const l=document.createElement("link");l.rel="stylesheet";l.href="https://vervenveda.com/assets/khaemenes-math-engine-v2.css?v=2.2.1";l.dataset.khaemenesMathEngineStyle="v2.2.1";(document.head||document.documentElement).appendChild(l)};
@@ -162,6 +169,7 @@ function normalize(){
  const main=$("#main");if(main){main.classList.add("khaemenes-math-engine");main.dataset.khaemenesMathEngine=VERSION}
  ensureSharedStyle();installStyles();normalizeSections();ensureCompletion();renderChecklist();gateNext();bind();observeDynamic();
  document.documentElement.dataset.khaemenesMathEngineActive=VERSION;
+   registerRubric();
 }
 window.KhaemenesAlgebra2LessonV2=Object.freeze({version:VERSION,normalize,renderChecklist,gateNext});
 const start=()=>{normalize();setTimeout(normalize,160);setTimeout(normalize,650)};
