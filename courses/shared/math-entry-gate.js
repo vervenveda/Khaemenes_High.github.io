@@ -2,6 +2,7 @@
   "use strict";
 
   const contract = window.KhaemenesCourseEntryContract;
+  const previewReadOnly = document.documentElement.dataset.mathEntrancePreview === "true";
   const html = document.documentElement;
   const courseId = html.dataset.mathCourseId || "";
   const readinessKey = html.dataset.mathReadinessKey || "";
@@ -73,7 +74,7 @@
       ? writeScopedTarget(key, profile)
       : readScopedTarget(key, profile);
   };
-  if (!window.KhaemenesLearnerScope) {
+  if (!previewReadOnly && !window.KhaemenesLearnerScope) {
   Storage.prototype.getItem = function(key) {
     const target = scoped(String(key), "read");
     return target === null ? null : raw.get.call(this, target);
@@ -90,6 +91,7 @@
   function parse(value) { try { return JSON.parse(value || "null"); } catch { return null; } }
   function readScoped(base, profile) {
     if (!profile || !base) return null;
+    if (previewReadOnly) return contract.readJSON(base, null, profile);
     try {
       const target = readScopedTarget(base, profile);
       return target === null ? null : parseLegacy(raw.get.call(localStorage, target));
@@ -255,6 +257,7 @@
   }
 
   window.KhaemenesMathEntry = Object.freeze({ decision, publishReadiness, scopedKey: scoped });
+  if (previewReadOnly) return;
   if (entryMode === "diagnostic") {
     publishReadiness();
     window.addEventListener("storage", publishReadiness);
