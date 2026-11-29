@@ -59,6 +59,7 @@ function mount(){
  });
  nav.append(inner);
  main.parentNode.insertBefore(nav,main);
+ if(!document.querySelector('style[data-math-shell-static="true"]')){
  const style=document.createElement("style");
  style.id="khae-math-course-shell-style";
  style.textContent=
@@ -70,6 +71,7 @@ function mount(){
   "@media(max-width:330px){#khae-math-course-shell .khae-math-course-shell-grid{grid-template-columns:1fr}}"+
   "@media print{#khae-math-course-shell{display:none!important}}";
  document.head.append(style);
+ }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 })();
