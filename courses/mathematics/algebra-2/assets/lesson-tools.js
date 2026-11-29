@@ -439,11 +439,13 @@ else if(current){
 /* Khaemenes Math Lesson Engine v2 · Algebra II course-wide shell adapter. */
 ;(()=>{
  if(window.KhaemenesAlgebra2LessonV2||document.getElementById("algebra2MathLessonV2Adapter"))return;
+ const adapterSource=document.currentScript?.src;
  const load=()=>{
+  if(!adapterSource){console.warn("Algebra II adapter source unavailable");return;}
   if(window.KhaemenesAlgebra2LessonV2||document.getElementById("algebra2MathLessonV2Adapter"))return;
   const s=document.createElement("script");
   s.id="algebra2MathLessonV2Adapter";
-  s.src=new URL("algebra2-math-lesson-v2-adapter.js?v=2.3.0",document.currentScript?.src||location.href).href;
+  s.src=new URL("algebra2-math-lesson-v2-adapter.js?v=20261129-rubric07",adapterSource).href;
   s.async=false;
   s.dataset.khaemenesMathEngineAdapter="algebra2-v2";
   s.onerror=()=>console.warn("Algebra II Math Engine v2 adapter unavailable; existing lesson behavior remains active.");
