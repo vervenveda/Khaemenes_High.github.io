@@ -9,7 +9,200 @@
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()">
 <meta name="description" content="Khaemenes Academy High School Grade 11 learning portal — courses, support, student pathways, and Academy resources.">
 <title>Khaemenes Academy · High School · Grade 11</title>
-<link rel="stylesheet" href="./grade11-benchmark-v1.css?v=20261129-grade09-parity" data-grade-benchmark-owner="true">
+<style id="grade11-main-style" data-grade-benchmark-owner="true">
+/* Khaemenes Academy · High School · 11th Grade Benchmark v1.0.0
+   Single presentation authority for grades/grade-11/index.html.
+   No curriculum, assessment, learner-record, storage, routing, or mastery ownership. */
+
+:root{
+  --g11-charcoal:#243038;
+  --g11-charcoal-deep:#17242e;
+  --g11-parchment:#f4f0e7;
+  --g11-paper:#fffdf8;
+  --g11-cream:#fff8e9;
+  --g11-ink:#243038;
+  --g11-muted:#5d625e;
+  --g11-gold:#b48b45;
+  --g11-line:#c9bea8;
+  --g11-green:#31594b;
+  --g11-radius:7px;
+  --g11-max:1100px;
+  --g11-display:Cinzel,Georgia,serif;
+  --g11-body:"Brandon Grotesque",Nunito,"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{
+  margin:0;min-width:300px;background:var(--g11-parchment);color:var(--g11-ink);
+  font:400 16px/1.65 var(--g11-body);text-align:center;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+:where(body[data-grade11-vnv-shell] > .hero, body[data-grade11-vnv-shell] > .grade11-local-links, body[data-grade11-vnv-shell] > main#main, body[data-grade11-vnv-shell] > footer) a{color:inherit;text-decoration:none}
+:where(body[data-grade11-vnv-shell] > .hero, body[data-grade11-vnv-shell] > .grade11-local-links, body[data-grade11-vnv-shell] > main#main, body[data-grade11-vnv-shell] > footer) :is(button,input,select,textarea){font:400 16px/1.45 var(--g11-body)}
+:where(body[data-grade11-vnv-shell] > .hero, body[data-grade11-vnv-shell] > .grade11-local-links, body[data-grade11-vnv-shell] > main#main, body[data-grade11-vnv-shell] > footer) button{cursor:pointer}
+:where(body[data-grade11-vnv-shell] > .hero, body[data-grade11-vnv-shell] > .grade11-local-links, body[data-grade11-vnv-shell] > main#main, body[data-grade11-vnv-shell] > footer) :focus-visible,.skip:focus-visible{outline:3px solid var(--g11-gold);outline-offset:3px}
+.shell{width:min(calc(100% - 33px),var(--g11-max));margin-inline:auto}
+.skip{
+  position:fixed;z-index:2147483000;left:11px;top:11px;transform:translateY(-180%);
+  padding:9px 14px;border-radius:var(--g11-radius);background:var(--g11-charcoal);color:var(--g11-cream);
+  font-size:16px;
+}
+.skip:focus{transform:none}
+
+/* Shared VNV components retain their canonical styling; only local readability and duplicate-trigger guards follow. */
+body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuButton,#vnvEcosystemMenuButton,#khaeLocalEcosystemToggle){display:none!important}
+#vnvHeaderAutoPopulate :is(.vnv-header-logo,.vnv-header-title,.vnv-header-subtitle){font-size:16px!important}
+#vnvClassToolsToolbar :is(button,a,label),#vnvEcosystemUtilityDock :is(a,button){font-size:16px!important}
+#vnvHeaderAutoPopulate .vnv-header-actions:empty{display:none!important}
+:is(#vnv333NetworkTicker,#vnvTickerAutoPopulate) :is(a,button,span,strong,small){font-size:16px!important}
+/* One symmetrical page-navigation row. */
+.grade11-local-links{
+  width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;
+  padding:11px max(16px,calc((100vw - 900px)/2));margin:0;
+  background:var(--g11-charcoal);border:0;border-bottom:1px solid var(--g11-gold);
+}
+.grade11-local-links a{
+  display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:40px;
+  padding:7px 12px;border:1px solid var(--g11-line);border-radius:var(--g11-radius);
+  background:var(--g11-cream);color:var(--g11-charcoal);
+  font:400 16px/1.25 var(--g11-body);text-align:center;white-space:nowrap;
+}
+.grade11-local-links a:hover,.grade11-local-links a:focus-visible{
+  background:var(--g11-paper);border-color:var(--g11-gold);
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;background:var(--g11-charcoal);color:var(--g11-cream);
+}
+.hero:before{
+  content:"KA";position:absolute;right:3vw;bottom:-55px;color:rgba(255,255,255,.055);
+  font:400 55px/1 var(--g11-display);transform:scale(5);transform-origin:bottom right;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;padding:55px 0}
+.eyebrow,.kicker{
+  margin:0;font:400 16px/1.3 var(--g11-display);letter-spacing:.09em;text-transform:uppercase;
+}
+.hero .eyebrow{color:#ead9b8}
+.hero h1{
+  margin:14px 0 0;color:var(--g11-cream);font:400 55px/1.16 var(--g11-display);letter-spacing:.01em;
+}
+.grade-title{
+  margin:16px 0 0;color:var(--g11-cream);font:400 33px/1.24 var(--g11-display);
+}
+.hero-lead{
+  max-width:760px;margin:22px auto 0;color:var(--g11-cream);font:400 16px/1.82 var(--g11-body);
+}
+.hero-actions,.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:22px}
+.hero-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(620px,100%);margin-inline:auto}
+.btn{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;
+  padding:9px 12px;border:1px solid var(--g11-charcoal);border-radius:var(--g11-radius);
+  background:var(--g11-charcoal);color:var(--g11-cream);
+  font:400 16px/1.3 var(--g11-body);text-align:center;white-space:normal;
+}
+.btn:hover,.btn:focus-visible{border-color:var(--g11-gold)}
+.hero .btn,.hero .btn.primary,.hero .btn.gold{
+  min-height:40px;padding:7px 12px;
+  background:var(--g11-cream);color:var(--g11-charcoal);border-color:var(--g11-line);
+}
+
+/* Sections */
+.section{padding:55px 0;background:var(--g11-parchment);color:var(--g11-charcoal)}
+.section.paper,.section.dark{
+  background:var(--g11-charcoal);color:var(--g11-cream);border-block:1px solid #536069;
+}
+.heading{max-width:880px;margin:0 auto 33px}
+.heading h2{
+  margin:11px 0 0;font:400 33px/1.2 var(--g11-display);color:var(--g11-charcoal);
+}
+.heading p{max-width:760px;margin:14px auto 0;font-size:16px;line-height:1.6;color:var(--g11-muted)}
+.section.paper .heading :is(h2,p,.kicker),
+.section.dark .heading :is(h2,p,.kicker){color:var(--g11-cream)}
+
+
+.accent-blue{--accent:#315f86}
+.accent-teal{--accent:#4f7f7a}
+.accent-terra{--accent:#96594e}
+.accent-plum{--accent:#725f82}
+.accent-sage{--accent:#6d8374}
+.accent-gold{--accent:#b48b45}
+
+/* Cards */
+.front-grid,.course-grid,.support-grid{display:grid;gap:14px;align-items:stretch}
+.front-grid,.support-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.front-card,.course-card,.support-card{
+  box-sizing:border-box;display:flex;flex-direction:column;min-width:0;height:100%;
+  padding:24px;border:1px solid var(--g11-line);border-top:4px solid var(--accent,var(--g11-green));
+  border-radius:var(--g11-radius);background:var(--g11-paper);color:var(--g11-charcoal);
+}
+.front-card{align-items:center;text-align:center}
+.course-card{align-items:flex-start;text-align:left}
+.support-card{align-items:center;text-align:center}
+.front-mark,.course-mark{
+  width:55px;height:55px;display:grid;place-items:center;border-radius:var(--g11-radius);
+  background:var(--accent,var(--g11-green));color:var(--g11-cream);
+  font:400 16px/1 var(--g11-display);
+}
+.front-card h3,.course-card h3,.support-card h3{
+  margin:14px 0 9px;color:var(--g11-charcoal);font:400 24px/1.25 var(--g11-display);
+}
+.front-card p,.course-card p,.support-card p{
+  margin:0 0 22px;color:var(--g11-muted);font-size:16px;line-height:1.6;
+}
+.front-card>.btn,.support-card>.btn{margin-top:auto;width:100%}
+.course-card .actions{justify-content:flex-start;width:100%;margin-top:auto;padding-top:18px}
+.course-card .actions>.btn{flex:1 1 142px}
+.status{
+  display:inline-flex;align-items:center;min-height:33px;padding:5px 9px;
+  border:1px solid var(--g11-line);border-radius:var(--g11-radius);
+  background:var(--g11-parchment);color:var(--g11-charcoal);
+  font:400 16px/1.3 var(--g11-body);
+}
+.note{
+  max-width:980px;margin:33px auto 0;padding:18px 20px;border:1px solid var(--g11-line);
+  border-left:4px solid var(--g11-gold);border-radius:var(--g11-radius);
+  background:#fff9eb;color:#66502b;text-align:center;font-size:16px;line-height:1.65;
+}
+.section.dark .support-card{
+  border-color:var(--g11-line);
+}
+
+/* Footer */
+.grade11-unified-footer{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  padding:33px 16px;background:var(--g11-charcoal);color:var(--g11-cream);
+  border-top:1px solid var(--g11-gold);text-align:center;
+  font:400 16px/1.4 var(--g11-display);
+}
+.grade11-unified-footer small{
+  color:#ead9b8;font:400 16px/1.5 var(--g11-body);
+}
+
+/* Responsive layout changes only; typography remains benchmark-sized. */
+@media(max-width:850px){
+  .front-grid,.support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .grade11-local-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-grid,.grade11-eight-subject-grid{grid-template-columns:1fr!important}
+  .hero-actions{grid-template-columns:1fr}
+  .front-grid,.support-grid{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+  .grade11-local-links{grid-template-columns:1fr}
+}
+@media print{
+  .grade11-local-links,.hero-actions,#vnvClassToolsToolbar,#vnvEcosystemUtilityDock{display:none!important}
+  body{background:#fff;color:#000}
+  .hero,.section,.section.paper,.section.dark{background:#fff!important;color:#000!important}
+  .hero:before{display:none}
+  .hero :is(h1,.grade-title,.eyebrow,.hero-lead),.heading :is(h2,p,.kicker){color:#000!important}
+  .front-card,.course-card,.support-card{break-inside:avoid;box-shadow:none}
+}
+
+</style>
 
 
 
@@ -39,19 +232,19 @@
 <section class="section">
   <div class="shell">
     <div class="heading"><p class="kicker">Daily Learning</p><h2>Front Desk</h2><p>Choose a place to begin. Your eight class slots, research projects, creative tools, and junior-year planning space are ready when you are.</p></div>
-    <div class="front-grid"><article class="front-card" style="--accent:#315f86">
+    <div class="front-grid"><article class="front-card accent-blue">
         <span class="front-mark">S</span>
         <h3>Student Dashboard</h3>
         <p>Return to your classes, latest work, personal projects, and the tools that help you learn.</p>
         <a class="btn primary" href="student-profile/" data-high-profile-door="true">Student Dashboard</a>
       </article>
-<article class="front-card" style="--accent:#4f7f7a">
+<article class="front-card accent-teal">
         <span class="front-mark">D</span>
         <h3>Daily Lessons</h3>
         <p>Pick up where you left off, explore your pinned classes, and choose what to work on today.</p>
         <a class="btn" href="student-profile/daily-lessons/">Daily Lessons</a>
       </article>
-<article class="front-card" style="--accent:#96594e">
+<article class="front-card accent-terra">
         <span class="front-mark">P</span>
         <h3>Profile &amp; Settings</h3>
         <p>Make your workspace your own and keep track of the interests, goals, and projects that matter to you.</p>
@@ -63,49 +256,49 @@
   <div class="shell">
     <div class="heading"><p class="kicker">Grade 11 Learning</p><h2>Core Classes &amp; Electives</h2><p>Eight subject slots: Mathematics, English, Social Studies, Science, PE / Health, Psychology / Life Skills, Foreign Language, and Elective. Personal Finance remains available as a live companion elective. Your mathematics pathway remains based on readiness and demonstrated mastery.</p></div>
     <div class="course-grid grade11-eight-subject-grid">
-      <article class="course-card" style="--accent:#315f86">
+      <article class="course-card accent-blue">
         <span class="status">Core 01 of 06</span>
         <h3>Mathematics Pathway</h3>
         <p>Geometry, Algebra II, or Precalculus/Trigonometry according to prerequisite evidence and demonstrated readiness.</p>
         <div class="actions"><a class="btn primary" href="../../courses/mathematics/">Mathematics Hall</a><a class="btn" href="../../courses/mathematics/geometry/">Open Geometry</a><a class="btn" href="../../courses/mathematics/algebra-2/">Open Algebra II</a><a class="btn" href="../../courses/mathematics/algebra-2/diagnostic/">Algebra II Readiness</a></div>
       </article>
-      <article class="course-card" style="--accent:#725f82">
+      <article class="course-card accent-plum">
         <span class="status">Core 02 of 06</span>
         <h3>English 11</h3>
         <p>Reading, writing, research, language, discussion, revision, and portfolio evidence.</p>
         <div class="actions"><a class="btn" href="../../courses/language-arts/english-11/">Open English 11</a></div>
       </article>
-      <article class="course-card" style="--accent:#4f7f7a">
+      <article class="course-card accent-teal">
         <span class="status">Core 03 of 06</span>
         <h3>Chemistry & Materials Science 11</h3>
         <p>Phenomena, models, quantitative evidence, investigations, CER, corrections, and portfolio work.</p>
         <div class="actions"><a class="btn" href="../../courses/science/chemistry-11/">Open Science</a></div>
       </article>
-      <article class="course-card" style="--accent:#96594e">
+      <article class="course-card accent-terra">
         <span class="status">Core 04 of 06</span>
         <h3>Social Studies 11</h3>
         <p>Evidence-based history, civics, government, economics, geography, source analysis, and disciplined argument.</p>
         <div class="actions"><a class="btn" href="../../courses/social-studies/grade-11/">Open Social Studies</a></div>
       </article>
-      <article class="course-card" style="--accent:#b48b45">
+      <article class="course-card accent-gold">
         <span class="status">Core 05 of 06</span>
         <h3>Psychology &amp; Life Skills</h3>
         <p>Explore human development, thinking, relationships, self-management, and practical decisions through the Academy's Psychology and Life Skills courses.</p>
         <div class="actions"><a class="btn" href="student-profile/">Open Student Schedule</a></div>
       </article>
-      <article class="course-card" style="--accent:#4f7f7a">
+      <article class="course-card accent-teal">
         <span class="status">Core 06 of 06</span>
         <h3>Physical Education</h3>
         <p>Keep moving, explore fitness and movement skills, and build healthy routines with the Academy's Physical Education program.</p>
         <div class="actions"><a class="btn" href="../../courses/physical-education/">Physical Education</a></div>
       </article>
-      <article class="course-card" style="--accent:#315f86">
+      <article class="course-card accent-blue">
         <span class="status">Elective 01 of 02</span>
         <h3>Foreign Language</h3>
         <p>Continue building your language skills, develop conversations, and discover cultures and ideas through the Academy's language pathways.</p>
         <div class="actions"><a class="btn" href="../../courses/electives/world-languages-linguistics/">Foreign Language</a></div>
       </article>
-      <article class="course-card" style="--accent:#b48b45">
+      <article class="course-card accent-gold">
         <span class="status">Elective 02 of 02</span>
         <h3>Creative Elective</h3>
         <p>Choose art, music, design, or another creative pathway to turn your imagination and interests into original work.</p>
