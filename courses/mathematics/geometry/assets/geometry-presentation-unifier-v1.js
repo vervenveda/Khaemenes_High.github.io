@@ -118,8 +118,8 @@ function compactLessonSupport(){
 }
 
 function canonicalUtilities(){
-  load(root+"assets/vnv-dual-ticker-v1.js","geometryDualTicker");
-  load(root+"assets/vnv-language.js","officialVnvLanguage");
+  if(!document.getElementById("mathCourseChromeAnchor"))load(root+"assets/vnv-dual-ticker-v1.js","geometryDualTicker");
+  if(!document.getElementById("mathCourseChromeAnchor"))load(root+"assets/vnv-language.js","officialVnvLanguage");
 }
 
 function demoteLegacyHeader(){
