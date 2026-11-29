@@ -79,7 +79,7 @@
     body{
       margin:0;
       min-width:0;
-      overflow-x:hidden;
+      overflow-x:clip;
       color:var(--ink);
       background:var(--page);
       font:400 16px/1.68 var(--sans);
@@ -1454,10 +1454,37 @@ body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuBut
 .math-about-content{padding:16px}
 .math-about .snapshot{margin:0 auto}
 .math-about .open-age-banner{margin:14px auto 0}
+
+/* Top stack geometry: use actual first ticker height, not combined stack height. */
+body > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important}
+body > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important}
+body > #vnv333NetworkTicker{top:0!important}
 </style>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script id="department-top-stack">
+document.addEventListener("DOMContentLoaded",function(){
+ const anchor=document.getElementById("departmentChromeAnchor");
+ if(!anchor||anchor.parentElement!==document.body)return;
+ try{
+  window.VNV333Ticker?.mount();
+  const first=document.getElementById("vnv333NetworkTicker");
+  if(first)document.body.insertBefore(first,anchor);
+  window.VNV_TICKER?.autoPopulate({label:"High School Mathematics Quick Links",max:14,before:"#departmentChromeAnchor"});
+  const second=document.getElementById("vnvTickerAutoPopulate");
+  if(second)document.body.insertBefore(second,anchor);
+  window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"High School · Mathematics",icon:"K",home:"https://vervenveda.com/",actions:[]});
+  const header=document.getElementById("vnvHeaderAutoPopulate");
+  if(header)document.body.insertBefore(header,anchor);
+  document.body.dataset.departmentChromeStatus=first&&second&&header?"ready":"incomplete";
+ }catch(error){document.body.dataset.departmentChromeStatus="incomplete";console.error("Department chrome initialization",error);}
+},{once:true});
+</script>
 </head>
 
 <body data-khae-hall-landing="true" data-high-subject-shell="true" data-high-universal-shell="true">
+<div id="departmentChromeAnchor" hidden aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- =======================================================
@@ -2600,11 +2627,6 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js",{scope:"./"}).catch(()=>{}),{once:true});
 }
 </script>
-<script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
-<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script>VNV_TICKER.autoPopulate({label:"High School Mathematics",max:14});</script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
-<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"High School Mathematics","icon":"K","home":"https://vervenveda.com/Khaemenes_Academy.github.io/","actions":[]});</script>
 <script src="../../assets/high-school-subject-landing-class-tools-v1.js?v=20261129-header-owner" defer data-high-subject-tools="v1"></script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
