@@ -1,0 +1,4 @@
+# Bubble 02 — Shared Mathematics rubric inventory
+2026-11-29
+
+The existing four adapter definition sets are preserved as diagnostic baseline candidates (12/17/9/9). Algebra I has multiple lesson families; the union is not a mandatory checklist for each lesson. Missing markers are findings to investigate, not proof of absent curriculum. No completion or mastery is inferred from section presence. The shared API registers one rubric provider per page and exposes audit() for on-demand inspection. It does not mount or replace the canonical engine, change existing gates, access learner records, or create DOM observers. Full canonical runtime ownership and required/optional policy remain pending lesson-family audit. Browser console: window.KhaemenesMathRubric.audit(). Twenty synthetic inventory assertions passed against the extracted definitions; browser execution not yet verified.
