@@ -162,10 +162,11 @@
    return "";
  }
  function normalizeStageCards(){
-   const cards=$("#main article.card");
+   const cards=$$("#main article.card");
    if(!cards.length)return false;
+   let staged=false;
    cards.forEach(card=>{
-    const key=stageKey(card); if(!key||card.closest("details.kme-lesson-accordion"))return;
+    const key=stageKey(card); if(!key)return; staged=true; if(card.closest("details.kme-lesson-accordion"))return;
     const details=document.createElement("details");
     details.className="kme-lesson-accordion kme-algebra-stage";
     details.dataset.checklistSection=key;
@@ -176,7 +177,7 @@
     const body=document.createElement("div"); body.className="kme-accordion-body";
     card.replaceWith(details); body.append(card); details.append(summary,body);
    });
-   return true;
+   return staged;
  }
  function nextLessonTarget(){
    try{const explicit=window.KhaemenesAlgebra1ProgressionContract?.nextTarget?.();if(explicit?.href)return {href:explicit.href,title:explicit.title||explicit.label||"Continue",kind:explicit.kind||"contract"}}catch{}
@@ -201,6 +202,9 @@
    if($("#khaemenesAlgebraFineTune"))return;
    const style=document.createElement("style"); style.id="khaemenesAlgebraFineTune";
    style.textContent=`
+/* Course-owned lesson headings; do not style shared VNV chrome. */
+.khaemenes-math-engine :is(.section-head h2,.lesson-section>h2,.visual-card>h2,.kme-completion-card h2,.kme-geometry-completion h2,.kme-algebra2-completion h2){text-align:center}
+
     html:root:root body{font-size:16px!important;line-height:1.68!important}
     html:root:root body :is(p,li,label,button,input,select,textarea,summary,.feedback,.notice){font-size:max(16px,1em)!important}
     html:root:root body :is(.eyebrow,.kicker,.dialog-eyebrow,.dialog-kicker,.worksheet-kicker){font-size:14px!important;line-height:1.35!important;letter-spacing:.12em!important}
@@ -381,7 +385,7 @@
    const staged=normalizeStageCards();
    if(!staged){
     normalizeOpening();
-    $("section").forEach(section=>{normalizeHead(section);const key=keyFor(section);if(key)collapseSection(section,key)});
+    $$("section").forEach(section=>{normalizeHead(section);const key=keyFor(section);if(key)collapseSection(section,key)});
    }
    normalizeReset();
    if(staged)ensureStageCompletionCard(); else ensureCompletionCard();
