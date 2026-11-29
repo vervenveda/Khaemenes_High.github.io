@@ -170,6 +170,10 @@ body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuBut
   border-color:var(--g10-line);
 }
 
+/* Voluntary support card — uses the existing card and button design. */
+#support-free-education .support-card{max-width:760px;margin-inline:auto}
+#support-free-education h2{margin:0 0 14px;font:400 33px/1.2 var(--g10-display)}
+#support-free-education .actions{margin-top:0}
 /* Footer */
 .grade10-unified-footer{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
@@ -261,25 +265,25 @@ body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuBut
         <span class="status">Core 01 of 06</span>
         <h3>Mathematics Pathway</h3>
         <p>Pre-Algebra, Algebra I, Geometry, Algebra II, and later mathematics remain course names—not grade labels. The active course is supported by readiness and mastery evidence.</p>
-        <div class="actions"><a class="btn primary" href="../../courses/mathematics/">Mathematics Hall</a><a class="btn" href="../../courses/mathematics/algebra-1/">Algebra I</a><a class="btn" href="../../courses/mathematics/algebra-1/diagnostic/">Algebra I Readiness Assessment</a><a class="btn" href="../../courses/mathematics/geometry/">Open Geometry</a></div>
+        <div class="actions"><a class="btn primary" href="../../courses/mathematics/">Mathematics</a><a class="btn" href="../../courses/mathematics/algebra-1/">Algebra I</a><a class="btn" href="../../courses/mathematics/algebra-1/diagnostic/">Algebra I Readiness Assessment</a><a class="btn" href="../../courses/mathematics/geometry/">Geometry</a></div>
       </article>
       <article class="course-card accent-plum">
         <span class="status">Core 02 of 06</span>
         <h3>English 10</h3>
         <p>Grade 10 language arts, reading, writing, research, discussion, revision, and portfolio evidence.</p>
-        <div class="actions"><a class="btn" href="../../courses/language-arts/english-10/">Open English 10</a></div>
+        <div class="actions"><a class="btn" href="../../courses/language-arts/english-10/">English 10</a></div>
       </article>
       <article class="course-card accent-teal">
         <span class="status">Core 03 of 06</span>
         <h3>Biology 10</h3>
         <p>Biology and Biotechnology with 180 instructional blocks, quantitative reasoning, inquiry/lab work, CER, corrections, and portfolio evidence.</p>
-        <div class="actions"><a class="btn" href="../../courses/science/biology-10/">Open Biology 10</a></div>
+        <div class="actions"><a class="btn" href="../../courses/science/biology-10/">Biology 10</a></div>
       </article>
       <article class="course-card accent-terra">
         <span class="status">Core 04 of 06</span>
         <h3>Social Studies 10</h3>
         <p>Source analysis, civics, history, geography, economics, and disciplined evidence-based reasoning.</p>
-        <div class="actions"><a class="btn" href="../../courses/social-studies/grade-10/">Open Social Studies</a></div>
+        <div class="actions"><a class="btn" href="../../courses/social-studies/grade-10/">Social Studies</a></div>
       </article>
       <article class="course-card accent-technology">
         <span class="status">Core 05 of 06</span>
@@ -291,7 +295,7 @@ body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuBut
         <span class="status">Core 06 of 06</span>
         <h3>Physical Education</h3>
         <p>Stay active, practice fitness and movement skills, and build healthy routines with the Academy's Physical Education pathway.</p>
-        <div class="actions"><a class="btn" href="../../courses/physical-education/">Physical Education</a></div>
+        <div class="actions"><a class="btn" href="../../courses/physical-education/grade-10.html">Physical Education</a><a class="btn" href="../../courses/electives/health-wellness-human-development/">Health &amp; Wellness</a></div>
       </article>
       <article class="course-card accent-blue">
         <span class="status">Elective 01 of 02</span>
@@ -314,20 +318,29 @@ body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuBut
     <div class="heading"><p class="kicker">Find help, records, and next steps.</p><h2>Student Support</h2><p>Use these routes when you need planning, course navigation, progress records, or Academy support.</p></div>
     <div class="support-grid"><article class="support-card">
         <h3>Grades &amp; Records</h3><p>Open learner records, reports, mastery status, completion level, downloads and print/export tools.</p>
-        <a class="btn" href="student-profile/grades/">Open Grades</a>
+        <a class="btn" href="student-profile/grades/">Grades</a>
       </article>
 <article class="support-card">
         <h3>Games &amp; Practice</h3><p>Use learning games, logic practice, and study-break activities without replacing course instruction.</p>
-        <a class="btn" href="student-profile/games/">Open Games</a>
+        <a class="btn" href="student-profile/games/">Games</a>
       </article>
 <article class="support-card">
         <h3>My Profile</h3><p>Review interests, customize your profile, pin classes and games, update goals and portfolio links.</p>
-        <a class="btn" href="student-profile/profile/" data-high-profile-editor-door="true">Open Profile</a>
+        <a class="btn" href="student-profile/profile/" data-high-profile-editor-door="true">Profile</a>
       </article></div>
   </div>
 </section>
+<section class="section" id="support-free-education" aria-labelledby="support-free-title">
+  <div class="shell">
+    <article class="support-card accent-gold">
+      <h2 id="support-free-title">Support Free Education</h2>
+      <p>Voluntary contributions help sustain free learning resources, curriculum, accessibility and maintenance. Access never depends on donating.</p>
+      <div class="actions"><a class="btn" href="https://vervenveda.com/#support">Support Free Access</a></div>
+    </article>
+  </div>
+</section>
 </main>
-<footer class="footer grade10-unified-footer"><div>Verve N Veda · Khaemenes Academy</div><small>High School · Grade 10 · 2026</small></footer>
+<footer class="footer grade10-unified-footer"><div>Verve N Veda · Khaemenes Academy</div><small>© 2026 · Jennifer Kay Pearl · Grade 10</small></footer>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
 <script>VNV_TICKER.autoPopulate({label:"Grade 10 Quick Links",max:14});</script>
