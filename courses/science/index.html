@@ -3,36 +3,207 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Khaemenes High School Science Department — four-year laboratory science pathway plus federated science extensions.">
 <title>Khaemenes High | Science Department</title>
-<link rel="stylesheet" href="../../assets/vervenveda-parchment.css" data-vervenveda-parchment>
 
 
-<link rel="stylesheet" href="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-landing-standard.css">
 
-<link rel="stylesheet" href="./science-department-elegant-v1.css" data-science-department-design="v1">
-<script src="../../assets/high-department-landing-shell-v1.js?v=1.0.0" defer data-high-department-shell="v1"></script>
-<link rel="stylesheet" href="../../assets/high-school-subject-landing-shell-v1.css" data-high-subject-shell-style="v1">
+
+
+
+
+
+<style id="science-main-style">*{box-sizing:border-box}body{margin:0;background:#f4f0e7;color:#243038;font:400 16px/1.65 "Brandon Grotesque",Nunito,Arial,sans-serif}footer{padding:33px 16px;text-align:center;background:#243038;color:#fff8e9;font-size:16px}footer small{font-size:16px}
+/* Khaemenes High — Science Department: restrained, lightweight editorial presentation.
+ * Only this department directory is affected: body[data-science-department="v1"].
+ * Academy header, menu, dock, course routing and data scripts remain separate owners.
+ */
+html:root:root body[data-science-department="v1"]{
+ --science-parchment:#f4f0e7;--science-paper:#fffdf8;--science-ink:#27302d;
+ --science-muted:#536158;--science-gold:#b8995c;--science-line:#d8cebb;
+ background:#f4f0e7!important;color:#27302d!important;
+ font:400 18px/1.7 "Brandon Grotesque",Nunito,"Avenir Next",Arial,sans-serif!important;
+}
+
+
+
+
+
+html:root:root body[data-science-department="v1"] .science-department-content .grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:18px!important;padding:0!important;margin:0 auto 36px!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .card{
+ display:flex!important;flex-direction:column!important;min-width:0!important;
+ min-height:320px!important;padding:clamp(23px,3vw,33px)!important;
+ border:1px solid #d8cebb!important;border-top:2px solid #b8995c!important;
+ border-radius:7px!important;background:#fffdf8!important;
+ box-shadow:none!important;text-decoration:none!important;
+ color:#27302d!important;-webkit-text-fill-color:#27302d!important;
+ transition:border-color .15s ease,background-color .15s ease!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .card:is(:hover,:focus-visible){
+ border-color:#b8995c!important;background:#faf6ec!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .card .grade{
+ font:400 16px/1.5 Nunito,Arial,sans-serif!important;
+ letter-spacing:.08em!important;color:#76592e!important;
+ -webkit-text-fill-color:#76592e!important;text-transform:uppercase!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .card h2{
+ margin:15px 0 17px!important;
+ color:#27302d!important;-webkit-text-fill-color:#27302d!important;
+ font:400 clamp(24px,2.4vw,31px)/1.4 Cinzel,Georgia,serif!important;
+ letter-spacing:0!important;text-align:left!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .card p{
+ margin:0 0 17px!important;max-width:53ch!important;
+ color:#47544b!important;-webkit-text-fill-color:#47544b!important;
+ font:400 17px/1.7 Nunito,Arial,sans-serif!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .card ul{
+ margin:0 0 24px!important;padding-left:24px!important;
+ color:#27302d!important;-webkit-text-fill-color:#27302d!important;
+ font:400 16px/1.8 Nunito,Arial,sans-serif!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .card li{
+ margin:3px 0!important;color:#27302d!important;-webkit-text-fill-color:#27302d!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .card .course-card-action{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ align-self:flex-start!important;margin-top:auto!important;padding:10px 18px!important;
+ min-height:46px!important;min-width:160px!important;
+ border:1px solid #b8995c!important;border-radius:7px!important;
+ background:#202724!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;
+ font:400 16px/1.5 Nunito,Arial,sans-serif!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .card:is(:hover,:focus-visible) .course-card-action{
+ background:#34463c!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .ext{
+ margin:0 auto 24px!important;padding:clamp(24px,3vw,34px)!important;
+ border:1px solid #d8cebb!important;border-radius:7px!important;
+ background:#fffdf8!important;box-shadow:none!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .ext h2{
+ margin:0 0 15px!important;font:400 clamp(25px,3vw,33px)/1.35 Cinzel,Georgia,serif!important;
+ color:#27302d!important;-webkit-text-fill-color:#27302d!important;text-align:center!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .ext>p{
+ max-width:770px!important;margin:0 auto 25px!important;
+ font:400 17px/1.65 Nunito,Arial,sans-serif!important;text-align:center!important;
+ color:#47544b!important;-webkit-text-fill-color:#47544b!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .links{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:12px!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .links a{
+ min-width:0!important;min-height:130px!important;
+ padding:18px!important;border:1px solid #d8cebb!important;border-radius:7px!important;
+ background:#faf6ec!important;color:#27302d!important;-webkit-text-fill-color:#27302d!important;
+ text-decoration:none!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .links a:is(:hover,:focus-visible){
+ border-color:#b8995c!important;background:#f4eddf!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .links strong{
+ display:block!important;margin-bottom:8px!important;
+ font:400 19px/1.4 Cinzel,Georgia,serif!important;
+ color:#27302d!important;-webkit-text-fill-color:#27302d!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .links small{
+ display:block!important;font:400 16px/1.55 Nunito,Arial,sans-serif!important;
+ color:#47544b!important;-webkit-text-fill-color:#47544b!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .note{
+ margin:0 auto!important;padding:20px 24px!important;
+ border:1px solid #d8cebb!important;border-left:3px solid #b8995c!important;
+ border-radius:7px!important;background:#f7f1e5!important;
+ color:#47544b!important;-webkit-text-fill-color:#47544b!important;
+ font:400 16px/1.7 Nunito,Arial,sans-serif!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content .note strong{
+ color:#27302d!important;-webkit-text-fill-color:#27302d!important;font-weight:400!important;
+}
+html:root:root body[data-science-department="v1"] .science-department-content :is(a,button):focus-visible{
+ outline:3px solid #b8995c!important;outline-offset:3px!important;
+}
+@media(max-width:780px){
+ html:root:root body[data-science-department="v1"] .science-department-content .grid,
+ html:root:root body[data-science-department="v1"] .science-department-content .links{
+ grid-template-columns:minmax(0,1fr)!important;
+ }
+ 
+ html:root:root body[data-science-department="v1"] .science-department-content .card{min-height:0!important}
+ 
+}
+@media(prefers-reduced-motion:reduce){
+ html:root:root body[data-science-department="v1"] .science-department-content .card{transition:none!important}
+}
+@media print{
+ body[data-science-department="v1"] .science-department-content .card,
+ body[data-science-department="v1"] .science-department-content .ext,
+ body[data-science-department="v1"] .science-department-content .note{
+ break-inside:avoid;box-shadow:none!important;
+ }
+}
+
+.science-department-content>.grid,.science-department-content>.ext,.science-department-content>.note{width:min(calc(100% - 33px),1100px);margin:33px auto!important}.science-department-content>.grid{margin-top:33px!important}.science-department-content>.note{margin-bottom:33px!important}
+.department-accent-65d0c2{--accent:#65d0c2}
+.department-accent-66d6a5{--accent:#66d6a5}
+.department-accent-f0c46a{--accent:#f0c46a}
+.department-accent-8cb8ff{--accent:#8cb8ff}
+
+/* Compact department entrance — page-owned presentation. */
+.department-intro{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:55px 20px;background:#243038;color:#fff8e9;text-align:center}
+.department-intro .department-inner{width:min(100%,1100px);margin:auto}
+.department-intro .department-academy{margin:0;color:#ead9b8;font:400 33px/1.2 Cinzel,Georgia,serif;letter-spacing:0;text-transform:none}
+.department-intro h1{margin:14px 0 0;color:#fff8e9;font:400 66px/1.1 Cinzel,Georgia,serif;overflow-wrap:anywhere}
+.department-intro .department-descriptor{margin:16px auto 0;color:#fff8e9;font:400 24px/1.35 "Brandon Grotesque",Nunito,Arial,sans-serif}
+.department-intro .department-lead{max-width:760px;margin:22px auto 0;color:#fff8e9;font:400 16px/1.65 "Brandon Grotesque",Nunito,Arial,sans-serif}
+.department-access{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:min(620px,100%);margin:22px auto 0}
+.department-access a,.department-shortcuts a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #c9bea8;border-radius:7px;background:#fff8e9;color:#243038;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;text-decoration:none;text-align:center}
+.department-about{width:min(760px,100%);margin:20px auto 0;border:1px solid #c9bea8;border-radius:7px;background:#fffdf8;color:#243038;text-align:center}
+.department-about summary{position:relative;cursor:pointer;padding:9px 36px;min-height:40px;font:400 16px/1.35 "Brandon Grotesque",Nunito,Arial,sans-serif;list-style:none}
+.department-about summary::-webkit-details-marker{display:none}
+.department-about summary::after{content:"+";position:absolute;right:16px;font-size:20px;line-height:1}
+.department-about[open] summary::after{content:"−"}
+.department-about[open] summary{border-bottom:1px solid #c9bea8}
+.department-about-content{padding:16px;color:#243038;font-size:16px;line-height:1.65}
+.department-about-content p{margin:0 auto;max-width:700px}
+.department-about-content .snapshot{margin:0 auto}
+.department-shortcuts{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;padding:7px 16px;margin:0;background:#243038;border-block:1px solid #b48b45}
+.department-intro :focus-visible,.department-shortcuts :focus-visible{outline:3px solid #b48b45;outline-offset:2px}
+.department-donation{padding:44px 16px;text-align:center;background:#f4f0e7}
+.department-donation article{max-width:760px;margin:auto;padding:24px;border:1px solid #c9bea8;border-top:4px solid #b48b45;border-radius:7px;background:#fffdf8;color:#243038}
+.department-donation h2{margin:0 0 14px;font:400 33px/1.2 Cinzel,Georgia,serif}
+.department-donation p{font-size:16px;color:#5d625e}
+.department-donation a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;text-decoration:none}
+@media(max-width:700px){.department-intro h1{font-size:clamp(33px,9vw,66px)}.department-intro .department-academy{font-size:24px}.department-access{grid-template-columns:1fr}}
+@media print{.department-access,.department-shortcuts,.department-donation{display:none!important}.department-intro{background:#fff;color:#000}.department-intro :is(h1,p){color:#000}}
+</style>
 </head>
 <body data-khae-hall-landing="true" data-science-department="v1" data-high-subject-shell="true">
-<main class="wrap science-department-content" id="main"><section class="high-subject-hero"><div class="subject-inner"><p class="subject-academy">Khaemenes Academy</p><h1>Science</h1><p class="subject-descriptor">High School Laboratory Science · Grades 9–12</p><p class="subject-lead">A four-year laboratory-science pathway built around phenomena, modeling, quantitative evidence, safe investigation, Claim–Evidence–Reasoning, engineering design, and cumulative mastery.</p><nav class="high-subject-access"><a href="../../#student-portal">Learner Profile</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Parent Profile</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/enroll/">Enrollment</a></nav></div></section>
-<section class="grid">
-<a class="card" style="--accent:#65d0c2" href="./integrated-science-9/landing.html"><span class="grade">Grade 9 · KH-SCI-IIS9</span><h2>International Integrated Science 9</h2><p>Life, matter, energy, Earth systems, scientific inquiry, engineering, and information literacy.</p><ul><li>36 weeks</li><li>12-unit integrated foundation</li><li>Foundation / Core / Extended</li><li>80% mastery</li></ul><span class="course-card-action">Open Grade 9 →</span></a>
-<a class="card" style="--accent:#66d6a5" href="./biology-10/landing.html"><span class="grade">Grade 10 · KH-SCI-BIO10</span><h2>Biology & Biotechnology 10</h2><p>Molecular, cellular, genetic, evolutionary, ecological, and biotechnology systems.</p><ul><li>36 weeks / 180 lesson blocks</li><li>NGSS HS-LS depth</li><li>Inquiry/lab target ≥25%</li><li>Capstone + final</li></ul><span class="course-card-action">Open Grade 10 →</span></a>
-<a class="card" style="--accent:#f0c46a" href="./chemistry-11/landing.html"><span class="grade">Grade 11 · KH-SCI-CHEM11</span><h2>Chemistry & Materials Science 11</h2><p>Atomic structure, bonding, reactions, stoichiometry, kinetics, thermodynamics, equilibrium, acids/bases, electrochemistry, and materials.</p><ul><li>36 weeks / 180 lesson blocks</li><li>NGSS HS-PS1 depth</li><li>Inquiry/lab target ≥25%</li><li>Materials-design capstone</li></ul><span class="course-card-action">Open Grade 11 →</span></a>
-<a class="card" style="--accent:#8cb8ff" href="./physics-engineering-12/landing.html"><span class="grade">Grade 12 · KH-SCI-PHY12</span><h2>Physics & Engineering 12</h2><p>Mechanics, rotation, waves, fluids, thermal physics, fields, circuits, electromagnetic information, space applications, and engineering design.</p><ul><li>36 weeks / 180 lesson blocks</li><li>NGSS HS-PS2/3/4 + ETS</li><li>Inquiry/lab target ≥25%</li><li>Engineering capstone</li></ul><span class="course-card-action">Open Grade 12 →</span></a>
+<main class="wrap science-department-content" id="main"><section class="department-intro"><div class="department-inner"><p class="department-academy">Khaemenes Academy</p><h1>Science</h1><p class="department-descriptor">High School Laboratory Science · Grades 9–12</p><p class="department-lead">A four-year laboratory-science pathway built around phenomena, modeling, quantitative evidence, safe investigation, Claim–Evidence–Reasoning, engineering design, and cumulative mastery.</p><nav class="department-access"><a href="../../#student-portal">Learner Profile</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Parent Profile</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/enroll/">Enrollment</a></nav><details class="department-about"><summary>About Science</summary><div class="department-about-content"><p id="science-standards"><strong>Standards note:</strong> NGSS performance expectations are written for the high-school grade band rather than as a single national grade-by-grade sequence. This four-course pathway distributes and deepens the high-school practices and disciplinary ideas. Jurisdiction-specific review remains required for formal credit or graduation claims.</p></div></details></div></section><nav class="department-shortcuts" aria-label="Science page sections"><a href="#science-courses">Grade Courses</a><a href="#science-extensions">Extensions</a></nav>
+<section class="grid" id="science-courses">
+<a class="card department-accent-65d0c2" href="./integrated-science-9/landing.html"><span class="grade">Grade 9 · KH-SCI-IIS9</span><h2>International Integrated Science 9</h2><p>Life, matter, energy, Earth systems, scientific inquiry, engineering, and information literacy.</p><ul><li>36 weeks</li><li>12-unit integrated foundation</li><li>Foundation / Core / Extended</li><li>80% mastery</li></ul><span class="course-card-action">Open Grade 9 →</span></a>
+<a class="card department-accent-66d6a5" href="./biology-10/landing.html"><span class="grade">Grade 10 · KH-SCI-BIO10</span><h2>Biology & Biotechnology 10</h2><p>Molecular, cellular, genetic, evolutionary, ecological, and biotechnology systems.</p><ul><li>36 weeks / 180 lesson blocks</li><li>NGSS HS-LS depth</li><li>Inquiry/lab target ≥25%</li><li>Capstone + final</li></ul><span class="course-card-action">Open Grade 10 →</span></a>
+<a class="card department-accent-f0c46a" href="./chemistry-11/landing.html"><span class="grade">Grade 11 · KH-SCI-CHEM11</span><h2>Chemistry & Materials Science 11</h2><p>Atomic structure, bonding, reactions, stoichiometry, kinetics, thermodynamics, equilibrium, acids/bases, electrochemistry, and materials.</p><ul><li>36 weeks / 180 lesson blocks</li><li>NGSS HS-PS1 depth</li><li>Inquiry/lab target ≥25%</li><li>Materials-design capstone</li></ul><span class="course-card-action">Open Grade 11 →</span></a>
+<a class="card department-accent-8cb8ff" href="./physics-engineering-12/landing.html"><span class="grade">Grade 12 · KH-SCI-PHY12</span><h2>Physics & Engineering 12</h2><p>Mechanics, rotation, waves, fluids, thermal physics, fields, circuits, electromagnetic information, space applications, and engineering design.</p><ul><li>36 weeks / 180 lesson blocks</li><li>NGSS HS-PS2/3/4 + ETS</li><li>Inquiry/lab target ≥25%</li><li>Engineering capstone</li></ul><span class="course-card-action">Open Grade 12 →</span></a>
 </section>
-<section class="ext"><h2>Federated Science Extensions</h2><p>Core high-school science remains here, while specialist repositories extend the pathway without duplicating course ownership.</p><div class="links"><a href="https://vervenveda.com/solanar.github.io/weather-academy/high-school-weather-academy/"><strong>Solanar Weather Academy</strong><small>Atmospheric science · forecasting · climate · Earth systems</small></a><a href="https://vervenveda.com/river_to_road.github.io/"><strong>River-to-Road</strong><small>Environmental fieldwork · stewardship · citizen science</small></a><a href="https://vervenveda.com/medicament-hub.github.io/"><strong>Medicament Hub</strong><small>Health and medical-learning extensions with safety boundaries</small></a></div></section>
-<div class="note"><strong>Standards note:</strong> NGSS performance expectations are written for the high-school grade band rather than as a single national grade-by-grade sequence. This four-course pathway distributes and deepens the high-school practices and disciplinary ideas. Jurisdiction-specific review remains required for formal credit or graduation claims.</div>
-</main><footer><div>Khaemenes Academy · High School Science</div><small>Laboratory Science · Grades 9–12</small></footer>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
-<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"High School Science","icon":"K","home":"https://vervenveda.com/Khaemenes_Academy.github.io/","actions":[]});</script>
-<script src="../../assets/high-school-subject-landing-class-tools-v1.js" defer data-high-subject-tools="v1"></script>
-<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
-<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
-<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
-<script src="https://vervenveda.com/assets/vnv-language.js?v=20261108-cream-buttons" defer data-official-vnv-language="true"></script>
-<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-subject-landing"></script>
+<section class="ext" id="science-extensions"><h2>Federated Science Extensions</h2><p>Core high-school science remains here, while specialist repositories extend the pathway without duplicating course ownership.</p><div class="links"><a href="https://vervenveda.com/solanar.github.io/weather-academy/high-school-weather-academy/"><strong>Solanar Weather Academy</strong><small>Atmospheric science · forecasting · climate · Earth systems</small></a><a href="https://vervenveda.com/river_to_road.github.io/"><strong>River-to-Road</strong><small>Environmental fieldwork · stewardship · citizen science</small></a><a href="https://vervenveda.com/medicament-hub.github.io/"><strong>Medicament Hub</strong><small>Health and medical-learning extensions with safety boundaries</small></a></div></section>
+
+<section class="department-donation" aria-labelledby="department-support-title"><article><h2 id="department-support-title">Support Free Education</h2><p>Voluntary contributions help sustain free learning resources. Access never depends on donating.</p><a href="https://vervenveda.com/#support">Support Free Access</a></article></section></main><footer><div>Khaemenes Academy · High School Science</div><small>Laboratory Science · Grades 9–12</small></footer>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
 <script>VNV_TICKER.autoPopulate({label:"High School Science",max:14});</script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
+<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"High School Science","icon":"K","home":"https://vervenveda.com/Khaemenes_Academy.github.io/","actions":[]});</script>
+<script src="../../assets/high-school-subject-landing-class-tools-v1.js?v=20261129-header-owner" defer data-high-subject-tools="v1"></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-subject-landing"></script>
+
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
 </body></html>
