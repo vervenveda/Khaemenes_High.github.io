@@ -141,7 +141,18 @@ function configureClassTools(){
   panel.innerHTML='<h2>Translate</h2><p>Choose the interface language for this Social Studies course page.</p><div data-vnv-language-mount></div>';
   root?.querySelector("#vnvClassToolsPanel")?.append(panel);return panel;
  }
+function focusHeaderTranslator(){
+ const slot=document.querySelector("#vnvHeaderAutoPopulate [data-vnv-language-slot]");
+ const switcher=document.getElementById("vnv-language-switch");
+ if(!slot)return false;
+ if(switcher){
+  if(switcher.parentElement!==slot)slot.append(switcher);
+  switcher.querySelector("select")?.focus();
+ }
+ return true;
+}
  function moveTranslator(panel){
+  if(document.querySelector('#vnvHeaderAutoPopulate [data-vnv-language-slot]'))return;
   const mount=panel?.querySelector("[data-vnv-language-mount]");
   const switcher=document.getElementById("vnv-language-switch");
   if(mount&&switcher&&switcher.parentElement!==mount)mount.append(switcher);
@@ -161,12 +172,11 @@ function configureClassTools(){
   ],
   actions:{translate:({root})=>{
     root.querySelectorAll(".vct-pop").forEach(p=>p.hidden=true);
+    if(focusHeaderTranslator())return;
     const panel=ensureTranslatorPanel(root);if(!panel)return;
     moveTranslator(panel);panel.hidden=false;window.VNVLanguage?.refresh?.();
   }}
  });
- document.addEventListener("vnv-class-tools-mounted",e=>moveTranslator(ensureTranslatorPanel(e.detail?.root||document.getElementById("vnvClassToolsToolbar"))));
- setTimeout(()=>moveTranslator(ensureTranslatorPanel(document.getElementById("vnvClassToolsToolbar"))),180);
 }
 
 async function mount(){
@@ -186,21 +196,21 @@ async function mount(){
   anchor.hidden=true;anchor.setAttribute("aria-hidden","true");anchor.setAttribute("data-vnv-header-legacy","");
   document.body.prepend(anchor);
  }
- await load("https://vervenveda.com/assets/vnv-header-autopopulate.js","vnv-header-autopopulate.js");
+ await load("https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0","vnv-header-autopopulate.js");
  try{window.VNV_HEADER?.mount?.({
   replaceLegacy:true,title:"Khaemenes Academy",subtitle:"High School · Social Studies · Grade "+grade,
   icon:"K",home:HIGH,actions:[]
  })}catch{}
 
  let rail=document.getElementById("vnv-language-rail");
- if(!rail){
-  rail=document.createElement("div");rail.id="vnv-language-rail";rail.hidden=true;
+ if(!rail&&!document.querySelector("#vnvHeaderAutoPopulate [data-vnv-language-slot]")){
+  rail=document.createElement("div");rail.id="vnv-language-rail";
   rail.setAttribute("role","group");rail.setAttribute("aria-label","Page translation tools");document.body.append(rail);
  }
  await load("https://vervenveda.com/assets/khaemenes-campus-phrases.js","khaemenes-campus-phrases.js");
  await load("https://vervenveda.com/assets/khaemenes-interlingual-core.js","khaemenes-interlingual-core.js");
  await load("https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1","khaemenes-translator-loader.js");
- await load("https://vervenveda.com/assets/vnv-language.js?v=20261121-half-height","vnv-language.js");
+ await load("https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot","vnv-language.js");
 
  configureClassTools();
  await load("https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1","vnv-class-tools-toolbar.js");
