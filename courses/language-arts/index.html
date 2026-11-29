@@ -76,6 +76,15 @@ section{padding:72px 0}.section-alt{border-block:1px solid var(--soft-line);back
 body > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important}
 body > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important}
 body > #vnv333NetworkTicker{top:0!important}
+
+/* Department card-action parity: local card actions only, no shared chrome changes. */
+@media screen{
+#grades .path-card,#grade9 .unit-card,#tools .tool-card{display:flex;flex-direction:column;min-width:0}
+#grades .path-card>.btn,#grade9 .unit-card>.btn,#tools .tool-card>.btn{box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:44px!important;height:auto;padding:8px 10px!important;border:1px solid #243038!important;border-radius:7px!important;background:#243038!important;color:#fff8e9!important;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important;overflow-wrap:anywhere;width:100%;margin-top:auto!important}
+#grades .path-card>ul,#grade9 .unit-card>.unit-meta,#tools .tool-card>p{margin-bottom:16px}
+#framework .path-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:720px){#framework .path-grid{grid-template-columns:1fr}}
+}
 </style>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
