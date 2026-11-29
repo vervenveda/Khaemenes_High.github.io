@@ -18,7 +18,7 @@ const search="https://vervenveda.com/PLERASearch.github.io/";
 const parent="https://vervenveda.com/Khaemenes_Academy.github.io/family/";
 
 function ensureTranslatorMount(){
- if(document.querySelector("[data-vnv-language-mount]"))return;
+ if(document.querySelector("[data-vnv-language-slot],[data-vnv-language-mount]"))return;
  const mount=document.createElement("div");
  mount.id="khaeMathTranslatorMount";
  mount.hidden=true;
@@ -30,6 +30,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 else ensureTranslatorMount();
 
 function openTranslator({root}){
+ const slot=document.querySelector("[data-vnv-language-slot]");
+ if(slot){slot.querySelector("select,button,input")?.focus();return;}
  root.querySelectorAll(".vct-pop").forEach(p=>p.hidden=true);
  let panel=root.querySelector("[data-vct-translator-panel]");
  if(!panel){
