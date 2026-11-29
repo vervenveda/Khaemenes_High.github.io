@@ -13,7 +13,15 @@ function ensureTranslatorPanel(root){
  root?.querySelector("#vnvClassToolsPanel")?.append(panel);
  return panel;
 }
+function headerTranslator(){
+ const slot=document.querySelector("#vnvHeaderAutoPopulate [data-vnv-language-slot]");
+ const switcher=document.getElementById("vnv-language-switch");
+ if(!slot||!switcher)return null;
+ if(switcher.parentElement!==slot)slot.append(switcher);
+ return switcher;
+}
 function moveTranslator(panel){
+ if(headerTranslator())return;
  const mount=panel?.querySelector("[data-vnv-language-mount]");
  const switcher=document.getElementById("vnv-language-switch");
  if(mount&&switcher&&switcher.parentElement!==mount)mount.append(switcher);
@@ -21,6 +29,8 @@ function moveTranslator(panel){
 }
 function openTranslator({root}){
  root.querySelectorAll(".vct-pop").forEach(p=>p.hidden=true);
+ const canonical=headerTranslator();
+ if(canonical){canonical.querySelector("select")?.focus();return;}
  const panel=ensureTranslatorPanel(root);if(!panel)return;
  moveTranslator(panel);panel.hidden=false;window.VNVLanguage?.refresh?.();
 }
@@ -42,6 +52,6 @@ window.KhaemenesClassToolsConfigV1=Object.freeze({
 });
 document.addEventListener("DOMContentLoaded",()=>setTimeout(()=>{
  const root=document.getElementById("vnvClassToolsToolbar");if(!root)return;
- moveTranslator(ensureTranslatorPanel(root));
+ if(!headerTranslator()&&!document.querySelector("#vnvHeaderAutoPopulate [data-vnv-language-slot]"))moveTranslator(ensureTranslatorPanel(root));
 },120),{once:true});
 })();
