@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded",function(){
  }catch(error){document.body.dataset.mathChromeStatus="incomplete";console.error("Math course chrome initialization",error);}
 },{once:true});
 </script>
-<style id="geometry-main-style">
+<style id="geometry-main-style" data-math-shell-static="true" data-geometry-support-static="true">
 /* assets/styles.css — original cascade order */
 
 /* Khaemenes Course Experience Standard · v1
@@ -213,7 +213,7 @@ input,select,textarea{
 }
 .course-next-step .next-step-label,.lesson-next-step .next-step-label{
   color:var(--khae-blue)!important;
-  font-size:.72rem!important;
+  font-size:max(16px,.72rem)!important;
   letter-spacing:.12em!important;
   text-transform:uppercase!important;
 }
@@ -405,7 +405,7 @@ body{font-family:var(--khae-sans,"Brandon Grotesque","Avenir Next",Avenir,"Segoe
 .academy-original-resource figure{margin:0;display:grid;gap:12px}
 .academy-original-resource img{display:block;width:100%;height:auto;max-height:720px;object-fit:contain;border:1px solid rgba(215,182,106,.28);border-radius:7px;background:#0b1220}
 .academy-original-resource figcaption{font-size:1rem;line-height:1.6}
-.resource-kicker{font-family:Cinzel,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+.resource-kicker{font-family:Cinzel,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:max(16px,.85rem);letter-spacing:.08em;text-transform:uppercase;font-weight:400}
 @media(max-width:320px){.academy-original-resource{padding:14px}.academy-original-resource .actions .btn{width:100%}}
 @media print{.academy-original-resource{break-inside:avoid}.academy-original-resource img{max-height:7in;border-color:#777;background:#fff}.academy-original-resource .actions{display:none!important}}
 
@@ -588,7 +588,7 @@ input,select,textarea{
 }
 .course-next-step .next-step-label,.lesson-next-step .next-step-label{
   color:var(--khae-blue)!important;
-  font-size:.72rem!important;
+  font-size:max(16px,.72rem)!important;
   letter-spacing:.12em!important;
   text-transform:uppercase!important;
 }
@@ -696,7 +696,7 @@ main{padding:clamp(56px,7vw,92px) 0 100px}.view{display:none}.view.active{displa
 
 
 /* Geometry v3 · school-first navigation, games, tools, and activity window */
-.course-menu-label{padding:7px 10px 4px;color:var(--gold2);font-size:.67rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.course-menu-label{padding:7px 10px 4px;color:var(--gold2);font-size:max(16px,.67rem);font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 .course-menu-divider{height:1px;margin:4px 5px;background:var(--soft)}
 .games-menu>summary{border-color:color-mix(in srgb,var(--blue) 48%,var(--soft))}
 .games-menu[open]>summary{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--panel))}
@@ -1558,6 +1558,92 @@ html:root:root:root body .hero .geo-about .metric :is(strong,span){color:#243038
 html:root:root:root body .hero .geo-about .metric span{font-size:16px!important}
 }
 @media screen and (max-width:520px){html:root:root:root body .hero>.wrap>.eyebrow{font-size:24px!important}}
+
+.math-accent-a67b35{--accent:#a67b35}
+.math-accent-9a5b65{--accent:#9a5b65}
+.math-accent-6e6387{--accent:#6e6387}
+.math-accent-426f91{--accent:#426f91}
+.math-accent-755c86{--accent:#755c86}
+.math-accent-4f7657{--accent:#4f7657}
+.math-accent-315b7b{--accent:#315b7b}
+.math-accent-566d78{--accent:#566d78}
+.math-accent-754f82{--accent:#754f82}
+.math-evidence-companion{max-width:920px;margin:16px auto;padding:16px;border:1px solid #ada599;border-radius:7px;background:#faf5e9;color:#292d31;overflow-wrap:anywhere}
+.math-evidence-companion h2{font-weight:400;margin:0 0 8px}
+.math-evidence-companion p{margin:0 0 10px}
+.math-evidence-companion a{display:inline-block;padding:9px;border:1px solid currentColor;border-radius:7px;color:#22516e}
+/* Existing shared course navigation styling, now page-owned. */
+#khae-math-course-shell{width:100%;box-sizing:border-box;padding:14px 24px;background:#f4ecd9;border-top:1px solid #b39a6b;border-bottom:1px solid #b39a6b;position:relative;z-index:20}
+#khae-math-course-shell .khae-math-course-shell-grid{width:min(1100px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+#khae-math-course-shell button{appearance:none;width:100%;min-width:0;min-height:44px;padding:9px 12px;border:1px solid #b39a6b;border-radius:7px;background:#20282d;color:#f8f1df;font:400 16px/1.2 "Nunito","Avenir Next",Arial,sans-serif;text-align:center;cursor:pointer}
+#khae-math-course-shell button:hover,#khae-math-course-shell button:focus-visible{transform:translateY(-1px);outline:2px solid #9c7b3f;outline-offset:2px}
+@media(max-width:760px){#khae-math-course-shell{padding:11px 14px}#khae-math-course-shell .khae-math-course-shell-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}}
+@media(max-width:330px){#khae-math-course-shell .khae-math-course-shell-grid{grid-template-columns:1fr}}
+@media print{#khae-math-course-shell{display:none!important}}
+/* Geometry support layout, formerly generated at runtime. */
+
+html:root:root:root body{font-size:16px!important}
+html:root:root:root body :is(
+  p,li,label,a,button,input,select,textarea,option,output,td,th,legend,small,summary,
+  .pill,.day,.metric span,.breadcrumb,.breadcrumb *,.header-control,.course-menu>summary,
+  .problem-prompt,.feedback,.notice,.lesson-meta,.formula-chip
+){font-size:max(16px,1em)!important;line-height:1.55}
+html:root:root:root body :is(.eyebrow,.kicker,.dialog-eyebrow,.dialog-kicker,.worksheet-kicker){
+  font-size:16px!important;line-height:1.35!important;letter-spacing:.12em!important;text-transform:uppercase!important
+}
+@media print{html:root:root:root body{font-size:16px!important}}
+
+
+.lesson-sidebar.geometry-support-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:14px!important;
+  align-items:start!important;
+  position:static!important;
+}
+.geometry-support-card{
+  min-width:0;
+  padding:0!important;
+  overflow:hidden;
+}
+.geometry-support-card>summary{
+  min-height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 16px;
+  cursor:pointer;
+  color:var(--ink);
+  font-family:var(--display,"Cinzel",Georgia,serif);
+  font-size:16px!important;
+  font-weight:400!important;
+  text-align:center;
+  list-style:none;
+  white-space:nowrap;
+}
+.geometry-support-card>summary::-webkit-details-marker{display:none}
+.geometry-support-card>summary::after{
+  content:"+";
+  margin-left:10px;
+  color:var(--gold2,var(--gold));
+  font-family:inherit;
+}
+.geometry-support-card[open]>summary::after{content:"−"}
+.geometry-support-card[open]>summary{border-bottom:1px solid var(--soft)}
+.geometry-support-body{padding:0 18px 18px;text-align:center}
+.geometry-support-body .actions{justify-content:center}
+.geometry-support-persistent{
+  grid-column:1/-1!important;
+  text-align:center;
+}
+.geometry-support-persistent .actions{justify-content:center}
+@media(max-width:900px){
+  .lesson-sidebar.geometry-support-grid{grid-template-columns:1fr!important}
+  .geometry-support-persistent{grid-column:auto!important}
+}
+
+@media screen{html:root:root body .math-support-card{box-sizing:border-box;width:min(calc(100% - 32px),760px);margin:33px auto;padding:24px;background:#fffdf8!important;color:#243038!important;border:1px solid #c9bea8!important;border-top:4px solid #b48b45!important;border-radius:7px!important;text-align:center;box-shadow:none!important}html:root:root body .math-support-card h2{font:400 33px/1.2 Cinzel,Georgia,serif!important;color:#243038!important;margin:0 0 14px}html:root:root body .math-support-card p{font-size:16px!important;color:#243038!important}html:root:root body .math-support-card a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #243038!important;border-radius:7px!important;background:#243038!important;color:#fff8e9!important;font:400 16px/1.25 Nunito,Arial,sans-serif!important;text-decoration:none}html:root:root body :is(footer.footer,footer.ka-course-footer){background:#243038!important;color:#fff8e9!important;text-align:center}html:root:root body :is(footer.footer,footer.ka-course-footer) :is(p,a,span,strong){color:#fff8e9!important;font-size:16px!important}}
+@media print{.math-support-card{display:none!important}}
 </style>
 </head>
 <body>
@@ -1621,15 +1707,15 @@ html:root:root:root body .hero .geo-about .metric span{font-size:16px!important}
         <p>Open an activity inside Geometry, then return directly to the weekly classroom, proof work, printable lessons, gradebook, or learner record. Games support visual reasoning and persistence; they do not replace written geometric evidence.</p>
       </div>
       <div class="games-grid">
-        <article class="card game-card" style="--accent:#a67b35"><div class="game-mark">SG</div><h3>Sacred Geometry</h3><p>Explore symmetry, proportion, constructions, transformations, and geometric structure.</p><button class="btn primary" type="button" data-launch-title="Sacred Geometry" data-launch-url="https://vervenveda.com/arcade.github.io/Geometry/sacred_geometry_game_index.html">Open Activity</button></article>
-        <article class="card game-card" style="--accent:#9a5b65"><div class="game-mark">GS</div><h3>Geometry Sanctuary</h3><p>Practice spatial relationships, coordinate reasoning, classification, and visual analysis.</p><button class="btn primary" type="button" data-launch-title="Geometry Sanctuary" data-launch-url="https://vervenveda.com/arcade.github.io/Geometry/Sanctuary%20V2.0">Open Activity</button></article>
-        <article class="card game-card" style="--accent:#6e6387"><div class="game-mark">MR</div><h3>Mandala Rings</h3><p>Investigate rotational symmetry, radial design, repetition, angle, and proportion.</p><button class="btn primary" type="button" data-launch-title="Mandala Rings" data-launch-url="https://vervenveda.com/arcade.github.io/Geometry/mandala_rings_game_index.html">Open Activity</button></article>
-        <article class="card game-card" style="--accent:#426f91"><div class="game-mark">PP</div><h3>Pattern Pirates</h3><p>Strengthen pattern recognition, sequencing, generalization, and structural reasoning.</p><button class="btn primary" type="button" data-launch-title="Pattern Pirates" data-launch-url="https://vervenveda.com/arcade.github.io/games/kids/Pattern_Pirates_index.html">Open Activity</button></article>
-        <article class="card game-card" style="--accent:#755c86"><div class="game-mark">S9</div><h3>Jenny’s Sudoku</h3><p>Practice constraint reasoning, deduction, persistence, and systematic error checking.</p><button class="btn primary" type="button" data-launch-title="Jenny’s Sudoku" data-launch-url="https://vervenveda.com/arcade.github.io/Jenny's_Sudoku_index.html">Open Activity</button></article>
-        <article class="card game-card" style="--accent:#4f7657"><div class="game-mark">6×6</div><h3>Six by Six</h3><p>Develop strategic planning, logical analysis, and multi-step decision making.</p><button class="btn primary" type="button" data-launch-title="Six by Six" data-launch-url="https://vervenveda.com/arcade.github.io/SixbySix_index.html">Open Activity</button></article>
-        <article class="card game-card" style="--accent:#315b7b"><div class="game-mark">∑</div><h3>Scientific Calculator v4</h3><p>Verify numerical, coordinate, trigonometric, and measurement work while preserving written reasoning.</p><button class="btn primary" type="button" data-launch-title="Khaemenes Scientific Calculator" data-launch-url="../tools/calculator">Open Tool</button></article>
-        <article class="card game-card" style="--accent:#566d78"><div class="game-mark">CAD</div><h3>OHMIC CAD Studio</h3><p>Apply scale, coordinates, dimensions, transformations, solids, and spatial design.</p><button class="btn primary" type="button" data-launch-title="OHMIC CAD Studio" data-launch-url="https://vervenveda.com/proresource_hub.github.io/Protools/Ohmic_CAD_Studio.html">Open Tool</button></article>
-        <article class="card game-card" style="--accent:#754f82"><div class="game-mark">A</div><h3>Complete Arcade</h3><p>Browse the wider internal Verve N Veda collection from the same activity window.</p><button class="btn primary" type="button" data-launch-title="Verve N Veda Arcade" data-launch-url="https://vervenveda.com/arcade.github.io/">Open Arcade</button></article>
+        <article class="card game-card math-accent-a67b35"><div class="game-mark">SG</div><h3>Sacred Geometry</h3><p>Explore symmetry, proportion, constructions, transformations, and geometric structure.</p><button class="btn primary" type="button" data-launch-title="Sacred Geometry" data-launch-url="https://vervenveda.com/arcade.github.io/Geometry/sacred_geometry_game_index.html">Open Activity</button></article>
+        <article class="card game-card math-accent-9a5b65"><div class="game-mark">GS</div><h3>Geometry Sanctuary</h3><p>Practice spatial relationships, coordinate reasoning, classification, and visual analysis.</p><button class="btn primary" type="button" data-launch-title="Geometry Sanctuary" data-launch-url="https://vervenveda.com/arcade.github.io/Geometry/Sanctuary%20V2.0">Open Activity</button></article>
+        <article class="card game-card math-accent-6e6387"><div class="game-mark">MR</div><h3>Mandala Rings</h3><p>Investigate rotational symmetry, radial design, repetition, angle, and proportion.</p><button class="btn primary" type="button" data-launch-title="Mandala Rings" data-launch-url="https://vervenveda.com/arcade.github.io/Geometry/mandala_rings_game_index.html">Open Activity</button></article>
+        <article class="card game-card math-accent-426f91"><div class="game-mark">PP</div><h3>Pattern Pirates</h3><p>Strengthen pattern recognition, sequencing, generalization, and structural reasoning.</p><button class="btn primary" type="button" data-launch-title="Pattern Pirates" data-launch-url="https://vervenveda.com/arcade.github.io/games/kids/Pattern_Pirates_index.html">Open Activity</button></article>
+        <article class="card game-card math-accent-755c86"><div class="game-mark">S9</div><h3>Jenny’s Sudoku</h3><p>Practice constraint reasoning, deduction, persistence, and systematic error checking.</p><button class="btn primary" type="button" data-launch-title="Jenny’s Sudoku" data-launch-url="https://vervenveda.com/arcade.github.io/Jenny's_Sudoku_index.html">Open Activity</button></article>
+        <article class="card game-card math-accent-4f7657"><div class="game-mark">6×6</div><h3>Six by Six</h3><p>Develop strategic planning, logical analysis, and multi-step decision making.</p><button class="btn primary" type="button" data-launch-title="Six by Six" data-launch-url="https://vervenveda.com/arcade.github.io/SixbySix_index.html">Open Activity</button></article>
+        <article class="card game-card math-accent-315b7b"><div class="game-mark">∑</div><h3>Scientific Calculator v4</h3><p>Verify numerical, coordinate, trigonometric, and measurement work while preserving written reasoning.</p><button class="btn primary" type="button" data-launch-title="Khaemenes Scientific Calculator" data-launch-url="../tools/calculator">Open Tool</button></article>
+        <article class="card game-card math-accent-566d78"><div class="game-mark">CAD</div><h3>OHMIC CAD Studio</h3><p>Apply scale, coordinates, dimensions, transformations, solids, and spatial design.</p><button class="btn primary" type="button" data-launch-title="OHMIC CAD Studio" data-launch-url="https://vervenveda.com/proresource_hub.github.io/Protools/Ohmic_CAD_Studio.html">Open Tool</button></article>
+        <article class="card game-card math-accent-754f82"><div class="game-mark">A</div><h3>Complete Arcade</h3><p>Browse the wider internal Verve N Veda collection from the same activity window.</p><button class="btn primary" type="button" data-launch-title="Verve N Veda Arcade" data-launch-url="https://vervenveda.com/arcade.github.io/">Open Arcade</button></article>
       </div>
     </div>
   </section>
@@ -1652,6 +1738,7 @@ html:root:root:root body .hero .geo-about .metric span{font-size:16px!important}
   </div>
 </dialog>
 
+<section class="math-support-card no-print" aria-labelledby="math-support-title"><h2 id="math-support-title">Support Free Education</h2><p>Voluntary contributions help sustain free learning resources. Access never depends on donating.</p><a href="https://vervenveda.com/#support">Support Free Access</a></section>
 <footer class="footer"><div class="wrap footer-inner">
   <span>KH-MATH-GEO · Open-Age Geometry</span>
   <span>Local-first records · Mastery evidence · Printable · Jennifer Pearl · 2026</span>
@@ -1768,10 +1855,10 @@ if("serviceWorker" in navigator){
 </script>
   <script src="assets/geometry-archaemenes-upgrade.js"></script>
 
-<aside aria-label="Shared Academy evidence companion" style="max-width:920px;margin:16px auto;padding:16px;border:1px solid #ada599;border-radius:7px;background:#faf5e9;color:#292d31;overflow-wrap:anywhere"><h2 style="font-weight:400;margin:0 0 8px">Khaemenes Academy · Academic Evidence</h2><p style="margin:0 0 10px">Keep Geometry research, vocabulary, source citations and reflections in the Academy's optional printable homeschool format. This companion never changes course grades or mastery.</p><a style="display:inline-block;padding:9px;border:1px solid currentColor;border-radius:7px;color:#22516e" href="../../science/integrated-science-9/academic-evidence-companion.html?course=geometry">Open Geometry evidence companion</a></aside>
+<aside class="math-evidence-companion" aria-label="Shared Academy evidence companion"><h2>Khaemenes Academy · Academic Evidence</h2><p>Keep Geometry research, vocabulary, source citations and reflections in the Academy's optional printable homeschool format. This companion never changes course grades or mastery.</p><a href="../../science/integrated-science-9/academic-evidence-companion.html?course=geometry">Open Geometry evidence companion</a></aside>
 <script src="../../../assets/high-navigation-v1.js" defer></script>
 
-<script src="assets/geometry-presentation-unifier-v1.js?v=20261129-chrome-owner" defer data-geometry-presentation-unifier="v1"></script>
+<script src="assets/geometry-presentation-unifier-v1.js?v=20261129-static-css" defer data-geometry-presentation-unifier="v1"></script>
 <script src="../assets/math-landing-class-tools-v1.js?v=20261129-header-owner" defer data-math-landing-class-tools="v1"></script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
@@ -1782,7 +1869,7 @@ if("serviceWorker" in navigator){
 <script src="../assets/math-progress-contract-v1.js" defer></script>
 <script src="../assets/math-evidence-router-v1.js" defer></script>
 <script src="../assets/math-compatibility-v1.js" defer></script>
-<script src="../assets/math-course-shell-v1.js" defer></script>
+<script src="../assets/math-course-shell-v1.js?v=20261129-static-css" defer></script>
 <script src="../assets/high-to-higher-readiness-receipt-v1.js" defer></script>
 </body>
 </html>
