@@ -97,10 +97,10 @@
     const record = lessonData()[id] || null;
     if (!record || typeof record !== "object") return { lessonId:id, threshold:MASTERY, mastery:false, best:null, source:LESSON_KEY };
     const scores = [
-      Number(record.bestScore),
-      Number(record.score),
-      ...(Array.isArray(record.attempts) ? record.attempts.map(attempt => Number(attempt?.score)) : [])
-    ].filter(Number.isFinite);
+      record.bestScore,
+      record.score,
+      ...(Array.isArray(record.attempts) ? record.attempts.map(attempt => attempt?.score) : [])
+    ].map(recordedScore).filter(value => value !== null);
     const best = scores.length ? Math.max(...scores) : null;
     return { lessonId:id, threshold:MASTERY, mastery:recordMastered(record), best, source:LESSON_KEY };
   }
