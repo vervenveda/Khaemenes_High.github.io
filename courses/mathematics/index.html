@@ -8,12 +8,21 @@
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: https://artist1970.github.io; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'self' https://vervenveda.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://vervenveda.com/assets/ https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/; img-src 'self' data: https://artist1970.github.io; connect-src 'self' https://vervenveda.com; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'self' https://vervenveda.com;">
   <meta name="application-version" content="2026.08.20-math-hall-v6.1-public-hardened">
   <title>Khaemenes Academy Mathematics | Open-Age High School Courses</title>
   <link rel="canonical" href="https://vervenveda.com/Khaemenes_High.github.io/courses/mathematics/">
 
-  <style>
+  
+
+
+
+
+
+
+
+
+<style id="mathematics-main-style">
     /* =========================================================
        KHAEMENES ACADEMY · HIGH SCHOOL MATHEMATICS · V5 CLEAN
        Single-file architecture:
@@ -29,28 +38,28 @@
     /* 01 · DESIGN TOKENS
        --------------------------------------------------------- */
     :root{
-      --page:#f3f1eb;
-      --paper:#ffffff;
+      --page:#f4f0e7;
+      --paper:#fffdf8;
       --paper-soft:#faf8f3;
       --paper-blue:#eef3f6;
       --ink:#111315;
       --muted:#556066;
-      --navy:#17344a;
-      --navy-deep:#0d2536;
+      --navy:#243038;
+      --navy-deep:#243038;
       --blue:#426f91;
       --green:#4f7657;
       --violet:#6e6387;
-      --gold:#a67b35;
+      --gold:#b48b45;
       --gold-soft:#d9c7a6;
       --rose:#9a5b65;
-      --line:#cfd5d7;
+      --line:#c9bea8;
       --line-dark:#aeb8bc;
       --success:#315b3b;
       --shadow:0 14px 34px rgba(22,42,54,.10);
       --shadow-soft:0 8px 22px rgba(22,42,54,.07);
-      --radius:21px;
+      --radius:7px;
       --radius-small:7px;
-      --max:1220px;
+      --max:1100px;
       --serif:"Cinzel","Cormorant Garamond",Georgia,"Times New Roman",serif;
       --sans:"Brandon Grotesque","Avenir Next","Segoe UI",Arial,sans-serif;
     }
@@ -167,7 +176,7 @@
       border-radius:var(--radius-small);
       color:#fff;
       background:var(--navy);
-      font:444 15px/1 var(--serif);
+      font:444 16px/1 var(--serif);
     }
 
     .brand-copy{
@@ -180,14 +189,14 @@
       overflow:hidden;
       text-overflow:ellipsis;
       white-space:nowrap;
-      font:444 14px/1.2 var(--serif);
+      font:444 16px/1.2 var(--serif);
       letter-spacing:.08em;
     }
 
     .brand-copy small{
       margin-top:4px;
       color:var(--muted);
-      font-size:11px;
+      font-size:16px;
       letter-spacing:.04em;
     }
 
@@ -209,7 +218,7 @@
       border-radius:var(--radius-small);
       color:var(--ink);
       text-decoration:none;
-      font-size:11px;
+      font-size:16px;
       text-align:center;
     }
 
@@ -237,8 +246,8 @@
       border:1px solid var(--line-dark);
       border-radius:var(--radius-small);
       color:var(--ink);
-      background:#fff;
-      font-size:11px;
+      background:var(--paper);
+      font-size:16px;
       text-decoration:none;
       list-style:none;
       white-space:nowrap;
@@ -249,7 +258,7 @@
       content:"▾";
       margin-left:7px;
       color:var(--blue);
-      font-size:9px;
+      font-size:16px;
     }
 
     .portal-menu[open] > summary{
@@ -261,14 +270,14 @@
       color:#fff;
       border-color:var(--navy);
       background:var(--navy);
-      font-weight:600;
+      font-weight:400;
     }
 
     .profile-button::before{
       content:"●";
       margin-right:7px;
       color:var(--gold-soft);
-      font-size:8px;
+      font-size:16px;
     }
 
     .portal-menu-panel{
@@ -281,8 +290,8 @@
       overflow:auto;
       padding:10px;
       border:1px solid var(--line-dark);
-      border-radius:11px;
-      background:#fff;
+      border-radius:7px;
+      background:var(--paper);
       box-shadow:0 22px 55px rgba(12,28,47,.22);
     }
 
@@ -299,7 +308,7 @@
       background:transparent;
       text-align:left;
       text-decoration:none;
-      font-size:13px;
+      font-size:16px;
       line-height:1.35;
     }
 
@@ -318,8 +327,8 @@
     .menu-label{
       margin:3px 10px 7px;
       color:var(--blue);
-      font-size:10px;
-      font-weight:600;
+      font-size:16px;
+      font-weight:400;
       letter-spacing:.13em;
       text-transform:uppercase;
     }
@@ -337,7 +346,7 @@
       flex-wrap:wrap;
       gap:8px;
       color:var(--muted);
-      font-size:11px;
+      font-size:16px;
       letter-spacing:.04em;
       text-transform:uppercase;
     }
@@ -358,15 +367,15 @@
       margin:0 0 12px;
       color:var(--blue);
       font-family:var(--serif);
-      font-size:11px;
-      font-weight:444;
+      font-size:16px;
+      font-weight:400;
       line-height:1.5;
       letter-spacing:.16em;
       text-transform:uppercase;
     }
 
     .section{
-      padding:clamp(66px,8vw,96px) 0;
+      padding:55px 0;
     }
 
     .section-alt{
@@ -382,7 +391,7 @@
 
     .section-head h2{
       margin-bottom:14px;
-      font-size:clamp(34px,5vw,60px);
+      font-size:33px;
       line-height:1.04;
     }
 
@@ -390,7 +399,7 @@
       max-width:760px;
       margin-inline:auto;
       color:var(--muted);
-      font-size:15px;
+      font-size:16px;
       line-height:1.72;
     }
 
@@ -400,21 +409,21 @@
       align-items:center;
       justify-content:center;
       padding:9px 13px;
-      border:1px solid var(--line-dark);
+      border:1px solid var(--navy);
       border-radius:var(--radius-small);
-      color:var(--ink);
-      background:#fff;
+      color:#fff8e9;
+      background:var(--navy);
       text-decoration:none;
       text-align:center;
-      font-size:12px;
+      font-size:16px;
       line-height:1.3;
       transition:transform .16s ease,border-color .16s ease,background .16s ease;
     }
 
     .btn:hover{
       transform:translateY(-1px);
-      border-color:var(--navy);
-      background:#f2f6f8;
+      border-color:var(--gold);
+      background:var(--navy-deep);
     }
 
     .btn.primary{
@@ -432,7 +441,7 @@
     .card{
       border:1px solid var(--line);
       border-radius:var(--radius);
-      background:#fff;
+      background:var(--paper);
       box-shadow:var(--shadow-soft);
     }
 
@@ -443,9 +452,9 @@
       border-left:3px solid var(--navy);
       border-radius:var(--radius-small);
       color:#343b3f;
-      background:#fff;
+      background:var(--paper);
       box-shadow:var(--shadow-soft);
-      font-size:13px;
+      font-size:16px;
       line-height:1.62;
     }
 
@@ -454,45 +463,22 @@
 
     /* Hero */
     .hero{
-      min-height:calc(100svh - 120px);
-      display:grid;
-      align-content:center;
-      padding:82px 0 76px;
-      border-bottom:1px solid var(--line);
-      background:
-        radial-gradient(circle at 16% 8%,rgba(66,111,145,.12),transparent 28rem),
-        radial-gradient(circle at 50% 0,rgba(166,123,53,.07),transparent 24rem),
-        radial-gradient(circle at 84% 8%,rgba(110,99,135,.10),transparent 28rem),
-        linear-gradient(180deg,#fff,#f7f6f2);
-      text-align:center;
+      padding:55px 0; background:var(--navy); color:#fff8e9; text-align:center; border-bottom:1px solid var(--line);
     }
 
     .academy-title{
-      width:100%;
-      margin:0 auto;
-      white-space:nowrap;
-      color:var(--navy-deep);
-      font-size:clamp(3.15rem,7.1vw,6.6rem);
-      line-height:.94;
-      letter-spacing:.015em;
+      margin:14px auto 0;color:#fff8e9;font:400 66px/1.1 var(--serif);white-space:normal;overflow-wrap:anywhere;
     }
 
     .academy-comment{
-      max-width:880px;
-      margin:17px auto 0;
-      color:var(--blue);
-      font-family:var(--serif);
-      font-size:clamp(1.5rem,3.3vw,3rem);
-      font-weight:444;
-      line-height:1.08;
-      text-wrap:balance;
+      max-width:880px;margin:16px auto 0;color:#fff8e9;font:400 24px/1.35 var(--sans);text-wrap:balance;
     }
 
     .lead{
       max-width:810px;
       margin:19px auto 0;
-      color:var(--muted);
-      font-size:15px;
+      color:#fff8e9;
+      font-size:16px;
       line-height:1.75;
     }
 
@@ -520,7 +506,7 @@
       padding:13px;
       border:1px solid var(--line);
       border-radius:var(--radius);
-      background:#fff;
+      background:var(--paper);
       box-shadow:var(--shadow-soft);
     }
 
@@ -532,19 +518,14 @@
     .snapshot-item span{
       margin-top:7px;
       color:var(--muted);
-      font-size:10px;
+      font-size:16px;
       letter-spacing:.07em;
       text-transform:uppercase;
     }
 
     /* Quick navigation */
     .quick-nav{
-      position:sticky;
-      top:72px;
-      z-index:1200;
-      border-bottom:1px solid var(--line);
-      background:rgba(247,247,245,.95);
-      backdrop-filter:blur(12px);
+      border-block:1px solid var(--gold);background:var(--navy);color:#fff8e9;
     }
 
     .quick-nav-inner{
@@ -558,20 +539,12 @@
     }
 
     .quick-nav a{
-      flex:0 0 auto;
-      padding:7px 9px;
-      border:1px solid transparent;
-      border-radius:var(--radius-small);
-      color:var(--navy);
-      text-decoration:none;
-      font-size:10px;
-      letter-spacing:.035em;
-      text-transform:uppercase;
+      flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:7px;color:var(--navy);background:#fff8e9;text-decoration:none;font:400 16px/1.25 var(--sans);text-align:center;
     }
 
     .quick-nav a:hover{
       border-color:var(--line-dark);
-      background:#fff;
+      background:var(--paper);
     }
 
     /* Grade entrances */
@@ -589,7 +562,7 @@
       border:1px solid var(--line);
       border-top:4px solid var(--accent);
       border-radius:var(--radius);
-      background:#fff;
+      background:var(--paper);
       box-shadow:var(--shadow);
       text-align:center;
     }
@@ -615,7 +588,7 @@
       max-width:520px;
       margin-inline:auto;
       color:var(--muted);
-      font-size:13px;
+      font-size:16px;
       line-height:1.62;
     }
 
@@ -634,7 +607,7 @@
       border-radius:var(--radius-small);
       color:#424a4f;
       background:var(--paper-soft);
-      font-size:10px;
+      font-size:16px;
     }
 
     .grade-status{
@@ -646,7 +619,7 @@
       border-radius:var(--radius-small);
       color:var(--success);
       background:#f2f8f3;
-      font-size:10px;
+      font-size:16px;
       letter-spacing:.03em;
     }
 
@@ -674,7 +647,7 @@
       padding:12px;
       border:1px solid var(--line);
       border-radius:var(--radius);
-      background:#fff;
+      background:var(--paper);
       text-align:center;
     }
 
@@ -688,7 +661,7 @@
       display:block;
       margin-top:5px;
       color:var(--muted);
-      font-size:9px;
+      font-size:16px;
       letter-spacing:.06em;
       text-transform:uppercase;
     }
@@ -702,7 +675,7 @@
       padding:16px;
       border:1px solid var(--line);
       border-radius:var(--radius);
-      background:#fff;
+      background:var(--paper);
       box-shadow:var(--shadow-soft);
     }
 
@@ -713,8 +686,8 @@
 
     .field label{
       color:var(--muted);
-      font-size:9px;
-      font-weight:600;
+      font-size:16px;
+      font-weight:400;
       letter-spacing:.08em;
       text-transform:uppercase;
     }
@@ -727,7 +700,7 @@
       border:1px solid var(--line-dark);
       border-radius:var(--radius-small);
       color:var(--ink);
-      background:#fff;
+      background:var(--paper);
     }
 
     .catalog-check{
@@ -738,9 +711,9 @@
       padding:9px 11px;
       border:1px solid var(--line-dark);
       border-radius:var(--radius-small);
-      background:#fff;
+      background:var(--paper);
       cursor:pointer;
-      font-size:12px;
+      font-size:16px;
     }
 
     .catalog-check input{
@@ -763,7 +736,7 @@
       padding:20px;
       border:1px solid var(--line);
       border-radius:var(--radius);
-      background:#fff;
+      background:var(--paper);
       box-shadow:var(--shadow-soft);
       transition:transform .17s ease,border-color .17s ease;
     }
@@ -793,14 +766,14 @@
       border-radius:var(--radius-small);
       color:#fff;
       background:var(--navy);
-      font:444 14px/1 var(--serif);
+      font:444 16px/1 var(--serif);
     }
 
     .catalog-status{
       padding:5px 7px;
       border:1px solid var(--line);
       border-radius:var(--radius-small);
-      font-size:9px;
+      font-size:16px;
       letter-spacing:.06em;
       text-transform:uppercase;
     }
@@ -819,7 +792,7 @@
     .catalog-level{
       margin:17px 0 7px;
       color:var(--blue);
-      font-size:9px;
+      font-size:16px;
       letter-spacing:.1em;
       text-transform:uppercase;
     }
@@ -834,7 +807,7 @@
     .catalog-description{
       margin:0;
       color:var(--muted);
-      font-size:12.5px;
+      font-size:16px;
       line-height:1.62;
     }
 
@@ -865,7 +838,7 @@
       color:var(--muted);
       background:var(--paper-soft);
       text-align:center;
-      font-size:11px;
+      font-size:16px;
     }
 
     .pin-course[aria-pressed="true"]{
@@ -880,7 +853,7 @@
       padding:15px;
       border:1px solid var(--line);
       border-radius:var(--radius-small);
-      background:#fff;
+      background:var(--paper);
       text-align:center;
     }
 
@@ -894,7 +867,7 @@
       border:1px solid var(--line);
       border-top:4px solid var(--gold);
       border-radius:var(--radius);
-      background:#fff;
+      background:var(--paper);
       box-shadow:var(--shadow-soft);
     }
 
@@ -908,7 +881,7 @@
       margin:0;
       padding-left:1.3rem;
       color:#343b3f;
-      font-size:13px;
+      font-size:16px;
       line-height:1.6;
     }
 
@@ -927,7 +900,7 @@
       border:1px solid var(--line);
       border-top:4px solid var(--accent);
       border-radius:var(--radius);
-      background:#fff;
+      background:var(--paper);
       box-shadow:var(--shadow-soft);
       text-align:center;
     }
@@ -940,7 +913,7 @@
     .pathway-card p{
       margin:0;
       color:var(--muted);
-      font-size:12.5px;
+      font-size:16px;
       line-height:1.62;
     }
 
@@ -961,7 +934,7 @@
       border-top:4px solid var(--blue);
       border-radius:var(--radius);
       color:var(--ink);
-      background:#fff;
+      background:var(--paper);
       box-shadow:var(--shadow-soft);
       text-align:center;
       transition:transform .16s ease,border-color .16s ease;
@@ -983,7 +956,7 @@
       border-radius:var(--radius-small);
       color:#fff;
       background:var(--navy);
-      font:444 15px/1 var(--serif);
+      font:444 16px/1 var(--serif);
     }
 
     .activity-card.tool .activity-symbol{
@@ -998,7 +971,7 @@
     .activity-card small{
       margin-top:10px;
       color:var(--muted);
-      font-size:12px;
+      font-size:16px;
       line-height:1.58;
     }
 
@@ -1006,9 +979,9 @@
       margin-top:auto;
       padding-top:16px;
       color:var(--blue);
-      font-size:9px;
+      font-size:16px;
       font-style:normal;
-      font-weight:600;
+      font-weight:400;
       letter-spacing:.08em;
       text-transform:uppercase;
     }
@@ -1023,7 +996,7 @@
       border:1px solid var(--line);
       border-top:4px solid var(--gold);
       border-radius:var(--radius);
-      background:#fff;
+      background:var(--paper);
       box-shadow:var(--shadow);
     }
 
@@ -1034,7 +1007,7 @@
 
     .teacher-copy p{
       color:var(--muted);
-      font-size:13px;
+      font-size:16px;
       line-height:1.66;
     }
 
@@ -1069,7 +1042,7 @@
       display:block;
       margin-top:6px;
       color:var(--muted);
-      font-size:11px;
+      font-size:16px;
       line-height:1.5;
     }
 
@@ -1088,7 +1061,7 @@
       border:1px solid var(--line);
       border-radius:var(--radius);
       color:var(--ink);
-      background:#fff;
+      background:var(--paper);
       box-shadow:var(--shadow-soft);
       text-decoration:none;
       text-align:left;
@@ -1107,7 +1080,7 @@
     .resource-card p{
       margin:0;
       color:var(--muted);
-      font-size:11.5px;
+      font-size:16px;
       line-height:1.58;
     }
 
@@ -1115,7 +1088,7 @@
       margin-top:auto;
       padding-top:15px;
       color:var(--blue);
-      font-size:9px;
+      font-size:16px;
       letter-spacing:.06em;
       text-transform:uppercase;
     }
@@ -1128,11 +1101,11 @@
     }
 
     .footer-inner{
-      display:flex;
+      display:flex;flex-direction:column;text-align:center;
       align-items:center;
-      justify-content:space-between;
+      justify-content:center;
       gap:18px;
-      font-size:11px;
+      font-size:16px;
     }
 
     .footer-nav{
@@ -1145,7 +1118,7 @@
     .footer-nav a{
       color:#fff;
       text-decoration:none;
-      font-size:10px;
+      font-size:16px;
     }
 
     /* 06 · ACTIVITY DIALOG
@@ -1157,8 +1130,8 @@
       max-height:none;
       padding:0;
       border:0;
-      border-radius:11px;
-      background:#fff;
+      border-radius:7px;
+      background:var(--paper);
       box-shadow:0 30px 90px rgba(0,0,0,.42);
     }
 
@@ -1172,7 +1145,7 @@
       display:grid;
       grid-template-rows:auto auto minmax(0,1fr);
       overflow:hidden;
-      border-radius:11px;
+      border-radius:7px;
     }
 
     .dialog-head{
@@ -1189,7 +1162,7 @@
     .dialog-kicker{
       margin:0;
       color:var(--gold-soft);
-      font-size:9px;
+      font-size:16px;
       letter-spacing:.12em;
       text-transform:uppercase;
     }
@@ -1222,12 +1195,12 @@
       border-bottom:1px solid var(--line);
       color:var(--muted);
       background:#f7f7f5;
-      font-size:11px;
+      font-size:16px;
     }
 
     .dialog-toolbar a{
       color:var(--navy);
-      font-weight:600;
+      font-weight:400;
       text-decoration:none;
     }
 
@@ -1241,7 +1214,7 @@
       height:100%;
       display:block;
       border:0;
-      background:#fff;
+      background:var(--paper);
     }
 
 
@@ -1249,25 +1222,25 @@
     .open-age-banner{
       max-width:1040px;margin:22px auto 0;padding:17px 20px;border:1px solid var(--gold);
       border-radius:var(--radius);background:#fffaf0;box-shadow:var(--shadow-soft);
-      color:#343b3f;font-size:13px;line-height:1.65
+      color:#343b3f;font-size:16px;line-height:1.65
     }
     .open-age-banner strong{color:var(--navy)}
     .schedule-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
     .schedule-card{min-height:220px;display:flex;flex-direction:column;padding:20px;border:1px solid var(--line);
-      border-top:4px solid var(--accent);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-soft);text-align:left}
+      border-top:4px solid var(--accent);border-radius:var(--radius);background:var(--paper);box-shadow:var(--shadow-soft);text-align:left}
     .schedule-card h3{font-size:22px;margin-bottom:9px}
-    .schedule-card p{color:var(--muted);font-size:12px;line-height:1.6}
+    .schedule-card p{color:var(--muted);font-size:16px;line-height:1.6}
     .schedule-card .btn{margin-top:auto}
     .spyder-panel{display:grid;grid-template-columns:.82fr 1.18fr;gap:18px;align-items:start;
       padding:25px;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:var(--radius);
-      background:#fff;box-shadow:var(--shadow)}
+      background:var(--paper);box-shadow:var(--shadow)}
     .spyder-copy{text-align:left}.spyder-copy h3{font-size:clamp(28px,4vw,44px);margin-bottom:10px}
-    .spyder-copy p{color:var(--muted);font-size:12.5px}
+    .spyder-copy p{color:var(--muted);font-size:16px}
     .spyder-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
     .spyder-console{padding:17px;border:1px solid var(--line);border-radius:var(--radius-small);background:var(--paper-soft);text-align:left}
-    .spyder-console pre{white-space:pre-wrap;word-break:break-word;margin:0;color:#25333b;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+    .spyder-console pre{white-space:pre-wrap;word-break:break-word;margin:0;color:#25333b;font:16px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
     .spyder-status{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}
-    .spyder-chip{padding:5px 8px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:9px}
+    .spyder-chip{padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--muted);font-size:16px}
     .spyder-chip.good{border-color:#8fb49a;color:var(--success);background:#f2f8f3}
     @media(max-width:900px){.schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.spyder-panel{grid-template-columns:1fr}}
     @media(max-width:620px){.schedule-grid{grid-template-columns:1fr}}
@@ -1330,11 +1303,11 @@
 
       .academy-title{
         white-space:normal;
-        font-size:clamp(2.7rem,12vw,4.6rem);
+        font-size:clamp(33px,9vw,66px);
       }
 
       .academy-comment{
-        font-size:clamp(1.35rem,6vw,2.2rem);
+        font-size:24px;
       }
 
       .snapshot,
@@ -1386,8 +1359,8 @@
 
     @media(max-width:430px){
       .brand-copy small{display:none}
-      .portal-menu > summary{font-size:10px}
-      .profile-button{font-size:10px}
+      .portal-menu > summary{font-size:16px}
+      .profile-button{font-size:16px}
     }
 
     /* 255px containment hardening */
@@ -1404,8 +1377,8 @@
       .portal-menu > summary,.profile-button{width:100%;min-width:0;padding:7px 6px;white-space:normal;line-height:1.2}
       .games-menu{grid-column:1/-1}
       .portal-menu-panel{right:6px;width:calc(100vw - 12px)}
-      .academy-title{white-space:normal;font-size:clamp(2rem,15vw,2.7rem);overflow-wrap:anywhere}
-      .academy-comment{font-size:clamp(1.15rem,8vw,1.6rem)}
+      .academy-title{white-space:normal;font-size:clamp(28px,9vw,40px);overflow-wrap:anywhere}
+      .academy-comment{font-size:24px}
       .hero{padding:54px 0 48px}
       .snapshot,.grade-grid,.catalog-summary,.catalog-toolbar,.course-grid,.pathway-grid,.activity-grid,.resource-grid,.teacher-tools{grid-template-columns:1fr}
       .card,.grade-card,.catalog-card,.pathway-card,.activity-card,.resource-card,.sequence-panel,.teacher-panel{min-width:0}
@@ -1414,7 +1387,7 @@
       .hero-actions .btn,.teacher-actions .btn,.grade-card .btn{width:100%;min-width:0}
       .quick-nav-inner{max-width:100%;overflow-x:auto}
       .quick-nav a{white-space:nowrap}
-      .breadcrumb .wrap{font-size:9px;gap:5px}
+      .breadcrumb .wrap{font-size:16px;gap:5px}
       .section{padding:48px 0}
       .section-head h2{font-size:clamp(26px,13vw,34px)}
       .catalog-toolbar{padding:10px}
@@ -1439,7 +1412,7 @@
       .activity-dialog,
       .footer{display:none!important}
 
-      body{background:#fff}
+      body{background:var(--paper)}
       .hero{min-height:auto;padding:24px 0}
       .section{padding:28px 0}
       .card,
@@ -1449,70 +1422,31 @@
       .teacher-panel,
       .resource-card{box-shadow:none}
     }
-  </style>
-<style id="khaemenes-typography-standard">
-/* Khaemenes High presentation typography · 55 / 33 / 24 / 14 px.
-   All public pages receive this local, embedded policy for offline use.
-   Only presentation changes. Existing grids, gates, learner records, assessments and STOS are preserved.
-   Font names are optional installed system fonts; no downloads or third-party font services. */
-html:root:root body {
-  font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 400 !important;
-  line-height: 1.65 !important;
-  -webkit-text-size-adjust: 100%;
-  overflow-wrap: break-word;
-}
-html:root:root body :is(button, input, select, textarea) {
-  font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
-}
-html:root:root body :is(h1, h2, h3, h4, h5, h6, .page-title, .hero-title, .brand-title, .display-title, .site-title) {
-  font-family: Cinzel, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-weight: 400 !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body :is(.eyebrow, .kicker, .dialog-eyebrow, .dialog-kicker, .worksheet-kicker) {
-  font-family: Cinzel, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-size: 55px !important;
-  font-weight: 400 !important;
-  line-height: 1.15 !important;
-  letter-spacing: .02em !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body h1 {
-  font-size: 33px !important;
-  line-height: 1.2 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body h2,
-html:root:root body :is(.subtitle, .hero-subtitle, .hero-sub, .academy-comment),
-html:root:root body .hero .comment {
-  font-size: 24px !important;
-  line-height: 1.35 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-/* Do not replace responsive grids or fixed elements; prevent oversized titles from
-   demanding horizontal scrolling on narrow phone and tablet displays. */
-html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-header) {
-  min-width: 0;
-}
-@media print {
-  html:root:root body { font-size: 14px !important; }
-}
+  
+/* Canonical local page components; shared VNV chrome owns its own runtime styling. */
+.math-accent-blue{--accent:#426f91}
+.math-accent-green{--accent:#4f7657}
+.math-accent-violet{--accent:#6e6387}
+.math-accent-gold{--accent:#a67b35}
+.math-accent-rose{--accent:#9a5b65}
+.math-accent-deep-blue{--accent:#355f78}
+.math-spaced-actions{margin-top:22px}
+.hero .eyebrow{color:#ead9b8;font:400 33px/1.2 var(--serif);letter-spacing:.03em;text-transform:none}
+.high-subject-access{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:min(620px,100%);margin:22px auto 0}
+.high-subject-access a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:7px;color:var(--navy);background:#fff8e9;font:400 16px/1.25 var(--sans);text-decoration:none;text-align:center}
+.high-subject-access a:focus-visible,.high-subject-access a:hover{border-color:var(--gold)}
+#math-support-free{max-width:760px;margin:0 auto;text-align:center;padding:24px;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:7px;background:var(--paper)}
+#math-support-free h2{font:400 33px/1.2 var(--serif)}
+#math-support-free p{font-size:16px;color:var(--muted)}
+body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuButton,#vnvEcosystemMenuButton,#khaeLocalEcosystemToggle){display:none!important}
+#vnvHeaderAutoPopulate :is(.vnv-header-logo,.vnv-header-title,.vnv-header-subtitle){font-size:16px!important}
+:is(#vnv333NetworkTicker,#vnvTickerAutoPopulate) :is(a,button,span,strong,small){font-size:16px!important}
+@media(max-width:720px){.high-subject-access{grid-template-columns:1fr}.hero .eyebrow{font-size:24px}}
+@media print{.high-subject-access,#vnv333NetworkTicker,#vnvTickerAutoPopulate,#vnvHeaderAutoPopulate,#vnvClassToolsToolbar,#vnvEcosystemUtilityDock{display:none!important}}
 </style>
-
-
-<link rel="stylesheet" href="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-landing-standard.css">
-<link rel="stylesheet" href="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-landing-toolbar.css">
-<link rel="stylesheet" href="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-hall-typography.css">
-<script src="../../assets/high-department-landing-shell-v1.js?v=1.0.0" defer data-high-department-shell="v1"></script>
-<link rel="stylesheet" href="../../assets/high-school-subject-landing-shell-v1.css" data-high-subject-shell-style="v1">
 </head>
 
-<body data-khae-hall-landing="true" data-high-subject-shell="true">
+<body data-khae-hall-landing="true" data-high-subject-shell="true" data-high-universal-shell="true">
 <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- =======================================================
@@ -1599,7 +1533,7 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
         </div>
 
         <div class="grade-grid">
-          <article class="grade-card" style="--accent:#426f91">
+          <article class="grade-card math-accent-blue">
             <div class="grade-mark">9</div>
             <h3>Grade Nine Mathematics</h3>
             <p>Build algebraic fluency, proportional reasoning, graphing, equations, data literacy, geometry foundations, and durable problem-solving habits.</p>
@@ -1616,7 +1550,7 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
             </div>
           </article>
 
-          <article class="grade-card" style="--accent:#4f7657">
+          <article class="grade-card math-accent-green">
             <div class="grade-mark">10</div>
             <h3>Grade Ten Mathematics</h3>
             <p>Advance through functions, systems, proof, transformations, coordinate geometry, measurement, modelling, and mathematical communication.</p>
@@ -1633,7 +1567,7 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
             </div>
           </article>
 
-          <article class="grade-card" style="--accent:#6e6387">
+          <article class="grade-card math-accent-violet">
             <div class="grade-mark">11</div>
             <h3>Grade Eleven Mathematics</h3>
             <p>Develop higher-level algebra, analytic geometry, trigonometry, sequences, probability, modelling, and college-preparatory reasoning.</p>
@@ -1650,7 +1584,7 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
             </div>
           </article>
 
-          <article class="grade-card" style="--accent:#a67b35">
+          <article class="grade-card math-accent-gold">
             <div class="grade-mark">12</div>
             <h3>Grade Twelve Mathematics</h3>
             <p>Prepare for graduation, college, technical study, engineering, entrepreneurship, and continued mathematical study.</p>
@@ -1778,32 +1712,32 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
         </div>
 
         <div class="pathway-grid">
-          <article class="pathway-card" style="--accent:#426f91">
+          <article class="pathway-card math-accent-blue">
             <h3>Foundation Pathway</h3>
             <p>Number sense, arithmetic fluency, algebra readiness, mathematical language, modelling, and confidence before advancement.</p>
           </article>
 
-          <article class="pathway-card" style="--accent:#4f7657">
+          <article class="pathway-card math-accent-green">
             <h3>Core Pathway</h3>
             <p>Algebra, geometry, functions, statistics, reasoning, investigation, and applied problem solving across the traditional sequence.</p>
           </article>
 
-          <article class="pathway-card" style="--accent:#6e6387">
+          <article class="pathway-card math-accent-violet">
             <h3>Advanced Pathway</h3>
             <p>Algebra II, trigonometry, precalculus, calculus, deeper modelling, proof, and college-readiness mathematics.</p>
           </article>
 
-          <article class="pathway-card" style="--accent:#a67b35">
+          <article class="pathway-card math-accent-gold">
             <h3>Applied Mathematics</h3>
             <p>Finance, engineering, technology, architecture, business, science, data, design, and quantitative decision making.</p>
           </article>
 
-          <article class="pathway-card" style="--accent:#9a5b65">
+          <article class="pathway-card math-accent-rose">
             <h3>Intervention &amp; Recovery</h3>
             <p>Targeted review, correction cycles, alternative explanations, reassessment, and mastery-based movement rather than permanent failure labels.</p>
           </article>
 
-          <article class="pathway-card" style="--accent:#355f78">
+          <article class="pathway-card math-accent-deep-blue">
             <h3>Honors &amp; Enrichment</h3>
             <p>Deeper reasoning, proof, modelling, challenge problems, projects, independent investigation, and preparation for Higher Learning.</p>
           </article>
@@ -1887,12 +1821,12 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
           <p>Open another subject department, choose a course there, and return here whenever you need mathematics. These are subject homes rather than grade locks.</p>
         </div>
         <div class="schedule-grid">
-          <article class="schedule-card" style="--accent:#6e6387"><h3>Language Arts</h3><p>Reading, literature, composition, research, rhetoric, speaking, media literacy, and publication.</p><a class="btn primary" href="https://vervenveda.com/Khaemenes_High.github.io/courses/language-arts/">Open Language Arts</a></article>
-          <article class="schedule-card" style="--accent:#426f91"><h3>Science</h3><p>Integrated science, biology, chemistry, physics, engineering, labs, data, and scientific reasoning.</p><a class="btn primary" href="https://vervenveda.com/Khaemenes_High.github.io/courses/science/">Open Science</a></article>
-          <article class="schedule-card" style="--accent:#9a5b65"><h3>Social Studies</h3><p>History, geography, civics, economics, evidence, media literacy, and public reasoning.</p><a class="btn primary" href="https://vervenveda.com/Khaemenes_High.github.io/courses/social-studies/">Open Social Studies</a></article>
-          <article class="schedule-card" style="--accent:#a67b35"><h3>High School Home</h3><p>Return to the full Khaemenes High entrance for additional subjects, student pathways, and school-wide navigation.</p><a class="btn primary" href="https://vervenveda.com/Khaemenes_High.github.io/">Open High School</a></article>
+          <article class="schedule-card math-accent-violet"><h3>Language Arts</h3><p>Reading, literature, composition, research, rhetoric, speaking, media literacy, and publication.</p><a class="btn primary" href="https://vervenveda.com/Khaemenes_High.github.io/courses/language-arts/">Open Language Arts</a></article>
+          <article class="schedule-card math-accent-blue"><h3>Science</h3><p>Integrated science, biology, chemistry, physics, engineering, labs, data, and scientific reasoning.</p><a class="btn primary" href="https://vervenveda.com/Khaemenes_High.github.io/courses/science/">Open Science</a></article>
+          <article class="schedule-card math-accent-rose"><h3>Social Studies</h3><p>History, geography, civics, economics, evidence, media literacy, and public reasoning.</p><a class="btn primary" href="https://vervenveda.com/Khaemenes_High.github.io/courses/social-studies/">Open Social Studies</a></article>
+          <article class="schedule-card math-accent-gold"><h3>High School Home</h3><p>Return to the full Khaemenes High entrance for additional subjects, student pathways, and school-wide navigation.</p><a class="btn primary" href="https://vervenveda.com/Khaemenes_High.github.io/">Open High School</a></article>
         </div>
-        <div class="hero-actions" style="margin-top:22px">
+        <div class="hero-actions math-spaced-actions">
           <a class="btn" href="https://artist1970.github.io/Archaemenes.github.io/high/">Ask Archaemenes to Help Plan</a>
           <a class="btn" href="https://vervenveda.com/vervenveda.github.io/beta/">Open Beta Program</a>
         </div>
@@ -2032,7 +1966,8 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
         </div>
       </div>
     </section>
-  </main>
+  <section class="section" aria-labelledby="math-support-title"><div class="wrap"><article id="math-support-free"><h2 id="math-support-title">Support Free Education</h2><p>Voluntary contributions help sustain free learning resources, curriculum, accessibility and maintenance. Access never depends on donating.</p><a class="btn" href="https://vervenveda.com/#support">Support Free Access</a></article></div></section>
+</main>
 
   <!-- =======================================================
        ACTIVITY DIALOG
@@ -2068,7 +2003,7 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
        ======================================================= -->
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>Khaemenes Academy™ · High School Mathematics · Enter by Grade or Course</span>
+      <span>Verve N Veda · Khaemenes Academy</span><small>© 2026 · Jennifer Kay Pearl · High School Mathematics</small>
 
       <nav class="footer-nav" aria-label="Mathematics footer navigation">
         <a href="https://vervenveda.com/Khaemenes_High.github.io/">High School</a>
@@ -2649,17 +2584,18 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js",{scope:"./"}).catch(()=>{}),{once:true});
 }
 </script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
-<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"High School Mathematics","icon":"K","home":"https://vervenveda.com/Khaemenes_Academy.github.io/","actions":[]});</script>
-<script src="../../assets/high-school-subject-landing-class-tools-v1.js" defer data-high-subject-tools="v1"></script>
-<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
-<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
-<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
-<script src="https://vervenveda.com/assets/vnv-language.js?v=20261108-cream-buttons" defer data-official-vnv-language="true"></script>
-<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-subject-landing"></script>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
 <script>VNV_TICKER.autoPopulate({label:"High School Mathematics",max:14});</script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
+<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"High School Mathematics","icon":"K","home":"https://vervenveda.com/Khaemenes_Academy.github.io/","actions":[]});</script>
+<script src="../../assets/high-school-subject-landing-class-tools-v1.js?v=20261129-header-owner" defer data-high-subject-tools="v1"></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-subject-landing"></script>
+
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
 </body>
 </html>
