@@ -684,15 +684,37 @@ html:root:root body .app > .sidebar{min-width:0;box-sizing:border-box}
 @media print{
   html:root:root body .app{display:block!important}
 }
+
+/* Canonical top-stack positioning; course workspace styles remain unchanged. */
+body > #vnv333NetworkTicker{top:0!important}
+body > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important}
+body > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important}
 </style>
 <link rel="stylesheet" href="assets/prealgebra-vnv-ka-blueprint-v1.css" data-vnv-ka-blueprint="prealgebra-v1">
-  <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
-<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script>VNV_TICKER.autoPopulate({label:"Pre-Algebra",max:14});</script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js" defer data-official-vnv-header="true"></script>
-
+  <script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer data-official-vnv-header="true"></script>
+<script id="math-course-top-stack">
+document.addEventListener("DOMContentLoaded",function(){
+ const anchor=document.getElementById("mathCourseChromeAnchor");
+ if(!anchor||anchor.parentElement!==document.body)return;
+ try{
+  window.VNV333Ticker?.mount();
+  const first=document.getElementById("vnv333NetworkTicker");
+  if(first)document.body.insertBefore(first,anchor);
+  window.VNV_TICKER?.autoPopulate({label:"Pre-Algebra Quick Links",max:14,before:"#mathCourseChromeAnchor"});
+  const second=document.getElementById("vnvTickerAutoPopulate");
+  if(second)document.body.insertBefore(second,anchor);
+  window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Pre-Algebra",icon:"K",home:"https://vervenveda.com/",actions:[]});
+  const header=document.getElementById("vnvHeaderAutoPopulate");
+  if(header)document.body.insertBefore(header,anchor);
+  document.body.dataset.mathChromeStatus=first&&second&&header?"ready":"incomplete";
+ }catch(error){document.body.dataset.mathChromeStatus="incomplete";console.error("Math course chrome initialization",error);}
+},{once:true});
+</script>
 </head>
 <body>
+<div id="mathCourseChromeAnchor" hidden aria-hidden="true"></div>
 <a class="skip-link" href="#content">Skip to course content</a>
 <div class="app">
 
@@ -4784,8 +4806,11 @@ try{
 if(!state.students.length)addStudent("First Learner");else render();
 
 </script>
-<script src="../assets/math-landing-class-tools-v1.js" defer data-math-landing-class-tools="v1"></script>
-<script src="../../../assets/vnv-language.js" defer data-official-vnv-language="true"></script>
+<script src="../assets/math-landing-class-tools-v1.js?v=20261129-header-owner" defer data-math-landing-class-tools="v1"></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
 <script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js" defer data-vnv-class-tools="math-landing"></script>
 <script src="assets/prealgebra-archaemenes-upgrade.js"></script>
 <script src="assets/prealgebra-weekly-mastery-v2.js"></script>
