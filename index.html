@@ -78,16 +78,16 @@ button{cursor:pointer}
 .brand-mark{width:44px;height:36px;flex:0 0 44px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:var(--radius);color:#fff;background:var(--ink);font-family:var(--ceremonial);font-size:17px;letter-spacing:.07em}
 .brand-copy{min-width:0;display:grid;gap:3px;line-height:1.05}
 .brand-name{overflow:hidden;color:var(--ink);font-family:var(--ceremonial);font-size:16px;letter-spacing:.08em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
-.brand-sub{overflow:hidden;color:var(--ink-soft);font-size:9px;letter-spacing:.12em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+.brand-sub{overflow:hidden;color:var(--ink-soft);font-size:16px;letter-spacing:.12em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
 .header-links{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 .header-links a,.header-links button{
   min-height:40px;display:inline-flex;align-items:center;padding:7px 10px;border:0;border-radius:var(--radius);
-  color:var(--ink-soft);background:transparent;font-size:11px;font-weight:500;letter-spacing:.075em;text-transform:uppercase
+  color:var(--ink-soft);background:transparent;font-size:16px;font-weight:500;letter-spacing:.075em;text-transform:uppercase
 }
 .header-links a:hover,.header-links button:hover{color:var(--ink);background:var(--white)}
 .header-links .career-link{color:#7a5a27}
 .header-actions{justify-self:end;display:flex;align-items:center;gap:7px}
-.install-button{min-height:40px;padding:7px 10px;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff;color:var(--ink);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.install-button{min-height:40px;padding:7px 10px;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff;color:var(--ink);font-size:16px;letter-spacing:.08em;text-transform:uppercase}
 .menu-button{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:var(--radius);color:var(--ink);background:transparent}
 .menu-lines,.menu-lines::before,.menu-lines::after{content:"";display:block;width:14px;height:1.5px;border-radius:7px;background:var(--ink);transition:.18s}
 .menu-lines{position:relative}.menu-lines::before,.menu-lines::after{position:absolute;left:0}.menu-lines::before{top:-6px}.menu-lines::after{top:6px}
@@ -96,7 +96,7 @@ button{cursor:pointer}
 .menu-button[aria-expanded="true"] .menu-lines::after{transform:translateY(-6px) rotate(-45deg)}
 
 .breadcrumb-bar{border-bottom:1px solid var(--line);background:var(--paper-bright)}
-.breadcrumbs{min-height:38px;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.breadcrumbs{min-height:38px;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:16px;letter-spacing:.1em;text-transform:uppercase}
 .breadcrumbs a:hover{color:var(--gold)}
 
 /* Drawer */
@@ -111,14 +111,14 @@ button{cursor:pointer}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .drawer h2{margin:0;font:500 29px/1.05 var(--display)}
 .drawer-close{width:42px;height:42px;border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);color:#fff;background:rgba(255,255,255,.04);font-size:1.3rem}
-.drawer>p{color:rgba(255,255,255,.68);font-size:13px}
+.drawer>p{color:rgba(255,255,255,.68);font-size:16px}
 .drawer-search{width:100%;min-height:47px;padding:0 13px;border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);color:#fff;background:rgba(255,255,255,.06)}
 .drawer-search::placeholder{color:rgba(255,255,255,.48)}
-.menu-group{margin:22px 0 8px;color:var(--gold-pale);font-size:10px;font-weight:600;letter-spacing:.11em;text-transform:uppercase}
+.menu-group{margin:22px 0 8px;color:var(--gold-pale);font-size:16px;font-weight:600;letter-spacing:.11em;text-transform:uppercase}
 .menu-list{display:grid;gap:7px}
 .menu-link{display:grid;grid-template-columns:40px minmax(0,1fr) 20px;align-items:center;gap:10px;padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);background:rgba(255,255,255,.045)}
-.menu-link i{width:38px;height:36px;display:grid;place-items:center;border-radius:var(--radius);background:rgba(231,215,182,.13);font-style:normal;font-size:11px}
-.menu-link strong{display:block;font-size:14px;font-weight:500}.menu-link small{display:block;margin-top:3px;color:rgba(255,255,255,.58);font-size:11px;line-height:1.4}
+.menu-link i{width:38px;height:36px;display:grid;place-items:center;border-radius:var(--radius);background:rgba(231,215,182,.13);font-style:normal;font-size:16px}
+.menu-link strong{display:block;font-size:16px;font-weight:500}.menu-link small{display:block;margin-top:3px;color:rgba(255,255,255,.58);font-size:16px;line-height:1.4}
 
 /* Hero */
 .hero{
@@ -128,12 +128,12 @@ button{cursor:pointer}
 }
 .hero-inner{min-height:inherit;padding:clamp(58px,8vh,92px) 0 24px;display:grid;grid-template-rows:1fr auto;gap:30px}
 .hero-stage{align-self:center;display:grid;justify-items:center;gap:30px}
-.eyebrow,.kicker{margin:0;color:var(--gold);font-family:var(--ceremonial);font-size:clamp(11px,.85vw,13px);font-weight:500;letter-spacing:.19em;text-transform:uppercase}
+.eyebrow,.kicker{margin:0;color:var(--gold);font-family:var(--ceremonial);font-size:clamp(16px,.85vw,13px);font-weight:500;letter-spacing:.19em;text-transform:uppercase}
 h1,h2,h3{margin:0;font-family:var(--display);font-weight:500;letter-spacing:.01em;text-wrap:balance}
 h1{margin-top:20px;max-width:1000px;color:var(--forest-deep);font-size:clamp(54px,7vw,96px);line-height:.92}
 .hero-lead{max-width:760px;margin:0;color:var(--ink-soft);font-family:var(--display);font-size:clamp(18px,1.7vw,23px);line-height:1.58}
 .hero-actions,.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:11px}
-.button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border:1px solid transparent;border-radius:var(--radius);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:.17s}
+.button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border:1px solid transparent;border-radius:var(--radius);font-size:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:.17s}
 .button:hover{transform:translateY(-2px)}
 .button-primary{color:#fff;background:var(--ink);box-shadow:var(--shadow-small)}
 .button-primary:hover{background:var(--forest)}
@@ -144,8 +144,8 @@ h1{margin-top:20px;max-width:1000px;color:var(--forest-deep);font-size:clamp(54p
 .hero-stat{padding:16px;border-left:1px solid var(--line)}
 .hero-stat:first-child{border-left:0}
 .hero-stat strong{display:block;color:var(--forest-deep);font-family:var(--display);font-size:18px;font-weight:500}
-.hero-stat span{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.5}
-.scroll-cue{display:inline-grid;justify-items:center;gap:7px;margin-inline:auto;color:var(--ink-soft);border:0;background:transparent;font-family:var(--ceremonial);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.hero-stat span{display:block;margin-top:5px;color:var(--muted);font-size:16px;line-height:1.5}
+.scroll-cue{display:inline-grid;justify-items:center;gap:7px;margin-inline:auto;color:var(--ink-soft);border:0;background:transparent;font-family:var(--ceremonial);font-size:16px;letter-spacing:.16em;text-transform:uppercase}
 .scroll-cue::after{content:"";width:1px;height:27px;background:linear-gradient(var(--gold),transparent)}
 
 /* Sections */
@@ -155,7 +155,7 @@ h1{margin-top:20px;max-width:1000px;color:var(--forest-deep);font-size:clamp(54p
 .section-inner{width:min(100%,var(--max));margin:auto}
 .heading{max-width:900px;margin:0 auto 44px}
 .heading h2{margin:11px auto 0;color:var(--forest-deep);font-size:clamp(38px,4.6vw,68px);line-height:1.02}
-.heading p{max-width:760px;margin:18px auto 0;color:var(--ink-soft);font-size:14px;line-height:1.75}
+.heading p{max-width:760px;margin:18px auto 0;color:var(--ink-soft);font-size:16px;line-height:1.75}
 .section-dark .heading h2{color:#fff}.section-dark .heading p{color:rgba(255,255,255,.72)}.section-dark .kicker{color:var(--gold-pale)}
 
 /* Portals */
@@ -163,19 +163,19 @@ h1{margin-top:20px;max-width:1000px;color:var(--forest-deep);font-size:clamp(54p
 .portal-card{min-height:430px;display:flex;flex-direction:column;align-items:center;padding:32px;border:1px solid var(--line);border-top:4px solid var(--portal-accent);border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow)}
 .portal-emblem{width:60px;height:60px;display:grid;place-items:center;border-radius:var(--radius);color:#fff;background:var(--portal-accent);font-family:var(--ceremonial)}
 .portal-card h3{margin-top:18px;color:var(--forest-deep);font-size:31px}
-.portal-card>p{max-width:560px;margin:12px auto 0;color:var(--muted);font-size:13px}
+.portal-card>p{max-width:560px;margin:12px auto 0;color:var(--muted);font-size:16px}
 .portal-form{width:100%;max-width:560px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
 .portal-form .full{grid-column:1/-1}
 .field{min-width:0;width:100%;min-height:46px;padding:0 13px;border:1px solid var(--line-strong);border-radius:var(--radius);color:var(--ink);background:#fff;text-align:center}
-.portal-button{min-height:46px;border:0;border-radius:var(--radius);color:#fff;background:var(--portal-accent);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
-.profile-summary{width:100%;max-width:570px;margin-top:15px;padding:14px;border:1px solid var(--line);border-radius:var(--radius);background:#faf8f2;color:var(--ink-soft);font-size:13px;text-align:left}
+.portal-button{min-height:46px;border:0;border-radius:var(--radius);color:#fff;background:var(--portal-accent);font-size:16px;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+.profile-summary{width:100%;max-width:570px;margin-top:15px;padding:14px;border:1px solid var(--line);border-radius:var(--radius);background:#faf8f2;color:var(--ink-soft);font-size:16px;text-align:left}
 .profile-summary strong{color:#7c5d2d}
 .pinned-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.pinned-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid rgba(180,139,69,.26);border-radius:999px;color:#6b5130;background:#fff9ec;font-size:11px}
+.pinned-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid rgba(180,139,69,.26);border-radius:999px;color:#6b5130;background:#fff9ec;font-size:16px}
 .pinned-chip button{width:22px;height:22px;border:0;border-radius:50%;background:#f1e7d5}
 .portal-links{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
-.portal-links a,.portal-links button{min-height:46px;display:flex;align-items:center;justify-content:center;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius);color:var(--forest-deep);background:#faf8f2;font-size:12px;font-weight:500}
-.portal-note{width:100%;max-width:570px;margin-top:auto;padding-top:17px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.portal-links a,.portal-links button{min-height:46px;display:flex;align-items:center;justify-content:center;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius);color:var(--forest-deep);background:#faf8f2;font-size:16px;font-weight:500}
+.portal-note{width:100%;max-width:570px;margin-top:auto;padding-top:17px;border-top:1px solid var(--line);color:var(--muted);font-size:16px}
 
 /* Grids */
 .grade-grid,.course-grid,.department-grid,.pathway-grid,.network-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -184,57 +184,57 @@ h1{margin-top:20px;max-width:1000px;color:var(--forest-deep);font-size:clamp(54p
   border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow-small)
 }
 .grade-card{border-top:4px solid var(--accent)}
-.grade-emblem,.course-icon,.network-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:var(--radius);color:#fff;background:var(--accent,var(--navy));font-family:var(--ceremonial);font-size:13px}
+.grade-emblem,.course-icon,.network-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:var(--radius);color:#fff;background:var(--accent,var(--navy));font-family:var(--ceremonial);font-size:16px}
 .grade-card h3,.course-card h3,.department-card h3,.pathway-card h3,.network-card h3{margin-top:16px;color:var(--forest-deep);font-size:25px;line-height:1.08}
-.grade-range,.course-status,.department-status{display:inline-flex;margin-top:6px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
-.grade-card p,.course-card p,.department-card p,.pathway-card p,.network-card p{color:var(--muted);font-size:12px;line-height:1.62}
-.card-link,.department-link{width:100%;min-height:43px;display:flex;align-items:center;justify-content:center;margin-top:auto;padding:8px 11px;border:1px solid rgba(180,139,69,.34);border-radius:var(--radius);color:#14283d;background:linear-gradient(145deg,#ead9b8,#caa96d);font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.grade-range,.course-status,.department-status{display:inline-flex;margin-top:6px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+.grade-card p,.course-card p,.department-card p,.pathway-card p,.network-card p{color:var(--muted);font-size:16px;line-height:1.62}
+.card-link,.department-link{width:100%;min-height:43px;display:flex;align-items:center;justify-content:center;margin-top:auto;padding:8px 11px;border:1px solid rgba(180,139,69,.34);border-radius:var(--radius);color:#14283d;background:linear-gradient(145deg,#ead9b8,#caa96d);font-size:16px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
 .course-actions{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:7px;margin-top:auto}
-.course-actions a{min-height:43px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:#faf8f2;color:var(--forest-deep);font-size:10px;font-weight:600;text-transform:uppercase}
+.course-actions a{min-height:43px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line-strong);border-radius:var(--radius);background:#faf8f2;color:var(--forest-deep);font-size:16px;font-weight:600;text-transform:uppercase}
 .pin-button{min-height:43px;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff;color:#8a672f;font-size:17px}
-.department-number{color:var(--gold);font-family:var(--ceremonial);font-size:10px;letter-spacing:.17em}
+.department-number{color:var(--gold);font-family:var(--ceremonial);font-size:16px;letter-spacing:.17em}
 .department-card.connected{border-top:3px solid var(--gold)}
 .department-card.active{border-top:3px solid var(--navy-2)}
 .pathway-card{min-height:260px}
-.pathway-card ul{margin:10px 0 0;padding-left:18px;color:#5f6d68;font-size:12px;text-align:left}
+.pathway-card ul{margin:10px 0 0;padding-left:18px;color:#5f6d68;font-size:16px;text-align:left}
 
 /* Whole student */
 .whole-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 .whole-card{min-height:285px;display:flex;flex-direction:column;padding:24px;border:1px solid rgba(255,255,255,.14);border-top:3px solid var(--accent);border-radius:var(--radius-lg);background:rgba(255,255,255,.055);text-align:left}
-.whole-card small{color:var(--gold-pale);font-size:10px;letter-spacing:.09em;text-transform:uppercase}
-.whole-card h3{margin-top:11px;color:#fff;font-size:27px}.whole-card p{color:rgba(255,255,255,.68);font-size:12px}
-.whole-card a{margin-top:auto;min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);color:#fff;background:rgba(255,255,255,.055);font-size:10px;font-weight:600;text-transform:uppercase}
+.whole-card small{color:var(--gold-pale);font-size:16px;letter-spacing:.09em;text-transform:uppercase}
+.whole-card h3{margin-top:11px;color:#fff;font-size:27px}.whole-card p{color:rgba(255,255,255,.68);font-size:16px}
+.whole-card a{margin-top:auto;min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);color:#fff;background:rgba(255,255,255,.055);font-size:16px;font-weight:600;text-transform:uppercase}
 
 /* Dynamic resource library */
 .catalog{padding:20px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff}
 .toolbar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(190px,.65fr) auto auto;gap:9px}
-.tool-button{min-height:47px;padding:0 13px;border:1px solid var(--line-strong);border-radius:var(--radius);color:var(--ink);background:#faf8f2;font-size:11px}
-.status{margin:15px auto;color:var(--muted);font-size:12px}
+.tool-button{min-height:47px;padding:0 13px;border:1px solid var(--line-strong);border-radius:var(--radius);color:var(--ink);background:#faf8f2;font-size:16px}
+.status{margin:15px auto;color:var(--muted);font-size:16px}
 .tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .tool-card{min-height:270px;display:flex;flex-direction:column;align-items:center;padding:20px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff}
 .tool-top{width:100%;display:flex;align-items:center;justify-content:space-between}
-.tool-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radius);color:#fff;background:var(--navy);font-family:var(--ceremonial);font-size:11px}
+.tool-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radius);color:#fff;background:var(--navy);font-family:var(--ceremonial);font-size:16px}
 .favorite{width:38px;height:38px;border:1px solid var(--line);border-radius:var(--radius);color:#8b6b39;background:#faf8f2;font-size:17px}
-.badge{margin-top:13px;color:#8a6a36;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
-.tool-card h3{margin-top:7px;color:var(--forest-deep);font-size:22px}.tool-card p{color:var(--muted);font-size:12px}
-.destination{margin-top:auto;color:var(--muted);font-size:9px;letter-spacing:.06em;text-transform:uppercase}
-.tool-link{width:100%;min-height:42px;display:flex;align-items:center;justify-content:center;margin-top:11px;border:1px solid var(--line-strong);border-radius:var(--radius);color:var(--forest-deep);background:#faf8f2;font-size:10px;font-weight:600;text-transform:uppercase}
+.badge{margin-top:13px;color:#8a6a36;font-size:16px;letter-spacing:.1em;text-transform:uppercase}
+.tool-card h3{margin-top:7px;color:var(--forest-deep);font-size:22px}.tool-card p{color:var(--muted);font-size:16px}
+.destination{margin-top:auto;color:var(--muted);font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.tool-link{width:100%;min-height:42px;display:flex;align-items:center;justify-content:center;margin-top:11px;border:1px solid var(--line-strong);border-radius:var(--radius);color:var(--forest-deep);background:#faf8f2;font-size:16px;font-weight:600;text-transform:uppercase}
 .empty{display:none;padding:40px 12px;color:var(--muted)}.empty.show{display:block}
 
 /* Transition */
 .transition-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .transition-card{min-height:310px;display:flex;flex-direction:column;padding:29px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow);text-align:left}
-.transition-card .kicker{margin-bottom:12px}.transition-card h3{color:var(--forest-deep);font-size:35px}.transition-card p{color:var(--muted);font-size:13px}
+.transition-card .kicker{margin-bottom:12px}.transition-card h3{color:var(--forest-deep);font-size:35px}.transition-card p{color:var(--muted);font-size:16px}
 .transition-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
 
 .network-card{min-height:205px}
-.network-card small{margin-top:auto;color:#7b5e32;font-size:9px;text-transform:uppercase}
+.network-card small{margin-top:auto;color:#7b5e32;font-size:16px;text-transform:uppercase}
 .final{color:#243038;background:#f4f0e7}
 .final h2{max-width:860px;margin:12px auto 0;color:#243038;font-size:clamp(40px,5vw,70px)}
 .final p{max-width:760px;margin:18px auto;color:#384b42}
 footer{padding:36px 20px;color:rgba(255,255,255,.64);background:#030a11;border-top:1px solid rgba(255,255,255,.08)}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left}.footer-inner strong{color:#fff;font-family:var(--ceremonial);font-weight:500}.footer-inner small{font-size:11px}.footer-links{display:flex;justify-content:flex-end;gap:13px;flex-wrap:wrap;font-size:11px}
-.toast{position:fixed;left:50%;bottom:20px;z-index:3000;width:min(calc(100% - 32px),520px);transform:translate(-50%,100px);padding:10px 14px;border-radius:var(--radius);color:#fff;background:#07131f;box-shadow:var(--shadow);font-size:12px;opacity:0;visibility:hidden;pointer-events:none;transition:.2s}.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left}.footer-inner strong{color:#fff;font-family:var(--ceremonial);font-weight:500}.footer-inner small{font-size:16px}.footer-links{display:flex;justify-content:flex-end;gap:13px;flex-wrap:wrap;font-size:16px}
+.toast{position:fixed;left:50%;bottom:20px;z-index:3000;width:min(calc(100% - 32px),520px);transform:translate(-50%,100px);padding:10px 14px;border-radius:var(--radius);color:#fff;background:#07131f;box-shadow:var(--shadow);font-size:16px;opacity:0;visibility:hidden;pointer-events:none;transition:.2s}.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 
 @media(max-width:1120px){
   .header-inner{grid-template-columns:minmax(0,1fr) auto}.header-links{display:none}
@@ -249,7 +249,7 @@ footer{padding:36px 20px;color:rgba(255,255,255,.64);background:#030a11;border-t
 }
 @media(max-width:600px){
   .shell{width:min(calc(100% - 24px),var(--max))}
-  .brand-sub{display:none}.brand-name{font-size:13px}
+  .brand-sub{display:none}.brand-name{font-size:16px}
   .install-button{display:none!important}
   .hero-inner{padding:48px 0 22px}.hero-stage{gap:23px}
   h1{font-size:clamp(48px,16vw,72px)}
@@ -268,9 +268,9 @@ footer{padding:36px 20px;color:rgba(255,255,255,.64);background:#030a11;border-t
 .grade-card .card-link{margin-top:10px;min-height:39px;padding:9px 12px;}
 .grade-language-slot{width:100%;margin-top:3px;min-width:0;}
 .grade-language-compact{width:100%;max-width:100%!important;margin:0!important;padding:12px;border:1px solid var(--line);border-radius:7px;background:#fbf9f4;text-align:center;}
-.grade-language-compact label{margin-bottom:7px!important;font-size:11px;line-height:1.45;}
-.grade-language-compact select{width:100%;max-width:100%;min-height:37px;padding:8px!important;border:1px solid #c7c0ae;border-radius:7px;background:white;color:#111;font:inherit;font-size:12px;}
-.grade-language-compact p{font-size:10px!important;line-height:1.5;margin:7px auto 0!important;}
+.grade-language-compact label{margin-bottom:7px!important;font-size:16px;line-height:1.45;}
+.grade-language-compact select{width:100%;max-width:100%;min-height:37px;padding:8px!important;border:1px solid #c7c0ae;border-radius:7px;background:white;color:#111;font:inherit;font-size:16px;}
+.grade-language-compact p{font-size:16px!important;line-height:1.5;margin:7px auto 0!important;}
 .grade-card p{overflow-wrap:normal;word-break:normal;line-height:1.55;}
 .portal-links a{white-space:normal;overflow-wrap:normal;text-align:center;}
 @media(max-width:900px){.grade-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
@@ -280,16 +280,16 @@ footer{padding:36px 20px;color:rgba(255,255,255,.64);background:#030a11;border-t
 .high-frontdesk-hero .hero-inner{min-height:0!important;padding-top:clamp(48px,6vw,80px)!important;padding-bottom:clamp(40px,5vw,64px)!important}
 .high-frontdesk-hero .hero-stage{gap:20px!important;justify-items:center;text-align:center}
 .high-frontdesk-hero h1{;line-height:1.18!important;letter-spacing:.005em;text-wrap:balance;margin:11px auto 0}
-.high-hero-sub{font-family:var(--ceremonial);font-size:clamp(14px,1.3vw,19px);color:var(--gold);letter-spacing:.08em;margin:13px auto 0;text-wrap:balance}
+.high-hero-sub{font-family:var(--ceremonial);font-size:clamp(16px,1.3vw,19px);color:var(--gold);letter-spacing:.08em;margin:13px auto 0;text-wrap:balance}
 .high-frontdesk-hero .hero-lead{max-width:720px!important;font-size:clamp(16px,1.6vw,19px)!important;line-height:1.65!important}
 .high-frontdesk-hero .hero-actions{gap:10px!important}
 .high-frontdesk-hero .hero-actions .button{width:auto!important;min-width:0!important;min-height:39px!important;padding:9px 17px!important;font-weight:400!important;line-height:1.4!important;box-shadow:none!important;border-radius:7px!important}
 .high-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(100%,960px);margin:16px auto 0}
 .high-quick-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:148px;padding:18px 12px;border:1px solid var(--line);border-radius:7px;background:#fffdf9;color:var(--forest-deep);text-align:center;box-shadow:0 3px 13px rgba(20,28,24,.04);text-decoration:none}
 .high-quick-grid a:hover,.high-quick-grid a:focus-visible{border-color:var(--gold);background:white}
-.high-quick-mark{display:grid;place-items:center;min-width:39px;height:39px;padding:0 6px;border-radius:7px;background:#243d33;color:#fff;font:400 13px var(--ceremonial)}
+.high-quick-mark{display:grid;place-items:center;min-width:39px;height:39px;padding:0 6px;border-radius:7px;background:#243d33;color:#fff;font:400 16px var(--ceremonial)}
 .high-quick-grid strong{font:400 17px var(--ceremonial);overflow-wrap:normal}
-.high-quick-grid small{font-size:11px;line-height:1.45;color:var(--muted);text-wrap:balance}
+.high-quick-grid small{font-size:16px;line-height:1.45;color:var(--muted);text-wrap:balance}
 .high-offline-aside{width:min(calc(100% - 32px),960px);margin:28px auto!important;padding:18px 22px!important;background:#faf8f2!important;border:1px solid var(--line)!important;text-align:center}
 .high-offline-aside h2{font-size:20px!important}
 .high-offline-aside p{line-height:1.6}
@@ -305,10 +305,10 @@ footer{padding:36px 20px;color:rgba(255,255,255,.64);background:#030a11;border-t
 
 /* High School Front Desk parity: clean equal actions without changing grade links. */
 #grades .grade-card-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
-#grades .grade-card-actions>a{box-sizing:border-box;width:100%;min-width:0;min-height:46px;height:auto;padding:9px 7px;border-radius:7px;font:400 9px/1.35 "Brandon Grotesque","Avenir Next",Arial,sans-serif;letter-spacing:0;text-transform:uppercase;white-space:normal;overflow-wrap:normal;word-break:normal}
+#grades .grade-card-actions>a{box-sizing:border-box;width:100%;min-width:0;min-height:46px;height:auto;padding:9px 7px;border-radius:7px;font:400 16px/1.35 "Brandon Grotesque","Avenir Next",Arial,sans-serif;letter-spacing:0;text-transform:uppercase;white-space:normal;overflow-wrap:normal;word-break:normal}
 #grades .grade-card-actions>a:first-child{background:#ead5a4;color:#152a3b;border-color:#a99061}
 #grades .grade-card-actions>a:not(:first-child){background:#faf9f4;color:#19342d;border-color:#bcc7bd}
-#grades .grade-language-actions>a,#grades .grade-language-actions>button{box-sizing:border-box;min-width:0;min-height:42px;padding:8px 6px;font:400 9px/1.3 "Brandon Grotesque","Avenir Next",Arial,sans-serif;white-space:normal;letter-spacing:0}
+#grades .grade-language-actions>a,#grades .grade-language-actions>button{box-sizing:border-box;min-width:0;min-height:42px;padding:8px 6px;font:400 16px/1.3 "Brandon Grotesque","Avenir Next",Arial,sans-serif;white-space:normal;letter-spacing:0}
 @media(max-width:600px){#grades .grade-card-actions{grid-template-columns:1fr}}
 </style>
 <!-- High School landing intentionally does not load the global parchment skin.
@@ -390,7 +390,7 @@ html:root:root body :is(.grade-card,.course-card,.department-card,.pathway-card,
 html:root:root body :is(.grade-card,.course-card,.department-card,.pathway-card,.network-card,.portal-card) :is(p,.card-description){line-height:1.65}
 html:root:root body :is(.course-actions,.card-actions){margin-top:auto;align-self:stretch}
 html:root:root body :is(.course-actions a,.pin-button,.card-actions a){border-radius:7px}
-html:root:root body .hero .eyebrow{font-size:14px!important;line-height:1.5!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:#ae864c}
+html:root:root body .hero .eyebrow{font-size:16px!important;line-height:1.5!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:#ae864c}
 html:root:root body .hero h1{;line-height:1.22!important;letter-spacing:.01em!important;max-width:1020px;margin:14px auto!important;text-align:center}
 html:root:root body .hero .hero-lead{font-size:clamp(16px,2vw,24px)!important;line-height:1.65!important;margin-inline:auto}
 @media(max-width:650px){html:root:root body :is(.grade-grid,.course-grid,.department-grid,.pathway-grid,.network-grid){grid-template-columns:repeat(2,minmax(0,1fr))}html:root:root body :is(.grade-card,.course-card,.department-card,.pathway-card,.network-card){padding:16px 11px}}
@@ -410,7 +410,7 @@ html:root:root body .brand-mark{
   width:46px;height:46px;flex-basis:46px;
   background:linear-gradient(145deg,#173326,#071a13);
   border-color:#173326;
-  font-size:13px;
+  font-size:16px;
 }
 html:root:root body .breadcrumb-bar{background:#fbf8f1}
 
@@ -445,7 +445,7 @@ html:root:root body .high-frontdesk-hero .hero-stage{
 }
 html:root:root body .high-frontdesk-hero .eyebrow{
   color:var(--gold2)!important;
-  font:400 10px/1.5 var(--ceremonial)!important;
+  font:400 16px/1.5 var(--ceremonial)!important;
   letter-spacing:.18em!important;
   text-transform:uppercase!important;
 }
@@ -460,7 +460,7 @@ html:root:root body .high-frontdesk-hero h1{
 html:root:root body .high-frontdesk-hero .high-hero-sub{
   margin:13px auto 0;
   color:var(--gold2);
-  font:400 clamp(12px,1.1vw,16px)/1.45 var(--ceremonial);
+  font:400 clamp(16px,1.1vw,16px)/1.45 var(--ceremonial);
   letter-spacing:.16em;
   text-transform:uppercase;
 }
@@ -468,7 +468,7 @@ html:root:root body .high-frontdesk-hero .hero-lead{
   max-width:770px!important;
   margin:2px auto 0!important;
   color:rgba(255,255,255,.77)!important;
-  font:400 clamp(15px,1.3vw,18px)/1.7 var(--display)!important;
+  font:400 clamp(16px,1.3vw,18px)/1.7 var(--display)!important;
 }
 html:root:root body .high-frontdesk-hero .hero-actions{
   margin-top:4px;
@@ -485,7 +485,7 @@ html:root:root body .high-frontdesk-hero .hero-actions .button{
   opacity:1!important;
   text-shadow:none!important;
   background:transparent!important;
-  font-size:9px!important;
+  font-size:16px!important;
   font-weight:400!important;
   letter-spacing:.075em!important;
 }
@@ -527,7 +527,7 @@ html:root:root body .high-desk-head{
 }
 html:root:root body .high-desk-head .kicker{
   color:var(--gold)!important;
-  font:400 10px/1.5 var(--ceremonial)!important;
+  font:400 16px/1.5 var(--ceremonial)!important;
   letter-spacing:.18em!important;
   text-transform:uppercase!important;
 }
@@ -542,7 +542,7 @@ html:root:root body .high-desk-head h2{
 html:root:root body .high-desk-head>p{
   margin:0;
   color:var(--muted);
-  font-size:12px;
+  font-size:16px;
   line-height:1.55;
 }
 html:root:root body .high-quick-grid{
@@ -574,7 +574,7 @@ html:root:root body .high-quick-mark{
   min-width:46px;height:46px;
   background:var(--quick-accent,var(--navy));
   color:#fff;
-  font:400 12px var(--ceremonial);
+  font:400 16px var(--ceremonial);
 }
 html:root:root body .high-quick-grid strong{
   margin-top:4px;
@@ -584,7 +584,7 @@ html:root:root body .high-quick-grid strong{
 html:root:root body .high-quick-grid small{
   margin-top:0;
   color:var(--muted);
-  font-size:11px;
+  font-size:16px;
   line-height:1.6;
   text-align:left;
 }
@@ -616,20 +616,20 @@ html:root:root body #grades{padding-top:52px}
 #grades .grade-card h3{margin-top:8px;font-size:25px;line-height:1.1}
 #grades .grade-card>p{margin:4px auto 0;max-width:30rem;line-height:1.6}
 .grade-card-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
-.grade-card-actions a{min-height:42px;display:flex;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--line-strong);border-radius:7px;color:var(--forest-deep);background:#faf8f2;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.grade-card-actions a{min-height:42px;display:flex;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--line-strong);border-radius:7px;color:var(--forest-deep);background:#faf8f2;font-size:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-align:center}
 .grade-card-actions a:first-child{border-color:rgba(180,139,69,.38);background:linear-gradient(145deg,#ead9b8,#caa96d);color:#14283d}
 .grade-language-slot{width:100%;margin-top:2px}
 .grade-language-details{width:100%;border:1px solid var(--line);border-radius:7px;background:#fffdf9;overflow:hidden}
-.grade-language-details summary{min-height:39px;display:flex;align-items:center;justify-content:center;padding:8px 11px;cursor:pointer;color:var(--forest-deep);font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;list-style:none}
+.grade-language-details summary{min-height:39px;display:flex;align-items:center;justify-content:center;padding:8px 11px;cursor:pointer;color:var(--forest-deep);font-size:16px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;list-style:none}
 .grade-language-details summary::-webkit-details-marker{display:none}
 .grade-language-details summary::after{content:"＋";margin-left:8px;color:var(--gold)}
 .grade-language-details[open] summary::after{content:"−"}
 .grade-language-panel{display:grid;gap:8px;padding:10px;border-top:1px solid var(--line);background:#faf8f2}
-.grade-language-panel label{margin:0!important;color:var(--muted);font-size:10px!important;line-height:1.45}
+.grade-language-panel label{margin:0!important;color:var(--muted);font-size:16px!important;line-height:1.45}
 .grade-language-panel select{width:100%;min-height:38px;padding:7px 9px;border:1px solid var(--line-strong);border-radius:7px;color:var(--ink);background:#fff;text-align:center}
 .grade-language-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.grade-language-actions a,.grade-language-actions button{min-height:37px;display:flex;align-items:center;justify-content:center;padding:7px 8px;border:1px solid var(--line);border-radius:7px;color:var(--forest-deep);background:#fff;font-size:9px;font-weight:600;text-align:center;text-transform:uppercase}
-.grade-language-note{margin:0!important;color:var(--muted)!important;font-size:9px!important;line-height:1.45!important}
+.grade-language-actions a,.grade-language-actions button{min-height:37px;display:flex;align-items:center;justify-content:center;padding:7px 8px;border:1px solid var(--line);border-radius:7px;color:var(--forest-deep);background:#fff;font-size:16px;font-weight:600;text-align:center;text-transform:uppercase}
+.grade-language-note{margin:0!important;color:var(--muted)!important;font-size:16px!important;line-height:1.45!important}
 @media(max-width:1120px){#grades .grade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#grades{padding:44px 12px 52px}#grades .grade-grid{grid-template-columns:1fr}.grade-card-actions,.grade-language-actions{grid-template-columns:1fr}}
 </style>
@@ -644,22 +644,22 @@ html:root:root body #grades{padding-top:52px}
 .hero h1{;line-height:1.08;max-width:100%;text-wrap:balance}
 .high-hero-school{display:block;font-size:.64em;letter-spacing:.015em;margin-top:.12em}
 @media(max-width:1080px){.site-header .header-inner{grid-template-columns:minmax(0,1fr) auto}.site-header .header-links{display:none}.site-header .header-actions{grid-column:2}}
-@media(max-width:560px){.site-header .brand-name{font-size:12px}.site-header .brand-sub{font-size:8px}.site-header .brand-mark{width:34px;flex-basis:34px}.site-header .header-inner{padding-inline:10px}.hero h1{}}
+@media(max-width:560px){.site-header .brand-name{font-size:16px}.site-header .brand-sub{font-size:16px}.site-header .brand-mark{width:34px;flex-basis:34px}.site-header .header-inner{padding-inline:10px}.hero h1{}}
 /* Compact beta utility dock; do not hide or disable its controls. */
 body :is([class*="beta-toolbar"],[class*="beta-dock"],[id*="beta-toolbar"],[id*="beta-dock"]){max-width:min(96vw,540px)!important;box-sizing:border-box!important}
-body :is([class*="beta-toolbar"],[class*="beta-dock"],[id*="beta-toolbar"],[id*="beta-dock"]) :is(a,button){min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.3!important;padding:7px 9px!important;font-size:11px!important}
+body :is([class*="beta-toolbar"],[class*="beta-dock"],[id*="beta-toolbar"],[id*="beta-dock"]) :is(a,button){min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.3!important;padding:7px 9px!important;font-size:16px!important}
 
 /* Readability and title-size refinement · 2026-10-25 */
-body{font-size:max(14px,1rem)}
-body :is(p,li,small,label,button,input,select,textarea,figcaption,caption,td,th,a,span){font-size:max(14px,1em)}
-.site-header .brand-name,.site-header .brand-sub,.network-ticker-label,.network-ticker-app,.header-links a,.header-links button,.breadcrumbs,.eyebrow,.kicker{font-size:14px!important}
+body{font-size:max(16px,1rem)}
+body :is(p,li,small,label,button,input,select,textarea,figcaption,caption,td,th,a,span){font-size:max(16px,1em)}
+.site-header .brand-name,.site-header .brand-sub,.network-ticker-label,.network-ticker-app,.header-links a,.header-links button,.breadcrumbs,.eyebrow,.kicker{font-size:16px!important}
 .hero h1{}
 .hero h1 .high-hero-school{}
 @media(max-width:560px){.hero h1{}}
 </style>
 <link rel="stylesheet" href="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-landing-standard.css">
 
-<style id="high-legacy-family-tools-v1">.legacy-family-tools{margin-top:14px;border:1px solid var(--line,#d7d2c4);border-radius:7px;padding:10px 12px;background:rgba(255,255,255,.48)}.legacy-family-tools>summary{cursor:pointer;font-size:14px;font-weight:600}.legacy-family-tools .portal-links{margin-top:10px}</style><style id="high-home-approved-design-20261029">
+<style id="high-legacy-family-tools-v1">.legacy-family-tools{margin-top:14px;border:1px solid var(--line,#d7d2c4);border-radius:7px;padding:10px 12px;background:rgba(255,255,255,.48)}.legacy-family-tools>summary{cursor:pointer;font-size:16px;font-weight:600}.legacy-family-tools .portal-links{margin-top:10px}</style><style id="high-home-approved-design-20261029">
 /* High School homepage only: Academy Front Desk typography and centered visual rhythm. */
 :root{--paper:#f4f0e7;--paper-bright:#fffdf8;--ink-soft:#384b42}
 body{font-family:"Brandon Grotesque",Nunito,"Avenir Next",Arial,sans-serif}
@@ -669,7 +669,7 @@ body main>.section,body main>.high-frontdesk{box-sizing:border-box;padding:clamp
 body main>.section :is(.section-inner,.shell),body main>.high-frontdesk>.shell{width:min(100%,1120px);margin-inline:auto}
 body main>.section .heading,body main>.section.final .section-inner{text-align:center}
 body main>.section .heading h2{font-size:clamp(31px,3.9vw,48px)!important;line-height:1.2!important}
-body main>.section .heading p{font-size:14px!important;line-height:1.65!important}
+body main>.section .heading p{font-size:16px!important;line-height:1.65!important}
 body main>#grades,body main>#departments,body main>#pathways,body main>#transition,body main>.high-frontdesk{background:#f4f0e7!important;color:#1d3029!important}
 body main>#portals,body main>#whole-student,body main>#library,body main>#network{background:linear-gradient(135deg,#2c3a41,#192b34)!important;color:#fff8ea!important}
 body main :is(#portals,#whole-student,#library,#network) :is(.heading h2,.section-inner>h2){color:#fff8eb!important}
@@ -678,7 +678,7 @@ body main :is(.grade-card,.portal-card,.department-card,.pathway-card,.network-c
 body main :is(.grade-card,.portal-card,.department-card,.pathway-card,.network-card,.course-card) :is(h2,h3,p,small){color:#234237!important;opacity:1!important}
 body main :is(.grade-grid,.portal-grid,.department-grid,.pathway-grid,.network-grid,.high-quick-grid){align-items:stretch;justify-content:center}
 body main :is(.grade-card,.portal-card,.department-card,.pathway-card,.network-card,.course-card) :is(.actions,.grade-card-actions,.portal-links){margin-top:auto;align-items:stretch;gap:8px}
-body main :is(.grade-card,.portal-card,.department-card,.pathway-card,.network-card,.course-card,.high-desk) :is(.button,.btn,.card-link,.portal-links a,.portal-links button),body main .hero-actions .button,body main>.section.final .button{box-sizing:border-box!important;min-width:0!important;min-height:42px!important;height:auto!important;padding:9px 10px!important;border-radius:7px!important;font:400 11px/1.3 "Brandon Grotesque",Nunito,Arial,sans-serif!important;letter-spacing:0!important;white-space:normal!important;text-align:center!important;display:inline-flex;align-items:center;justify-content:center;overflow-wrap:normal}
+body main :is(.grade-card,.portal-card,.department-card,.pathway-card,.network-card,.course-card,.high-desk) :is(.button,.btn,.card-link,.portal-links a,.portal-links button),body main .hero-actions .button,body main>.section.final .button{box-sizing:border-box!important;min-width:0!important;min-height:42px!important;height:auto!important;padding:9px 10px!important;border-radius:7px!important;font:400 16px/1.3 "Brandon Grotesque",Nunito,Arial,sans-serif!important;letter-spacing:0!important;white-space:normal!important;text-align:center!important;display:inline-flex;align-items:center;justify-content:center;overflow-wrap:normal}
 body main :is(.grade-card,.portal-card,.department-card,.pathway-card,.network-card,.course-card,.high-desk) :is(.button-primary,.btn.primary,.card-link.primary){background:#294c40!important;color:#fff!important;border:1px solid #294c40!important}
 body main :is(.grade-card,.portal-card,.department-card,.pathway-card,.network-card,.course-card,.high-desk) :is(.button-secondary,.btn.secondary,.card-link:not(.primary)){background:#eee5d4!important;color:#19382f!important;border:1px solid #ae9979!important}
 body main #grades .grade-card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
@@ -714,7 +714,7 @@ html:root:root body main > .high-offline-aside h2 {
 <style id="high-typography-header-refresh-20261101">
 /* High School-only typography and canonical-header presentation; never change shared scripts. */
 body main .section>.section-inner>.heading>h2{font-size:clamp(32px,4vw,52px)!important;line-height:1.16!important;font-weight:400!important}
-body main .section>.section-inner>.heading>.kicker{font-size:12px!important;font-weight:400!important;line-height:1.4!important}
+body main .section>.section-inner>.heading>.kicker{font-size:16px!important;font-weight:400!important;line-height:1.4!important}
 body main .section p:not(.kicker),body main .section li,body main .section .portal-card>p,body main .section .grade-card p,body main .section .department-card p,body main .section .course-card p,body main .section .pathway-card p,body main .section .network-card p,body main .section .whole-card p,body main .section .profile-summary,body main .section .portal-note,body main .section .status,body main .section .tool-card p,body main .high-frontdesk p:not(.kicker),body main .hero p:not(.eyebrow){font-size:16px!important;line-height:1.6!important}
 body main .section :is(a.button,button,.button,.portal-button,.card-link,.department-link,.tool-link),body main .section .course-actions a,body main .section .portal-links :is(a,button),body main .hero :is(a.button,button),body main .high-frontdesk :is(a,button){font-size:16px!important;line-height:1.35!important;min-height:44px;white-space:normal;overflow-wrap:break-word}
 html:root:root body main #whole-student .whole-card a{font-size:16px!important;line-height:1.35!important}
@@ -723,6 +723,12 @@ body .breadcrumb-bar .shell{width:100%!important;max-width:none!important;backgr
 body .breadcrumb-bar :is(a,span){color:#fff8e9!important}
 body .breadcrumb-bar a:hover{color:#f1cc84!important}
 body .vnv-header-actions a:is([href="#ecosystem"],[href="#vnv-ecosystem-menu"]),body .vnv-header-actions button[data-ecosystem-shortcut]{display:none!important}
+/* Canonical hamburger owns the branched menu; suppress only the obsolete standalone trigger. */
+body[data-khae-campus-front-desk="true"] #vnvEnrichedMenuButton{display:none!important}
+body[data-khae-campus-front-desk="true"] #vnvHeaderAutoPopulate .vnv-header-actions:empty{display:none!important}
+/* Readable shared chrome labels, without changing hero or card geometry. */
+body[data-khae-campus-front-desk="true"] :is(#vnv333NetworkTicker,#vnvTickerAutoPopulate) :is(a,button,span,strong,small){font-size:16px!important}
+body[data-khae-campus-front-desk="true"] #vnvHeaderAutoPopulate :is(.vnv-header-logo,.vnv-header-title,.vnv-header-subtitle){font-size:16px!important}
 </style><style id="high-frontdesk-grades-color-separation-20261101">
 /* Two adjacent sections, clearly separated without changing campus hero or app UI. */
 body main>.high-frontdesk{background:linear-gradient(135deg,#225b50 0%,#194c59 55%,#173c5c 100%)!important;border-top:3px solid #c9a044!important;border-bottom:3px solid #c9a044!important;padding-block:clamp(32px,4vw,58px)!important}
@@ -1869,7 +1875,7 @@ html body main #portals .portal-card{min-width:0;height:100%;background:#fffdf8!
 html body main #portals .portal-card h3{color:#193d32!important}
 html body main #portals .portal-card :is(p,.portal-note,.profile-summary){color:#42564d!important;opacity:1!important;line-height:1.55}
 html body main #portals .portal-links{align-items:stretch}
-html body main #portals .portal-links :is(a,button){box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;height:auto;padding:9px 10px;border:1px solid #aebdb5;border-radius:7px;background:#f5f1e8;color:#17392f!important;font:400 11px/1.32 "Brandon Grotesque","Avenir Next",Arial,sans-serif!important;letter-spacing:0;white-space:normal;overflow-wrap:normal;text-align:center}
+html body main #portals .portal-links :is(a,button){box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;height:auto;padding:9px 10px;border:1px solid #aebdb5;border-radius:7px;background:#f5f1e8;color:#17392f!important;font:400 16px/1.32 "Brandon Grotesque","Avenir Next",Arial,sans-serif!important;letter-spacing:0;white-space:normal;overflow-wrap:normal;text-align:center}
 html body main #portals .portal-links :is(a,button):hover{background:#e9eee7;border-color:#597867}
 html body main #portals .legacy-family-tools>summary{color:#193d32;cursor:pointer}
 @media(max-width:740px){html body main #portals .portal-grid{grid-template-columns:1fr}html body main #portals .portal-card{padding:22px 16px}}
@@ -1905,7 +1911,7 @@ body[data-khae-campus-front-desk="true"] #khaemenesFamilyBridge{display:none!imp
 /* Old beta/learner rails are retained by their scripts, but never compete with the canonical homepage dock. */
 </style>
 
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.0.0"></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
 
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
@@ -1915,7 +1921,7 @@ body[data-khae-campus-front-desk="true"] #khaemenesFamilyBridge{display:none!imp
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
 <script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
-<script src="https://vervenveda.com/assets/vnv-language.js?v=20261108-cream-buttons" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
 <script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-main-landing"></script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js?v=1.0.3"></script>
 <!-- High School landing-only navigation and contrast repair; no shared ecosystem files modified. -->
@@ -1958,17 +1964,17 @@ html:root:root body main #whole-student .whole-card a{
   display:flex!important;justify-content:center!important;align-items:center!important;
   margin-top:auto!important;padding:10px 9px!important;min-height:44px!important;
   color:#fff8e9!important;background:#243038!important;border:1px solid #243038!important;border-radius:7px!important;
-  text-decoration:none!important;font:400 11px/1.3 "Brandon Grotesque",Nunito,Arial,sans-serif!important
+  text-decoration:none!important;font:400 16px/1.3 "Brandon Grotesque",Nunito,Arial,sans-serif!important
 }
 /* Single centered charcoal footer; preserve navigation and inquiry companion links. */
 html:root:root body footer.high-school-footer{background:#243038!important;background-image:none!important;color:#fff8e9!important;border-top:1px solid #b48b45!important;padding:26px 16px 32px!important;text-align:center!important}
 html:root:root body footer.high-school-footer .footer-inner{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:13px!important;width:min(100%,1100px)!important;margin:0 auto!important;text-align:center!important}
 html:root:root body footer.high-school-footer .high-footer-attribution{display:flex;flex-direction:column;gap:5px;align-items:center;color:#fff8e9!important;font:400 16px/1.4 Cinzel,Georgia,serif!important}
-html:root:root body footer.high-school-footer .high-footer-attribution small{color:#e5d6ba!important;font:400 12px/1.5 "Brandon Grotesque",Nunito,Arial,sans-serif!important}
+html:root:root body footer.high-school-footer .high-footer-attribution small{color:#e5d6ba!important;font:400 16px/1.5 "Brandon Grotesque",Nunito,Arial,sans-serif!important}
 html:root:root body footer.high-school-footer .footer-links{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:8px 16px!important;margin:0 auto!important}
 html:root:root body footer.high-school-footer a{color:#fff8e9!important;opacity:1!important;text-decoration:none!important;font-weight:400!important}
 html:root:root body footer.high-school-footer a:hover{text-decoration:underline!important;text-underline-offset:3px}
-html:root:root body footer.high-school-footer .high-footer-inquiry{font-size:12px!important;color:#e5d6ba!important}
+html:root:root body footer.high-school-footer .high-footer-inquiry{font-size:16px!important;color:#e5d6ba!important}
 @media(max-width:860px){html:root:root body main #whole-student .whole-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){html:root:root body main #whole-student .whole-grid{grid-template-columns:1fr}}
 </style>
