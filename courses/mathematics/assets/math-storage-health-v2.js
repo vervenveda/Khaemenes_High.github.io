@@ -17,7 +17,11 @@ function language(s){
  if(s.verified)return {label:"Local Only · Learner Binding Needed",message:"Browser writes are read-back verified, but no verified active learner identity is bound to this record. Select the intended learner before relying on this device for progress."};
  return {label:"Storage Check Pending",message:"Storage state has not yet been verified."};
 }
+let rendering=false;
 function render(){
+ if(rendering)return null;
+ rendering=true;
+ try{
  let box=document.getElementById(ID);
  if(!box){
   box=document.createElement("section");box.id=ID;box.setAttribute("role","status");box.setAttribute("aria-live","polite");
@@ -30,6 +34,7 @@ function render(){
  btn.style.cssText="min-height:44px;margin-left:10px;padding:8px 12px;border:1px solid #6d5d43;border-radius:7px;background:#302c28;color:#fff;font:inherit;cursor:pointer";
  btn.addEventListener("click",()=>rec()?.exportRecord?.());box.append(btn);
  return s;
+ }finally{rendering=false}
 }
 function mount(){return render()}
 function verifyWrite(label="manual"){
@@ -37,6 +42,6 @@ function verifyWrite(label="manual"){
  const h=store()?.probe?.()||r.storageHealth();r.append?.("storage-health",{label,...h},"math-storage-health-v2.2");render();return {ok:h.verified,health:h};
 }
 window.KhaemenesMathStorageHealth=Object.freeze({status,mount,render,verifyWrite,version:"2.2.0"});
-const boot=()=>{render();window.addEventListener("khaemenes-math-storage-state",()=>render());window.addEventListener("khaemenes-math-learner-changed",()=>render());window.addEventListener("online",()=>render());window.addEventListener("offline",()=>render())};
+const boot=()=>{render();window.addEventListener("khaemenes-math-storage-state",()=>{if(!rendering)render()});window.addEventListener("khaemenes-math-learner-changed",()=>render());window.addEventListener("online",()=>render());window.addEventListener("offline",()=>render())};
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boot,{once:true}):boot();
 })();
