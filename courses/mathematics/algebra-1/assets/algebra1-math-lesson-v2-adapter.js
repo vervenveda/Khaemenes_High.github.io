@@ -4,6 +4,13 @@
  */
 (()=>{"use strict";
  if(window.KhaemenesAlgebra1LessonV2)return;
+ const rubricSource=document.currentScript?.src||location.href;
+ function registerRubric(){
+  const report=()=>window.KhaemenesMathRubric?.register("algebra-1","algebra-1-lesson-v2",()=>({lessonId:lessonId(),family:document.querySelector(".kme-algebra-stage")?"inquiry":"standard",keys:[...document.querySelectorAll("[data-checklist-section]")].map(n=>n.dataset.checklistSection)}));
+  if(window.KhaemenesMathRubric){report();return;}
+  if(document.getElementById("khaeMathRubricContract"))return;
+  const s=document.createElement("script");s.id="khaeMathRubricContract";s.src=new URL("../../assets/math-rubric-contract-v1.js",rubricSource).href;s.onload=report;s.onerror=()=>console.warn("Mathematics rubric inspection unavailable");document.head.append(s);
+ }
  const VERSION="2.3.0";
  const MANUAL_KEY="sectionChecks";
  const QUICK_KEY="quickChecks";
@@ -391,6 +398,7 @@
    if(staged)ensureStageCompletionCard(); else ensureCompletionCard();
    renderChecklist();gateNext();bind();
    document.documentElement.dataset.khaemenesMathEngineActive=VERSION;
+   registerRubric();
  }
  function observeGeneratedLesson(){
    if(observing)return;
