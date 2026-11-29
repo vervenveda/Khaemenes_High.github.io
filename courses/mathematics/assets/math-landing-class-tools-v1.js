@@ -6,7 +6,7 @@ if(window.__KHAE_MATH_LANDING_CLASS_TOOLS_V1__)return;
 window.__KHAE_MATH_LANDING_CLASS_TOOLS_V1__=true;
 
 const path=location.pathname.toLowerCase();
-const match=path.match(/\/courses\/mathematics\/(pre-algebra|algebra-1|geometry|algebra-2)\/(?:index\.html)?$/);
+const match=path.match(/\/courses\/mathematics\/(pre-algebra|algebra-1|geometry|algebra-2)\/(?:index(?:2)?\.html)?$/);
 if(!match)return;
 const course=match[1];
 const root="/Khaemenes_High.github.io/courses/mathematics/";
@@ -54,7 +54,7 @@ function openTranslator({root}){
 
 window.KhaemenesClassToolsConfigV1={
  id:"high-school-math-landing",
- match:()=>/\/courses\/mathematics\/(?:pre-algebra|algebra-1|geometry|algebra-2)\/(?:index\.html)?$/i.test(location.pathname),
+ match:()=>/\/courses\/mathematics\/(?:pre-algebra|algebra-1|geometry|algebra-2)\/(?:index(?:2)?\.html)?$/i.test(location.pathname),
  toggleLabel:"Tools",
  ariaLabel:"Mathematics learning tools",
  tools:[
