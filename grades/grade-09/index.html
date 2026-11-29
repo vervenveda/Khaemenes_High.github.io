@@ -169,6 +169,10 @@ body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuBut
   border-color:var(--g9-line);
 }
 
+/* Voluntary support card — uses the existing card and button design. */
+#support-free-education .support-card{max-width:760px;margin-inline:auto}
+#support-free-education h2{margin:0 0 14px;font:400 33px/1.2 var(--g9-display)}
+#support-free-education .actions{margin-top:0}
 /* Footer */
 .grade09-unified-footer{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
@@ -314,20 +318,29 @@ body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuBut
     <div class="heading"><p class="kicker">Find help, records, and next steps.</p><h2>Student Support</h2><p>Use these routes when you need planning, course navigation, progress records, or Academy support.</p></div>
     <div class="support-grid"><article class="support-card">
         <h3>Grades &amp; Records</h3><p>Open learner records, reports, mastery status, completion level, downloads and print/export tools.</p>
-        <a class="btn" href="student-profile/grades/">Open Grades</a>
+        <a class="btn" href="student-profile/grades/">Grades</a>
       </article>
 <article class="support-card">
         <h3>Games &amp; Practice</h3><p>Use learning games, logic practice, and study-break activities without replacing course instruction.</p>
-        <a class="btn" href="student-profile/games/">Open Games</a>
+        <a class="btn" href="student-profile/games/">Games</a>
       </article>
 <article class="support-card">
         <h3>My Profile</h3><p>Review interests, customize your profile, pin classes and games, update goals and portfolio links.</p>
-        <a class="btn" href="student-profile/profile/" data-high-profile-editor-door="true">Open Profile</a>
+        <a class="btn" href="student-profile/profile/" data-high-profile-editor-door="true">Profile</a>
       </article></div>
   </div>
 </section>
+<section class="section" id="support-free-education" aria-labelledby="support-free-title">
+  <div class="shell">
+    <article class="support-card accent-gold">
+      <h2 id="support-free-title">Support Free Education</h2>
+      <p>Voluntary contributions help sustain free learning resources, curriculum, accessibility and maintenance. Access never depends on donating.</p>
+      <div class="actions"><a class="btn" href="https://vervenveda.com/#support">Support Free Access</a></div>
+    </article>
+  </div>
+</section>
 </main>
-<footer class="footer grade09-unified-footer"><div>Verve N Veda · Khaemenes Academy</div><small>Jennifer Kay Pearl · 2026</small></footer>
+<footer class="footer grade09-unified-footer"><div>Verve N Veda · Khaemenes Academy</div><small>© 2026 · Jennifer Kay Pearl · Grade 9</small></footer>
 
 <!-- Grade 9 uses the canonical ecosystem toolbar; legacy Beta launcher removed. -->
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
@@ -342,26 +355,5 @@ body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuBut
 <script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
 <script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-main-landing"></script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
-<script>
-window.addEventListener("load",()=>{
-  /* Prefer the official shared toolbar. If unavailable, preserve identical destinations. */
-  if(document.getElementById("vnvEcosystemUtilityDock"))return;
-  try{window.VNVEcosystemToolbar?.mount?.()}catch(e){console.warn("Shared toolbar",e)}
-  if(document.getElementById("vnvEcosystemUtilityDock")||window.VNVEcosystemToolbar)return;
-  const dock=document.createElement("nav");dock.id="vnvEcosystemUtilityDock";dock.setAttribute("aria-label","Verve N Veda ecosystem utilities");
-  const add=(key,label,url)=>{const el=document.createElement("a");el.dataset.vnvTool=key;el.href=url;el.textContent=label;dock.append(el)};
-  add("profile","Profile",window.KhaemenesHighNavigation?.profileHref?.()||"https://vervenveda.com/Khaemenes_Academy.github.io/family/enroll/");
-  add("search","Search","https://vervenveda.com/PLERASearch.github.io/");
-  const updates=document.createElement("button");updates.type="button";updates.dataset.vnvTool="updates";updates.textContent="Updates";dock.append(updates);
-  add("mentor","Mentor","https://vervenveda.com/Khaemenes_Academy.github.io/mentor/");
-  add("support","Support","https://vervenveda.com/#support");
-  add("beta","Beta","https://vervenveda.com/beta/");
-  const dialog=document.createElement("dialog");dialog.id="vnvEcosystemUtilityUpdates";
-  const title=document.createElement("h2");title.textContent="Updates & Help";dialog.append(title);
-  const help=document.createElement("a");help.href="https://vervenveda.com/Khaemenes_Academy.github.io/#help";help.textContent="Academy Help Desk";dialog.append(help);
-  const close=document.createElement("button");close.type="button";close.textContent="Close";close.addEventListener("click",()=>dialog.close());dialog.append(close);
-  updates.addEventListener("click",()=>dialog.showModal());document.body.append(dock,dialog);
-},{once:true});
-</script>
 </body>
 </html>
