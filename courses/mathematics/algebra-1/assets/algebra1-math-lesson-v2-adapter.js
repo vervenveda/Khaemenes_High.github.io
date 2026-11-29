@@ -242,6 +242,19 @@
      }
    });
  }
+ function numericScore(raw){if(raw==null||!["number","string"].includes(typeof raw)||typeof raw==="string"&&!raw.trim())return null;const n=Number(raw);return Number.isFinite(n)&&n>=0&&n<=100?n:null}
+ function inquiryStage(label){const t=String(label||"").trim().replace(/^\d+\s*[·.:\-]\s*/,"").toLowerCase();return ({"mystery":"mystery","discover":"discover","learn":"learn","experiment":"interactive-lab","challenge":"challenge","defend":"defend","reflect & retrieve":"lesson-practice","reflect and retrieve":"lesson-practice","lesson check":"lesson-practice"})[t]||""}
+ function inspectInstruction(){
+  const main=$("#main")||$("main");if(!main)return {status:"no-lesson-root"};
+  const stageKeys=["mystery","discover","learn","interactive-lab","challenge","defend","lesson-practice"];
+  const found=new Set(),headings=[];
+  for(const card of $$("article.card",main)){const key=inquiryStage(card.querySelector(".eyebrow")?.textContent);if(key)found.add(key)}
+  for(const n of $$("h2,h3",main))headings.push(n.textContent.trim());
+  const family=found.size?"inquiry":"standard-or-unclassified";
+  const expected=family==="inquiry"?stageKeys:[];
+  const indicators=[["reading",/read|concept/i],["worked-examples",/worked example/i],["guided-practice",/guided practice/i],["independent-transfer",/independent transfer/i],["error-analysis",/wrong answer|error analysis/i],["reflection",/reflect/i]];
+  return {status:"diagnostic-only",lessonId:lessonId(),family,stages:expected.map(key=>({key,present:found.has(key)})),missingStages:expected.filter(key=>!found.has(key)),indicators:indicators.map(([key,re])=>({key,present:headings.some(t=>re.test(t))})),masteryScore:score(),completion:"existing-policy-unchanged"};
+ }
  function algebraLegacyScore(){
    const bodyLesson=Number(document.body?.dataset?.lesson||0);
    const unitMatch=location.pathname.match(/\/unit-(\d+)\//i);
@@ -256,14 +269,14 @@
     try{
      const x=JSON.parse(localStorage.getItem(key)||"null");
      const raw=x?.best?.["lesson-"+bodyLesson] ?? x?.lessonScores?.["lesson-"+bodyLesson] ?? x?.lessonScores?.[lessonId()];
-     if(Number.isFinite(Number(raw)))return Number(raw);
+     if(numericScore(raw)!==null)return numericScore(raw);
     }catch{}
    }
    return null;
  }
  function score(){
    const p=readProgress(),raw=p.lessonScores?.[lessonId()];
-   if(Number.isFinite(Number(raw)))return Number(raw);
+   if(numericScore(raw)!==null)return numericScore(raw);
    return algebraLegacyScore();
  }
  function itemComplete(key,mode){
@@ -413,7 +426,7 @@
    observer.observe(main,{childList:true,subtree:true});
    setTimeout(()=>{observer.disconnect();observing=false},3000);
  }
- const api={version:VERSION,normalize,renderChecklist,gateNext};
+ const api={version:VERSION,normalize,renderChecklist,gateNext,inspectInstruction};
  window.KhaemenesAlgebra1LessonV2=Object.freeze(api);
  const start=()=>{normalize();observeGeneratedLesson();setTimeout(normalize,120);setTimeout(normalize,500)};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
