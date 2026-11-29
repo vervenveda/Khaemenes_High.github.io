@@ -19,7 +19,19 @@
  const writeJSON=(key,value)=>{try{const raw=JSON.stringify(value);localStorage.setItem(key,raw);const ok=localStorage.getItem(key)===raw;persistenceHealthy=ok;persistenceError=ok?"":"write-verification-mismatch";return ok}catch(error){persistenceHealthy=false;persistenceError=String(error?.name||error?.message||error||"storage-unavailable");return false}};
  const persistenceNote=()=>persistenceHealthy?"":" · Storage warning: checklist evidence is not verified as persistent. Export or copy important work before leaving.";
  const lessonRecord=()=>readJSON(KEY,{})[lessonId()]||{};
- const masteryScore=()=>Number(lessonRecord()?.bestScore??lessonRecord()?.score);
+ function numericScore(raw){if(raw==null||!["number","string"].includes(typeof raw)||typeof raw==="string"&&!raw.trim())return null;const n=Number(raw);return Number.isFinite(n)&&n>=0&&n<=100?n:null}
+ function flowStage(raw){const key=String(raw||"").trim().toLowerCase();return ["recall","see","worked","explain","guided","independent","error","transfer","feedback","reflect"].includes(key)?key:null}
+ function inspectInstruction(){
+  const main=$("#lessonMain");if(!main)return {status:"no-lesson-root"};
+  const root=$(".lesson-main",main)||$(".lesson-main");if(!root)return {status:"instruction-unavailable"};
+  const expected=["recall","see","worked","explain","guided","independent","error","transfer","feedback","reflect"];
+  const nodes=$$("[data-flow-step]",root),counts=new Map();for(const node of nodes){const k=flowStage(node.dataset.flowStep);if(k)counts.set(k,(counts.get(k)||0)+1)}
+  const family=counts.size?"explicit-ten-stage":"legacy-visual-or-unclassified";
+  const headings=$$("h2,h3,h4",main).map(n=>n.textContent.trim());
+  const indicators=[["learning-intention",/learning intention|already know/i],["visual-model",/visual model|read the diagram/i],["worked-reasoning",/worked reasoning|reasoning chain/i],["proof-explanation",/proof|conclusion is valid/i],["practice",/worksheet|practice/i],["error-analysis",/mistake|error|counterexample/i],["transfer",/apply|transfer/i],["reflection",/reflection|local completion/i],["vocabulary",/vocabulary/i],["connected-studio",/connected studio/i]];
+  return {status:"diagnostic-only",lessonId:lessonId(),family,stages:family==="explicit-ten-stage"?expected.map(key=>({key,present:counts.has(key),count:counts.get(key)||0})):[],missingStages:family==="explicit-ten-stage"?expected.filter(key=>!counts.has(key)):[],indicators:indicators.map(([key,re])=>({key,present:headings.some(t=>re.test(t))})),svgCount:$$("svg",root).length,masteryScore:masteryScore(),reflectionEvidence:typeof lessonRecord()?.note==="string"&&lessonRecord().note.trim().length>=3?"saved-text-present":"saved-text-not-observed",completion:"existing-policy-unchanged"};
+ }
+ const masteryScore=()=>numericScore(lessonRecord()?.bestScore??lessonRecord()?.score);
  const mastered=()=>Number.isFinite(masteryScore())&&masteryScore()>=MASTERY&&(lessonRecord()?.mastery===true||lessonRecord()?.complete===true);
  const shellState=()=>{const p=readJSON(shellKey(),{});p.manual??={};p.opened??={};p.noteSaved??={};return p};
  const saveShell=p=>writeJSON(shellKey(),p);
@@ -188,7 +200,7 @@
   document.documentElement.dataset.khaemenesMathEngineActive=VERSION;
    registerRubric();
  }
- window.KhaemenesGeometryLessonV2=Object.freeze({version:VERSION,normalize,renderChecklist,gateNext});
+ window.KhaemenesGeometryLessonV2=Object.freeze({version:VERSION,normalize,renderChecklist,gateNext,inspectInstruction});
  const start=()=>{normalize();setTimeout(normalize,120);setTimeout(normalize,500)};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
