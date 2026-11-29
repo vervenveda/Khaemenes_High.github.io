@@ -1,5 +1,12 @@
 (()=>{"use strict";
  if(window.KhaemenesGeometryLessonV2)return;
+ const rubricSource=document.currentScript?.src||location.href;
+ function registerRubric(){
+  const report=()=>window.KhaemenesMathRubric?.register("geometry","geometry-lesson-v2",()=>({lessonId:lessonId(),family:"standard",keys:[...document.querySelectorAll("[data-checklist-section]")].map(n=>n.dataset.checklistSection)}));
+  if(window.KhaemenesMathRubric){report();return;}
+  if(document.getElementById("khaeMathRubricContract"))return;
+  const s=document.createElement("script");s.id="khaeMathRubricContract";s.src=new URL("../../assets/math-rubric-contract-v1.js",rubricSource).href;s.onload=report;s.onerror=()=>console.warn("Mathematics rubric inspection unavailable");document.head.append(s);
+ }
  const VERSION="2.3.0",MASTERY=80,KEY="khaemenes-geometry-lesson-progress-v1";
  let bound=false,observer=null;
  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -179,6 +186,7 @@
   const main=$("#lessonMain");if(main){main.classList.add("khaemenes-math-engine");main.dataset.khaemenesMathEngine=VERSION}
   installStyles();normalizeSections();ensureCompletion();renderChecklist();gateNext();bind();observeDynamic();
   document.documentElement.dataset.khaemenesMathEngineActive=VERSION;
+   registerRubric();
  }
  window.KhaemenesGeometryLessonV2=Object.freeze({version:VERSION,normalize,renderChecklist,gateNext});
  const start=()=>{normalize();setTimeout(normalize,120);setTimeout(normalize,500)};
