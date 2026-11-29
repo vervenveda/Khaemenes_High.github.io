@@ -112,6 +112,7 @@ function unitProgressionComplete(unitNumber){
 }
 function allUnitsMastered(first=1,last=13){for(let n=Number(first);n<=Number(last);n++)if(!unitProgressionComplete(n))return false;return true}
 function allWeeksMastered(first=2,last=36){for(let n=Number(first);n<=Number(last);n++)if(!weekEvidence(n).mastery)return false;return true}
+function eligible(A,u,l){if(!Number.isInteger(u)||u<1||u>13||!Number.isInteger(l)||l<1)return false;const refs=A.unitLessonRefs(u);if(!refs.some(x=>x.lesson===l))return false;if(u>1&&!A.unitProgressionComplete(u-1))return false;if(u>=7&&!A.midtermMastered())return false;if(l===1)return true;if(!A.lessonMastered(u,l-1))return false;const week=n=>Object.keys(A.weekLessonMap).map(Number).find(w=>A.weekLessonMap[w].some(([x,y])=>x===u&&y===n));const prev=week(l-1),cur=week(l);return !!prev&&!!cur&&(cur===prev||cur>prev&&A.weekMastered(prev))}
 window.KhaemenesAlgebra1MasteryAuthority={
  version:"1.6",
  threshold:MASTERY,
@@ -135,6 +136,7 @@ window.KhaemenesAlgebra1MasteryAuthority={
  unitLessonRefs,
  unitWeekRefs,
  unitProgressionComplete,
+ lessonLaunchEligible:(u,l)=>eligible(window.KhaemenesAlgebra1MasteryAuthority,u,l),
  lessonEvidence,
  lessonMastered:(u,l,id=null)=>lessonEvidence(u,l,id).mastery,
  weekLessonRefs,
