@@ -892,7 +892,8 @@ body .breadcrumb-bar :is(a,span){color:#fff8e9!important}
 body .breadcrumb-bar a:hover{color:#f1cc84!important}
 body .vnv-header-actions a:is([href="#ecosystem"],[href="#vnv-ecosystem-menu"]),body .vnv-header-actions button[data-ecosystem-shortcut]{display:none!important}
 /* Canonical hamburger owns the branched menu; suppress only the obsolete standalone trigger. */
-body[data-khae-campus-front-desk="true"] #vnvEnrichedMenuButton{display:none!important}
+body[data-khae-campus-front-desk="true"]:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuButton,#vnvEcosystemMenuButton,#khaeLocalEcosystemToggle){display:none!important}
+body[data-khae-campus-front-desk="true"] #vnvHeaderAutoPopulate .vnv-header-actions:not(:has(a:not([href="#ecosystem"]):not([href="#vnv-ecosystem-menu"]),button:not([data-ecosystem-shortcut]))){display:none!important}
 body[data-khae-campus-front-desk="true"] #vnvHeaderAutoPopulate .vnv-header-actions:empty{display:none!important}
 /* Readable shared chrome labels, without changing hero or card geometry. */
 body[data-khae-campus-front-desk="true"] :is(#vnv333NetworkTicker,#vnvTickerAutoPopulate) :is(a,button,span,strong,small){font-size:16px!important}
@@ -2217,7 +2218,7 @@ window.addEventListener("storage",e=>{
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
 <script>VNV_TICKER.autoPopulate({label:"High School Quick Links",max:12});</script>
 <script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"High School · Grades 9–12","icon":"K","home":"https://vervenveda.com/Khaemenes_Academy.github.io/","actions":[]});</script>
-<script src="./assets/high-school-main-landing-class-tools-v1.js" defer data-high-main-landing-tools="v1"></script>
+<script src="./assets/high-school-main-landing-class-tools-v1.js?v=20261129-header-owner" defer data-high-main-landing-tools="v1"></script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
 <script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
