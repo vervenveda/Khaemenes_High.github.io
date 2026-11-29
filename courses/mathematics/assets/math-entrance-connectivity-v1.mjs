@@ -1,0 +1,32 @@
+/* Read-only entrance connectivity. No records written; no legacy claims. */
+const $=id=>document.getElementById(id),slug=document.documentElement.dataset.previewCourse,ids={"algebra-1":"math-algebra1","geometry":"math-geometry","algebra-2":"math-algebra2"},counts={"algebra-1":87,geometry:90,"algebra-2":92};
+const contract=()=>window.KhaemenesCourseEntryContract,engine=()=>window.KhaemenesMathEngine;
+let map=null,last=null;
+function link(label,href){const a=document.createElement("a");a.className="action";a.textContent=label;a.href=href;return a}
+function clear(){for(const el of document.querySelectorAll("[data-preview-evidence]"))el.remove();$("previewResume").replaceChildren()}
+function score(value){return typeof value==="number"&&Number.isFinite(value)&&value>=0&&value<=100?value:null}
+function paint(){
+ const status=$("previewAcademicStatus");if(!map||!status)return;
+ try{
+ const profile=contract()?.readAcademyProfile?.(),decision=window.KhaemenesMathEntry?.decision?.();
+ if(!profile||!decision){last=null;clear();status.textContent="Select an Academy learner before viewing progress.";return}
+ const A=window.KhaemenesAlgebra1MasteryAuthority,B=window.KhaemenesAlgebra2Progression;
+ if(slug==="algebra-1"&&!A||slug==="algebra-2"&&!B)throw Error("Course authority unavailable");
+ const unitRows=[...document.querySelectorAll("#units details.unit")];
+ const evidence=map.units.map(u=>u.lessons.map((l,i)=>{
+ if(slug==="algebra-1"){const e=A.lessonEvidence(u.number,i+1,l.id);return {mastery:e.mastery===true,best:score(e.best),open:false}}
+ if(slug==="algebra-2"){const e=B.lessonEvidence(l.id);return {mastery:e.mastery===true,best:score(e.best),open:decision.allow===true&&B.lessonUnlocked(u.number,i+1)===true}}
+ return {mastery:null,best:null,open:false};
+ }));
+ const signature=JSON.stringify([profile.learnerId,decision.allow,decision.pathway,evidence]);if(signature===last)return;last=signature;clear();
+ status.textContent=decision.allow?"Existing entrance decision: eligible · "+profile.name:"Existing entrance decision: readiness review required · "+profile.name;
+ if(slug==="geometry"){status.textContent+=". Geometry progress withheld pending unit/lesson authority reconciliation.";return}
+ if(slug==="algebra-1")status.textContent+=". Recorded mastery shown; launch and resume remain with active entrance.";
+ let next=null;
+ map.units.forEach((u,ui)=>{const lis=[...unitRows[ui].querySelectorAll("ol > li")];u.lessons.forEach((l,li)=>{const e=evidence[ui][li],node=document.createElement("span");node.dataset.previewEvidence="true";node.textContent=e.mastery?" · Recorded mastery"+(e.best===null?"":" ("+e.best+"%)"):e.best===null?" · No recorded score":" · Recorded "+e.best+"%";lis[li].append(node);if(slug==="algebra-2"&&e.open){const href=u.path+"lessons/"+l.id+".html",a=link(e.mastery?"Review":"Open Lesson",href);a.dataset.previewEvidence="true";lis[li].append(" ",a);if(!e.mastery&&!next)next={href,label:"Continue Learning"}}})});
+ if(slug==="algebra-2"&&decision.allow&&next)$("previewResume").append(link(next.label,next.href));
+ if(slug==="algebra-2"&&decision.allow&&!next)status.textContent+=". Use the active course for the next weekly, unit or cumulative assessment.";
+ }catch(e){last=null;clear();status.textContent="Academic preview unavailable: "+e.message+". Use active course."}
+}
+async function boot(){try{if(!ids[slug]||!contract()?.readAcademyProfile)throw Error("Identity contract unavailable");const mount=engine()?.mount({level:"high-school",courseId:ids[slug],evidenceMode:"course-navigation",masteryAuthority:"existing-course-runtime"});if(!mount?.ok||engine().audit().roots!==1)throw Error("Canonical engine ownership unavailable");const response=await fetch("course-map-v2.json",{cache:"no-store"});if(!response.ok)throw Error("Course map unavailable");map=await response.json();if(map.units?.length!==13||map.units.reduce((n,u)=>n+u.lessons.length,0)!==counts[slug]||map.units.some((u,i)=>u.number!==i+1||u.path!=="units/unit-"+String(i+1).padStart(2,"0")+"/"||u.lessons.some((l,j)=>l.id!=="u"+String(i+1).padStart(2,"0")+"-l"+String(j+1).padStart(2,"0"))))throw Error("Curriculum map mismatch");const rows=[...document.querySelectorAll("#units details.unit")];if(rows.length!==13||rows.some((row,i)=>row.querySelectorAll("ol > li").length!==map.units[i].lessons.length))throw Error("Directory mismatch");paint();window.addEventListener("focus",paint);window.addEventListener("pageshow",paint);window.addEventListener("storage",paint)}catch(e){clear();$("previewAcademicStatus").textContent="Academic preview unavailable: "+e.message+". Use active course."}}
+boot();
