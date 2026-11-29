@@ -180,9 +180,36 @@ html:root:root body[data-science-department="v1"] .science-department-content :i
 .department-donation a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;text-decoration:none}
 @media(max-width:700px){.department-intro h1{font-size:clamp(33px,9vw,66px)}.department-intro .department-academy{font-size:24px}.department-access{grid-template-columns:1fr}}
 @media print{.department-access,.department-shortcuts,.department-donation{display:none!important}.department-intro{background:#fff;color:#000}.department-intro :is(h1,p){color:#000}}
+
+/* Top stack geometry: use actual first ticker height, not combined stack height. */
+body > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important}
+body > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important}
+body > #vnv333NetworkTicker{top:0!important}
 </style>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script id="department-top-stack">
+document.addEventListener("DOMContentLoaded",function(){
+ const anchor=document.getElementById("departmentChromeAnchor");
+ if(!anchor||anchor.parentElement!==document.body)return;
+ try{
+  window.VNV333Ticker?.mount();
+  const first=document.getElementById("vnv333NetworkTicker");
+  if(first)document.body.insertBefore(first,anchor);
+  window.VNV_TICKER?.autoPopulate({label:"High School Science Quick Links",max:14,before:"#departmentChromeAnchor"});
+  const second=document.getElementById("vnvTickerAutoPopulate");
+  if(second)document.body.insertBefore(second,anchor);
+  window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"High School · Science",icon:"K",home:"https://vervenveda.com/",actions:[]});
+  const header=document.getElementById("vnvHeaderAutoPopulate");
+  if(header)document.body.insertBefore(header,anchor);
+  document.body.dataset.departmentChromeStatus=first&&second&&header?"ready":"incomplete";
+ }catch(error){document.body.dataset.departmentChromeStatus="incomplete";console.error("Department chrome initialization",error);}
+},{once:true});
+</script>
 </head>
 <body data-khae-hall-landing="true" data-science-department="v1" data-high-subject-shell="true">
+<div id="departmentChromeAnchor" hidden aria-hidden="true"></div>
 <main class="wrap science-department-content" id="main"><section class="department-intro"><div class="department-inner"><p class="department-academy">Khaemenes Academy</p><h1>Science</h1><p class="department-descriptor">High School Laboratory Science · Grades 9–12</p><p class="department-lead">A four-year laboratory-science pathway built around phenomena, modeling, quantitative evidence, safe investigation, Claim–Evidence–Reasoning, engineering design, and cumulative mastery.</p><nav class="department-access"><a href="../../#student-portal">Learner Profile</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Parent Profile</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/enroll/">Enrollment</a></nav><details class="department-about"><summary>About Science</summary><div class="department-about-content"><p id="science-standards"><strong>Standards note:</strong> NGSS performance expectations are written for the high-school grade band rather than as a single national grade-by-grade sequence. This four-course pathway distributes and deepens the high-school practices and disciplinary ideas. Jurisdiction-specific review remains required for formal credit or graduation claims.</p></div></details></div></section><nav class="department-shortcuts" aria-label="Science page sections"><a href="#science-courses">Grade Courses</a><a href="#science-extensions">Extensions</a></nav>
 <section class="grid" id="science-courses">
 <a class="card department-accent-65d0c2" href="./integrated-science-9/landing.html"><span class="grade">Grade 9 · KH-SCI-IIS9</span><h2>International Integrated Science 9</h2><p>Life, matter, energy, Earth systems, scientific inquiry, engineering, and information literacy.</p><ul><li>36 weeks</li><li>12-unit integrated foundation</li><li>Foundation / Core / Extended</li><li>80% mastery</li></ul><span class="course-card-action">Open Grade 9 →</span></a>
@@ -193,11 +220,6 @@ html:root:root body[data-science-department="v1"] .science-department-content :i
 <section class="ext" id="science-extensions"><h2>Federated Science Extensions</h2><p>Core high-school science remains here, while specialist repositories extend the pathway without duplicating course ownership.</p><div class="links"><a href="https://vervenveda.com/solanar.github.io/weather-academy/high-school-weather-academy/"><strong>Solanar Weather Academy</strong><small>Atmospheric science · forecasting · climate · Earth systems</small></a><a href="https://vervenveda.com/river_to_road.github.io/"><strong>River-to-Road</strong><small>Environmental fieldwork · stewardship · citizen science</small></a><a href="https://vervenveda.com/medicament-hub.github.io/"><strong>Medicament Hub</strong><small>Health and medical-learning extensions with safety boundaries</small></a></div></section>
 
 <section class="department-donation" aria-labelledby="department-support-title"><article><h2 id="department-support-title">Support Free Education</h2><p>Voluntary contributions help sustain free learning resources. Access never depends on donating.</p><a href="https://vervenveda.com/#support">Support Free Access</a></article></section></main><footer><div>Khaemenes Academy · High School Science</div><small>Laboratory Science · Grades 9–12</small></footer>
-<script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
-<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script>VNV_TICKER.autoPopulate({label:"High School Science",max:14});</script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
-<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"High School Science","icon":"K","home":"https://vervenveda.com/Khaemenes_Academy.github.io/","actions":[]});</script>
 <script src="../../assets/high-school-subject-landing-class-tools-v1.js?v=20261129-header-owner" defer data-high-subject-tools="v1"></script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
