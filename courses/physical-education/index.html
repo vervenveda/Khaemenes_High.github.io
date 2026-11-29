@@ -218,8 +218,35 @@ body>main{max-width:none;margin:0;padding:0}body>main>:not(.department-intro):no
 .department-donation a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;text-decoration:none}
 @media(max-width:700px){.department-intro h1{font-size:clamp(33px,9vw,66px)}.department-intro .department-academy{font-size:24px}.department-access{grid-template-columns:1fr}}
 @media print{.department-access,.department-shortcuts,.department-donation{display:none!important}.department-intro{background:#fff;color:#000}.department-intro :is(h1,p){color:#000}}
+
+/* Top stack geometry: use actual first ticker height, not combined stack height. */
+body > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important}
+body > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important}
+body > #vnv333NetworkTicker{top:0!important}
 </style>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script id="department-top-stack">
+document.addEventListener("DOMContentLoaded",function(){
+ const anchor=document.getElementById("departmentChromeAnchor");
+ if(!anchor||anchor.parentElement!==document.body)return;
+ try{
+  window.VNV333Ticker?.mount();
+  const first=document.getElementById("vnv333NetworkTicker");
+  if(first)document.body.insertBefore(first,anchor);
+  window.VNV_TICKER?.autoPopulate({label:"High School Physical Education Quick Links",max:14,before:"#departmentChromeAnchor"});
+  const second=document.getElementById("vnvTickerAutoPopulate");
+  if(second)document.body.insertBefore(second,anchor);
+  window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"High School · Physical Education",icon:"K",home:"https://vervenveda.com/",actions:[]});
+  const header=document.getElementById("vnvHeaderAutoPopulate");
+  if(header)document.body.insertBefore(header,anchor);
+  document.body.dataset.departmentChromeStatus=first&&second&&header?"ready":"incomplete";
+ }catch(error){document.body.dataset.departmentChromeStatus="incomplete";console.error("Department chrome initialization",error);}
+},{once:true});
+</script>
 </head><body data-high-subject-shell="true">
+<div id="departmentChromeAnchor" hidden aria-hidden="true"></div>
 <div class="pe-print-heading" aria-hidden="true"><div class="pe-print-brand">Khaemenes Academy</div><div class="pe-print-subtitle">Physical Education · Student Evidence Worksheet</div><div class="pe-print-context"><span id="pe-print-grade">Grade: 9</span><span id="pe-print-unit">Unit: Physical Education</span><span id="pe-print-lesson">Lesson: —</span></div><div class="pe-print-identification"><span>Student Name: <i></i></span><span>Date: <i></i></span></div></div><main><nav><a href="../../index.html">Course directory</a><a href="../../grades/grade-09/">Grade 9</a><a href="../../grades/grade-10/">Grade 10</a><a href="../../grades/grade-11/">Grade 11</a><a href="../../grades/grade-12/">Grade 12</a></nav><section class="department-intro"><div class="department-inner"><p class="department-academy">Khaemenes Academy</p><h1>Physical Education</h1><p class="department-descriptor">Movement · Knowledge · Wellbeing</p><p class="department-lead">A Grades 9–12 physical-education pathway for movement literacy, fitness, health knowledge, reflection, and lifelong wellbeing.</p><nav class="department-access"><a href="../../#student-portal">Learner Profile</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Parent Profile</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/enroll/">Enrollment</a></nav><details class="department-about"><summary>About Physical Education</summary><div class="department-about-content"><p>Sovereign movement learning · Inclusive practical evidence · Local-first student journal</p></div></details></div></section><nav class="department-shortcuts" aria-label="Physical Education page sections"><a href="#grades">Grade Courses</a><a href="./daily-movement.html">Movement Studio</a><a href="./movement-safety-studio.html">Safety Studio</a><a href="./exercise-technique-studio.html">Technique Studio</a><a href="./assessment-studio.html">Assessment Practice</a><a href="./grade-09-week-01-assessments.html">Daily Checks</a></nav><div id="breadcrumbs" aria-label="Lesson breadcrumbs"></div><div class="grid" id="grades"></div><section class="card" id="course"><h2>Select a grade to begin</h2></section><section id="lesson" aria-label="Physical Education lesson" tabindex="-1"></section><p class="muted">Learning records are stored only in this browser unless exported and transferred through an authorized Academy process. Local entries do not constitute verified grades, enrollment, or credit. Mentor guidance and Beta feedback cannot certify mastery.</p><section class="department-donation" aria-labelledby="department-support-title"><article><h2 id="department-support-title">Support Free Education</h2><p>Voluntary contributions help sustain free learning resources. Access never depends on donating.</p><a href="https://vervenveda.com/#support">Support Free Access</a></article></section></main><footer><div>Khaemenes Academy · High School Physical Education</div><small>Movement · Knowledge · Wellbeing</small></footer><input id="importJournalFile" type="file" accept="application/json" hidden aria-label="Import learner journal JSON"><script src="./assessment-engine.js"></script>
 <script>
 "use strict";
@@ -283,11 +310,6 @@ render();
 </script>
 <script>window.addEventListener("beforeprint", updatePrintEvidenceHeader);</script>
 <script src="../../assets/high-school-return-to-classes.js" data-grade="09" defer></script><script src="../../assets/high-navigation-v1.js" defer></script>
-<script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
-<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script>VNV_TICKER.autoPopulate({label:"High School Physical Education",max:14});</script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
-<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"High School Physical Education","icon":"K","home":"https://vervenveda.com/Khaemenes_Academy.github.io/","actions":[]});</script>
 <script src="../../assets/high-school-subject-landing-class-tools-v1.js?v=20261129-header-owner" defer data-high-subject-tools="v1"></script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
