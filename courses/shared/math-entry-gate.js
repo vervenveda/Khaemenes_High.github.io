@@ -147,21 +147,14 @@
 
 
   // In Algebra I the Week 1 diagnostic chooses instructional support, not a grade lock.
-  function algebraDiagnosticCompleted(record) {
-    if (!record || typeof record !== "object") return false;
-    if (record.assessment_id !== "KH-MATH-A1-DIAGNOSTIC" && record.id !== "KH-MATH-A1-DIAGNOSTIC") return false;
-    const attempts = [...(Array.isArray(record.attempt_history) ? record.attempt_history : []),record.lastResult].filter(Boolean);
-    return attempts.some(a => a.id === "KH-MATH-A1-DIAGNOSTIC" &&
-      Number.isFinite(a.percent) && Number.isFinite(a.total) && a.total > 0) ||
-      Number.isFinite(record.bestScore) || Number.isFinite(record.percent);
-  }
+  function passingReadiness(result){return [...(Array.isArray(result?.attempt_history)?result.attempt_history:[]),result?.lastResult].filter(Boolean).some(a=>a.id==="KH-MATH-A1-DIAGNOSTIC"&&a.total===36&&typeof a.score==="number"&&Number.isInteger(a.score)&&a.score>=0&&a.score<=36&&typeof a.percent==="number"&&Number.isFinite(a.percent)&&a.percent>=80&&a.percent<=100&&Math.abs(a.score/36*100-a.percent)<0.2)}
   function algebraHasPriorWork(profile) {
     const keys = [];
     for (let n = 1; n <= 13; n++) {
       const u = String(n).padStart(2, "0");
       keys.push(`khaemenes-algebra1-unit${u}-a3-v1`, `khaemenes-algebra1-unit${u}-progress-v1`);
     }
-    keys.push("khaemenes-algebra1-weekly-mastery-v2",
+    keys.push("khaemenes-algebra1-course-v1","khaemenes-algebra1-weekly-mastery-v2",
       "khaemenes-algebra1-midterm-result-v1", "khaemenes-algebra1-final-result-v1");
     const evidence = v => !!v && typeof v === "object" && (
       (Array.isArray(v.attempts) && v.attempts.length > 0) ||
@@ -181,14 +174,12 @@
     if (!profile) return { allow: false, title: "Choose your learner", message: "Select your learner in the Academy Family Portal before opening this mathematics course. Course records stay separated by Academy learner.", href: academyHref, label: "Return to Academy sign-in" };
     if (entryMode === "diagnostic") return { allow: true, profile };
     if (courseId === "math-algebra1") {
-      // Diagnostic completion is sufficient regardless of its score;
-      // lesson, weekly, unit and cumulative mastery still enforce 80% separately.
-      if (algebraDiagnosticCompleted(readScoped(evidenceKey, profile)))
-        return { allow: true, profile, pathway: "diagnostic_completed" };
+      if (passingReadiness(readScoped(evidenceKey, profile)))
+        return { allow: true, profile, pathway: "diagnostic_passed" };
       if (algebraHasPriorWork(profile))
         return { allow: true, profile, pathway: "returning_learner" };
       return { allow: false, title: "Begin with Algebra I readiness",
-        message: "Complete the Week 1 diagnostic before your first lesson. Its score selects learning support, not an 80% entrance lock.",
+        message: "Complete the 36-question Week 1 diagnostic at 80% or higher before beginning Unit 01, or use existing returning-learner evidence.",
         href: html.dataset.mathDiagnosticHref || "diagnostic/", label: "Open readiness diagnostic" };
     }
     const readiness = contract.readJSON(readinessKey, null, profile);
