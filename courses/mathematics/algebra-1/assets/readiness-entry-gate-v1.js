@@ -30,17 +30,10 @@ function hasObjectEvidence(v){
 }
 // A submitted attempt is not the same as a passing diagnostic. Grade 9's
 // learner-scoped record takes precedence over legacy browser-wide evidence.
-function passingReadiness(result){
- const attempts=Array.isArray(result?.attempt_history)?result.attempt_history:[];
- const all=[...attempts,result?.lastResult].filter(Boolean);
- return all.some(a=>a?.id==="KH-MATH-A1-DIAGNOSTIC"&&a?.total===36&&
-  Number.isInteger(Number(a.score))&&Number(a.score)>=0&&Number(a.score)<=36&&
-  Number.isFinite(Number(a.percent))&&Number(a.percent)>=80&&Number(a.percent)<=100&&
-  Math.abs(Number(a.score)/36*100-Number(a.percent))<0.2);
-}
+function passingReadiness(result){return [...(Array.isArray(result?.attempt_history)?result.attempt_history:[]),result?.lastResult].filter(Boolean).some(a=>a.id==="KH-MATH-A1-DIAGNOSTIC"&&a.total===36&&typeof a.score==="number"&&Number.isInteger(a.score)&&a.score>=0&&a.score<=36&&typeof a.percent==="number"&&Number.isFinite(a.percent)&&a.percent>=80&&a.percent<=100&&Math.abs(a.score/36*100-a.percent)<0.2)}
 function diagnosticComplete(){
  const contract=window.KhaemenesCourseEntryContract,learner=contract?.readAcademyProfile?.();
- const evidence=learner?contract.readJSON(DIAGNOSTIC_RESULT_KEY,null,learner):parse(DIAGNOSTIC_RESULT_KEY);
+ const evidence=learner?contract.readJSON(DIAGNOSTIC_RESULT_KEY,null,learner):contract?null:parse(DIAGNOSTIC_RESULT_KEY);
  return passingReadiness(evidence);
 }
 function courseEvidence(){
@@ -49,7 +42,8 @@ function courseEvidence(){
   const n=String(i).padStart(2,"0");keys.push(`khaemenes-algebra1-unit${n}-a3-v1`,`khaemenes-algebra1-unit${n}-progress-v1`);
  }
  keys.push("khaemenes-algebra1-weekly-mastery-v2","khaemenes-algebra1-midterm-result-v1","khaemenes-algebra1-final-result-v1","khaemenes-algebra1-course-v1");
- return keys.some(k=>hasObjectEvidence(parse(k)));
+ const contract=window.KhaemenesCourseEntryContract,learner=contract?.readAcademyProfile?.();
+ return keys.some(k=>hasObjectEvidence(learner?contract.readJSON(k,null,learner):contract?null:parse(k)));
 }
 function status(){const returning=courseEvidence(),diagnostic=diagnosticComplete();return {ready:diagnostic||returning,diagnostic_complete:diagnostic,returning_learner:returning};}
 function routeLabel(){const s=status();if(s.returning_learner)return "Returning learner · course evidence found";if(s.diagnostic_complete)return "Readiness diagnostic complete";return "Readiness diagnostic required";}
