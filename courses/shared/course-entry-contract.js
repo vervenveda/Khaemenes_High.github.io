@@ -99,6 +99,8 @@
     isReady,
     routeFor
   });
+  // A read-only entrance can explicitly own its presentation and avoid automatic record capture.
+  if(typeof document!=="undefined"&&document.documentElement.dataset.khaeCourseEntryMode==="identity-only")return;
   // Shared Academy continuation contract. This only publishes summary/next-step
   // metadata; it cannot award mastery, change scores, placement, or unlock lessons.
   function ensureLearningContinuationContract() {
@@ -283,6 +285,7 @@
 
 /* Khaemenes High persistent learner toolbar bootstrap · Student Profile + Beta rail */
 (()=>{try{
+  if(document.documentElement.dataset.khaeCourseEntryMode==="identity-only")return;
   const host=String(location.hostname||"").toLowerCase(),path=String(location.pathname||"").toLowerCase();
   const high=host.includes("khaemenes-high")||path.includes("/khaemenes_high.github.io/");
   if(!high)return;
