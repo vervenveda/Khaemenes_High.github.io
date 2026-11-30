@@ -1,0 +1,3 @@
+# Bubble 05A.1 — corrective repair
+
+PR #273 merged as 815c54b7888109fa9e85764c3e468943c29e421a. Record integrity run 46518268227 failed with SyntaxError Unexpected identifier 'fields' in career.js: missing separator between return and const. Browser run 46518267966 timed out waiting for draft storage. Correct the separator and rotate Career cache to v5 so corrected script can be served after worker activation. No changes to session logic, assessments, stored records or test expectations. Require record integrity and Chromium runtime pass before assessment bank expansion. Existing cached clients may require closing course tabs and reopening online to activate updated worker.
