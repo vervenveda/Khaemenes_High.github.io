@@ -78,11 +78,13 @@
     }
   }
 
+  function bestLessonScore(id){return Math.max(percentOrZero(progress.lessonBestScores?.[id]),percentOrZero(progress.lessonScores?.[id]));}
   function normalizeProgress() {
     if (!progress || typeof progress !== "object") progress = clone(DEFAULT_PROGRESS);
     if (!Array.isArray(progress.completedLessons)) progress.completedLessons = [];
     if (!Array.isArray(progress.reviewedLessons)) progress.reviewedLessons = [];
     if (!progress.lessonScores || typeof progress.lessonScores !== "object") progress.lessonScores = {};
+    if (!progress.lessonBestScores || typeof progress.lessonBestScores !== "object") progress.lessonBestScores = {};
     if (!progress.reflections || typeof progress.reflections !== "object") progress.reflections = {};
     if (!progress.lessonNotes || typeof progress.lessonNotes !== "object") progress.lessonNotes = {};
     if (!progress.practiceDrafts || typeof progress.practiceDrafts !== "object") progress.practiceDrafts = {};
@@ -92,12 +94,11 @@
 
     const reviewed = new Set(progress.reviewedLessons);
     progress.completedLessons.forEach(id => {
-      if (percentOrZero(progress.lessonScores[id]) < CONFIG.masteryThreshold) reviewed.add(id);
+      if (bestLessonScore(id) < CONFIG.masteryThreshold) reviewed.add(id);
     });
 
-    progress.completedLessons = Object.entries(progress.lessonScores)
-      .filter(([, score]) => validPercent(score)&&score >= CONFIG.masteryThreshold)
-      .map(([id]) => id);
+    progress.completedLessons = [...new Set([...Object.keys(progress.lessonScores),...Object.keys(progress.lessonBestScores)])]
+      .filter(id => bestLessonScore(id) >= CONFIG.masteryThreshold);
 
     progress.reviewedLessons = [...reviewed];
   }
@@ -137,7 +138,7 @@
     if (item.mode === "reviewed") return progress.reviewedLessons.includes(lesson.id);
     if (item.mode === "notes") return Boolean((progress.lessonNotes?.[lesson.id] || "").trim());
     if (item.mode === "reflection") return Boolean((progress.reflections?.[lesson.id] || "").trim());
-    if (item.mode === "mastery") return percentOrZero(progress.lessonScores?.[lesson.id]) >= CONFIG.masteryThreshold;
+    if (item.mode === "mastery") return bestLessonScore(lesson.id) >= CONFIG.masteryThreshold;
     if (item.mode === "quick-check") {
       const state=quickChecksForLesson();
       const total=(lesson.quick_checks || []).length;
@@ -173,7 +174,7 @@
 
     const done=CHECKLIST_ITEMS.filter(checklistItemComplete).length;
     const score=Number(progress.lessonScores?.[lesson.id]);
-    const mastered=Number.isFinite(score) && score >= CONFIG.masteryThreshold;
+    const mastered=bestLessonScore(lesson.id) >= CONFIG.masteryThreshold;
     const status=$("#lessonCompletionStatus");
     if(status){
       status.textContent=`${done} of ${CHECKLIST_ITEMS.length} sections complete · Practice mastery: ${Number.isFinite(score) ? score+"%" : "not scored"} · ${checklistComplete() && mastered ? "Ready to move forward." : "Complete every box and reach 80% mastery to continue."}`;
@@ -767,7 +768,7 @@
     questions.forEach((question, index) => {
       const selected = document.querySelector(`input[name="q${index}"]:checked`);
       const feedback = $(`#feedback-${index}`);
-      if (!feedback) return;
+      if (!feedback) { if (!selected) complete=false; else if (Number(selected.value)===Number(question.answer)) correct++; return; }
       feedback.hidden = false;
 
       if (!selected) {
@@ -948,7 +949,7 @@
     }
 
     if (nextLink) {
-      const mastered = percentOrZero(progress.lessonScores?.[lesson.id]) >= CONFIG.masteryThreshold;
+      const mastered = bestLessonScore(lesson.id) >= CONFIG.masteryThreshold;
       const checklistReady = checklistComplete();
       const readyToAdvance = mastered && checklistReady && persistenceHealthy;
       const targetHref = next ? next.file.split("/").pop() : "../practice/core.html";
