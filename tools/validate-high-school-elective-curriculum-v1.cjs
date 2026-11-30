@@ -2,7 +2,7 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
 const root=path.resolve(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p),"utf8");
-const ids=["career-professional-studies","computing-digital-technology","fine-arts-visual-studio","health-wellness-human-development","music-music-theory"];
+const ids=["career-professional-studies","computing-digital-technology","art-201","health-wellness-human-development","music-music-theory"];
 const standard="courses/electives/ELECTIVE_QUALITY_STANDARD_V1.md";
 assert(fs.existsSync(path.join(root,standard)),"Missing elective quality standard");
 let totalWeeks=0,totalDays=0;
@@ -10,14 +10,14 @@ for(const id of ids){
  const p=`courses/electives/${id}/course-map.json`;
  const c=JSON.parse(read(p));
  assert.equal(c.schema,"khaemenes-high-school-elective-course-map-v1",id+" schema");
- assert.equal(c.id,id,id+" id drift");
+ assert.equal(c.id,id==="art-201"?"art-201-fine-arts-visual-studio":id,id+" id drift");
  assert.equal(c.durationWeeks,13,id+" must be 13 weeks");
  assert.equal(c.plannedLessons,65,id+" must declare 65 planned lessons");
  assert.equal(c.masteryThreshold,80,id+" mastery floor");
  assert.equal(c.qualityStandard,standard,id+" standard link");
  const allowedStatus=id==="career-professional-studies" ? new Set(["curriculum-architecture-complete-student-production-pending","student-production-complete-runtime-certification-pending"]) : new Set(["curriculum-architecture-complete-student-production-pending"]);
  assert(allowedStatus.has(c.status),id+" status is not an allowed honest production state");
- const allowedAuthority=id==="career-professional-studies" ? new Set(["catalog-plan-until-promotion-gate-passes","catalog-plan-until-runtime-promotion-gate-passes"]) : new Set(["catalog-plan-until-promotion-gate-passes"]);
+ const allowedAuthority=id==="career-professional-studies" ? new Set(["catalog-plan-until-promotion-gate-passes","catalog-plan-until-runtime-promotion-gate-passes"]) : new Set([id==="art-201"?"high-school-electives-art-201-catalog-plan-until-promotion-gate-passes":"catalog-plan-until-promotion-gate-passes"]);
  assert(allowedAuthority.has(c.authority),id+" must not claim active authority early");
  assert(Array.isArray(c.weeks)&&c.weeks.length===13,id+" needs 13 weekly arcs");
  assert.deepEqual(c.assessmentModel.cumulative,[4,8,12],id+" cumulative checkpoints");
