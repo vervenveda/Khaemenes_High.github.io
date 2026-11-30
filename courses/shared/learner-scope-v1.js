@@ -31,6 +31,7 @@
   const profile = () => window.KhaemenesCourseEntryContract?.readAcademyProfile?.() || null;
   const matches = key => config.prefixes.some(prefix => key === prefix || key.startsWith(prefix));
   const claimKey = base => `${claimPrefix}${encodeURIComponent(base)}`;
+  const legacyClaim = base => parse(raw.get.call(local, claimKey(base))) || parse(raw.get.call(local, `__khaemenes_legacy_claim_v1:math-${scope.replace('-', '')}:${encodeURIComponent(base)}`));
   const learnerKey = (base, id) => `${base}:learner:${encodeURIComponent(id)}`;
   let pageOwner = profile()?.learnerId || null;
   let problem = "";
@@ -46,7 +47,7 @@
   function readTarget(base, learner) {
     const target = learnerKey(base, learner.learnerId);
     if (raw.get.call(local, target) !== null) return target;
-    const oldClaim = parse(raw.get.call(local, claimKey(base))) || parse(raw.get.call(local, `__khaemenes_legacy_claim_v1:math-${scope.replace('-', '')}:${encodeURIComponent(base)}`));
+    const oldClaim = legacyClaim(base);
     const legacyOwner = oldClaim?.legacyLearnerId || oldClaim?.learnerId;
     const legacy = raw.get.call(local, base);
     if (legacy !== null && legacyOwner === learner.learnerId) { raw.set.call(local, target, legacy); return target; }
@@ -65,7 +66,7 @@
     }
     if (mode === "read") return readTarget(base, learner);
     const target = learnerKey(base, learner.learnerId);
-    const claim = parse(raw.get.call(local, claimKey(base)));
+    const claim = legacyClaim(base);
     if (raw.get.call(local, target) === null && raw.get.call(local, base) !== null && !claim?.legacyLearnerId && !claim?.learnerId) {
       problem = "Preserved device work needs an ownership decision before a new record can be saved.";
       pending.add(base); scheduleNotice(); return null;
@@ -101,7 +102,9 @@
   function claimLegacy(base, studentId = null) {
     const learner = owner();
     if (!learner || !matches(base) || base.includes(":learner:")) return false;
-    const claim = parse(raw.get.call(local, claimKey(base)));
+    const claim = legacyClaim(base);
+    const existingOwner=claim?.legacyLearnerId||claim?.learnerId;
+    if(existingOwner&&existingOwner!==learner.learnerId)return false;
     const text = raw.get.call(local, base), target = learnerKey(base, learner.learnerId);
     if (text === null || raw.get.call(local, target) !== null) return false;
     const record = parse(text);
@@ -128,8 +131,8 @@
     if (!document.body || !document.createElement) return;
     const learner = profile();
     const keys = legacyKeys().filter(k => {
-      const claim = parse(raw.get.call(local, claimKey(k)));
-      return !claim?.legacyLearnerId && raw.get.call(local, learnerKey(k, learner?.learnerId || "")) === null;
+      const claim = legacyClaim(k);
+      return !(claim?.legacyLearnerId||claim?.learnerId) && raw.get.call(local, learnerKey(k, learner?.learnerId || "")) === null;
     });
 
     const obsolete = document.getElementById("learnerRecordNotice");
@@ -275,6 +278,7 @@
       styleAction(claim);
       claim.disabled = !learner;
       claim.onclick = () => {
+        if(!learner||profile()?.learnerId!==learner.learnerId){p.textContent="The Academy learner changed. Reload before recovering records.";return;}
         const selected = choices.filter(x => x.input.checked);
         if (!selected.length || !confirm("Confirm these " + selected.length + " records belong to " + learner.name + ". Existing learner records will not be replaced.")) return;
         try {
