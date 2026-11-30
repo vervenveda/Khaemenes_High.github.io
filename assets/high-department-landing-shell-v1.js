@@ -3,7 +3,7 @@
    learner records, course state, grading, storage, or department-specific tools. */
 (()=>{"use strict";
 if(window.KhaemenesHighDepartmentShell)return;
-const path=location.pathname;
+const path=location.pathname.replace(/index\.html$/i,'');
 const configs=[
  [/\/courses\/language-arts\/?$/i,{title:"Language Arts",label:"Language Arts Quick Links"}],
  [/\/courses\/mathematics\/?$/i,{title:"Mathematics",label:"Mathematics Quick Links"}],
@@ -14,7 +14,6 @@ const configs=[
  [/\/courses\/electives\/art-201\/?$/i,{title:"Art 201",label:"Art 201 Quick Links"}],
  [/\/courses\/electives\/career-professional-studies\/?$/i,{title:"Career & Professional Studies",label:"Career Studies Quick Links"}],
  [/\/courses\/electives\/computing-digital-technology\/?$/i,{title:"Computing & Digital Technology",label:"Computing Quick Links"}],
- [/\/courses\/electives\/fine-arts-visual-studio\/?$/i,{title:"Fine Arts & Visual Studio",label:"Fine Arts Quick Links"}],
  [/\/courses\/electives\/health-wellness-human-development\/?$/i,{title:"Health, Wellness & Human Development",label:"Health & Wellness Quick Links"}],
  [/\/courses\/electives\/music-music-theory\/?$/i,{title:"Music & Music Theory",label:"Music Quick Links"}],
  [/\/courses\/electives\/psychology-101\/?$/i,{title:"Psychology 101",label:"Psychology Quick Links"}],
@@ -71,14 +70,19 @@ async function mount(){
  if(!document.querySelector("[data-vnv-header-legacy]")){
   const anchor=document.createElement("header");anchor.hidden=true;anchor.setAttribute("aria-hidden","true");anchor.setAttribute("data-vnv-header-legacy","");document.body.prepend(anchor);
  }
- await load("https://vervenveda.com/assets/vnv-333-ticker.js","vnv-333-ticker.js");
- await load("https://vervenveda.com/assets/vnv-ticker-autopopulate.js","vnv-ticker-autopopulate.js");
+ await load("https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack","vnv-333-ticker.js");
+ if(document.body?.dataset.electiveLanding==="v1")try{window.VNV333Ticker?.mount?.()}catch{}
+ await load("https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack","vnv-ticker-autopopulate.js");
  try{window.VNV_TICKER?.autoPopulate?.({label:config.label,max:14})}catch{}
- await load("https://vervenveda.com/assets/vnv-header-autopopulate.js","vnv-header-autopopulate.js");
+ await load("https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0","vnv-header-autopopulate.js");
  try{window.VNV_HEADER?.mount?.({
    replaceLegacy:true,title:"Khaemenes Academy",subtitle:"High School · "+config.title,
-   icon:"K",home:"https://vervenveda.com/Khaemenes_High.github.io/",actions:[]
+   icon:"K",home:document.body?.dataset.electiveLanding==="v1"?"https://vervenveda.com/":"https://vervenveda.com/Khaemenes_High.github.io/",actions:[]
  })}catch{}
+ if(document.body?.dataset.electiveLanding==="v1"){
+  const anchor=document.querySelector("[data-vnv-header-legacy]")||document.body.firstChild;
+  for(const id of ["vnv333NetworkTicker","vnvTickerAutoPopulate","vnvHeaderAutoPopulate"]){const node=document.getElementById(id);if(node&&node!==anchor)document.body.insertBefore(node,anchor);}
+ }
  await load("https://vervenveda.com/assets/khaemenes-campus-phrases.js","khaemenes-campus-phrases.js");
  await load("https://vervenveda.com/assets/khaemenes-interlingual-core.js","khaemenes-interlingual-core.js");
  await load("https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1","khaemenes-translator-loader.js");
@@ -93,7 +97,7 @@ async function mount(){
    document.documentElement.dataset.vnvTranslatorAuthority="vnv-fallback";
  }
  await load("https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot","vnv-language.js");
- await load("https://vervenveda.com/Khaemenes_High.github.io/assets/high-school-subject-landing-class-tools-v1.js","high-school-subject-landing-class-tools-v1.js");
+ await load("https://vervenveda.com/Khaemenes_High.github.io/assets/high-school-subject-landing-class-tools-v1.js?v=20261129-header-owner","high-school-subject-landing-class-tools-v1.js");
  await load("https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1","vnv-class-tools-toolbar.js");
  await load("https://vervenveda.com/assets/vnv-ecosystem-toolbar.js","vnv-ecosystem-toolbar.js");
  document.dispatchEvent(new CustomEvent("khaemenes-high-department-shell-ready",{detail:{title:config.title}}));
