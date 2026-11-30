@@ -39,3 +39,7 @@ User reported full-screen placement overlay on Unit 01 Lesson 02. All thirteen o
 ## Mathematics lesson inspection — 2026-11-30
 
 Added a separate public inspection surface for Pre-Algebra Unit 01 Lesson 01, using the existing lesson markup, data, canonical bootstrap, instructional core and presentation adapter. Sandbox omits same-origin, forms, popups and top navigation; memory-only storage shim, CSP blocks network data requests, and official identity/evidence scripts are excluded. Existing student lesson files and gates untouched. Static syntax and isolation checks passed; live browser functionality not yet proven. This is a public non-recording demonstration, not authenticated administration. Expand to other lessons/courses only after browser validation.
+
+## Official Pre-Algebra mastery evidence — Bubble 01
+
+Hardened 13 unit lesson wrappers, both instructional cores, presentation and workflow adapters. Strict finite numeric 0–100 evidence, best-score preservation, verified persistence gating and incomplete submission safeguards. 17 scripts syntax checked; 11 helper assertions and 4 extracted Unit 01 normalization assertions passed. No HTML/CSS, assessment banks, or student records edited. Full browser, storage-failure end-to-end and checklist/direct-entry reconciliation remain pending; legacy malformed evidence is not credited. Existing appearance frozen.
