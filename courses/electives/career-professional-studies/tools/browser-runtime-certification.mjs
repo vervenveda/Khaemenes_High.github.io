@@ -131,12 +131,37 @@ await page.evaluate(()=>{
   }
 });
 await page.locator("#assessmentRoot button[type=submit]").click();
+await page.getByRole("button",{name:"Open another form",exact:true}).waitFor({state:"visible"});
 const result=await page.evaluate(()=>JSON.parse(localStorage.getItem("khae-career-assessment-v1:careerTest:week-01")||"null"));
 if(result?.score!==100||result?.verified!==false||result?.questionIds?.length!==10)failures.push("Scored form record is incomplete");
 await page.getByRole("button",{name:"Open another form",exact:true}).click();
 await page.waitForFunction(()=>!!document.querySelector("#assessmentRoot button[type=submit]:not([disabled])"));
 const next=await page.locator("#assessmentRoot form > section").evaluateAll(cards=>cards.map(c=>c.querySelector("input").name));
 if(next.filter(id=>!initial.includes(id)).length<4-1)failures.push("Parallel form did not maximize available unseen items");
+// Fail a second form, persist the correction gate across reload, then preserve all attempts.
+await page.evaluate(()=>{
+ const cfg=window.CAREER_ASSESSMENT;
+ for(const card of document.querySelectorAll("#assessmentRoot form > section")){
+  const q=cfg.questions[Number(card.querySelector("input").name.slice(1))-1];
+  card.querySelector('input[value="'+((q[2]+1)%4)+'"]').checked=true;
+ }
+});
+await page.locator("#assessmentRoot button[type=submit]").click();
+await page.locator("#careerCorrection").waitFor({state:"visible"});
+if(await page.locator("[data-career-retake]").count())failures.push("Failed form bypasses correction");
+await page.reload({waitUntil:"domcontentloaded"});
+await page.locator("#careerCorrection").waitFor({state:"visible"});
+if(!(await page.locator("#assessmentRoot button[type=submit]").isDisabled()))failures.push("Reload bypasses correction gate");
+await page.getByRole("button",{name:"Save correction and unlock retake"}).click();
+if(await page.locator("[data-career-retake]").count())failures.push("Empty correction bypasses gate");
+for(const field of await page.locator("#careerCorrection textarea").all())await field.fill("I reviewed the course example and corrected the reasoning using supporting evidence.");
+await page.getByRole("button",{name:"Save correction and unlock retake"}).click();
+await page.getByRole("button",{name:"Open another form",exact:true}).waitFor({state:"visible"});
+const history=await page.evaluate(()=>JSON.parse(localStorage.getItem("khae-career-assessment-v1:careerTest:week-01")));
+if(history.history?.length!==2||history.history[0].score!==100||history.history[1].score!==0||history.best!==100||!history.history[1].correction?.entries.length)failures.push("Longitudinal record or correction persistence failed");
+await page.getByRole("button",{name:"Open another form",exact:true}).click();
+await page.waitForFunction(()=>!!document.querySelector("#assessmentRoot button[type=submit]:not([disabled])"));
+if(await page.locator("#careerCorrection").count())failures.push("Saved correction failed to unlock retake");
 await page.goto(base+"portfolio/",{waitUntil:"domcontentloaded"});
 if(await page.locator("[data-career-draft]").count()<2)failures.push("Portfolio defense lacks expected evidence fields");
 if(!/32\/40/.test(await page.locator("body").innerText()))failures.push("Portfolio defense lost 80% evaluator mastery target");
