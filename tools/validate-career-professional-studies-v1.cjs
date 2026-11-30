@@ -14,5 +14,22 @@ for(let i=1;i<=3;i++)assert(exists(base+`/assessments/cumulative-0${i}.html`),"M
 for(const p of ["index.html","lessons/index.html","portfolio/index.html","assets/career.css","assets/career.js","assets/assessment.js","manifest.webmanifest","offline.html","service-worker.js","register-sw.js"])assert(exists(base+"/"+p),"Missing "+p);
 const runtime=read(base+"/assets/career.js");for(const t of ["khaemenes_active_learner_v1","verified:false","data-career-draft"])assert(runtime.includes(t),"Career runtime missing "+t);
 const assess=read(base+"/assets/assessment.js");for(const t of ["pct>=80","verified:false","parallel-form retake"])assert(assess.includes(t),"Assessment runtime missing "+t);
+const ids=[...Array.from({length:13},(_,i)=>"week-"+String(i+1).padStart(2,"0")),...Array.from({length:3},(_,i)=>"cumulative-0"+(i+1))];
+let bankTotal=0;const weeklyPrompts=new Set();
+for(const id of ids){
+ const html=read(base+"/assessments/"+id+".html"),m=html.match(/window\.CAREER_ASSESSMENT=(\{[\s\S]*?\});<\/script>/);
+ assert(m,id+" missing bank");
+ const cfg=JSON.parse(m[1]),count=id.startsWith("week")?10:20;
+ assert.equal(cfg.id,id);assert.equal(cfg.count,count);
+ assert(cfg.questions.length>=Math.ceil(count*4/3),id+" insufficient alternatives");
+ assert.equal(new Set(cfg.questions.map(q=>q[0].trim().toLowerCase())).size,cfg.questions.length,id+" duplicate prompts");
+ for(const q of cfg.questions){assert(typeof q[0]==="string"&&q[0].trim());assert.equal(q[1].length,4);assert.equal(new Set(q[1]).size,4);assert(Number.isInteger(q[2])&&q[2]>=0&&q[2]<4);assert(typeof q[3]==="string"&&q[3].trim());}
+ if(id.startsWith("week"))for(const q of cfg.questions)weeklyPrompts.add(q[0].trim().toLowerCase());
+ else for(const q of cfg.questions.slice(count))assert(!weeklyPrompts.has(q[0].trim().toLowerCase()),id+" transfer prompt copied from weekly bank");
+ bankTotal+=cfg.questions.length;
+}
+assert(bankTotal>=266,"Bank inventory below baseline");
+new (require("node:vm").Script)(assess);
+console.log("PASS Career assessment banks: "+bankTotal+" items across 16 surfaces; unique prompts, valid keys and added cumulative transfer scenarios.");
 const sw=read(base+"/service-worker.js");assert(sw.includes("offline.html")&&sw.includes("caches.open"),"Offline package incomplete");
 console.log("PASS Career & Professional Studies source production: 65 lessons · 13 weekly checks · 3 cumulative checkpoints · portfolio defense · learner-safe local drafts · offline package. Runtime/device certification remains pending.");
