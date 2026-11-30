@@ -50,7 +50,7 @@ for(const required of [
  "grid-template-columns:repeat(3,minmax(0,1fr))",
  "grid-template-columns:repeat(2,minmax(0,1fr))",
  "border-radius:7px!important",
- "font-size:16px!important",
+ "font-size:16px!important","font-size:14px!important",
  "#vnvClassToolsToggle",
  "#vnvEcosystemUtilityDock",
  "[data-vnv-language-slot]"
