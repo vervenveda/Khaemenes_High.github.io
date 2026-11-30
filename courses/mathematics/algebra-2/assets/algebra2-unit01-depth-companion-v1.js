@@ -112,7 +112,7 @@ section.innerHTML=`<p class="algebra2-flow-kicker">03B · Represent</p><h2>${dat
 <div class="a2-depth-visual">${data.svg}</div>
 <h3>Deep example studio</h3><div class="a2-depth-example-grid">${data.examples.map((e,i)=>`<article><p class="eyebrow">Example ${i+1}</p><h4>${e[0]}</h4><p><strong>Prompt:</strong> ${e[1]}</p><p><strong>Resolution:</strong> ${e[2]}</p></article>`).join("")}</div>
 <p class="notice"><strong>Representation check:</strong> explain the same idea in at least two forms—symbolic, graphical, tabular, verbal, or contextual—and state any domain or boundary restriction.</p>`;
-worked.after(section);
+const slot=document.getElementById("algebra2DepthSlot");if(slot)slot.append(section);else worked.after(section);
 const style=document.createElement("style");
 style.textContent=`
 #a2Unit01DepthCompanion{font-size:16px;line-height:1.65}
@@ -125,5 +125,5 @@ style.textContent=`
 @media(max-width:850px){#a2Unit01DepthCompanion .a2-depth-example-grid{grid-template-columns:1fr}}
 @media print{#a2Unit01DepthCompanion .a2-depth-example-grid{grid-template-columns:1fr 1fr}#a2Unit01DepthCompanion svg{min-width:0}}
 `;
-document.head.appendChild(style);
+if(document.body.dataset.cleanMathShell!=="true")document.head.appendChild(style);
 })();
