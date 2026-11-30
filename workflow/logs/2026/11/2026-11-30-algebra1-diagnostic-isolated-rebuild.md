@@ -1,0 +1,12 @@
+# Mathematics assessment recovery — isolated Algebra I diagnostic
+
+## Inventory
+Existing capabilities to preserve: canonical VNV chrome; learner identity; course-specific configuration and scoring; question bank and answer explanations; stable item identity; randomized forms and option order; abundant reserve selection where implemented; difficulty and coverage balance; unseen-first retakes where implemented; numbered worksheet, scratch work, progress and section navigation; resumable drafts; single submission; immutable prior evidence; skill results; constructed responses/evaluator rubric for cumulative assessments; 80% graded mastery; next-step directive; export, print, offline persistence, accessible controls and testing-specific tool policy.
+
+## Implementation
+New index2.html beside original diagnostic. Extract existing 36-question configuration unchanged and existing diagnostic runtime into separate files, with a single shared worksheet stylesheet based on approved Pre-Algebra reference and a canonical toolbar configuration (no translator reparenting). Guard invalid saved forms, validate answer indexes, prevent duplicate submission, preserve draft on failed reset and locate missing answers on shuffled forms. Preview-specific storage suffix and no learner attribution/official completion routing; no worker registration in preview. Do not use preview to administer real assessments. Original diagnostic, Pre-Algebra, course entrances and question content unchanged.
+
+## Verification
+Minimal synthetic DOM test against branch files: three sections rendered 12/12/12; 36 correct answers scored 36/36; repeated submission did not append evidence; retake generated a complete permutation; no production storage keys written. Configuration has no explicit question IDs; existing evidence fallback uses assessment ID plus original ordinal. Existing retake shuffles same 36 questions, not reserve-bank sampling. Full browser responsiveness, print, toolbar, translation, offline and learner attribution are not certified. Before promotion, restore official storage/route behavior and worker recovery, verify production learner identity/evidence with fictional fixtures, and remove preview-only notice/file atomically. Do not promote until founder visual approval and runtime checks.
+
+Rollout order: readiness diagnostics across four courses, midterms, finals, units, weekly mastery. No new question banks or changes to scoring/mastery policy in this pass.
