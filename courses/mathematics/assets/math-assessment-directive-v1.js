@@ -88,10 +88,11 @@ function show(detail={}){
  if(detail.masteryReady===false||detail.pendingReview===true)return false;
  const course=String(detail.course||courseFromPath()||"");
  const kind=kindFrom(detail),mastered=typeof detail.mastered==="boolean"?detail.mastered:score>=MASTER;
- const dialog=ensureDialog(),route=mastered?passRoute(course,kind,detail):belowRoute(course,kind,detail);
- dialog.querySelector("#khaeMathDirectiveTitle").textContent=mastered?"Mastery achieved":route.title;
+ const advisory=kind==="readiness"&&(course==="geometry"||course==="algebra-2");
+ const dialog=ensureDialog(),route=advisory?{href:cfg.courses[course].root,label:"Return to Course"}:mastered?passRoute(course,kind,detail):belowRoute(course,kind,detail);
+ dialog.querySelector("#khaeMathDirectiveTitle").textContent=advisory?"Readiness review complete":mastered?"Mastery achieved":route.title;
  dialog.querySelector("#khaeMathDirectiveScore").textContent=Math.round(score*10)/10+"%";
- dialog.querySelector("#khaeMathDirectiveMessage").textContent=mastered
+ dialog.querySelector("#khaeMathDirectiveMessage").textContent=advisory?"Use your result to plan prerequisite review. This diagnostic does not gate course entry or count toward graded mastery.":mastered
   ?String(detail.successMessage||"You reached the 80% mastery standard. Continue to the next required Mathematics step.")
   :String(detail.failureMessage||route.message);
  const primary=dialog.querySelector("#khaeMathDirectivePrimary");
