@@ -5,6 +5,7 @@
   const previewReadOnly = document.documentElement.dataset.mathEntrancePreview === "true";
   const html = document.documentElement;
   const courseId = html.dataset.mathCourseId || "";
+  const courseTitle = ({"math-prealgebra":"Pre-Algebra","math-algebra1":"Algebra I","math-geometry":"Geometry","math-algebra2":"Algebra II"})[courseId] || "Mathematics";
   const readinessKey = html.dataset.mathReadinessKey || "";
   const entryMode = html.dataset.mathEntry || "course";
   const evidenceKey = html.dataset.mathEvidenceKey || "";
@@ -205,7 +206,7 @@
     const card = document.createElement("article");
     card.style.cssText = "width:min(720px,100%);padding:clamp(22px,4vw,44px);border:1px solid #c9c2b2;border-radius:7px;background:#fffefa;box-shadow:0 14px 40px rgba(27,34,29,.12);font:400 18px/1.65 system-ui,sans-serif";
     const kicker = document.createElement("p");
-    kicker.textContent = "Khaemenes Academy · Algebra I";
+    kicker.textContent = "Khaemenes Academy · " + courseTitle;
     kicker.style.cssText = "margin:0 0 16px;color:#526459;font:500 14px/1.5 system-ui,sans-serif;letter-spacing:.04em";
     const title = document.createElement("h1");
     title.id = "mathEntryTitle";
