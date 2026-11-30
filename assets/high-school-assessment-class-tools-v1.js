@@ -20,7 +20,16 @@ function ensureTranslatorPanel(root){
  root?.querySelector("#vnvClassToolsPanel")?.append(panel);
  return panel;
 }
+const algebraDiagnostic=/\/mathematics\/algebra-1\/diagnostic\/(?:index\.html)?$/i.test(location.pathname);
+function headerTranslator(){
+ if(!algebraDiagnostic)return false;
+ const slot=document.querySelector("#vnvHeaderAutoPopulate [data-vnv-language-slot]"),switcher=document.getElementById("vnv-language-switch");
+ if(!slot)return false;
+ if(switcher&&switcher.parentElement!==slot)slot.append(switcher);
+ return true;
+}
 function moveTranslator(panel){
+ if(headerTranslator())return;
  const mount=panel?.querySelector("[data-vnv-language-mount]");
  const switcher=document.getElementById("vnv-language-switch");
  if(mount&&switcher&&switcher.parentElement!==mount)mount.append(switcher);
@@ -28,6 +37,7 @@ function moveTranslator(panel){
 }
 function openTranslator({root}){
  root.querySelectorAll(".vct-pop").forEach(p=>p.hidden=true);
+ if(headerTranslator()){document.querySelector("#vnvHeaderAutoPopulate [data-vnv-language-slot] select")?.focus();return;}
  const panel=ensureTranslatorPanel(root);if(!panel)return;
  moveTranslator(panel);panel.hidden=false;window.VNVLanguage?.refresh?.();
 }
@@ -48,6 +58,6 @@ window.KhaemenesClassToolsConfigV1=Object.freeze({
 });
 document.addEventListener("DOMContentLoaded",()=>setTimeout(()=>{
  const root=document.getElementById("vnvClassToolsToolbar");if(!root)return;
- moveTranslator(ensureTranslatorPanel(root));
+ if(!headerTranslator())moveTranslator(ensureTranslatorPanel(root));
 },120),{once:true});
 })();
