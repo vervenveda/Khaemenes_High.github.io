@@ -351,7 +351,7 @@ function exposeReading(){
  if(concepts)concepts.closest("section").after(reader);else if(learn)learn.after(reader);else return;
  const link=document.createElement("a");link.href="#lessonReading";link.className="lesson-reading-link";link.textContent="Read the lesson and worked steps";
  (concepts||learn).prepend(link);
- link.addEventListener("click",()=>reader.focus());
+ link.addEventListener("click",()=>{const accordion=reader.closest("details.kme-lesson-accordion");if(accordion)accordion.open=true;reader.focus()});
  let printDetails=[];
  window.addEventListener("beforeprint",()=>{printDetails=[...reader.querySelectorAll("details")].map(d=>[d,d.open]);printDetails.forEach(([d])=>d.open=true)});
  window.addEventListener("afterprint",()=>{printDetails.forEach(([d,open])=>d.open=open);printDetails=[]});
@@ -423,7 +423,7 @@ function focusQuestionSet(){
  new MutationObserver(()=>{const next=[...host.querySelectorAll(".question")].filter(q=>!q.closest(".constructed-block"));if(next.length<2||next.length===questions.length&&next.every((q,i)=>q===questions[i]))return;questions=next;questions.forEach(q=>q.classList.add("focused-question"));current=0;buildDots();show(0)}).observe(host,{childList:true,subtree:true});
 }
 
-function enhance(){if(document.body?.dataset.algebra1EntryLocked==="true")return;style();enhanceConcepts();focusQuestionSet()}
+function enhance(){if(document.body?.dataset.algebra1EntryLocked==="true"||document.body?.dataset.masteryLocked==="true")return;style();enhanceConcepts();focusQuestionSet();if(document.body?.dataset.mode==="lesson"&&[2,3,4].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit)))window.KhaemenesAlgebra1LessonV2?.normalize?.()}
 window.KhaemenesAlgebra1LearningExperience={version:VERSION,enhance,focusQuestionSet,enhanceConcepts,draftFieldKey};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(enhance,0),{once:true});else setTimeout(enhance,0);
 })();
