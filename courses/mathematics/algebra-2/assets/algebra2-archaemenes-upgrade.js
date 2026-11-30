@@ -140,7 +140,7 @@ function createMentor(){
   </div>`;
   main.prepend(s);refresh();
 }
-function refresh(){const c=document.getElementById("khaeA2Context"),l=document.getElementById("khaeA2MentorLink");if(c)c.textContent=contextText();if(l)l.href=mentorHref()}
+function refresh(){const c=document.getElementById("khaeA2Context"),l=document.getElementById("khaeA2MentorLink"),context=contextText(),href=mentorHref();if(c&&c.textContent!==context)c.textContent=context;if(l&&l.href!==href)l.href=href}
 function addBeta(){if(document.getElementById("khaeA2Beta"))return;const a=document.createElement("a");a.id="khaeA2Beta";a.className="khae-a2-beta";a.href=BETA_URL;a.textContent="Beta Program";a.setAttribute("aria-label","Open the Verve N Veda Beta Program");document.body.appendChild(a)}
 function hardenMenus(){
   const menus=[...document.querySelectorAll("details.course-menu")];
@@ -151,7 +151,8 @@ function hardenMenus(){
 function boot(){
   createMentor();addBeta();hardenMenus();
   document.addEventListener("click",e=>{if(e.target.closest(".quick-nav button,.week-chip,[data-view],[data-go]"))setTimeout(refresh,30)});
-  const main=document.querySelector("main");if(main)new MutationObserver(refresh).observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
+  // Explicit navigation events above own mentor-context refresh; never observe our own DOM writes.
+  window.addEventListener("pageshow",refresh);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
