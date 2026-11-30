@@ -243,22 +243,29 @@
    if(nav)$(".lesson-nav",section).replaceWith(nav);
  }
  function gateNext(){
-   const next=$("#nextLesson");if(!next)return;
-   const mastered=Number(score())>=threshold(),ready=mastered&&complete()&&window.KhaemenesPreAlgebraPersistence?.verified?.()!==false;
-   const targetHref=next.dataset.targetHref||next.getAttribute("href")||"#";
-   const targetTitle=next.dataset.targetTitle||"Next Lesson";
-   if(!next.dataset.targetHref&&targetHref&&targetHref!=="#practice"&&targetHref!=="#lessonCompletion")next.dataset.targetHref=targetHref;
+   const next=$("#nextLesson");if(!next)return false;
+   const map=window.UNIT_MAP_FALLBACK,lesson=window.LESSON_DATA;
+   const list=map?.lessons||[],index=list.findIndex(l=>l.id===lesson?.id),target=list[index+1];
+   const file=target?.file,validTarget=index>=0&&(target?typeof file==="string"&&/^lessons\/[a-z0-9-]+\.html$/.test(file):true);
+   const targetHref=validTarget?(target?file.split("/").pop():"../practice/core.html"):"";
+   const targetTitle=target?.title||"Core Practice";
+   const ready=Boolean(validTarget&&Number(score())>=threshold()&&complete()&&window.KhaemenesPreAlgebraPersistence?.verified?.()!==false);
+   next.dataset.targetHref=targetHref;next.dataset.targetTitle=targetTitle;
    next.dataset.locked=String(!ready);
    next.setAttribute("aria-disabled",String(!ready));
+   next.onclick=null;
    if(ready){
-     next.href=next.dataset.targetHref||targetHref;
+     next.href=targetHref;
      next.textContent="Next Lesson · "+targetTitle+" →";
      next.classList.remove("locked");next.classList.add("is-ready");
+     next.setAttribute("aria-label","Next Lesson: "+targetTitle);
    }else{
      next.href="#lessonCompletion";
      next.textContent="Next Lesson · Locked until checklist + "+threshold()+"% mastery";
      next.classList.add("locked");next.classList.remove("is-ready");
+     next.setAttribute("aria-label","Next Lesson locked. Complete the checklist and reach "+threshold()+"% mastery.");
    }
+   return ready;
  }
  function observeQuickChecks(){
    document.addEventListener("click",event=>{
@@ -279,7 +286,7 @@
    document.addEventListener("click",e=>{
      if(e.target.closest("#saveNotes,#saveReflection,#markComplete,#submitPractice"))setTimeout(()=>{renderChecklist();gateNext()},20);
      const next=e.target.closest("#nextLesson");
-     if(next&&next.dataset.locked==="true"){e.preventDefault();e.stopImmediatePropagation();$("#lessonCompletion")?.scrollIntoView({behavior:"smooth",block:"start"})}
+     if(next&&!gateNext()){e.preventDefault();e.stopImmediatePropagation();$("#lessonCompletion")?.scrollIntoView({behavior:"smooth",block:"start"})}
    },true);
    document.addEventListener("change",e=>{
      if(e.target.closest("#questionList,#pathwaySelect,#vocabLanguage"))setTimeout(()=>{renderChecklist();gateNext()},20);
