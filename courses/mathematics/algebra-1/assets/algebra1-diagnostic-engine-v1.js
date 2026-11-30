@@ -3,6 +3,10 @@ const PREVIEW=/\/index2\.html$/.test(location.pathname);
 const source=window.KhaemenesAlgebra1DiagnosticConfig;
 const CONFIG=PREVIEW&&source?{...source,storage_key:source.storage_key+":isolated-preview",result_key:source.result_key+":isolated-preview",export_name:"algebra1-diagnostic-preview-result.json"}:source;
 if(!CONFIG)throw Error('Diagnostic configuration unavailable');
+const contract=window.KhaemenesCourseEntryContract;
+const owner=PREVIEW?null:contract?.readAcademyProfile?.();
+function identityMatches(){return PREVIEW||Boolean(owner&&contract?.readAcademyProfile?.()?.learnerId===owner.learnerId)}
+function recordKey(key){return PREVIEW?key:identityMatches()?contract.scopedKey(key,owner):null}
 const PAGE_SIZE=12;
 let section=0;
 let draft=loadDraft();
@@ -12,8 +16,8 @@ if(draft.form&&!validForm(draft.form)){document.querySelector("#status").textCon
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-function safeGet(key){try{return localStorage.getItem(key)}catch{return null}}
-function safeSet(key,value){try{localStorage.setItem(key,value);return localStorage.getItem(key)===value}catch{return false}}
+function safeGet(key){try{const k=recordKey(key);return k===null?null:localStorage.getItem(k)}catch{return null}}
+function safeSet(key,value){try{const k=recordKey(key);if(k===null)return false;localStorage.setItem(k,value);return localStorage.getItem(k)===value}catch{return false}}
 function loadDraft(){
   try{
     const raw=safeGet(CONFIG.storage_key);
@@ -150,47 +154,9 @@ function hasPassingResult(evidence){
   .some(qualifyingReadinessAttempt)||qualifyingReadinessAttempt(evidence?.lastResult);
 }
 function attachReadinessForCurrentLearner(event){
- if(PREVIEW){event.preventDefault();$("#readinessNextMessage").textContent="Preview only: no course admission or learner evidence is issued.";return;}
- const contract=window.KhaemenesCourseEntryContract;
- const profile=contract?.readAcademyProfile?.();
- const message=$("#readinessNextMessage");
  const evidence=(()=>{try{return JSON.parse(safeGet(CONFIG.result_key)||"null")}catch{return null}})();
- if(!profile){
-  event.preventDefault();
-  if(message)message.textContent="Choose your registered Academy learner first. Your existing 36-question result remains saved and has not been changed.";
-  return;
- }
- if(!hasPassingResult(evidence)){
-  event.preventDefault();
-  if(message)message.textContent="The saved readiness result does not show a verified passing attempt on this device. No result was changed.";
-  return;
- }
- try{
-  const scoped=contract.readJSON(CONFIG.result_key,null,profile);
-  if(!hasPassingResult(scoped)){
-   // This is explicit, learner-initiated attribution of existing browser-local
-   // readiness evidence. Preserve all previous learner attempts, and never
-   // claim this unverified browser record is an official course grade.
-   const existing=Array.isArray(scoped?.attempt_history)?scoped.attempt_history:[];
-   const incoming=(Array.isArray(evidence.attempt_history)?evidence.attempt_history:[])
-    .filter(qualifyingReadinessAttempt);
-   if(!incoming.length&&qualifyingReadinessAttempt(evidence.lastResult))incoming.push(evidence.lastResult);
-   const known=new Set(existing.map(a=>[a?.id,a?.submitted,a?.score,a?.total].join("|")));
-   const combined=[...existing,...incoming.filter(a=>!known.has([a?.id,a?.submitted,a?.score,a?.total].join("|")))];
-   const best=Math.max(Number(scoped?.bestScore)||0,...combined.filter(qualifyingReadinessAttempt).map(a=>a.percent));
-   const merged={...(scoped||{}),result_schema:"khaemenes-algebra1-cumulative-evidence-v2",
-    assessment_id:CONFIG.id,attempt_history:combined,bestScore:best,
-    bestSelectedScore:best,bestOverallScore:best,mastery:best>=80,
-    lastResult:combined[combined.length-1]||evidence.lastResult,
-    attribution:{source:"browser-local-readiness",action:"learner-chose-begin-lesson",
-      learnerId:profile.learnerId,at:new Date().toISOString(),officialCredit:false}};
-   contract.writeJSON(CONFIG.result_key,merged,profile);
-   if(!hasPassingResult(contract.readJSON(CONFIG.result_key,null,profile)))
-    throw new Error("Readback did not confirm the passing readiness record.");
-  }
- }catch{
-  event.preventDefault();
-  if(message)message.textContent="Could not connect readiness evidence to the active learner. The original result is preserved; do not retake solely to repair this link.";
+ if(PREVIEW||!identityMatches()||!hasPassingResult(evidence)){
+  event.preventDefault();$("#readinessNextMessage").textContent="Select the original Academy learner and verify saved readiness before beginning the lesson. Existing records are preserved.";
  }
 }
 function showResult(result){
@@ -209,6 +175,7 @@ function showResult(result){
     :"Readiness below 80%. Review the results, retake this diagnostic, or strengthen foundations in Pre-Algebra.";
 }
 function submit(){
+  if(!identityMatches()){$("#status").textContent="Select your Academy learner and reopen this assessment before submitting. No learner evidence was changed.";return}
   if(draft.submitted){$("#status").textContent="This attempt is locked. Start a new attempt to retake.";return}
   const count=answeredCount();
   if(count!==CONFIG.questions.length){
@@ -225,7 +192,7 @@ function submit(){
   const evidence=persistResult(result);
   if(!evidence){draft.submitted=false;saveDraft(false);$("#status").textContent="Result could not be verified in browser storage. Export your work before leaving.";return}
   render();showResult(result);
-  if(!PREVIEW)window.KhaemenesMathAssessmentDirective?.show({kind:"readiness",score:result.percent,mastered:result.percent>=80});
+  if(!PREVIEW&&identityMatches())window.KhaemenesMathAssessmentDirective?.show({kind:"readiness",score:result.percent,mastered:result.percent>=80,nextHref:result.percent>=80?"/Khaemenes_High.github.io/courses/mathematics/algebra-1/units/unit-01/lessons/lesson-01-algebraic-habits-notation-mathematical-argument.html":undefined,nextLabel:result.percent>=80?"Begin Unit 01 Lesson 01":undefined});
   $("#status").textContent="Assessment scored. Review any missed items and preserve your exported result.";
   $("#results").scrollIntoView({behavior:"smooth",block:"center"});
 }
@@ -239,6 +206,7 @@ function exportResult(){
   setTimeout(()=>URL.revokeObjectURL(url),500);
 }
 function reset(){
+  if(!identityMatches()){$("#status").textContent="Select your Academy learner and reopen this assessment before starting a new attempt.";return}
   if(!confirm("Clear this diagnostic draft? Previously saved scored evidence will be preserved."))return;
   const previous=draft.form,previousDraft=draft;
   draft={answers:{},work:{},submitted:false,form:newRetakeForm(previous)};
@@ -284,6 +252,7 @@ $("#infoDialog").addEventListener("click",e=>{if(e.target===$("#infoDialog"))$("
 $("#assessmentDate").value=new Date().toLocaleDateString();
 
 render();
+if(!PREVIEW){if(owner)$("#studentName").value=owner.name||"";else $("#status").textContent="Select your Academy learner before saving or submitting. You can review the worksheet now.";}
 try{
   const evidence=JSON.parse(safeGet(CONFIG.result_key)||"null");
   $("#readinessNextLink")?.addEventListener("click",event=>{
