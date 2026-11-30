@@ -121,7 +121,7 @@ function installCaptureHooks(){
   if(event.key&&legacyKeys().includes(event.key))captureLegacy("cross-tab-storage");
  });
  window.addEventListener("khaemenes-math-storage-state",event=>{
-  const k=event.detail?.key;if(!k||event.detail?.persisted!==true)return;
+  const k=event.detail?.key;if(event.detail?.operation!=="write"||!k||event.detail?.persisted!==true)return;
   if(legacyKeys().includes(k))setTimeout(()=>captureLegacy("verified-write:"+String(k).slice(0,100)),0);
  });
  window.addEventListener("khaemenes-high-course-state-changed",()=>setTimeout(()=>captureLegacy("course-state-changed"),0));
