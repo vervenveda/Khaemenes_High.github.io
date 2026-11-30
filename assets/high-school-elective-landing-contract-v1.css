@@ -121,12 +121,12 @@ body[data-elective-landing="v1"] #vnvEcosystemUtilityDock>button{
 .elective-dialog p{margin:13px auto 0;max-width:480px}
 .elective-dialog-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
 
-/* Footer shares the 16px readability floor. */
+/* Footer is the sole 14px typography exception. */
 .elective-footer{
  padding:24px 16px;background:var(--elective-charcoal);color:var(--elective-cream);
- text-align:center;font-size:16px!important;line-height:1.5
+ text-align:center;font-size:14px!important;line-height:1.5
 }
-.elective-footer :is(a,span,p){color:var(--elective-cream);font-size:16px!important}
+.elective-footer :is(a,span,p){color:var(--elective-cream);font-size:14px!important}
 
 @media(max-width:720px){
  .elective-hero h1{font-size:clamp(44px,13vw,66px)!important}
@@ -148,8 +148,8 @@ body[data-discovery-hall="true"] .skip:focus{transform:none}
 body[data-discovery-hall="true"] .section{padding:52px 0}
 body[data-discovery-hall="true"] .alt{background:#eae3d5}
 body[data-discovery-hall="true"] .heading{max-width:910px;margin:0 auto 24px}
-body[data-discovery-hall="true"] .heading .kicker{margin:0;color:#815f29;font:400 24px/1.35 Cinzel,Georgia,serif}
-body[data-discovery-hall="true"] .heading h2{margin:8px auto 0;color:var(--elective-charcoal);font:400 33px/1.25 Cinzel,Georgia,serif}
+body[data-discovery-hall="true"] .heading .kicker{margin:0;color:var(--elective-charcoal);font:400 33px/1.2 Cinzel,Georgia,serif;font-size:33px!important}
+body[data-discovery-hall="true"] .heading h2{margin:8px auto 0;color:#815f29;font:400 24px/1.35 "Brandon Grotesque",Nunito,Arial,sans-serif}
 body[data-discovery-hall="true"] .heading p{max-width:800px;margin:12px auto 0;color:#405048;font-size:16px!important;line-height:1.65}
 body[data-discovery-hall="true"] .actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:25px}
 body[data-discovery-hall="true"] .btn,
@@ -209,7 +209,7 @@ body[data-discovery-hall="true"] .elective-catalog-details{border:1px solid var(
 body[data-discovery-hall="true"] .elective-catalog-details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 28px;background:var(--elective-charcoal);color:var(--elective-cream);text-align:left}
 body[data-discovery-hall="true"] .elective-catalog-details>summary::-webkit-details-marker{display:none}
 body[data-discovery-hall="true"] .elective-catalog-details>summary>span:first-child{display:flex;flex-direction:column;gap:8px}
-body[data-discovery-hall="true"] .elective-catalog-details>summary .kicker{color:#e6ca92!important;font-size:16px!important}
+body[data-discovery-hall="true"] .elective-catalog-details>summary .kicker{color:var(--elective-cream)!important;font:400 33px/1.2 Cinzel,Georgia,serif!important}
 body[data-discovery-hall="true"] .elective-catalog-details>summary strong{color:var(--elective-cream);font:400 33px/1.3 Cinzel,Georgia,serif}
 body[data-discovery-hall="true"] .elective-catalog-details>summary span{color:var(--elective-cream)}
 body[data-discovery-hall="true"] .catalog-caret{font-size:33px!important;line-height:1;color:#e7c990}
@@ -242,7 +242,7 @@ body[data-discovery-hall="true"] .dark .heading .kicker{color:#e9cb8b}
 body[data-discovery-hall="true"] .beta{max-width:860px;margin-inline:auto;padding:28px;border:1px solid var(--elective-gold);border-radius:7px;background:#314137}
 body[data-discovery-hall="true"] .beta :is(h3,p){color:var(--elective-cream)}
 body[data-discovery-hall="true"] .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:14px}
-body[data-discovery-hall="true"] .elective-footer :is(a,div,span,p){font-size:16px!important;color:var(--elective-cream)}
+body[data-discovery-hall="true"] .elective-footer :is(a,div,span,p){font-size:14px!important;color:var(--elective-cream)}
 
 @media(max-width:720px){
  body[data-discovery-hall="true"] :is(.spark-recommendations,.discovery-feature-grid,.grid,.map){grid-template-columns:1fr}
@@ -270,7 +270,7 @@ body[data-discovery-hall="true"] .elective-footer :is(a,div,span,p){font-size:16
 .department-intro .department-descriptor{margin:16px auto 0;color:#fff8e9;font:400 24px/1.35 "Brandon Grotesque",Nunito,Arial,sans-serif}
 .department-intro .department-lead{max-width:760px;margin:22px auto 0;color:#fff8e9;font:400 16px/1.65 "Brandon Grotesque",Nunito,Arial,sans-serif}
 .department-access{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:min(620px,100%);margin:22px auto 0}
-.department-access a,.department-shortcuts a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #c9bea8;border-radius:7px;background:#fff8e9;color:#243038;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;text-decoration:none;text-align:center}
+.department-access a,.department-shortcuts a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;padding:7px 12px;border:1px solid #c9bea8;border-radius:7px;background:#fff8e9;color:#243038;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;text-decoration:none;text-align:center}
 .department-about{width:min(760px,100%);margin:20px auto 0;border:1px solid #c9bea8;border-radius:7px;background:#fffdf8;color:#243038;text-align:center}
 .department-about summary{position:relative;cursor:pointer;padding:9px 36px;min-height:40px;font:400 16px/1.35 "Brandon Grotesque",Nunito,Arial,sans-serif;list-style:none}
 .department-about summary::-webkit-details-marker{display:none}
@@ -308,8 +308,17 @@ body[data-elective-landing="v1"] > #vnv333NetworkTicker{top:0!important}
 /* Shared landing finish */
 body[data-elective-landing="v1"]{min-height:100vh;display:flex;flex-direction:column}
 body[data-elective-landing="v1"]>main{flex:1 0 auto}
-.elective-footer,.elective-footer :is(a,span,p){font-size:16px!important}
+.elective-footer,.elective-footer :is(a,span,p){font-size:14px!important}
 .elective-feature{justify-content:flex-start}
 .elective-feature-link{margin-top:auto;width:100%;min-height:44px}
 .elective-proof-actions>.elective-button{flex:1 1 180px}
 .elective-hero h1{overflow-wrap:anywhere}
+
+/* Landing contract 04A: explicit section hierarchy and symmetric controls. */
+body[data-elective-landing="v1"] :is(.elective-access,.department-access)>a{min-height:44px;box-sizing:border-box;background:var(--elective-cream);color:var(--elective-charcoal);border:1px solid var(--elective-khaki);font-weight:400!important}
+body[data-elective-landing="v1"] .elective-breadcrumbs{justify-content:center;text-align:center;margin-inline:auto}
+body[data-elective-landing="v1"] #vnvClassToolsToggle{width:72px!important;height:44px!important;min-height:44px!important}
+body[data-elective-landing="v1"] #vnvEcosystemUtilityDock{width:226px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+body[data-elective-landing="v1"] #vnvEcosystemUtilityDock :is(a,button){min-height:44px!important;border-radius:7px!important}
+body[data-elective-landing="v1"] .elective-footer,body[data-elective-landing="v1"] .elective-footer :is(a,div,span,p){font-size:14px!important;color:var(--elective-cream);font-weight:400}
+@media(max-width:340px){body[data-elective-landing="v1"] #vnvEcosystemUtilityDock{width:calc(100vw - 110px)!important}}
