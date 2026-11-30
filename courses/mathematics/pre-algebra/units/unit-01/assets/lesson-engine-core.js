@@ -105,6 +105,7 @@
 
   function saveProgress() {
     normalizeProgress();
+    if(window.KhaemenesPreAlgebraLessonV2){try{const stored=JSON.parse(localStorage.getItem(PROGRESS_KEY)||"null");if(stored?.sectionChecks)progress.sectionChecks=stored.sectionChecks;}catch{}}
     persistenceHealthy=saveJSON(PROGRESS_KEY, progress);
     return persistenceHealthy;
   }
@@ -152,6 +153,7 @@
   }
 
   function renderCompletionChecklist() {
+    if(window.KhaemenesPreAlgebraLessonV2){window.KhaemenesPreAlgebraLessonV2.renderChecklist();return;}
     const target=$("#lessonCompletionChecklist");
     if (!target) return;
     const manual=manualChecksForLesson();
@@ -949,6 +951,7 @@
     }
 
     if (nextLink) {
+      if(window.KhaemenesPreAlgebraLessonV2){window.KhaemenesPreAlgebraLessonV2.gateNext();return;}
       const mastered = bestLessonScore(lesson.id) >= CONFIG.masteryThreshold;
       const checklistReady = checklistComplete();
       const readyToAdvance = mastered && checklistReady && persistenceHealthy;
@@ -1096,7 +1099,7 @@
     $("#questionList")?.addEventListener("change", savePracticeDraft);
     $("#lessonCompletionChecklist")?.addEventListener("change", event => {
       const input=event.target.closest("input[data-checklist-key]");
-      if(input) setManualChecklistItem(input.dataset.checklistKey,input.checked);
+      if(input&&!window.KhaemenesPreAlgebraLessonV2) setManualChecklistItem(input.dataset.checklistKey,input.checked);
     });
     $("#lessonCompletionChecklist")?.addEventListener("click", event => {
       const jump=event.target.closest("[data-nav-section]");
