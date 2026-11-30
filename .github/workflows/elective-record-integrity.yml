@@ -1,0 +1,29 @@
+name: Elective record integrity
+on:
+  pull_request:
+    paths:
+      - 'courses/electives/**'
+      - 'electives/grades/grade-09/psych-101/**'
+      - 'tools/test-elective-record-integrity-v1.mjs'
+      - '.github/workflows/elective-record-integrity.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'courses/electives/**'
+      - 'electives/grades/grade-09/psych-101/**'
+      - 'tools/test-elective-record-integrity-v1.mjs'
+      - '.github/workflows/elective-record-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  record-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node tools/test-elective-record-integrity-v1.mjs
+      - run: node electives/grades/grade-09/psych-101/tools/validate-lesson-component-ownership.mjs
+      - run: node tools/validate-elective-baseline-v1.mjs
