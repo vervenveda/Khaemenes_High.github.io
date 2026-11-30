@@ -6,7 +6,7 @@ const count=(s,re)=>(s.match(re)||[]).length;
 for(const file of pages){
  const s=fs.readFileSync(file,"utf8");
  const exact=[
-  ["universal shell marker",count(s,/data-high-universal-shell="true"/g),1],
+  ["universal shell marker",count(s,/<body\b[^>]*\sdata-high-universal-shell="true"(?=\s|>)[^>]*>/gi),1],
   ["333 ticker",count(s,/vnv-333-ticker\.js/g),1],
   ["auto ticker",count(s,/vnv-ticker-autopopulate\.js/g),1],
   ["auto ticker invocation",count(s,/VNV_TICKER(?:\?*\.)?autoPopulate\s*\(/g),1],
@@ -31,7 +31,7 @@ for(const file of pages){
 }
 const tools=fs.readFileSync("assets/high-school-main-landing-class-tools-v1.js","utf8");
 for(const label of ["Student","Courses","Search","Translate","Parent","Enroll"])if(!tools.includes('label:"'+label+'"'))fail.push("main landing tools missing "+label);
-if(!tools.includes("vnv-language-switch"))fail.push("translator is not docked inside lower-left tools");
+if(!tools.includes("vnv-language-switch"))fail.push("translator switcher integration is missing");
 const nav=fs.readFileSync("assets/high-navigation-v1.js","utf8");
 if(!nav.includes('dataset.highUniversalShell==="true"'))fail.push("shared navigation does not honor universal-shell boundary");
 if(fail.length){console.error(JSON.stringify({status:"FAIL",fail},null,2));process.exit(1)}
