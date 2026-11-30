@@ -50,7 +50,7 @@ Support pages such as administration guides, printable work pages, and assessmen
 - No polling/setInterval-based assessment remount.
 - No duplicate assessment stylesheet generations competing for presentation.
 - Shared High School chrome, translator, and learning tools may remain outside the assessment engine when they do not own assessment DOM.
-- Course-specific service-worker recovery remains allowed.
+- Existing course service workers may remain active. Do not add load-time registration, controller-change reload, or cache-lifecycle changes as part of an approved assessment promotion. Test any offline infrastructure changes in a separate release. Never clear learner storage to repair presentation.
 
 ## Assessment policy
 - Standard mastery threshold remains 80% wherever the course assessment is a mastery gate.
@@ -68,11 +68,11 @@ Support pages such as administration guides, printable work pages, and assessmen
 These four diagnostics are the canonical visual and interaction reference for subsequent midterm, final, weekly/mastery, retention, Unit 0, and unit mastery migrations.
 
 ## Migration order
-1. Readiness diagnostics — COMPLETE.
-2. Midterms and finals.
-3. Weekly mastery / retention assessments.
-4. Unit 0 exit mastery.
-5. Unit 01–13 mastery checks across all four courses.
+1. Readiness diagnostics across all four courses — Pre-Algebra approved reference; Algebra I visual and loading recovery accepted November 30; Geometry and Algebra II isolated proofs next. Full functional certification remains separate.
+2. Midterms across all four courses.
+3. Finals across all four courses.
+4. Unit 0 exit mastery where applicable and Unit 01–13 mastery checks across all four courses.
+5. Weekly mastery / retention assessments.
 6. Assessment hubs and support pages receive presentation parity without unnecessary worksheet controls.
 
 ## Acceptance checks
@@ -88,3 +88,9 @@ For every learner assessment:
 - 80% mastery logic is unchanged where applicable;
 - portrait, landscape, and desktop layouts remain readable;
 - print output is clean and usable.
+
+## Controlled replacement and promotion protocol — 2026-11-30
+
+Keep the permanent page intact while creating a sibling variant (for example index2.html). Reuse the existing academic configuration, canonical VNV components and a single worksheet renderer/style owner. Isolate preview evidence from production learner records and disable preview admission. Test section navigation, answer handling, scoring, retake, storage isolation and responsiveness; obtain founder visual/browser approval. Verify essential learner-scoped connections with synthetic identities before promoting. Replace the permanent HTML and retire the preview in the same release. Do not bundle service-worker registration or unrelated infrastructure changes into promotion. Reopen the deployed permanent URL and record user acceptance separately from synthetic and CI results. If regression occurs, isolate changed variables and preserve all learner evidence.
+
+Readiness policy: Pre-Algebra and Algebra I retain their established readiness gates; Geometry and Algebra II diagnostics are advisory. All graded 80% mastery requirements remain intact. See workflow log `2026-11-30-algebra1-diagnostic-promotion-regression.md` for the approved loading recovery and evidence boundary.
