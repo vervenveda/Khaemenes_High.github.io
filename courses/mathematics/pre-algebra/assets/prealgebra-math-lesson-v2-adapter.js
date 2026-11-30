@@ -337,7 +337,7 @@
      if(existing){return ready&&!ready()?Promise.reject(Error("Existing script did not expose its API: "+target.pathname)):Promise.resolve();}
      return new Promise((resolve,reject)=>{const script=document.createElement("script");script.src=url;script.async=false;script.onload=()=>ready&&!ready()?reject(Error("Missing API: "+target.pathname)):resolve();script.onerror=()=>reject(Error("Unavailable: "+target.pathname));document.head.append(script)});
    }
-   const move=(id,anchor)=>{const el=document.getElementById(id);if(el&&el.parentNode!==anchor.parentNode||el&&el.nextSibling!==anchor)anchor.parentNode.insertBefore(el,anchor);return el};
+   const move=(id,anchor)=>{const el=document.getElementById(id);if(el&&(el.parentNode!==anchor.parentNode||el.nextSibling!==anchor))anchor.parentNode.insertBefore(el,anchor);return el};
    shellPromise=(async()=>{
      const lesson=window.LESSON_DATA,map=window.UNIT_MAP_FALLBACK,main=document.getElementById("main");
      const number=Number(lesson?.number);if(!main||!map?.unit||!Number.isInteger(number)||number<1)return;
@@ -345,6 +345,7 @@
      if(Number(map.unit.number)!==Number(match[1]))return;
      await load(asset+"khaemenes-math-engine-v1.js?v=1.0.1",()=>!!window.KhaemenesMathEngine);
      if(blocked())return;
+     if(!main.hasAttribute("data-khaemenes-math-engine"))main.setAttribute("data-khaemenes-math-engine","");
      const mounted=window.KhaemenesMathEngine.mount({level:"high-school",courseId:"pre-algebra",unitId:unit,lessonId,evidenceMode:"procedural",assessmentMode:false,closedBook:false,tools:["calculator","notepad","whiteboard","number-line"],resources:["worksheet","game"],masteryAuthority:match[1]==="01"?"unit-01-core":"prealgebra-core-v2"});
      if(!mounted.ok)throw Error("Canonical engine ownership unavailable");
      await load(asset+"vnv-333-ticker.js",()=>!!window.VNV333Ticker);
