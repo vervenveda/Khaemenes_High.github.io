@@ -81,7 +81,7 @@
   if(completion&&!completion.closest("details.kme-geometry-accordion"))wrapSection(completion,"lesson-mastery");
  }
  function installStyles(){
-  if($("#khaemenesGeometryFineTune"))return;
+  if(document.body.dataset.cleanMathShell==="true"||$("#khaemenesGeometryFineTune"))return;
   const style=document.createElement("style");style.id="khaemenesGeometryFineTune";
   style.textContent=`
 /* Course-owned lesson headings; do not style shared VNV chrome. */
