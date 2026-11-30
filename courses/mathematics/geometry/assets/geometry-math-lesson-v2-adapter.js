@@ -141,7 +141,7 @@
   `;
   document.head.append(style);
  }
- function items(){const keys=new Set($$("[data-checklist-section]").map(x=>x.dataset.checklistSection));return (pilot()?[...flowDefs,...sectionDefs]:sectionDefs).filter(([key])=>keys.has(key))}
+ function items(){const keys=new Set($$("[data-checklist-section]").map(x=>x.dataset.checklistSection));if(document.body.dataset.cleanMathShell==="true"&&$("#lessonMasteryScore"))keys.add("lesson-mastery");return (pilot()?[...flowDefs,...sectionDefs]:sectionDefs).filter(([key])=>keys.has(key))}
  function done(key,mode){
   if(mode==="mastery")return mastered();
   if(mode==="reflection"){
@@ -153,7 +153,7 @@
  }
  function complete(){const xs=items();return xs.length>0&&(!pilot()||[...flowDefs.map(x=>x[0]),"geometry-practice","vocabulary","learning-pathways","connected-studio","reflection"].every(key=>xs.some(x=>x[0]===key)))&&xs.every(([k,,m])=>done(k,m))}
  function setManual(key,value){const def=(pilot()?[...flowDefs,...sectionDefs]:sectionDefs).find(x=>x[0]===key);if(!def||def[2]!=="manual")return;const p=shellState();p.manual[lessonId()]??={};p.manual[lessonId()][key]=Boolean(value);saveShell(p);renderChecklist();gateNext()}
- function jump(key){const d=document.querySelector('[data-checklist-section="'+CSS.escape(key)+'"]');if(!d)return;if(d.tagName==="DETAILS")d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>d.querySelector(":scope > summary")?.focus({preventScroll:true}),300)}
+ function jump(key){if(key==="lesson-mastery"&&document.body.dataset.cleanMathShell==="true"){const field=$("#lessonMasteryScore");const parent=field?.closest("details");if(parent)parent.open=true;field?.scrollIntoView({behavior:"smooth",block:"center"});field?.focus({preventScroll:true});return}const d=document.querySelector('[data-checklist-section="'+CSS.escape(key)+'"]');if(!d)return;if(d.tagName==="DETAILS")d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>d.querySelector(":scope > summary")?.focus({preventScroll:true}),300)}
  function ensureCompletion(){
   if($("#geometryLessonCompletion"))return;
   const anchor=$(".lesson-layout")||$("#lessonMain");
