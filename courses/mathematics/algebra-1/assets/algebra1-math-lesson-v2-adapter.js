@@ -184,6 +184,18 @@
     const body=document.createElement("div"); body.className="kme-accordion-body";
     card.replaceWith(details); body.append(card); details.append(summary,body);
    });
+   if(document.body.dataset.algebraPresentation==="prealgebra-pilot"){
+     const reading=document.getElementById("lessonFullInstructionUnit01L01");
+     if(reading&&!reading.closest("details.kme-lesson-accordion")){
+       const details=document.createElement("details");
+       details.className="kme-lesson-accordion kme-algebra-stage";
+       const summary=document.createElement("summary");
+       summary.textContent="Reading Room · Read, Reason, Apply";
+       const body=document.createElement("div");
+       body.className="kme-accordion-body";
+       reading.replaceWith(details);body.append(reading);details.append(summary,body);
+     }
+   }
    return staged;
  }
  function nextLessonTarget(){
@@ -244,6 +256,11 @@
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main details.kme-algebra-stage>summary{background:#202724!important;color:#fff8e9!important;justify-content:center;text-align:center;border-radius:7px!important;font-weight:400!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(.btn,button):not(.kme-completion-jump){background:#202724!important;color:#fff8e9!important;border:1px solid #202724!important;border-radius:7px!important;font-weight:400!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .hero :is(.btn,button){border-color:#fff8e9!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main #lessonCompletion .kme-completion-jump{background:#fffdf5!important;color:#202724!important;border:1px solid #bfb5a2!important;border-radius:7px!important;min-height:44px;text-align:left}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main #lessonCompletion .kme-completion-jump :is(.kme-completion-copy,.kme-completion-label,.kme-completion-note){color:#202724!important;opacity:1!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main #lessonCompletion .kme-completion-jump:hover{background:#eee7d7!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main #lessonCompletion .kme-completion-item.is-complete .kme-completion-jump{background:#e4efe5!important;color:#234c34!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main #lessonCompletion #nextLesson[aria-disabled="true"]{background:#e6dfce!important;color:#4a4e46!important;border:1px solid #bfb5a2!important;opacity:1!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(textarea,input:not([type=radio]):not([type=checkbox]),select,.option){background:#fffdf5!important;color:#202724!important;border-color:#bfb5a2!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(input,textarea)::placeholder{color:#66675f!important;opacity:1}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .feedback.good{background:#e4efe5!important;color:#234c34!important}
