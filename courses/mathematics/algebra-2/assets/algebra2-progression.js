@@ -81,6 +81,12 @@
     return recordMastered(assessmentData()["readiness-diagnostic"]);
   }
 
+  // Keep readinessRecorded as a factual score reader, not an admission decision.
+  function courseEntryAllowed() {
+    const contract = window.KhaemenesCourseEntryContract;
+    return contract ? Boolean(contract.readAcademyProfile?.() && activeLearnerId()) : Boolean(activeLearnerId());
+  }
+
   function unitMastered(unit) {
     return recordMastered(assessmentData()[unitKey(unit)]);
   }
@@ -139,7 +145,7 @@
   }
 
   function unitUnlocked(unit) {
-    if (!readinessRecorded()) return false;
+    if (!courseEntryAllowed()) return false;
     if (unit === 1) return true;
     if (!unitProgressionComplete(unit - 1)) return false;
     return unit < 7 || (midtermMastered() && Array.from({length:6},(_,i)=>i+1).every(unitProgressionComplete));
@@ -186,7 +192,7 @@
   function missingFor(config) {
     if (config?.source === "diagnostic") return [];
     const missing = [];
-    if (!readinessRecorded()) missing.push(`Complete the Algebra II readiness diagnostic at ${MASTERY}%`);
+    if (!courseEntryAllowed()) missing.push("Select an Academy learner before taking a graded assessment");
     const unitMatch = String(config?.recordKey || "").match(/^u(\d{2})-mastery$/);
     if (unitMatch) {
       const unit = Number(unitMatch[1]);
@@ -237,7 +243,7 @@
   }
 
   function unitRequirement(unit) {
-    if (!readinessRecorded()) return {href:"../../diagnostic/",label:"Open readiness diagnostic",message:`Complete the Algebra II readiness diagnostic at ${MASTERY}% or higher before opening the course sequence.`};
+    if (!courseEntryAllowed()) return {href:"https://vervenveda.com/Khaemenes_Academy.github.io/student/",label:"Select learner",message:"Select an Academy learner before opening the course sequence."};
     if (unit <= 1) return null;
     const prior=unit-1;
     if (!unitProgressionComplete(prior)) return {href:`../unit-${String(prior).padStart(2,"0")}/assessment/mastery-check.html`,label:"Return to required mastery",message:`Complete the full Unit ${String(prior).padStart(2,"0")} lesson, weekly, and unit mastery evidence chain before beginning Unit ${String(unit).padStart(2,"0")}.`};
@@ -248,8 +254,8 @@
   function unitGate() {
     const unit = Number(document.body.dataset.unit);
     if (!unit) return;
-    if (!readinessRecorded()) {
-      lockMain("Begin with readiness", `Complete the Algebra II readiness diagnostic at ${MASTERY}% or higher before opening the course sequence.`, "../../diagnostic/", "Open readiness diagnostic");
+    if (!courseEntryAllowed()) {
+      lockMain("Select your learner", "Select an Academy learner before opening the course sequence.", "https://vervenveda.com/Khaemenes_Academy.github.io/student/", "Select learner");
       return;
     }
     if (!unitUnlocked(unit)) {
@@ -281,7 +287,7 @@
   }
 
   function lessonRequirement(unit, lesson) {
-    if (!readinessRecorded()) return {href:"../../../diagnostic/",label:"Open readiness diagnostic",message:`Complete the Algebra II readiness diagnostic at ${MASTERY}% or higher before opening lessons.`};
+    if (!courseEntryAllowed()) return {href:"https://vervenveda.com/Khaemenes_Academy.github.io/student/",label:"Select learner",message:"Select an Academy learner before opening lessons."};
     if (unit === 7 && unitProgressionComplete(6) && !midtermMastered()) return {href:"../../../assessments/midterm.html",label:"Open reviewed midterm",message:`Complete the reviewed midterm at ${MASTERY}% before opening Unit 07 lessons.`};
     if (unit > 1 && !unitProgressionComplete(unit - 1)) return {href:`../../unit-${String(unit - 1).padStart(2,"0")}/assessment/mastery-check.html`,label:"Return to prior unit mastery",message:`Complete the full Unit ${String(unit - 1).padStart(2,"0")} lesson, weekly, and unit mastery evidence chain before opening this unit.`};
     if (lesson > 1) {
@@ -319,6 +325,7 @@
     nextTarget,
     missingFor,
     readinessRecorded,
+    courseEntryAllowed,
     recordMastered,
     readJSON,
     storageKey,
