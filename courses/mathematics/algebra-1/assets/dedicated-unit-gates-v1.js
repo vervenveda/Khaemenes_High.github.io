@@ -86,7 +86,7 @@ function after(){const c=config(),A=authority(),D=data(c),mode=document.body?.da
  }
  loadStudentExperience();
  loadLearningExperience();
- if(mode==="lesson"&&[2,3,4,5,6,7].includes(c.unit))window.KhaemenesAlgebra1LessonV2?.normalize?.();
+ if(mode==="lesson"&&[2,3,4,5,6,7,8,9].includes(c.unit))window.KhaemenesAlgebra1LessonV2?.normalize?.();
 }
 window.KhaemenesAlgebra1DedicatedGate={version:"1.3",before,after,lessonUnlocked,allLessonsMastered,allWeeksMastered,progressionTarget};
 window.KhaemenesAlgebra1ProgressionContract=Object.freeze({version:"1.0.0",nextTarget(){const c=config(),A=authority(),D=data(c),n=Number(document.body?.dataset?.lesson||0);return progressionTarget(c,A,D,n)}});
