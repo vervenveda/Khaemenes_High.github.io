@@ -35,7 +35,7 @@ A below-80 attempt remains in local history for correction and retake. Local wor
 
 ## Placement
 
-This course is open-age and placement-based. Recommended prerequisite: Algebra I or equivalent demonstrated readiness.
+This course is open-age and placement-based. Recommended prerequisite: Algebra I or equivalent demonstrated readiness. The 40-question diagnostic is optional planning evidence, not a prerequisite score gate. Graded lesson, weekly, unit and cumulative mastery requirements remain unchanged.
 
 ## Repository destination
 
