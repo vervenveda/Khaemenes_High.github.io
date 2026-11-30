@@ -68,10 +68,11 @@ const studentNav=document.createElement("script");studentNav.src=new URL("../../
 
 /* Universal lesson-aware Learning Tools toolbar. Navigation/support only. */
 ;(()=>{
- if(document.getElementById("vnvClassToolsLessonLoader")||window.VNVClassToolsToolbar)return;
+ if(/\/pre-algebra\/units\/unit-\d{2}\/lessons\/[^/]+\.html$/i.test(location.pathname))return; // Canonical presentation adapter owns official lesson tools.
+ if(document.getElementById("vnvClassToolsLessonLoader")||window.VNVClassToolsToolbar||document.querySelector('script[src*="vnv-class-tools-toolbar.js"]'))return;
  const script=document.createElement("script");
  script.id="vnvClassToolsLessonLoader";
- script.src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.5.0";
+ script.src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1";
  script.defer=true;
  script.dataset.vnvClassTools="lesson-aware";
  script.onerror=()=>console.warn("Learning Tools toolbar unavailable; lesson content remains usable.");
