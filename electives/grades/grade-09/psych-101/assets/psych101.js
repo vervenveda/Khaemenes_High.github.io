@@ -7,6 +7,12 @@
     try{const id=JSON.parse(localStorage.getItem('khaemenes_active_learner_v1')||'null');const registry=JSON.parse(localStorage.getItem('khaemenes_family_registry_v1')||'null');const learner=typeof id==='string'?registry?.learners?.[id]:null;return learner&&learner.learnerId===id?{learnerId:id,name:String(learner.nickname||'Learner')}:null}catch(_){return null;}
   }
   const profile=readAcademyProfile();
+  let invalidated=false;
+  function sessionValid(){if(invalidated||!profile)return false;const current=readAcademyProfile();if(current?.learnerId!==profile.learnerId){invalidated=true;return false;}return true;}
+  function requireSession(){if(!sessionValid())throw new Error('Select your learner and reopen this course before changing or exporting records.');}
+  function checkSession(){if(profile&&!sessionValid())location.reload();}
+  window.addEventListener('storage',e=>{if(e.key===null||['khaemenes_active_learner_v1','khaemenes_family_registry_v1'].includes(e.key))checkSession();});
+  window.addEventListener('pageshow',checkSession);
   const requireProfile=!!document.body?.hasAttribute('data-psych101-require-entry');
   const scoped=key=>contract?.scopedKey?.(key,profile)||(profile?`${key}:learner:${encodeURIComponent(profile.learnerId)}`:key);
 
@@ -22,8 +28,8 @@
   const MASTERY=80;
 
   function structuredCloneSafe(v){try{return JSON.parse(JSON.stringify(v));}catch(_){return v;}}
-  function read(key,fallback){try{const raw=localStorage.getItem(key);if(!raw)return structuredCloneSafe(fallback);const parsed=JSON.parse(raw);return parsed??structuredCloneSafe(fallback);}catch(_){return structuredCloneSafe(fallback);}}
-  function write(key,value){if(requireProfile&&!profile)return false;try{if(profile&&contract?.identityRaw?.()!==JSON.stringify(profile.learnerId))return false;localStorage.setItem(key,JSON.stringify(value));return true;}catch(_){return false;}}
+  function read(key,fallback){if(!sessionValid())return structuredCloneSafe(fallback);try{const raw=localStorage.getItem(key);if(!raw)return structuredCloneSafe(fallback);const parsed=JSON.parse(raw);return parsed??structuredCloneSafe(fallback);}catch(_){return structuredCloneSafe(fallback);}}
+  function write(key,value){requireSession();try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(_){throw new Error('Local storage unavailable; record was not saved.');}}
   function now(){return new Date().toISOString();}
   function lessonId(week,day){return String(week).padStart(2,'0')+'-'+String(day).padStart(2,'0');}
 
@@ -53,11 +59,12 @@
   function setJournal(id,value){const j=getJournal();j.entries[id]=String(value??'');j.updatedAt=now();write(KEYS.journal,j);}
 
   function exportAll(){
+    requireSession();
     const bundle={schema:'psych101-grade9-export-v1',learnerId:profile?.learnerId||null,exportedAt:now(),data:{progress:read(KEYS.progress,null),assessments:read(KEYS.assessments,null),notebook:read(KEYS.notebook,null),journal:read(KEYS.journal,null),words:read(KEYS.words,null),preferences:read(KEYS.preferences,null)}};
     const blob=new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='psychology-101-progress.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
-  function importAll(text){const bundle=JSON.parse(text);if(!bundle||bundle.schema!=='psych101-grade9-export-v1'||!bundle.data)throw new Error('This is not a recognized Psychology 101 export.');const map={progress:KEYS.progress,assessments:KEYS.assessments,notebook:KEYS.notebook,journal:KEYS.journal,words:KEYS.words,preferences:KEYS.preferences};Object.entries(map).forEach(([name,key])=>{const value=bundle.data[name];if(value!==undefined&&value!==null)write(key,value);});return true;}
-  function resetAll(){Object.values(KEYS).forEach(k=>localStorage.removeItem(k));}
+  function importAll(text){const bundle=JSON.parse(text);if(!bundle||bundle.schema!=='psych101-grade9-export-v1'||!bundle.data)throw new Error('This is not a recognized Psychology 101 export.');requireSession();if(bundle.learnerId!==profile.learnerId)throw new Error('Recovery file does not belong to the selected learner. Unattributed files require separate recovery review.');const map={progress:KEYS.progress,assessments:KEYS.assessments,notebook:KEYS.notebook,journal:KEYS.journal,words:KEYS.words,preferences:KEYS.preferences};Object.entries(map).forEach(([name,key])=>{const value=bundle.data[name];if(value!==undefined&&value!==null)write(key,value);});return true;}
+  function resetAll(){requireSession();Object.values(KEYS).forEach(k=>localStorage.removeItem(k));}
 
   function bindDrafts(root=document){root.querySelectorAll('[data-psych-draft]').forEach(el=>{const id=el.getAttribute('data-lesson-id')||document.body.getAttribute('data-lesson-id');const field=el.getAttribute('data-psych-draft');if(!id||!field)return;const saved=getLesson(id).drafts?.[field];if(saved!==undefined&&saved!==null&&!el.value)el.value=saved;el.addEventListener('input',()=>setLessonDraft(id,field,el.value));});}
 
@@ -74,7 +81,7 @@
     const form=root.querySelector('[data-daily-review]');if(!form)return;
     const feedback=root.querySelector('[data-daily-feedback]');const challenge=root.querySelector('[data-challenge-unlock]');const button=form.querySelector('[data-score-review]');
     const renderSaved=()=>{const r=getLesson(id).dailyReview;if(!r)return;if(feedback){feedback.textContent=`Best daily review: ${r.bestScore}%${r.passed?' — completion threshold met.':' — review and try again.'}`;feedback.classList.toggle('good',!!r.passed);feedback.classList.toggle('warn',!r.passed);}if(challenge)challenge.classList.toggle('hidden',!r.passed);};
-    if(button)button.addEventListener('click',()=>{const qs=[...form.querySelectorAll('[data-answer]')];if(!qs.length)return;let correct=0;qs.forEach(q=>{const name=q.getAttribute('data-answer');const chosen=form.querySelector(`input[name="${CSS.escape(name)}"]:checked`);if(chosen&&chosen.value===q.getAttribute('data-correct'))correct++;});const score=Math.round(correct/qs.length*100);const r=recordDailyReview(id,score);if(feedback){feedback.textContent=`Score: ${score}% (${correct}/${qs.length}). ${r.passed?'Completion threshold met. Optional challenge unlocked.':'Review the lesson, then try the check again.'}`;feedback.classList.toggle('good',r.passed);feedback.classList.toggle('warn',!r.passed);}if(challenge)challenge.classList.toggle('hidden',!r.passed);announce(`Daily review score ${score} percent.`);});
+    if(button)button.addEventListener('click',()=>{const qs=[...form.querySelectorAll('[data-answer]')];if(!qs.length)return;let correct=0,answered=0;qs.forEach(q=>{const name=q.getAttribute('data-answer');const chosen=form.querySelector(`input[name="${CSS.escape(name)}"]:checked`);if(chosen)answered++;if(chosen&&chosen.value===q.getAttribute('data-correct'))correct++;});if(answered!==qs.length){if(feedback)feedback.textContent='Answer all questions before scoring.';return;}if(!sessionValid()){if(feedback)feedback.textContent='Select your learner and reopen this lesson before scoring.';return;}const score=Math.round(correct/qs.length*100);let r;try{r=recordDailyReview(id,score);}catch(error){if(feedback)feedback.textContent=error.message;return;}if(feedback){feedback.textContent=`Score: ${score}% (${correct}/${qs.length}). ${r.passed?'Completion threshold met. Optional challenge unlocked.':'Review the lesson, then try the check again.'}`;feedback.classList.toggle('good',r.passed);feedback.classList.toggle('warn',!r.passed);}if(challenge)challenge.classList.toggle('hidden',!r.passed);announce(`Daily review score ${score} percent.`);});
     renderSaved();
   }
 
