@@ -187,7 +187,9 @@
      const q=p[QUICK_KEY][id]||{};
      return total>0&&Array.from({length:total},(_,i)=>q[i]===true).every(Boolean);
    }
-   return p[MANUAL_KEY][id]?.[key]===true;
+   const manual=p[MANUAL_KEY][id]||{};
+   // Unit 01 used the historical number-family-explorer key before the common lab label.
+   return manual[key]===true||(key==="interactive-lab"&&!Object.hasOwn(manual,key)&&Number(window.UNIT_MAP_FALLBACK?.unit?.number)===1&&manual["number-family-explorer"]===true);
  }
  function existingKeys(){
    return $$("[data-checklist-section]").map(d=>d.dataset.checklistSection);
@@ -395,7 +397,17 @@
    const main=$("#main")||$("main");if(main){main.classList.add("khaemenes-math-engine");main.dataset.khaemenesMathEngine=VERSION}
    installReadabilityFloor();
    normalizeOpening();
-   $("section",main||document).forEach(section=>{normalizeHead(section);const key=keyFor(section);if(key)collapseSection(section,key)});
+   // Normalize legacy sections without restructuring the approved prebuilt accordions.
+   $$("section",main||document).forEach(section=>{
+     if(section.closest("details.kme-lesson-accordion")||$("details.kme-lesson-accordion",section))return;
+     normalizeHead(section);const key=keyFor(section);if(key)collapseSection(section,key);
+   });
+   // Use the existing rubric label resolver to identify already-authored sections.
+   $$("details.kme-lesson-accordion",main||document).forEach(detail=>{
+     if(detail.dataset.checklistSection)return;
+     const key=identify(detail.querySelector(":scope > summary")?.textContent);
+     if(ITEMS.some(([id])=>id===key))detail.dataset.checklistSection=key;
+   });
    normalizeReset();
    ensureCompletionCard();
    renderChecklist();gateNext();bind();
