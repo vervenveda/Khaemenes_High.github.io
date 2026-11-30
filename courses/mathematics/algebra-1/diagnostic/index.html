@@ -469,8 +469,8 @@ function loadDraft(){
     const raw=safeGet(CONFIG.storage_key);
     const parsed=raw?JSON.parse(raw):null;
     return {
-      answers:parsed&&typeof parsed.answers==="object"?parsed.answers:{},
-      work:parsed&&typeof parsed.work==="object"?parsed.work:{},
+      answers:parsed?.answers&&typeof parsed.answers==="object"&&!Array.isArray(parsed.answers)?parsed.answers:{},
+      work:parsed?.work&&typeof parsed.work==="object"&&!Array.isArray(parsed.work)?parsed.work:{},
       submitted:Boolean(parsed?.submitted),
       form:parsed?.form||null
     };
