@@ -14,13 +14,14 @@ const canonicalId=/^u\d{2}-l\d{2}$/i.test(rawId)?rawId:`u${pad(unitNo)}-l${pad(l
 const candidateIds=[rawId,canonicalId,`l${pad(lessonNo)}`].filter(Boolean);
 function safe(raw,fallback={}){try{const value=JSON.parse(raw||"null");return value&&typeof value==="object"?value:fallback}catch{return fallback}}
 function progress(){return safe(localStorage.getItem(map.unit.progress_key),{})}
+const validPercent=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=100;const percentOrZero=v=>validPercent(v)?v:0;
 function bestScore(){
   const p=progress();
   let best=0;
   for(const id of candidateIds){
-    best=Math.max(best,Number(p.lessonBestScores?.[id])||0,Number(p.lessonScores?.[id])||0,Number(p.lessonLatestScores?.[id])||0);
+    best=Math.max(best,percentOrZero(p.lessonBestScores?.[id]),percentOrZero(p.lessonScores?.[id]),percentOrZero(p.lessonLatestScores?.[id]));
     const attempts=Array.isArray(p.lessonAttempts?.[id])?p.lessonAttempts[id]:[];
-    for(const attempt of attempts)best=Math.max(best,Number(attempt?.percent)||0,Number(attempt?.score)||0);
+    for(const attempt of attempts)best=Math.max(best,percentOrZero(attempt?.percent));
   }
   return best;
 }
@@ -45,7 +46,7 @@ window.KhaemenesLessonWorkflowConfig={
     lessonLabel:pad(lessonNo),
     title:String(lesson.title||document.querySelector("h1")?.textContent||"").trim()
   }),
-  getMastery:()=>{const best=bestScore();return {mastery:best>=TARGET,best,source:map.unit.progress_key}},
+  getMastery:()=>{const best=bestScore();return {mastery:best>=TARGET&&window.KhaemenesPreAlgebraPersistence?.verified?.()!==false,best,source:map.unit.progress_key}},
   getSubmitButton:()=>document.getElementById("submitPractice"),
   getContinueLink:()=>nextLink(),
   getInsertAfter:()=>document.querySelector(".hero")||document.querySelector(".lesson-hero")||document.querySelector("header")||null
