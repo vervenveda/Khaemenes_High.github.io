@@ -15,13 +15,16 @@ function seedUnit(unit,score=80){
 }
 for(let unit=1;unit<=7;unit++)seedUnit(unit);
 seedUnit(12);
+const learner="synthetic-test";
 const backing=new Map([
- ["khaemenes-algebra2-assessment-records-v1",JSON.stringify(records)],
- ["khaemenes-algebra2-lesson-progress-v1",JSON.stringify(lessonRecords)],
- ["khaemenes-algebra2-weekly-mastery-v1",JSON.stringify(weekly)]
+ ["khaemenes_active_learner_v1",JSON.stringify(learner)],
+ ["khaemenes_family_registry_v1",JSON.stringify({learners:{[learner]:{learnerId:learner}}})],
+ ["khaemenes-algebra2-assessment-records-v1:learner:"+learner,JSON.stringify(records)],
+ ["khaemenes-algebra2-lesson-progress-v1:learner:"+learner,JSON.stringify(lessonRecords)],
+ ["khaemenes-algebra2-weekly-mastery-v1:learner:"+learner,JSON.stringify(weekly)]
 ]);
 const localStorage={getItem:key=>backing.get(key)||null,setItem:(key,val)=>backing.set(key,String(val))};
-const window={};
+const window={KhaemenesCourseEntryContract:{readAcademyProfile:()=>({learnerId:learner})}};
 const document={body:{dataset:{}},readyState:"loading",addEventListener(){}};
 vm.runInNewContext(source,{window,document,localStorage,console},{timeout:2500});
 const P=window.KhaemenesAlgebra2Progression;
@@ -29,7 +32,7 @@ assert.ok(P,"Algebra II progression authority missing");
 function setMidterm(score){
  if(score===null)delete records.midterm;
  else records.midterm={bestScore:score,mastery:score>=80,attempts:[{score}]};
- backing.set("khaemenes-algebra2-assessment-records-v1",JSON.stringify(records));
+ backing.set("khaemenes-algebra2-assessment-records-v1:learner:"+learner,JSON.stringify(records));
 }
 for(const score of [null,0,79]){
  setMidterm(score);
@@ -48,6 +51,6 @@ for(const n of [7,8,13]){
 assert.equal(P.lessonUnlocked(8,1),true,"Unit 08 first lesson should be available with prior mastery");
 records["unit-07-mastery"].bestScore=79;records["unit-07-mastery"].mastery=false;
 records["unit-07-mastery"].attempts=[{score:79}];
-backing.set("khaemenes-algebra2-assessment-records-v1",JSON.stringify(records));
+backing.set("khaemenes-algebra2-assessment-records-v1:learner:"+learner,JSON.stringify(records));
 assert.equal(P.unitUnlocked(8),false,"Prior unit at 79% cannot unlock Unit 08");
 console.log("PASS Algebra II fictional learner: full first-half evidence chain plus Midterm >=80 unlocks second-half entry; 79% prior-unit mastery remains locked.");
