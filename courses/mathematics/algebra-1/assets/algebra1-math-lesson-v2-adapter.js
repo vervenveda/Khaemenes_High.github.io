@@ -190,6 +190,7 @@
        const details=document.createElement("details");
        details.className="kme-lesson-accordion kme-algebra-stage";
        const summary=document.createElement("summary");
+       details.dataset.checklistSection="reading-room";
        summary.textContent="Reading Room · Read, Reason, Apply";
        const body=document.createElement("div");
        body.className="kme-accordion-body";
@@ -247,6 +248,8 @@
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main{background:#e6dfce!important;color:#202724!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .hero{background:#202724!important;color:#fff8e9!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .hero :is(h1,h2,p,span,strong){color:#fff8e9!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .hero h1{font-size:clamp(33px,5vw,55px)!important;font-weight:400!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .hero .algebra-lesson-title{font-size:24px!important;line-height:1.35!important;margin:10px auto 14px;max-width:850px}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .block>.wrap.grid{grid-template-columns:minmax(0,1fr)!important;max-width:1040px;gap:14px!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .block>.wrap.grid > *{grid-column:1/-1!important;width:100%;min-width:0}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(.card,.question,.notice,.lab,.boss,.movement,.deep-section,.lesson-reading,.lesson-panel,.unit-drawer,.kme-completion-card){background:#fffdf5!important;color:#202724!important;border-color:#bfb5a2!important;box-shadow:none!important;border-radius:7px!important}
@@ -442,6 +445,13 @@
    if(document.body?.dataset.algebra1EntryLocked==="true"||document.documentElement.dataset.mathEntryBlocked==="true")return;
    const main=$("#main")||$("main");if(main){main.classList.add("khaemenes-math-engine");main.dataset.khaemenesMathEngine=VERSION}
    if(window.KHAE_UNIT01&&document.body?.dataset?.mode==="lesson"&&document.body.dataset.lesson==="1")document.body.dataset.algebraPresentation="prealgebra-pilot";
+   if(document.body.dataset.algebraPresentation==="prealgebra-pilot"){
+     const heading=main?.querySelector(".hero h1");
+     if(heading&&!heading.dataset.courseTitle){
+       const subtitle=document.createElement("p");subtitle.className="algebra-lesson-title";subtitle.textContent=heading.textContent;
+       heading.textContent="Algebra I";heading.dataset.courseTitle="true";heading.after(subtitle);
+     }
+   }
    installFineTuneStyles();
    const staged=normalizeStageCards();
    if(!staged){
