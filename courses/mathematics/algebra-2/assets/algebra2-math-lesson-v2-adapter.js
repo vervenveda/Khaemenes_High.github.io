@@ -37,7 +37,9 @@ function inspectInstruction(){
 }
 const shellKey=()=>SHELL_PREFIX+":"+lessonId();
 const readShell=()=>{try{return JSON.parse(localStorage.getItem(shellKey())||"{}")||{}}catch{return {}}};
-const writeShell=v=>{try{const raw=JSON.stringify(v);localStorage.setItem(shellKey(),raw);return localStorage.getItem(shellKey())===raw}catch{return false}};
+const writeShell=v=>{if(clean()&&!ownerOK())return false;try{const raw=JSON.stringify(v);localStorage.setItem(shellKey(),raw);return localStorage.getItem(shellKey())===raw}catch{return false}};
+const clean=()=>document.body.dataset.cleanMathShell==="true";let shellHealthy=true;const initialOwner=window.KhaemenesLearnerScope?.profile?.()?.learnerId||null;const ownerOK=()=>!!initialOwner&&window.KhaemenesLearnerScope?.profile?.()?.learnerId===initialOwner;
+const extraDefs=[["recall","Learning Goals & Warm-up","manual"],["see","Visual Model · Reading Room","manual"],["explain","Mathematical Explanation","manual"],["represent","Deep Example Studio","manual"],["pathways","Learning Pathways & Connected Studio","manual"],["calculator","Calculator Policy","manual"],["vocabulary","Vocabulary Bridge","manual"]];
 const defs=[
  ["worked","Worked Example","manual"],
  ["guided","Guided Practice","manual"],
@@ -78,7 +80,7 @@ function normalizeSections(){
  if(gate&&!gate.closest("details.kme-algebra2-accordion"))wrap(gate,"lesson-mastery");
 }
 function installStyles(){
- if($("#khaemenesAlgebra2FineTune"))return;
+ if(clean()||$("#khaemenesAlgebra2FineTune"))return;
  const style=document.createElement("style");style.id="khaemenesAlgebra2FineTune";
  style.textContent=`
 /* Course-owned lesson headings; do not style shared VNV chrome. */
@@ -116,12 +118,12 @@ textarea{min-height:180px!important;padding:14px!important}
 }
 function done(key,mode){
  if(mode==="mastery")return mastered();
- if(mode==="reflection")return String($("#lessonNote")?.value||lessonEvidence()?.note||"").trim().length>=3;
+ if(mode==="reflection")return String(clean()?(progress()?.readJSON?.("khaemenes-algebra2-lesson-progress-v1",{})?.[lessonId()]?.note||""):($("#lessonNote")?.value||lessonEvidence()?.note||"")).trim().length>=3;
  const state=readShell();return state.manual?.[key]===true;
 }
-function items(){const keys=new Set($$("[data-checklist-section]").map(x=>x.dataset.checklistSection));return defs.filter(([k])=>keys.has(k))}
-function setManual(key,value){const def=defs.find(x=>x[0]===key);if(!def||def[2]!=="manual")return;const s=readShell();s.manual??={};s.manual[key]=Boolean(value);writeShell(s);renderChecklist();gateNext()}
-function jump(key){const d=document.querySelector('[data-checklist-section="'+CSS.escape(key)+'"]');if(!d)return;d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>d.querySelector(":scope > summary")?.focus({preventScroll:true}),300)}
+function items(){const keys=new Set($$("[data-checklist-section]").map(x=>x.dataset.checklistSection));if(clean()&&$("#lessonEvidenceRubric"))keys.add("lesson-mastery");return (clean()?[...extraDefs,...defs]:defs).filter(([k])=>keys.has(k))}
+function setManual(key,value){const def=(clean()?[...extraDefs,...defs]:defs).find(x=>x[0]===key);if(!def||def[2]!=="manual")return;const s=readShell();s.manual??={};s.manual[key]=Boolean(value);shellHealthy=writeShell(s);renderChecklist();gateNext()}
+function jump(key){if(clean()&&key==="lesson-mastery"){const el=$("#lessonEvidenceRubric");const parent=el?.closest("details");if(parent)parent.open=true;el?.scrollIntoView({behavior:"smooth",block:"center"});return}const d=document.querySelector('[data-checklist-section="'+CSS.escape(key)+'"]');if(!d)return;d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>d.querySelector(":scope > summary")?.focus({preventScroll:true}),300)}
 function ensureCompletion(){
  if($("#algebra2LessonCompletion"))return;
  const anchor=$(".lesson-layout")||$("#main");if(!anchor)return;
@@ -132,19 +134,19 @@ function ensureCompletion(){
 function renderChecklist(){
  const target=$("#algebra2LessonCompletionList");if(!target)return;
  const xs=items();
- target.innerHTML=xs.map(([key,title,mode])=>{const isDone=done(key,mode),auto=mode!=="manual";return '<div class="kme-algebra2-completion-item'+(isDone?' is-complete':'')+'"><input type="checkbox" data-algebra2-check="'+key+'" '+(isDone?'checked ':'')+(auto?'disabled ':'')+'><button type="button" class="kme-algebra2-completion-jump" data-algebra2-jump="'+key+'"><span>'+title+'</span><small>'+(auto?(mode==="mastery"?'Completes from Algebra II\'s existing mastery record.':'Completes from saved lesson evidence.'):'Check after reviewing this section.')+'</small></button></div>'}).join("");
+ const markup=xs.map(([key,title,mode])=>{const isDone=done(key,mode),auto=mode!=="manual";return '<div class="kme-algebra2-completion-item'+(isDone?' is-complete':'')+'"><input type="checkbox" data-algebra2-check="'+key+'" '+(isDone?'checked ':'')+(auto?'disabled ':'')+'><button type="button" class="kme-algebra2-completion-jump" data-algebra2-jump="'+key+'"><span>'+title+'</span><small>'+(auto?(mode==="mastery"?'Completes from Algebra II\'s existing mastery record.':'Completes from saved lesson evidence.'):'Check after reviewing this section.')+'</small></button></div>'}).join("");if(target.dataset.lastMarkup!==markup){target.innerHTML=markup;target.dataset.lastMarkup=markup}
  const finished=xs.filter(([k,,m])=>done(k,m)).length,s=masteryScore(),threshold=Number(progress()?.MASTERY||MASTERY);
  const status=$("#algebra2LessonCompletionStatus");if(status)status.textContent=finished+" of "+xs.length+" sections complete · Algebra II mastery: "+(s===null?"not scored":s+"%")+" · "+(xs.length&&finished===xs.length&&mastered()?"Ready for the authorized next step.":"Complete every required section and reach "+threshold+"% mastery.");
 }
 function nextLink(){return document.querySelector('.lesson-hero .actions a.primary[href],.lesson-hero .actions a.primary[data-algebra2-progression-action],#lessonNextStep a.primary[href]')}
 function gateNext(){
  const link=nextLink();if(!link)return;
- const ready=items().length>0&&items().every(([k,,m])=>done(k,m))&&mastered();
+ const required=items();const ready=required.length>0&&(!clean()||(required.length===16&&ownerOK()&&shellHealthy&&document.body.dataset.algebra2LessonRender==="ready"))&&required.every(([k,,m])=>done(k,m))&&mastered();
  const target=progress()?.nextTarget?.(unitNumber(),lessonNumber())||null;
  if(target?.href){link.dataset.algebra2TargetHref=target.href;link.dataset.algebra2TargetTitle=target.label||target.title||"Continue"}
  if(!link.dataset.algebra2TargetHref&&link.getAttribute("href"))link.dataset.algebra2TargetHref=link.getAttribute("href");
  link.dataset.algebra2ChecklistLocked=String(!ready);link.setAttribute("aria-disabled",String(!ready));
- if(ready){
+ if(ready&&(!clean()||target?.href)){
   if(link.dataset.algebra2TargetHref)link.href=link.dataset.algebra2TargetHref;
   link.classList.remove("kme-engine-locked");
  }else{
@@ -152,7 +154,7 @@ function gateNext(){
  }
 }
 function bind(){
- if(bound)return;bound=true;
+ if(bound)return;bound=true;if(clean()){$("#algebra2LearningTools")?.addEventListener("click",()=>$("#vnvClassToolsToggle")?.click());$("#main a[href='#reading']")?.addEventListener("click",()=>{$("#reading").open=true});}
  document.addEventListener("change",e=>{const box=e.target.closest("[data-algebra2-check]");if(box)setManual(box.dataset.algebra2Check,box.checked)});
  document.addEventListener("click",e=>{
   const jumpBtn=e.target.closest("[data-algebra2-jump]");if(jumpBtn)jump(jumpBtn.dataset.algebra2Jump);
@@ -179,12 +181,12 @@ function observeDynamic(){
 }
 function normalize(){
  const main=$("#main");if(main){main.classList.add("khaemenes-math-engine");main.dataset.khaemenesMathEngine=VERSION}
- ensureSharedStyle();installStyles();normalizeSections();ensureCompletion();renderChecklist();gateNext();bind();observeDynamic();
+ ensureSharedStyle();installStyles();if(!clean()){normalizeSections();observeDynamic()}ensureCompletion();renderChecklist();gateNext();bind();
  document.documentElement.dataset.khaemenesMathEngineActive=VERSION;
    registerRubric();
 }
 window.KhaemenesAlgebra2LessonV2=Object.freeze({version:VERSION,normalize,renderChecklist,gateNext,inspectInstruction});
-const start=()=>{normalize();setTimeout(normalize,160);setTimeout(normalize,650)};
+const start=()=>{normalize();if(!clean()){setTimeout(normalize,160);setTimeout(normalize,650)}};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
 
