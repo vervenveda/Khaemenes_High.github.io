@@ -9,6 +9,19 @@ assert.equal(map.productionEvidence.lessonSurfaces,65);
 let lessons=0;
 for(let w=1;w<=13;w++)for(let d=1;d<=5;d++){const p=base+`/lessons/week-${String(w).padStart(2,"0")}/day-${String(d).padStart(2,"0")}.html`;assert(exists(p),"Missing "+p);const html=read(p);for(const token of ["Core Lesson","Vocabulary","Worked Model","Guided Practice","Independent Application","Test & Revise","Reflection & Transfer"])assert(html.includes(token),p+" missing "+token);lessons++}
 assert.equal(lessons,65);
+// Week 01 is the first hardened instructional arc; extend this guard as each week is revised.
+const hardenedWeeks=[1];
+for(const w of hardenedWeeks){
+ const pages=Array.from({length:5},(_,i)=>read(base+"/lessons/week-"+String(w).padStart(2,"0")+"/day-"+String(i+1).padStart(2,"0")+".html"));
+ for(const n of [1,2,3,4,5,6,7,8]){
+  const blocks=pages.map(html=>html.match(new RegExp('<div class="kicker">'+n+' · [^<]+</div>([\\s\\S]*?)</section>'))?.[1]);
+  assert(blocks.every(Boolean),"Missing rubric section "+n);
+  assert.equal(new Set(blocks).size,5,"Repeated instructional section "+n+" in hardened week "+w);
+ }
+ const titles=pages.map(html=>html.match(/<h1>([^<]+)<\/h1>/)?.[1]);assert.equal(new Set(titles).size,5);
+ assert(pages[4].includes("assessments/week-"+String(w).padStart(2,"0")+".html"),"Missing weekly mastery route");
+}
+
 for(let w=1;w<=13;w++)assert(exists(base+`/assessments/week-${String(w).padStart(2,"0")}.html`),"Missing weekly assessment "+w);
 for(let i=1;i<=3;i++)assert(exists(base+`/assessments/cumulative-0${i}.html`),"Missing cumulative "+i);
 for(const p of ["index.html","lessons/index.html","portfolio/index.html","assets/career.css","assets/career.js","assets/assessment.js","manifest.webmanifest","offline.html","service-worker.js","register-sw.js"])assert(exists(base+"/"+p),"Missing "+p);
