@@ -26,7 +26,7 @@ function render(){
  if(!box){
   box=document.createElement("section");box.id=ID;box.setAttribute("role","status");box.setAttribute("aria-live","polite");
   box.style.cssText="position:relative;z-index:1150;width:min(100% - 24px,1120px);margin:10px auto;padding:11px 14px;border:1px solid #b49a68;border-radius:7px;background:#fff8e8;color:#2d2923;font:400 16px/1.45 Nunito,Arial,sans-serif;text-align:center";
-  (document.querySelector("main")||document.body).prepend(box);
+  const main=document.querySelector("main"),hero=main?.querySelector(":scope > .kme-hero");if(document.body.dataset.cleanMathShell==="true"&&hero)hero.after(box);else (main||document.body).prepend(box);
  }
  const s=status(),copy=language(s);
  box.innerHTML='<strong style="font-weight:444">'+copy.label+'</strong> · '+copy.message;
@@ -42,6 +42,6 @@ function verifyWrite(label="manual"){
  const h=store()?.probe?.()||r.storageHealth();r.append?.("storage-health",{label,...h},"math-storage-health-v2.2");render();return {ok:h.verified,health:h};
 }
 window.KhaemenesMathStorageHealth=Object.freeze({status,mount,render,verifyWrite,version:"2.2.0"});
-const boot=()=>{render();window.addEventListener("khaemenes-math-storage-state",()=>{if(!rendering)render()});window.addEventListener("khaemenes-math-learner-changed",()=>render());window.addEventListener("online",()=>render());window.addEventListener("offline",()=>render())};
+const boot=()=>{render();window.addEventListener("khaemenes-math-storage-state",event=>{if(!rendering&&(event.detail?.operation!=="read"||event.detail?.available===false))render()});window.addEventListener("khaemenes-math-learner-changed",()=>render());window.addEventListener("online",()=>render());window.addEventListener("offline",()=>render())};
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boot,{once:true}):boot();
 })();
