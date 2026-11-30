@@ -228,6 +228,28 @@
     .actions .btn,.actions button{margin:0!important}
     textarea{min-height:180px;padding:14px!important}
     #lessonCompletion{padding-top:24px;padding-bottom:55px}
+    /* Approved Pre-Algebra palette and full-width lesson rhythm. Pilot only.
+       Scoped to the instructional workspace; no assessment or shared chrome styling. */
+    @media screen{
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"]{background:#e6dfce!important;color:#202724!important;color-scheme:light}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main{background:#e6dfce!important;color:#202724!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .hero{background:#202724!important;color:#fff8e9!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .hero :is(h1,h2,p,span,strong){color:#fff8e9!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .block>.wrap.grid{grid-template-columns:minmax(0,1fr)!important;max-width:1040px;gap:14px!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .block>.wrap.grid > *{grid-column:1/-1!important;width:100%;min-width:0}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(.card,.question,.notice,.lab,.boss,.movement,.deep-section,.lesson-reading,.lesson-panel,.unit-drawer,.kme-completion-card){background:#fffdf5!important;color:#202724!important;border-color:#bfb5a2!important;box-shadow:none!important;border-radius:7px!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(.card,.question,.notice,.lab,.boss,.movement,.deep-section,.lesson-reading,.lesson-panel,.unit-drawer,.kme-completion-card) :is(h1,h2,h3,h4,p,li,strong,legend,label,span,small,summary){color:#202724!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(.card,.question,.notice,.lesson-reading) a:not(.btn){color:#304b40!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main details.kme-algebra-stage{margin:0!important;width:100%;border-radius:7px!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main details.kme-algebra-stage>summary{background:#202724!important;color:#fff8e9!important;justify-content:center;text-align:center;border-radius:7px!important;font-weight:400!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(.btn,button):not(.kme-completion-jump){background:#202724!important;color:#fff8e9!important;border:1px solid #202724!important;border-radius:7px!important;font-weight:400!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .hero :is(.btn,button){border-color:#fff8e9!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(textarea,input:not([type=radio]):not([type=checkbox]),select,.option){background:#fffdf5!important;color:#202724!important;border-color:#bfb5a2!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(input,textarea)::placeholder{color:#66675f!important;opacity:1}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .feedback.good{background:#e4efe5!important;color:#234c34!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .feedback.bad{background:#f5e4e1!important;color:#742e2a!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(a,button,input,select,textarea):focus-visible{outline:3px solid #9a773c!important;outline-offset:3px}
+    }
     .kme-completion-item{gap:14px!important}
     @media(max-width:700px){#main .wrap{width:min(calc(100% - 24px),1180px)}.question{grid-template-columns:24px minmax(0,1fr)}}
    `;
@@ -402,6 +424,7 @@
  function normalize(){
    if(document.body?.dataset.algebra1EntryLocked==="true"||document.documentElement.dataset.mathEntryBlocked==="true")return;
    const main=$("#main")||$("main");if(main){main.classList.add("khaemenes-math-engine");main.dataset.khaemenesMathEngine=VERSION}
+   if(window.KHAE_UNIT01&&document.body?.dataset?.mode==="lesson"&&document.body.dataset.lesson==="1")document.body.dataset.algebraPresentation="prealgebra-pilot";
    installFineTuneStyles();
    const staged=normalizeStageCards();
    if(!staged){
