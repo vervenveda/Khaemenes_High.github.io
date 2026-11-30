@@ -281,13 +281,13 @@
       "promotionGate": "courses/electives/ELECTIVE_QUALITY_STANDARD_V1.md"
     },
     {
-      "id": "fine-arts-visual-studio",
+      "id": "art-201",
       "grade": "elective",
       "family": "electives",
-      "canonicalEntry": "courses/electives/fine-arts-visual-studio/index.html",
+      "canonicalEntry": "courses/electives/art-201/index.html",
       "classification": "catalog-plan",
       "authority": "none",
-      "curriculumMap": "courses/electives/fine-arts-visual-studio/course-map.json",
+      "curriculumMap": "courses/electives/art-201/course-map.json",
       "curriculumStatus": "architecture-complete-production-pending",
       "promotionGate": "courses/electives/ELECTIVE_QUALITY_STANDARD_V1.md"
     },
@@ -323,6 +323,11 @@
     }
   ],
   "compatibilityRoutes": [
+    {
+      "path": "courses/electives/fine-arts-visual-studio/index.html",
+      "target": "courses/electives/art-101/index.html",
+      "classification": "legacy-elective-art-redirect"
+    },
     {
       "path": "electives/index.html",
       "target": "courses/electives/index.html",
