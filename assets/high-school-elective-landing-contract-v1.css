@@ -121,12 +121,12 @@ body[data-elective-landing="v1"] #vnvEcosystemUtilityDock>button{
 .elective-dialog p{margin:13px auto 0;max-width:480px}
 .elective-dialog-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
 
-/* Footer is the only approved sub-16px page typography. */
+/* Footer shares the 16px readability floor. */
 .elective-footer{
  padding:24px 16px;background:var(--elective-charcoal);color:var(--elective-cream);
- text-align:center;font-size:14px!important;line-height:1.5
+ text-align:center;font-size:16px!important;line-height:1.5
 }
-.elective-footer :is(a,span,p){color:var(--elective-cream);font-size:14px!important}
+.elective-footer :is(a,span,p){color:var(--elective-cream);font-size:16px!important}
 
 @media(max-width:720px){
  .elective-hero h1{font-size:clamp(44px,13vw,66px)!important}
@@ -242,7 +242,7 @@ body[data-discovery-hall="true"] .dark .heading .kicker{color:#e9cb8b}
 body[data-discovery-hall="true"] .beta{max-width:860px;margin-inline:auto;padding:28px;border:1px solid var(--elective-gold);border-radius:7px;background:#314137}
 body[data-discovery-hall="true"] .beta :is(h3,p){color:var(--elective-cream)}
 body[data-discovery-hall="true"] .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:14px}
-body[data-discovery-hall="true"] .elective-footer :is(a,div,span,p){font-size:14px!important;color:var(--elective-cream)}
+body[data-discovery-hall="true"] .elective-footer :is(a,div,span,p){font-size:16px!important;color:var(--elective-cream)}
 
 @media(max-width:720px){
  body[data-discovery-hall="true"] :is(.spark-recommendations,.discovery-feature-grid,.grid,.map){grid-template-columns:1fr}
@@ -253,3 +253,63 @@ body[data-discovery-hall="true"] .elective-footer :is(a,div,span,p){font-size:14
  body[data-discovery-hall="true"] .catalog-tools label{width:100%}
  body[data-discovery-hall="true"] .catalog-tools :is(input,select){width:100%;min-width:0}
 }
+
+.department-accent-725f82{--accent:#725f82}
+.department-accent-b48b45{--accent:#b48b45}
+.department-accent-315f86{--accent:#315f86}
+.department-accent-4f7f7a{--accent:#4f7f7a}
+.department-accent-96594e{--accent:#96594e}
+.department-accent-17392f{--accent:#17392f}
+.department-footer-credit{margin-top:10px}
+
+/* Compact department entrance — page-owned presentation. */
+.department-intro{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:55px 20px;background:#243038;color:#fff8e9;text-align:center}
+.department-intro .department-inner{width:min(100%,1100px);margin:auto}
+.department-intro .department-academy{margin:0;color:#ead9b8;font:400 33px/1.2 Cinzel,Georgia,serif;letter-spacing:0;text-transform:none}
+.department-intro h1{margin:14px 0 0;color:#fff8e9;font:400 66px/1.1 Cinzel,Georgia,serif;overflow-wrap:anywhere}
+.department-intro .department-descriptor{margin:16px auto 0;color:#fff8e9;font:400 24px/1.35 "Brandon Grotesque",Nunito,Arial,sans-serif}
+.department-intro .department-lead{max-width:760px;margin:22px auto 0;color:#fff8e9;font:400 16px/1.65 "Brandon Grotesque",Nunito,Arial,sans-serif}
+.department-access{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:min(620px,100%);margin:22px auto 0}
+.department-access a,.department-shortcuts a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #c9bea8;border-radius:7px;background:#fff8e9;color:#243038;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;text-decoration:none;text-align:center}
+.department-about{width:min(760px,100%);margin:20px auto 0;border:1px solid #c9bea8;border-radius:7px;background:#fffdf8;color:#243038;text-align:center}
+.department-about summary{position:relative;cursor:pointer;padding:9px 36px;min-height:40px;font:400 16px/1.35 "Brandon Grotesque",Nunito,Arial,sans-serif;list-style:none}
+.department-about summary::-webkit-details-marker{display:none}
+.department-about summary::after{content:"+";position:absolute;right:16px;font-size:20px;line-height:1}
+.department-about[open] summary::after{content:"−"}
+.department-about[open] summary{border-bottom:1px solid #c9bea8}
+.department-about-content{padding:16px;color:#243038;font-size:16px;line-height:1.65}
+.department-about-content p{margin:0 auto;max-width:700px}
+.department-about-content .snapshot{margin:0 auto}
+.department-shortcuts{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;padding:7px 16px;margin:0;background:#243038;border-block:1px solid #b48b45}
+.department-intro :focus-visible,.department-shortcuts :focus-visible{outline:3px solid #b48b45;outline-offset:2px}
+.department-donation{padding:44px 16px;text-align:center;background:#f4f0e7}
+.department-donation article{max-width:760px;margin:auto;padding:24px;border:1px solid #c9bea8;border-top:4px solid #b48b45;border-radius:7px;background:#fffdf8;color:#243038}
+.department-donation h2{margin:0 0 14px;font:400 33px/1.2 Cinzel,Georgia,serif}
+.department-donation p{font-size:16px;color:#5d625e}
+.department-donation a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;text-decoration:none}
+@media(max-width:700px){.department-intro h1{font-size:clamp(33px,9vw,66px)}.department-intro .department-academy{font-size:24px}.department-access{grid-template-columns:1fr}}
+@media print{.department-access,.department-shortcuts,.department-donation{display:none!important}.department-intro{background:#fff;color:#000}.department-intro :is(h1,p){color:#000}}
+
+/* Top stack geometry: use actual first ticker height, not combined stack height. */
+body[data-elective-landing="v1"] > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important}
+body[data-elective-landing="v1"] > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important}
+body[data-elective-landing="v1"] > #vnv333NetworkTicker{top:0!important}
+
+/* Department card-action parity: local card actions only, no shared chrome changes. */
+@media screen{
+#career .discovery-feature,#challenges .discovery-feature,#catalog .card{display:flex;flex-direction:column;min-width:0}
+#career .discovery-feature>.btn,#challenges .discovery-feature>.btn,#catalog .card .door>.btn{box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:44px!important;height:auto;padding:8px 10px!important;border:1px solid #243038!important;border-radius:7px!important;background:#243038!important;color:#fff8e9!important;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important;overflow-wrap:anywhere;width:100%;margin-top:auto!important}
+#career .discovery-feature>p,#challenges .discovery-feature>p,#catalog .card>p{margin-bottom:16px}
+#catalog .card .door{margin-top:auto!important;width:100%}
+#catalog .catalog-content .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){#catalog .catalog-content .grid{grid-template-columns:1fr}}
+}
+
+/* Shared landing finish */
+body[data-elective-landing="v1"]{min-height:100vh;display:flex;flex-direction:column}
+body[data-elective-landing="v1"]>main{flex:1 0 auto}
+.elective-footer,.elective-footer :is(a,span,p){font-size:16px!important}
+.elective-feature{justify-content:flex-start}
+.elective-feature-link{margin-top:auto;width:100%;min-height:44px}
+.elective-proof-actions>.elective-button{flex:1 1 180px}
+.elective-hero h1{overflow-wrap:anywhere}
