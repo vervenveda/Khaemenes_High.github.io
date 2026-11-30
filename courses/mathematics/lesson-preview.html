@@ -1,7 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Mathematics · Lesson Inspection</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f0e7;color:#243038;font:400 16px/1.5 Nunito,Arial,sans-serif}header{text-align:center;background:#243038;color:#fff8e9;padding:24px 16px}h1{font:400 33px Georgia,serif;margin:0 0 8px}p{margin:8px 0}main{max-width:1440px;margin:auto;padding:16px}button{font:inherit;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;padding:10px 16px;cursor:pointer}iframe{display:block;width:100%;height:85vh;border:1px solid #c9bea8;border-radius:7px;background:#fffdf8;margin-top:16px}
-</style></head><body><header><h1>Mathematics · Lesson Inspection</h1><p>Demonstration only · No student evidence or official mastery</p></header><main><p>Pre-Algebra · Unit 01 · Lesson 01 — Number Families &amp; the Real Number System</p><button id="reload" type="button">Reset demonstration</button><p id="status" role="status">Loading existing lesson source…</p><iframe id="preview" title="Isolated lesson demonstration" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></main>
+*{box-sizing:border-box}body{margin:0;background:#f4f0e7;color:#243038;font:400 16px/1.5 Nunito,Arial,sans-serif}body > #inspectionHero{text-align:center;background:#243038;color:#fff8e9;padding:24px 16px}body > #inspectionHero h1{font:400 33px Georgia,serif;margin:0 0 8px} #inspectionHero p,#inspectionMain > p{margin:8px 0}#inspectionMain{max-width:1440px;margin:auto;padding:16px} #reload{font:inherit;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;padding:10px 16px;cursor:pointer} #preview{display:block;width:100%;height:85vh;border:1px solid #c9bea8;border-radius:7px;background:#fffdf8;margin-top:16px}
+html:root body #vnvClassToolsToggle{box-sizing:border-box!important;width:72px!important;min-height:44px!important;height:44px!important;padding:4px!important;border-radius:7px!important;font-size:16px!important}
+#inspectionFooter{text-align:center;background:#243038;color:#fff8e9;font-size:14px;line-height:1.5;padding:24px 16px}
+</style>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const anchor=document.getElementById("mathLessonChrome");try{window.VNV333Ticker?.mount();const a=document.getElementById("vnv333NetworkTicker");if(a)document.body.insertBefore(a,anchor);window.VNV_TICKER?.autoPopulate({label:"Mathematics Lesson Quick Links",max:14,before:"#mathLessonChrome"});const b=document.getElementById("vnvTickerAutoPopulate");if(b)document.body.insertBefore(b,anchor);window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Mathematics",icon:"K",home:"https://vervenveda.com/",actions:[]});const h=document.getElementById("vnvHeaderAutoPopulate");if(h)document.body.insertBefore(h,anchor)}catch(e){console.warn("Preview chrome unavailable",e)}},{once:true});</script>
+</head><body><div id="mathLessonChrome" hidden></div><header id="inspectionHero"><h1>Mathematics · Lesson Inspection</h1><p>Demonstration only · No student evidence or official mastery</p></header><main id="inspectionMain"><p>Pre-Algebra · Unit 01 · Lesson 01 — Number Families &amp; the Real Number System</p><button id="reload" type="button">Reset demonstration</button><p id="status" role="status">Loading existing lesson source…</p><iframe id="preview" title="Isolated lesson demonstration" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></main><footer id="inspectionFooter">Khaemenes Academy · Mathematics Lesson Inspection</footer>
 <script>
 "use strict";
 const source="pre-algebra/units/unit-01/lessons/lesson-01-number-systems.html";
@@ -19,7 +26,7 @@ async function load(){
  if(!data||!mount)throw Error("Expected canonical lesson data missing");
  const dataText=data.textContent,mountText=mount.textContent;
  scripts.forEach(s=>s.remove());
- doc.querySelectorAll("iframe,object,embed,form,base,meta[http-equiv],link:not([rel=stylesheet])").forEach(n=>n.remove());
+ doc.querySelectorAll("footer.kme-footer,iframe,object,embed,form,base,meta[http-equiv],link:not([rel=stylesheet])").forEach(n=>n.remove());
  for(const el of doc.querySelectorAll("*"))for(const attr of [...el.attributes])if(/^on/i.test(attr.name))el.removeAttribute(attr.name);
  for(const el of doc.querySelectorAll("a")){const h=el.getAttribute("href")||"";if(!h.startsWith("#")){el.removeAttribute("href");el.setAttribute("aria-disabled","true")}}
  const banner=doc.querySelector(".kme-status");if(banner)banner.textContent="Inspection only · All practice data disappears on reset · No official mastery";
@@ -36,4 +43,13 @@ async function load(){
  }catch(e){status.textContent="Inspection unavailable: "+e.message}
 }
 document.getElementById("reload").addEventListener("click",load);load();
-</script></body></html>
+</script><script>
+window.KhaemenesClassToolsConfigV1={id:"math-lesson-inspection",match:()=>true,toggleLabel:"Tools",ariaLabel:"Mathematics inspection tools",tools:[
+{type:"action",label:"Reset",action:"reset"},{type:"action",label:"Lesson",action:"lesson"},{type:"link",label:"Calculator",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"},{type:"action",label:"Translate",action:"translate"},{type:"link",label:"Course",href:"pre-algebra/"},{type:"help",label:"Help"}],actions:{reset:()=>document.getElementById("reload").click(),lesson:()=>document.getElementById("preview").scrollIntoView({block:"start"}),translate:()=>document.querySelector("[data-vnv-language-slot] select,[data-vnv-language-slot] button")?.focus()},help:{title:"Inspection tools",paragraphs:["Reset clears demonstration work only. The header translator applies to the outer inspection page; the isolated lesson does not share learner data or translation state."]}};
+</script><script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" defer></script>
+</body></html>
