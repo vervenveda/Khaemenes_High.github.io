@@ -25,7 +25,7 @@
    if(course==="algebra-1")
      return main?.querySelector(".hero .nav, .hero .actions, .hero .hero-actions, .hero .wrap, .lesson-header")||null;
    if(course==="geometry")
-     return main?.querySelector(".lesson-sidebar .visual-card")||
+     return main?.querySelector('[data-checklist-section="vocabulary"] .visual-card')||main?.querySelector(".lesson-sidebar .visual-card")||
        document.querySelector(".site-header .header-tools")||main;
    return main?.querySelector(".lesson-hero .actions")||
        document.querySelector(".site-header .header-tools")||main;
