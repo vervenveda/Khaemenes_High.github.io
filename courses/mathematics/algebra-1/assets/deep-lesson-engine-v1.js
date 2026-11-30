@@ -423,7 +423,7 @@ function focusQuestionSet(){
  new MutationObserver(()=>{const next=[...host.querySelectorAll(".question")].filter(q=>!q.closest(".constructed-block"));if(next.length<2||next.length===questions.length&&next.every((q,i)=>q===questions[i]))return;questions=next;questions.forEach(q=>q.classList.add("focused-question"));current=0;buildDots();show(0)}).observe(host,{childList:true,subtree:true});
 }
 
-function enhance(){if(document.body?.dataset.algebra1EntryLocked==="true"||document.body?.dataset.masteryLocked==="true")return;style();enhanceConcepts();focusQuestionSet();if(document.body?.dataset.mode==="lesson"&&[2,3,4,5,6,7].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit)))window.KhaemenesAlgebra1LessonV2?.normalize?.()}
+function enhance(){if(document.body?.dataset.algebra1EntryLocked==="true"||document.body?.dataset.masteryLocked==="true")return;style();enhanceConcepts();focusQuestionSet();if(document.body?.dataset.mode==="lesson"&&[2,3,4,5,6,7,8,9].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit)))window.KhaemenesAlgebra1LessonV2?.normalize?.()}
 window.KhaemenesAlgebra1LearningExperience={version:VERSION,enhance,focusQuestionSet,enhanceConcepts,draftFieldKey};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(enhance,0),{once:true});else setTimeout(enhance,0);
 })();
