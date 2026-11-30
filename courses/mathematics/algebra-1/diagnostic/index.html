@@ -342,12 +342,28 @@ footer{
   .work{min-height:70px}
   footer{display:none}
 }
+/* Canonical top stack: each ticker contributes its height once. */
+body[data-high-assessment-shell="true"] > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important;margin:0!important}
+body[data-high-assessment-shell="true"] > #vnvHeaderAutoPopulate{top:calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px))!important;margin:0!important}
+body[data-high-assessment-shell="true"] > #vnv333NetworkTicker{top:0!important;margin:0!important}
+body[data-high-assessment-shell="true"] > .breadcrumb{display:none!important}
+body[data-high-assessment-shell="true"] #vnvEnrichedMenuButton{display:none!important}
+body[data-high-assessment-shell="true"] > .hero{margin:0!important;padding:24px 14px 30px!important}
+.hero .hero-inner{width:min(100%,1100px);margin:0 auto}
+.hero .hero-actions,.info-strip{width:min(calc(100% - 28px),960px);margin:18px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+body[data-high-assessment-shell="true"] .hero .hero-actions > :is(button,a.btn),body[data-high-assessment-shell="true"] .info-strip > button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;height:44px;margin:0!important;padding:7px 10px!important;border:1px solid var(--gold)!important;border-radius:7px!important;font:400 16px/1.25 Cinzel,Georgia,serif!important;text-align:center;text-decoration:none!important;transform:none!important}
+body[data-high-assessment-shell="true"] .hero .hero-actions > :is(button,a.btn){background:var(--cream)!important;color:var(--charcoal)!important}
+body[data-high-assessment-shell="true"] .hero .hero-actions > :is(button,a.btn):hover{background:#eadfc9!important}
+body[data-high-assessment-shell="true"] .info-strip > button{background:var(--charcoal);color:var(--cream)}
+@media(max-width:600px){.hero .hero-actions,.info-strip{grid-template-columns:1fr;width:min(100%,360px)}}
+@media print{body[data-high-assessment-shell="true"] .hero .hero-actions,.info-strip{display:none!important}}
 </style>
 <script src="/Khaemenes_High.github.io/courses/mathematics/assets/math-assessment-directive-config-v1.js"></script>
 <script src="/Khaemenes_High.github.io/courses/mathematics/assets/math-assessment-directive-v1.js"></script>
 <link rel="stylesheet" href="/Khaemenes_High.github.io/assets/high-school-assessment-shell-v1.css" data-high-assessment-shell-style="v1">
 </head>
 <body data-math-assessment-blueprint="v1" data-assessment-runtime="single-owner" data-high-assessment-shell="true">
+<div id="diagnosticChromeAnchor" hidden></div>
 <a class="skip" href="#assessment">Skip to assessment</a>
 
 <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -724,19 +740,18 @@ try{
 }catch{}
 </script>
 
-<script src="../../assets/math-learning-tools-v2.js" defer></script>
 
-<script src="/Khaemenes_High.github.io/assets/high-school-assessment-class-tools-v1.js" defer data-high-assessment-tools="v1"></script>
+
+<script src="/Khaemenes_High.github.io/assets/high-school-assessment-class-tools-v1.js?v=20261130-algebra1-header" defer data-high-assessment-tools="v1"></script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
 <script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
-<script src="https://vervenveda.com/assets/vnv-language.js?v=20261108-cream-buttons" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
 <script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-assessment"></script>
-<script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
-<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script>VNV_TICKER.autoPopulate({label:"Algebra I Diagnostic",max:14});</script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
-<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"Algebra I · Diagnostic","icon":"K","home":"https://vervenveda.com/Khaemenes_Academy.github.io/","actions":[]});</script>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const anchor=document.getElementById("diagnosticChromeAnchor");try{window.VNV333Ticker?.mount();const first=document.getElementById("vnv333NetworkTicker");if(first)document.body.insertBefore(first,anchor);window.VNV_TICKER?.autoPopulate({label:"Algebra I Diagnostic",max:14,before:"#diagnosticChromeAnchor"});const second=document.getElementById("vnvTickerAutoPopulate");if(second)document.body.insertBefore(second,anchor);window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Algebra I · Diagnostic",icon:"K",home:"https://vervenveda.com/",actions:[]});const header=document.getElementById("vnvHeaderAutoPopulate");if(header)document.body.insertBefore(header,anchor)}catch(e){console.warn("Diagnostic chrome unavailable",e)}},{once:true});</script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" data-official-vnv-ecosystem-toolbar="true"></script>
 </body>
 </html>
