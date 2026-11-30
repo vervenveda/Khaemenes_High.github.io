@@ -178,9 +178,9 @@
         return { allow: true, profile, pathway: "diagnostic_passed" };
       if (algebraHasPriorWork(profile))
         return { allow: true, profile, pathway: "returning_learner" };
-      return { allow: false, title: "Algebra I placement assessment required",
+      return { allow: false, title: "Begin with Algebra I readiness",
         message: "Complete the 36-question Week 1 diagnostic at 80% or higher before beginning Unit 01, or use existing returning-learner evidence.",
-        href: html.dataset.mathDiagnosticHref || "diagnostic/", label: "Open Algebra I Placement Assessment" };
+        href: html.dataset.mathDiagnosticHref || "diagnostic/", label: "Open readiness diagnostic" };
     }
     const readiness = contract.readJSON(readinessKey, null, profile);
     const latest = contract.latest(readiness);
@@ -243,12 +243,6 @@
     card.append(kicker,title,explanation,detail,actions,back);
     gate.append(card);
     document.querySelectorAll("body > :not(script)").forEach(node => { node.inert = true; });
-    if (courseId === "math-algebra1" && entryMode === "course") {
-      // Match the approved Pre-Algebra blocked entrance: do not paint the course behind the gate.
-      const isolation = document.createElement("style");
-      isolation.textContent = 'html[data-math-entry-blocked="true"] body > :not(#khaemenesMathEntryGate):not(script):not(style){display:none!important} #khaemenesMathEntryGate{box-sizing:border-box;background:#f4f0e7!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important} #khaemenesMathEntryGate a{box-sizing:border-box}';
-      document.head.append(isolation);
-    }
     document.body.append(gate);
     open.focus();
   }
