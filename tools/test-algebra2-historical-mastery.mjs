@@ -11,7 +11,8 @@ const localStorage={
  getItem:key=>data.has(key)?data.get(key):null,
  setItem:(key,val)=>data.set(key,String(val))
 };
-const win={},doc={body:{dataset:{}},readyState:"loading",addEventListener(){}};
+const learner="synthetic-test";data.set("khaemenes_active_learner_v1",JSON.stringify(learner));data.set("khaemenes_family_registry_v1",JSON.stringify({learners:{[learner]:{learnerId:learner}}}));
+const win={KhaemenesCourseEntryContract:{readAcademyProfile:()=>({learnerId:learner})}},doc={body:{dataset:{}},readyState:"loading",addEventListener(){}};
 vm.runInNewContext(script,{window:win,document:doc,localStorage,console},{timeout:2500});
 const P=win.KhaemenesAlgebra2Progression;
 assert.ok(P,"Algebra II progression adapter absent");
@@ -31,21 +32,21 @@ for(const bad of [null,false,true,"",{},[],{bestScore:"Infinity"},{bestScore:101
  {attempts:[{score:999,mastery:true}]}]){
  assert.equal(is(bad),false,"Invalid or unscored historical record must stay locked: "+JSON.stringify(bad));
 }
-const key="khaemenes-algebra2-assessment-records-v1";
+const key="khaemenes-algebra2-assessment-records-v1:learner:"+learner;
 data.set(key,JSON.stringify({
  "readiness-diagnostic":{bestScore:95,attempts:[{score:79,mastery:true}]},
  "unit-01-mastery":{attempts:[{score:95}]}
 }));
 assert.equal(P.readinessRecorded(),false,"Conflicting diagnostic grade must not bypass 80%");
-assert.equal(P.unitUnlocked(1),false,"Unit 01 gated by verified readiness");
+assert.equal(P.unitUnlocked(1),true,"Advisory diagnostic does not lock Unit 01");
 data.set(key,JSON.stringify({"readiness-diagnostic":{attempts:[{score:80}]},
  "unit-01-mastery":{attempts:[{score:79,mastery:true}]} }));
 assert.equal(P.unitUnlocked(1),true,"Passing readiness unlocks the first unit");
 assert.equal(P.unitUnlocked(2),false,"Contradictory previous unit record does not unlock Unit 02");
-data.set("khaemenes-algebra2-lesson-progress-v1",JSON.stringify(Object.fromEntries(
+data.set("khaemenes-algebra2-lesson-progress-v1:learner:"+learner,JSON.stringify(Object.fromEntries(
  Array.from({length:6},(_,i)=>["u01-l"+String(i+1).padStart(2,"0"),{bestScore:80,score:80,mastery:true,complete:true,attempts:[{score:80}]}])
 )));
-data.set("khaemenes-algebra2-weekly-mastery-v1",JSON.stringify({weeks:{
+data.set("khaemenes-algebra2-weekly-mastery-v1:learner:"+learner,JSON.stringify({weeks:{
  2:{best:80,attempts:[{score:80,mastery_met:true}]},
  3:{best:80,attempts:[{score:80,mastery_met:true}]}
 }}));
@@ -54,6 +55,7 @@ data.set(key,JSON.stringify({"readiness-diagnostic":{attempts:[{score:80}]},
 assert.equal(P.unitUnlocked(2),true,"Valid historical passing unit score survives a failed later retake when the underlying lesson/week evidence chain is complete");
 win.KhaemenesCourseEntryContract={readAcademyProfile:()=>null};
 assert.equal(P.readinessRecorded(),false,"Absent Academy profile must not consume anonymous legacy grades");
+assert.equal(P.unitUnlocked(1),false,"Absent learner identity cannot open graded course sequence");
 assert.equal(P.writeJSON("test",{success:true}),false,"No writes without Academy learner identity");
 assert.equal(data.has("test"),false,"No anonymous assessment write occurred");
 assert.match(engine,/answer_locked:\s*true/);
