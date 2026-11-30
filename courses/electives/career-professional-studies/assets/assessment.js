@@ -57,7 +57,7 @@ function showCorrection(){
  const save=make("button","Save correction and unlock retake");save.type="button";box.append(save);
  save.addEventListener("click",async()=>{
   if(!learner()||busy)return;
-  if(fields.some(x=>x.input.value.trim().length<20)){status.textContent="Write at least 20 characters of meaningful correction for every missed skill.";return;}
+  if(fields.some(x=>x.input.value.trim().length<20)){status.textContent="Enter at least 20 characters of correction for every missed skill.";return;}
   const entries=fields.map(x=>({skill:x.skill,reflection:x.input.value.trim()}));
   const saved=await commit(record=>{if(!pending(record))return null;const history=[...legacyHistory(record)];history[history.length-1]={...history.at(-1),correction:{completedAt:new Date().toISOString(),entries,verified:false}};return {...record,history,verified:false}});
   if(saved&&learner()){status.textContent="Correction recorded locally. You may now open another assessment form.";box.remove();showHistory();addRetake();}
