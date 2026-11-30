@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-khae-course-entry-mode="identity-only">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#242c29">
+<title>Geometry Readiness Diagnostic · Khaemenes Academy</title>
+
+<script src="../../../shared/course-entry-contract.js"></script>
+
+
+<link rel="stylesheet" href="../../assets/math-diagnostic-workspace-v1.css?v=20261130-isolated">
+<script src="/Khaemenes_High.github.io/courses/mathematics/assets/math-assessment-directive-config-v1.js"></script>
+<script src="/Khaemenes_High.github.io/courses/mathematics/assets/math-assessment-directive-v1.js"></script>
+
+</head>
+<body data-math-assessment-blueprint="v1" data-assessment-runtime="single-owner" data-high-assessment-shell="true">
+<div id="diagnosticChromeAnchor" hidden></div>
+<a class="skip" href="#assessment">Skip to assessment</a>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="https://vervenveda.com/">Verve N Veda</a> ›
+  <a href="https://vervenveda.com/Khaemenes_High.github.io/">Khaemenes High</a> ›
+  <a href="https://vervenveda.com/Khaemenes_High.github.io/courses/mathematics/">Mathematics</a> ›
+  <a href="../">Geometry</a> › Readiness Diagnostic
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="kicker">Khaemenes Academy</p>
+    <h1>Geometry Readiness Diagnostic</h1>
+    <p class="subtitle">A structured readiness worksheet for Geometry</p>
+    <p class="lead">Visual proofing copy — practice results are separate from official learner records.</p><p class="lead">Forty questions covering linear equations, proportions and scale, coordinate graphing, radicals and exponents, and measurement reasoning. This optional diagnostic guides prerequisite review.</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="startButton" type="button">Start Assessment</button>
+      <button class="btn" id="printButton" type="button">Print Assessment</button>
+      <a class="btn" href="../">Course Home</a>
+    </div>
+  </div>
+</section>
+
+<div class="info-strip" aria-label="Assessment information">
+  <button type="button" data-info="evidence">Readiness Evidence</button>
+  <button type="button" data-info="standard">Geometry Readiness</button>
+  <button type="button" data-info="results">Using Results</button>
+</div>
+
+<main class="sheet" id="assessment">
+  <section class="identity-row" aria-label="Worksheet information">
+    <label>Name<input id="studentName" autocomplete="name"></label>
+    <label>Class / Period<input id="classPeriod"></label>
+    <label>Date<input id="assessmentDate"></label>
+    <label>Score<input id="scoreBox" readonly aria-label="Assessment score"></label>
+  </section>
+
+  <section class="objective-grid" aria-label="Learning objective and directions">
+    <div class="objective"><strong>Learning Objective</strong><span>Demonstrate prerequisite Geometry readiness and identify areas where targeted support will help.</span></div>
+    <div class="objective"><strong>Directions</strong><span>Select one answer for each item. Use the work space beneath every problem for calculations, checks, or reasoning.</span></div>
+  </section>
+
+  <section class="assessment-panel">
+    <div class="assessment-top">
+      <div>
+        <h2>Assessment Record</h2>
+        <p>40 questions · Untimed · Suggested working time: 50–75 minutes</p>
+      </div>
+      <div class="progress-wrap">
+        <p class="progress-label" id="progressLabel">0/40 answered</p>
+        <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+      </div>
+    </div>
+
+    <nav class="section-nav" aria-label="Question sections">
+      <button id="prevSection" type="button">← Previous</button>
+      <button type="button" data-section="0">1–10</button>
+      <button type="button" data-section="1">11–20</button>
+      <button type="button" data-section="2">21–30</button>
+      <button type="button" data-section="3">31–40</button>
+      <button id="nextSection" type="button">Next →</button>
+    </nav>
+
+    <div class="question-list" id="questionList"></div><nav class="bottom-section-nav" aria-label="Bottom question navigation"><button id="bottomPrevSection" type="button">← Previous</button><button id="bottomNextSection" type="button">Next →</button></nav>
+
+    <section class="results" id="results" hidden aria-live="polite">
+      <h2 id="resultTitle"></h2>
+      <p class="score" id="resultScore"></p>
+      <div class="breakdown" id="breakdown"></div>
+      <div class="assessment-actions" id="readinessNextActions" aria-label="Readiness next steps"><a class="btn dark" id="readinessNextLink" href="../">Return to Geometry</a><button class="btn" id="readinessRetakeButton" type="button">Retake Diagnostic</button></div>
+      <p id="readinessNextMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="assessment-actions">
+      <button class="btn dark" id="submitButton" type="button">Submit &amp; Score</button>
+      <button class="btn" id="saveButton" type="button">Save Draft</button>
+      <button class="btn" id="exportButton" type="button">Export Result</button>
+      <button class="btn" id="resetButton" type="button">Reset</button>
+    </div>
+    <p id="status" role="status" aria-live="polite">Ready.</p>
+  </section>
+</main>
+
+<dialog id="infoDialog">
+  <div class="dialog-head"><h2 id="infoTitle"></h2></div>
+  <div class="dialog-body" id="infoBody"></div>
+  <div class="dialog-actions"><button class="btn dark" id="closeInfo" type="button">Close</button></div>
+</dialog>
+
+<footer>Khaemenes Academy · Geometry · Readiness evidence remains separate from the official course grade.</footer>
+
+<script src="../assets/geometry-diagnostic-config-v1.js?v=20261130-isolated"></script>
+<script src="../assets/geometry-diagnostic-engine-v1.js?v=20261130-approved"></script>
+
+
+
+<script src="../../assets/math-diagnostic-tools-config-v1.js?v=20261130-isolated" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-assessment"></script>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const anchor=document.getElementById("diagnosticChromeAnchor");try{window.VNV333Ticker?.mount();const first=document.getElementById("vnv333NetworkTicker");if(first)document.body.insertBefore(first,anchor);window.VNV_TICKER?.autoPopulate({label:"Geometry Diagnostic",max:14,before:"#diagnosticChromeAnchor"});const second=document.getElementById("vnvTickerAutoPopulate");if(second)document.body.insertBefore(second,anchor);window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Geometry · Diagnostic",icon:"K",home:"https://vervenveda.com/",actions:[]});const header=document.getElementById("vnvHeaderAutoPopulate");if(header)document.body.insertBefore(header,anchor)}catch(e){console.warn("Diagnostic chrome unavailable",e)}},{once:true});</script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" data-official-vnv-ecosystem-toolbar="true"></script>
+
+</body>
+</html>
