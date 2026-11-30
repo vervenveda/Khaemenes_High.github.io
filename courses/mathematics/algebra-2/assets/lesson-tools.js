@@ -41,8 +41,9 @@ if(card&&!document.getElementById("lessonMasteryScore")){
 <p id="lessonRubricPreview">Prior best: ${ev.best??"—"}%</p><button class="btn primary" id="saveLessonMastery" type="button">Record Evaluated Evidence</button><p class="notice">Rubric levels describe the quality of demonstrated evidence. A lower attempt is retained for correction and retake; activity completion alone is not mastery.</p>`;
  card.insertBefore(gate,card.firstChild);
 }
-const heroActions=document.querySelector(".lesson-hero .actions");
-let nextLessonLink=document.querySelector(".lesson-hero .actions a.primary[href]");
+const clean=document.body.dataset.cleanMathShell==="true";
+const heroActions=document.querySelector(clean?"#lessonNextStep .actions":".lesson-hero .actions");
+let nextLessonLink=heroActions?.querySelector("a.primary");
 if(!nextLessonLink&&heroActions){
  nextLessonLink=document.createElement("a");
  nextLessonLink.className="btn primary";
@@ -53,6 +54,7 @@ if(!nextLessonLink&&heroActions){
 if(nextLessonLink&&!nextLessonLink.dataset.masteryHref)nextLessonLink.dataset.masteryHref=nextLessonLink.getAttribute("href")||"";
 function syncNextLesson(mastered){
  if(!nextLessonLink)return;
+ if(clean){window.KhaemenesAlgebra2LessonV2?.gateNext();return;}
  if(mastered){
   const target=progress.nextTarget?.(unitNumber,lessonNumber)||null;
   const href=target?.href||nextLessonLink.dataset.masteryHref||"";
@@ -78,7 +80,7 @@ feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite
 feedback.style.cssText="font-size:16px;line-height:1.45;margin:10px 0;color:inherit;overflow-wrap:anywhere;";
 const rubricStyle=document.createElement("style");
 rubricStyle.textContent=".lesson-evidence-rubric{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.lesson-evidence-rubric label,.lesson-evidence-rubric select{font-size:16px;line-height:1.45}.lesson-evidence-rubric select{width:100%;min-height:44px;margin-top:6px}@media(max-width:760px){.lesson-evidence-rubric{grid-template-columns:1fr}}";
-document.head.appendChild(rubricStyle);
+if(!clean)document.head.appendChild(rubricStyle);
 const buttons=document.createElement("div");
 buttons.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;";
 const makeButton=(text,callback)=>{
@@ -324,6 +326,7 @@ window.addEventListener?.("storage",event=>{
 });
 window.KhaemenesAlgebra2NoteRecovery=Object.freeze({lesson:id,exportNote,restoreDraft,
  get status(){return {conflict,draftPresent,seenNote,editorNote:note?.value||""};}});
+ document.body.dataset.algebra2LessonRender="ready";document.dispatchEvent(new Event("khae-algebra2-lesson-ready"));
 };
 function showReadOnlyRecovery(){
   // Do not erase the lesson when the progression authority cannot be verified.
@@ -355,7 +358,7 @@ function showReadOnlyRecovery(){
   retry.style.cssText="min-height:44px;padding:9px 14px;border:1px solid #a57943;border-radius:7px;background:#44372b;color:white;cursor:pointer;";
   retry.addEventListener("click",()=>location.reload());
   banner.append(heading,message,retry);
-  main.insertBefore(banner,main.firstChild);
+  const hero=main.querySelector(":scope > .kme-hero");if(hero)hero.after(banner);else main.insertBefore(banner,main.firstChild);
 }
 if(window.KhaemenesAlgebra2Progression?.readJSON&&window.KhaemenesAlgebra2Progression?.writeJSON)run();
 else if(current){
@@ -372,6 +375,7 @@ else if(current){
 
 /* Shared Learn → Practice → Submit → Mastery → Review workflow. */
 (()=>{
+ if(document.body.dataset.cleanMathShell==="true")return;
  const source=document.currentScript;
  function load(){
   if(document.getElementById("algebra2WorkflowAdapterV1"))return;
@@ -385,12 +389,12 @@ else if(current){
 ;(()=>{if(document.querySelector('script[src*="vnv-beta-link.js"]'))return;const mount=()=>{if(document.querySelector('script[src*="vnv-beta-link.js"]'))return;const script=document.createElement("script");script.src="https://vervenveda.com/Khaemenes_High.github.io/assets/vnv-beta-link.js";script.defer=true;script.dataset.academyLearnerToolbar="1";document.head.appendChild(script)};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",mount,{once:true}):mount()})();
 
 
-;(()=>{if(document.querySelector('script[src*="algebra2-presentation-unifier-v1.js"]'))return;const s=document.createElement("script");s.src=new URL("algebra2-presentation-unifier-v1.js",document.currentScript?.src||location.href).href;s.defer=true;s.dataset.algebra2PresentationUnifier="v1";document.head.appendChild(s)})();
+;(()=>{if(document.body.dataset.cleanMathShell==="true")return;if(document.querySelector('script[src*="algebra2-presentation-unifier-v1.js"]'))return;const s=document.createElement("script");s.src=new URL("algebra2-presentation-unifier-v1.js",document.currentScript?.src||location.href).href;s.defer=true;s.dataset.algebra2PresentationUnifier="v1";document.head.appendChild(s)})();
 
 
 /* Universal lesson-aware Learning Tools toolbar. Navigation/support only. */
 ;(()=>{
- if(document.getElementById("vnvClassToolsLessonLoader")||window.VNVClassToolsToolbar)return;
+ if(document.body.dataset.cleanMathShell==="true"||document.getElementById("vnvClassToolsLessonLoader")||window.VNVClassToolsToolbar)return;
  const script=document.createElement("script");
  script.id="vnvClassToolsLessonLoader";
  script.src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.5.0";
@@ -428,7 +432,7 @@ else if(current){
 
 /* Algebra II Academy screen readability floor. Print rules remain independent. */
 ;(()=>{
- if(document.getElementById("algebra2MinScreenTypeV1"))return;
+ if(document.body.dataset.cleanMathShell==="true"||document.getElementById("algebra2MinScreenTypeV1"))return;
  const style=document.createElement("style");
  style.id="algebra2MinScreenTypeV1";
  style.textContent='@media screen{html:root:root body{font-size:16px!important}html:root:root body :is(button,input,select,textarea,a,p,li,label,summary){font-size:max(16px,1em)}html:root:root body :is(button,input,select,textarea){min-height:44px}}';
@@ -438,7 +442,7 @@ else if(current){
 
 /* Khaemenes Math Lesson Engine v2 · Algebra II course-wide shell adapter. */
 ;(()=>{
- if(window.KhaemenesAlgebra2LessonV2||document.getElementById("algebra2MathLessonV2Adapter"))return;
+ if(document.body.dataset.cleanMathShell==="true"||window.KhaemenesAlgebra2LessonV2||document.getElementById("algebra2MathLessonV2Adapter"))return;
  const adapterSource=document.currentScript?.src;
  const load=()=>{
   if(!adapterSource){console.warn("Algebra II adapter source unavailable");return;}
