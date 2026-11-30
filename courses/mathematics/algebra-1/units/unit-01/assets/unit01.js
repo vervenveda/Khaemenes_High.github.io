@@ -16,7 +16,7 @@ function synthesisVariantBank(){
  return bank;
 }
 function archHref(extra={}){const q=new URLSearchParams({course:"Algebra I",unit:"Unit 01 — The Language of Mathematical Truth",...extra});return "https://artist1970.github.io/Archaemenes.github.io/high/?"+q.toString()}
-function lockPage(title,detail,href){$("#main").innerHTML=`<section class="hero"><div class="wrap"><p class="eyebrow">Strict 80% Mastery Gate</p><h1>${esc(title)}</h1><p class="lead">${esc(detail)}</p><div class="nav"><a class="btn primary" href="${href}">Return to required mastery step</a><a class="btn" href="../../../index.html">Course Home</a></div></div></section><section class="block"><div class="wrap"><article class="card"><h2>Progression rule</h2><p>Each lesson check and each graded weekly mastery gate must reach ${MASTERY}% before progression. Both Week 2 and Week 3 must be mastered before Unit 01 formal mastery opens.</p></article></div></section>`}
+function lockPage(title,detail,href){document.body.dataset.masteryLocked="true";$("#main").innerHTML=`<section class="hero"><div class="wrap"><p class="eyebrow">Strict 80% Mastery Gate</p><h1>${esc(title)}</h1><p class="lead">${esc(detail)}</p><div class="nav"><a class="btn primary" href="${href}">Return to required mastery step</a><a class="btn" href="../../../index.html">Course Home</a></div></div></section><section class="block"><div class="wrap"><article class="card"><h2>Progression rule</h2><p>Each lesson check and each graded weekly mastery gate must reach ${MASTERY}% before progression. Both Week 2 and Week 3 must be mastered before Unit 01 formal mastery opens.</p></article></div></section>`}
 function qhtml(items){return items.map((q,i)=>`<div class="question"><strong>${i+1}. ${esc(q.prompt)}</strong>${q.options.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join("")}<div id="f${i}" class="feedback" hidden></div></div>`).join("")}
 function installRetry(){/* Retakes are controlled by bind: graded attempts are immutable. */}
 function nextStepHtml(n){
@@ -129,13 +129,14 @@ try{
  else if(mode==="mastery")mastery();
  else if(mode==="boss")boss();
  else throw new Error("Unrecognized Unit 01 page mode");
- document.body.dataset.algebra1LessonRender="ready";
+ document.body.dataset.algebra1LessonRender=document.body.dataset.masteryLocked==="true"?"locked":"ready";
 }catch(error){
  console.error("Algebra I Unit 01 startup failed:",error);
  document.body.dataset.algebra1LessonRender="error";
  const main=document.getElementById("main");
  if(main){main.replaceChildren();const section=document.createElement("section");section.className="hero";const wrap=document.createElement("div");wrap.className="wrap";const h=document.createElement("h1");h.textContent="Lesson unavailable";const message=document.createElement("p");message.className="lead";message.textContent="This lesson could not be opened. Your existing assessment records have not been changed. Return to the unit directory or retry loading the lesson.";const nav=document.createElement("div");nav.className="nav";const home=document.createElement("a");home.className="btn primary";home.href=location.pathname.includes("/lessons/")?"../index.html":"../../index.html#units";home.textContent="Return to the course pathway";const retry=document.createElement("button");retry.className="btn";retry.type="button";retry.textContent="Retry lesson";retry.addEventListener("click",()=>location.reload());nav.append(home,retry);wrap.append(h,message,nav);section.append(wrap);main.append(section)}
 }
+if(document.body.dataset.mode==="lesson"&&(document.body.dataset.masteryLocked==="true"||document.body.dataset.algebra1LessonRender!=="ready"||document.body.dataset.canonicalAlgebraPilot==="true"))return;
 if(!window.KhaemenesAlgebra1StudentExperience&&!document.getElementById("algebra1StudentExperienceV2")){const s=document.createElement("script");s.id="algebra1StudentExperienceV2";s.src=new URL("../../../assets/algebra1-student-experience-v2.js",document.currentScript?.src||location.href).href;s.defer=true;s.onload=()=>window.KhaemenesAlgebra1StudentExperience?.enhance();document.head.appendChild(s)}else window.KhaemenesAlgebra1StudentExperience?.enhance();
 })();
-;(()=>{if(document.body.dataset.algebra1EntryLocked==="true")return;const s=document.createElement("script");s.src=new URL("../../../assets/learning-tools-menu-v1.js",document.currentScript?.src||location.href).href;s.defer=true;document.head.append(s)})();
+;(()=>{if(document.body.dataset.algebra1EntryLocked==="true"||document.body.dataset.masteryLocked==="true"||document.body.dataset.canonicalAlgebraPilot==="true")return;const s=document.createElement("script");s.src=new URL("../../../assets/learning-tools-menu-v1.js",document.currentScript?.src||location.href).href;s.defer=true;document.head.append(s)})();
