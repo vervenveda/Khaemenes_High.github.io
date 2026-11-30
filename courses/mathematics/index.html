@@ -624,12 +624,22 @@
     }
 
     .grade-card .actions{
-      display:flex;
-      flex-wrap:wrap;
-      justify-content:center;
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      align-items:stretch;
       gap:7px;
       margin-top:auto;
       padding-top:20px;
+    }
+    .grade-card .actions .btn{
+      box-sizing:border-box;
+      width:100%;
+      min-width:0;
+      min-height:44px;
+      margin:0;
+      padding:9px 7px;
+      white-space:normal;
+      overflow-wrap:anywhere;
     }
 
     /* Course catalog */
