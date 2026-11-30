@@ -313,7 +313,8 @@
     textarea{min-height:180px;padding:14px!important}
     html:root body #vnvClassToolsToolbar[data-vnv-class-tools-config="prealgebra-canonical-lesson"] #vnvClassToolsToggle{box-sizing:border-box!important;width:72px!important;height:44px!important;min-height:44px!important;padding:4px!important;border-radius:7px!important;font-size:16px!important}
     html:root body #vnvClassToolsToolbar[data-vnv-class-tools-config="prealgebra-canonical-lesson"] .vct-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-    body:has(#prealgebraCanonicalChrome) > .header-actions[hidden]{display:none!important}
+    body:has(#prealgebraCanonicalChrome) > .header-actions[hidden],body:has(#vnvClassToolsToolbar) > .header-actions[data-prealgebra-shell-controls]{display:none!important}
+    body:has(#prealgebraCanonicalChrome) > .header-actions[data-prealgebra-shell-controls]:not([hidden]){justify-content:center;flex-wrap:wrap}
     body:has(#prealgebraCanonicalChrome) > footer.footer{background:#243038!important;color:#fff8e9!important;text-align:center!important;padding:24px 16px!important}
     body:has(#prealgebraCanonicalChrome) > footer.footer .footer-inner{justify-content:center!important;align-items:center!important;flex-wrap:wrap;text-align:center!important}
     body:has(#prealgebraCanonicalChrome) > footer.footer :is(span,p,a){font-size:14px!important;color:#fff8e9!important;line-height:1.5!important}
@@ -362,11 +363,10 @@
      move("vnvHeaderAutoPopulate",anchor);
      // Retain the original controls and their event bindings for the existing navigation engine.
      // They are invoked by the canonical Tools dock instead of showing a second header.
-     if(legacy){const controls=legacy.querySelector(".header-actions");if(controls){controls.hidden=true;controls.dataset.i18nIgnore="";anchor.after(controls);}legacy.remove();}
-     await load(asset+"khaemenes-campus-phrases.js");
-     await load(asset+"khaemenes-interlingual-core.js");
-     await load("https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1");
-     await load(asset+"vnv-language.js?v=20261124-header-slot",()=>!!window.VNVLanguage);
+     if(legacy){const controls=legacy.querySelector(".header-actions");if(controls){controls.hidden=true;controls.dataset.i18nIgnore="";controls.dataset.prealgebraShellControls="";anchor.after(controls);}legacy.remove();}
+     let translationHealthy=true;
+     for(const url of [asset+"khaemenes-campus-phrases.js",asset+"khaemenes-interlingual-core.js","https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1"]){try{await load(url)}catch(error){translationHealthy=false;console.warn("Optional translation dependency:",error.message)}}
+     try{await load(asset+"vnv-language.js?v=20261124-header-slot",()=>!!window.VNVLanguage)}catch(error){translationHealthy=false;console.warn("Lesson translator unavailable:",error.message)}
      if(blocked())return;
      const language=document.getElementById("vnv-language-switch"),slot=header.querySelector("[data-vnv-language-slot]");
      if(language&&slot&&language.parentNode!==slot)slot.append(language);
@@ -378,11 +378,14 @@
        {type:"link",label:"Unit",href:"../#lessons"},{type:"link",label:"Course",href:"../../../"},{type:"help",label:"Help"}],
        actions:{notes:()=>{const el=document.getElementById("guidedNotes")||document.getElementById("reflection")||document.querySelector('[data-checklist-section="guided-notes"]');if(el){const details=el.closest("details");if(details)details.open=true;el.scrollIntoView({block:"center"});el.focus?.();}},translate:()=>slot?.querySelector("select,button")?.focus(),theme:()=>clickControl("themeToggle"),pin:({button})=>{clickControl("pinPreAlgebraClass");const original=document.getElementById("pinPreAlgebraClass");if(original)button.setAttribute("aria-pressed",original.getAttribute("aria-pressed")||"false");},student:()=>{const a=document.getElementById("studentHomeButton");if(a)a.click();else location.href="/Khaemenes_High.github.io/grades/grade-09/student-profile/";},mentor:()=>{const a=document.getElementById("mentorHelpButton");if(a)a.click();else location.href="/Khaemenes_High.github.io/mentor/";}},
        materials:{title:"Learning Materials",intro:"Resources matched to this lesson."},help:{title:"Mathematics Tools",paragraphs:["These tools support the existing lesson. They do not alter mastery or assessment rules."]}};
-     await load(asset+"vnv-class-tools-toolbar.js?v=1.6.1",()=>!!window.VNVClassToolsToolbar);
-     await load(asset+"vnv-ecosystem-toolbar.js");
+     const loaded=await Promise.allSettled([load(asset+"vnv-class-tools-toolbar.js?v=1.6.1",()=>!!window.VNVClassToolsToolbar),load(asset+"vnv-ecosystem-toolbar.js")]);
      if(blocked())return;
-     document.documentElement.dataset.prealgebraCanonicalShell="mounted";
+     const complete=()=>["vnv333NetworkTicker","vnvTickerAutoPopulate","vnvHeaderAutoPopulate","vnvClassToolsToolbar","vnvEcosystemUtilityDock"].every(id=>document.querySelectorAll("#"+id).length===1)&&document.querySelectorAll("#vnvHeaderAutoPopulate [data-vnv-language-slot] #vnv-language-switch").length===1;
+     const healthy=translationHealthy&&loaded.every(r=>r.status==="fulfilled");
+     const verify=()=>{if(blocked())return;const ok=healthy&&complete();document.documentElement.dataset.prealgebraCanonicalShell=ok?"mounted":"incomplete";const controls=document.querySelector("body > .header-actions[data-prealgebra-shell-controls]");if(controls&&!document.getElementById("vnvClassToolsToolbar"))controls.hidden=false;};
+     document.documentElement.dataset.prealgebraCanonicalShell=healthy?"connected":"incomplete";
      window.dispatchEvent(new CustomEvent("khaemenes-high-chrome-ready"));
+     if(healthy&&complete())verify();else setTimeout(verify,18000); // one bounded diagnostic, not an observer
    })().catch(error=>{document.documentElement.dataset.prealgebraCanonicalShell="incomplete";console.warn("Pre-Algebra canonical shell:",error.message)});
    return shellPromise;
  }
