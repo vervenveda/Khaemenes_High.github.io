@@ -19,8 +19,9 @@ function boundaryPreviousWeek(){const groups=LESSON_GROUPS[unit]||[],weeks=UNIT_
 function unitEntryReady(){if(unit===1)return true;if(unit===7)return unitProgressionComplete(6)&&midtermMastered();return unitProgressionComplete(unit-1)}
 function unlocked(){if(!unitEntryReady())return false;if(lesson===1)return true;if(!lessonMastered(`u${String(unit).padStart(2,"0")}-l${String(lesson-1).padStart(2,"0")}`))return false;const priorWeek=boundaryPreviousWeek();return priorWeek==null||weekMastered(priorWeek)}
 function requirement(){if(!unitEntryReady())return unit===7?`the complete Unit 06 lesson, weekly, and unit evidence chain plus the Midterm at ${MASTERY}%`:`the complete Unit ${String(unit-1).padStart(2,"0")} lesson, weekly, and unit evidence chain at ${MASTERY}%`;const priorWeek=boundaryPreviousWeek();if(priorWeek!=null&&!weekMastered(priorWeek))return`Week ${priorWeek} mastery at ${MASTERY}%`;return`Lesson ${String(lesson-1).padStart(2,"0")} at ${MASTERY}%`}
-function lockPage(){const main=document.getElementById("lessonMain");if(!main)return;main.innerHTML=`<section class="lesson-header"><p class="eyebrow">Strict 80% Mastery Gate</p><h1>This Geometry lesson is locked</h1><p>Complete ${requirement()} before opening this lesson.</p><div class="actions"><a class="btn primary" href="../index.html">Return to Unit</a><a class="btn" href="../../../index.html">Course Home</a></div></section>`}
+function lockPage(){document.body.dataset.masteryLocked="true";const main=document.getElementById("lessonMain");if(!main)return;main.innerHTML=`<section class="lesson-header"><p class="eyebrow">Strict 80% Mastery Gate</p><h1>This Geometry lesson is locked</h1><p>Complete ${requirement()} before opening this lesson.</p><div class="actions"><a class="btn primary" href="../index.html">Return to Unit</a><a class="btn" href="../../../index.html">Course Home</a></div></section>`}
 if(!unlocked()){lockPage();return}
+document.body.dataset.geometryLessonRender="ready";
 let data=parse(KEY,{}),old=data[id]||{},best=Number(old.bestScore??old.score)||0,rec={complete:best>=MASTERY&&(old.mastery===true||old.complete===true),note:String(old.note||""),updated:old.updated||null,bestScore:best,mastery:best>=MASTERY&&(old.mastery===true||old.complete===true),attempts:Array.isArray(old.attempts)?old.attempts:[]};
 const box=document.getElementById("lessonComplete"),note=document.getElementById("lessonNote"),status=document.getElementById("lessonStatus");if(box){box.checked=rec.mastery;box.disabled=true;box.setAttribute("aria-describedby","lessonStatus")}if(note)note.value=rec.note;
 const completion=box?.closest("section")||box?.parentElement?.parentElement;if(completion&&!document.getElementById("lessonMasteryScore")){const gate=document.createElement("div");gate.className="lesson-mastery-gate";gate.innerHTML=`<h3>Lesson mastery gate</h3><p>Score the completed lesson/worksheet evidence from 0–100. A score of ${MASTERY}% or higher is required before progression.</p><label>Evaluator lesson score<input id="lessonMasteryScore" type="number" min="0" max="100" step="1" value="${rec.bestScore||""}" inputmode="numeric"></label><button class="btn primary" id="saveLessonMastery" type="button">Record Mastery Attempt</button><p class="notice">Lower attempts remain in local history for correction and retake. At a week boundary, the weekly 80% gate must also be met before the next lesson opens.</p>`;completion.insertBefore(gate,completion.firstChild)}
@@ -76,6 +77,7 @@ document.getElementById("saveLessonNote")?.addEventListener("click",()=>{rec.not
 })();
 /* Shared Learn → Practice → Submit → Mastery → Review workflow. */
 (()=>{
+ if(document.body.dataset.canonicalGeometryPilot==="true")return;
  const source=document.currentScript;
  function load(){
   if(document.getElementById("geometryWorkflowAdapterV1"))return;
@@ -86,13 +88,14 @@ document.getElementById("saveLessonNote")?.addEventListener("click",()=>{rec.not
 ;(()=>{if(document.querySelector('script[data-khae-video-companion]'))return;const s=document.createElement('script');s.src=new URL('../../assets/video-companion-v1.js',document.currentScript?.src||location.href).href;s.dataset.khaeVideoCompanion='1';document.head.appendChild(s)})();
 
 /* Academy learner toolbar on course lessons, independently of grading. */
-;(()=>{const toolbarSource=document.currentScript?.src||location.href;if(document.querySelector('script[src*="vnv-beta-link.js"]'))return;const mount=()=>{if(document.querySelector('script[src*="vnv-beta-link.js"]'))return;const script=document.createElement("script");script.src=new URL("../../../../assets/vnv-beta-link.js",toolbarSource).href;script.defer=true;script.dataset.academyLearnerToolbar="1";document.head.appendChild(script)};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",mount,{once:true}):mount()})();
+;(()=>{if(document.body.dataset.canonicalGeometryPilot==="true")return;const toolbarSource=document.currentScript?.src||location.href;if(document.querySelector('script[src*="vnv-beta-link.js"]'))return;const mount=()=>{if(document.querySelector('script[src*="vnv-beta-link.js"]'))return;const script=document.createElement("script");script.src=new URL("../../../../assets/vnv-beta-link.js",toolbarSource).href;script.defer=true;script.dataset.academyLearnerToolbar="1";document.head.appendChild(script)};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",mount,{once:true}):mount()})();
 
-;(()=>{if(document.querySelector('script[src*="geometry-presentation-unifier-v1.js"]'))return;const s=document.createElement("script");s.src=new URL("geometry-presentation-unifier-v1.js",document.currentScript?.src||location.href).href;s.defer=true;s.dataset.geometryPresentationUnifier="v1";document.head.appendChild(s)})();
+;(()=>{if(document.body.dataset.canonicalGeometryPilot==="true")return;if(document.querySelector('script[src*="geometry-presentation-unifier-v1.js"]'))return;const s=document.createElement("script");s.src=new URL("geometry-presentation-unifier-v1.js",document.currentScript?.src||location.href).href;s.defer=true;s.dataset.geometryPresentationUnifier="v1";document.head.appendChild(s)})();
 
 
 /* Universal lesson-aware Learning Tools toolbar. Navigation/support only. */
 ;(()=>{
+ if(document.body.dataset.canonicalGeometryPilot==="true")return;
  if(document.getElementById("vnvClassToolsLessonLoader")||window.VNVClassToolsToolbar)return;
  const script=document.createElement("script");
  script.id="vnvClassToolsLessonLoader";
