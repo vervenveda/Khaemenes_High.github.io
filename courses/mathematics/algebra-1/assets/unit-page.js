@@ -20,7 +20,7 @@ if(ref.type==="project") scripts.push(new URL("../../assets/applied-mission-stud
 if(ref.type==="project"&&unit!==13) scripts.push(new URL("applied-mission-studio-v1.js",base).href);
 scripts.push(new URL("deep-lesson-engine-v1.js",base).href);
 function loadAt(i){
- if(i>=scripts.length){shuffleVisibleOptions();window.KhaemenesAlgebra1StudentExperience?.enhance();window.KhaemenesAlgebra1LearningExperience?.enhance();return}
+ if(i>=scripts.length){if(document.body.dataset.masteryLocked==="true"||document.body.dataset.algebra1LoadFailed==="true")return;shuffleVisibleOptions();window.KhaemenesAlgebra1StudentExperience?.enhance();window.KhaemenesAlgebra1LearningExperience?.enhance();if(ref.type==="lesson"&&[10,11,12,13].includes(unit)&&document.getElementById("score")){document.body.dataset.algebraSharedReady="true";window.KhaemenesAlgebra1LessonV2?.normalize?.()}return}
  const s=document.createElement("script");s.src=scripts[i];s.async=false;
  s.onload=()=>loadAt(i+1);
  s.onerror=()=>{
