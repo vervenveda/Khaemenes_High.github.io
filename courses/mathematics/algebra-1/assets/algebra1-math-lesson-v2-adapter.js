@@ -400,6 +400,7 @@
    window.addEventListener("storage",()=>{renderChecklist();gateNext()});
  }
  function normalize(){
+   if(document.body?.dataset.algebra1EntryLocked==="true"||document.documentElement.dataset.mathEntryBlocked==="true")return;
    const main=$("#main")||$("main");if(main){main.classList.add("khaemenes-math-engine");main.dataset.khaemenesMathEngine=VERSION}
    installFineTuneStyles();
    const staged=normalizeStageCards();
@@ -428,13 +429,14 @@
  }
  const api={version:VERSION,normalize,renderChecklist,gateNext,inspectInstruction};
  window.KhaemenesAlgebra1LessonV2=Object.freeze(api);
- const start=()=>{normalize();observeGeneratedLesson();setTimeout(normalize,120);setTimeout(normalize,500)};
+ const start=()=>{if(document.body?.dataset.algebra1EntryLocked==="true"||document.documentElement.dataset.mathEntryBlocked==="true")return;normalize();observeGeneratedLesson();setTimeout(normalize,120);setTimeout(normalize,500)};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
 
 /* Shared High School mathematics hardening layer.
    Non-destructive: verified storage, learner record, evidence authority and progression ledger. */
 ;(()=>{
+ if(document.body?.dataset.algebra1EntryLocked==="true")return;
  if(window.KhaemenesMathHardeningLoader||document.getElementById("khaeMathHardeningLoaderScript"))return;
  const s=document.createElement("script");
  s.id="khaeMathHardeningLoaderScript";
