@@ -1,0 +1,5 @@
+# Mathematics Hall — course entrance routing
+
+Public Mathematics Hall course buttons must lead to the permanent course entrance directories, not a diagnostic, lesson, assessment or course-specific laboratory. The four primary directory targets already existed. Redirect readiness and assessment resource cards to the existing #courses catalog and Algebra I vocabulary/lab cards to its entrance. General-purpose tools and games remain available. The enrolled/pinned learner continuation exception is unchanged; pinning itself is not academic authorization.
+
+Static check: all four course directory destinations present; zero direct course-subpath href/data-launch-url targets and no direct Algebra I vocabulary link. Inline scripts unchanged. No landing design, student profile, lesson, assessment, storage, service worker or gateway edits. Pre-Algebra is the user-approved reference; Algebra I, Geometry and Algebra II permanent entrance recovery remains a hold, and broken index2 previews have not been promoted. Browser and direct-route enforcement not certified. Next: assessment-engine ownership audit, preserving all questions, records and progression rules.
