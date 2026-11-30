@@ -165,10 +165,11 @@
  function renderChecklist(){
   const target=$("#geometryLessonCompletionList");if(!target)return;
   const xs=items();
-  target.innerHTML=xs.map(([key,title,mode])=>{
+  const markup=xs.map(([key,title,mode])=>{
    const isDone=done(key,mode),auto=mode!=="manual";
    return '<div class="kme-geometry-completion-item'+(isDone?' is-complete':'')+'"><input type="checkbox" data-geometry-check="'+key+'" '+(isDone?'checked ':'')+(auto?'disabled ':'')+'><button type="button" class="kme-geometry-completion-jump" data-geometry-jump="'+key+'"><span>'+title+'</span><small>'+(auto?(mode==="mastery"?'Completes from Geometry\'s 80% mastery record.':'Completes from saved lesson evidence.'):'Check after reviewing this section.')+'</small></button></div>';
   }).join("");
+  if(target.dataset.lastMarkup!==markup){target.innerHTML=markup;target.dataset.lastMarkup=markup}
   const finished=xs.filter(([k,,m])=>done(k,m)).length,s=masteryScore();
   const status=$("#geometryLessonCompletionStatus");
   if(status)status.textContent=finished+" of "+xs.length+" sections complete · Geometry mastery: "+(Number.isFinite(s)?s+"%":"not scored")+" · "+(complete()&&mastered()?"Ready for the authorized next step.":"Complete every required section and reach 80% mastery.")+persistenceNote();
@@ -221,12 +222,12 @@
  function normalize(){
   if(document.body.dataset.masteryLocked==="true"||(pilot()&&document.body.dataset.geometryLessonRender!=="ready"))return;
   const main=$("#lessonMain");if(main){main.classList.add("khaemenes-math-engine");main.dataset.khaemenesMathEngine=VERSION}
-  installStyles();normalizeSections();ensureCompletion();renderChecklist();gateNext();bind();observeDynamic();
+  installStyles();if(document.body.dataset.cleanMathShell!=="true"){normalizeSections();observeDynamic()}ensureCompletion();renderChecklist();gateNext();bind();
   document.documentElement.dataset.khaemenesMathEngineActive=VERSION;
    registerRubric();
  }
  window.KhaemenesGeometryLessonV2=Object.freeze({version:VERSION,normalize,renderChecklist,gateNext,inspectInstruction});
- const start=()=>{normalize();setTimeout(normalize,120);setTimeout(normalize,500)};
+ const start=()=>{normalize();if(document.body.dataset.cleanMathShell!=="true"){setTimeout(normalize,120);setTimeout(normalize,500)}};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
 
