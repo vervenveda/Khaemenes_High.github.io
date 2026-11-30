@@ -59,7 +59,7 @@ function showCorrection(){
   if(!learner()||busy)return;
   if(fields.some(x=>x.input.value.trim().length<20)){status.textContent="Write at least 20 characters of meaningful correction for every missed skill.";return;}
   const entries=fields.map(x=>({skill:x.skill,reflection:x.input.value.trim()}));
-  const saved=await commit(record=>{if(!pending(record))return null;const history=legacyHistory(record);history[history.length-1]={...history.at(-1),correction:{completedAt:new Date().toISOString(),entries,verified:false}};return {...record,history,verified:false}});
+  const saved=await commit(record=>{if(!pending(record))return null;const history=[...legacyHistory(record)];history[history.length-1]={...history.at(-1),correction:{completedAt:new Date().toISOString(),entries,verified:false}};return {...record,history,verified:false}});
   if(saved&&learner()){status.textContent="Correction recorded locally. You may now open another assessment form.";box.remove();showHistory();addRetake();}
  });
  root.append(box);
@@ -74,6 +74,7 @@ const selected=shuffle([...sample(original,count-alternateCount),...sample(alter
 if(selected.length!==count||new Set(selected.map(q=>q.id)).size!==count){status.textContent="Assessment bank unavailable. Reopen after updating the course.";return;}
 const form=document.createElement("form");selected.forEach((q,n)=>{const card=document.createElement("section");card.className="section";const h=document.createElement("h2");h.textContent=(n+1)+". "+q.prompt;card.append(h);shuffle(q.options.map((text,i)=>({text,i}))).forEach(o=>{const label=document.createElement("label");label.style.display="block";label.style.margin="8px 0";const input=document.createElement("input");input.type="radio";input.name=q.id;input.value=String(o.i);input.style.width="auto";input.style.marginRight="8px";label.append(input,document.createTextNode(o.text));card.append(label)});form.append(card)});const submit=document.createElement("button");submit.type="submit";submit.textContent="Score Assessment";form.append(submit);root.append(form);if(pending(openedRecord)){
  form.querySelectorAll("input,button").forEach(el=>el.disabled=true);
+ form.querySelectorAll("section").forEach(el=>el.hidden=true);
  status.textContent="Complete your targeted correction before opening another form.";
  showCorrection();
 }
@@ -93,7 +94,7 @@ form.addEventListener("submit",async e=>{
  });
  const pct=Math.round(correct/selected.length*100),mastered=pct>=80;
  const attempt={attemptId:crypto.randomUUID(),score:pct,mastered,attemptedAt:new Date().toISOString(),verified:false,reviewSkills:[...new Set(review)],questionIds:selected.map(q=>q.id),responses};
- const saved=await commit(prior=>pending(prior)?null:{id:cfg.id,title:cfg.title,score:pct,mastered,best:Math.max(pct,prior?.best||0),attemptedAt:attempt.attemptedAt,verified:false,reviewSkills:attempt.reviewSkills,questionIds:attempt.questionIds,history:[...legacyHistory(prior),attempt]});
+ const saved=await commit(prior=>pending(prior)?null:{id:cfg.id,title:cfg.title,score:pct,mastered,best:Math.max(pct,prior?.best||0,prior?.score||0),attemptedAt:attempt.attemptedAt,verified:false,reviewSkills:attempt.reviewSkills,questionIds:attempt.questionIds,history:[...legacyHistory(prior),attempt]});
  if(!saved||!learner())return;
  form.querySelectorAll("input,button").forEach(el=>el.disabled=true);
  status.textContent=pct+"% · "+(mastered?"Mastery threshold met.":"Below 80%: complete targeted correction, then use a parallel-form retake.")+" Review: "+(review.length?[...new Set(review)].join(", "):"none")+". Browser score is provisional learning evidence only; it is not teacher verification or transcript credit.";
