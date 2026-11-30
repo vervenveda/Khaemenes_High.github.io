@@ -1,0 +1,7 @@
+# Bubble 05D.2 — Career research and source credibility
+
+Baseline de03e59b756d8db702e79f6065d64497f6d965e6; Week 01 merged and all three targeted workflows passed on main. Week 02 previously repeated core instruction, vocabulary, worked examples and guided practice across five days.
+
+Five revised daily arcs: classify claims; evaluate provenance and bias; interpret fictional wage statistics and conflicting requirements; construct a three-source comparison dossier; revise and defend conclusions. Each day includes a measurable target, contextual vocabulary, worked model, misconception, specific guided comparison, artifact, evaluation criteria and transfer reflection. Day 05 links to the existing weekly mastery check. Fictional examples enable offline practice without fabricated real-world research or private disclosure. Week 01 skills evidence connects to Week 02 research and Week 03 communication.
+
+Read-back check: all eight rubric sections present and distinct across five revised pages; lesson IDs and draft field keys preserved by edit guards. Existing 14-question bank, 10-question form and 80% mastery unchanged. Extend existing validator to weeks 1 and 2; bump course cache v9. No new engine, stylesheet or transcript authority. CI and actual browser/tablet/offline acceptance pending; weeks 03–13 require revision. Exact-text differentiation is not a full academic quality certification.
