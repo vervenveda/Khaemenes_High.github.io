@@ -581,6 +581,7 @@
 
   function ensureEcosystemMenu(){
     try{
+      if(document.body?.dataset?.canonicalHeaderOwner==="true")return;
       if(document.getElementById("vnvEcosystemMenuButton"))return;
       if(document.getElementById("menuButton")&&(document.getElementById("drawerBg")||document.getElementById("menuOverlay")))return;
       loadOnce(ECOSYSTEM_MENU_URL,"vnv-ecosystem-menu");
