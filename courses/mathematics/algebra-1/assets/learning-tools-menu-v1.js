@@ -1,5 +1,6 @@
 /* Algebra I non-grading learning tools menu; optional, no storage or mastery changes. */
 (()=>{"use strict";
+if(document.body?.dataset.canonicalAlgebraPilot==="true")return; // Canonical dock and checklist own this pilot.
 const hideTools=/\/(?:assessment|assessments|diagnostic)\//.test(location.pathname);
 const links=[
  ["Scientific calculator","https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"],
