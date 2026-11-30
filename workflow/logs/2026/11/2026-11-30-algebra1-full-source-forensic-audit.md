@@ -20,3 +20,7 @@ A1-F07: run live browser and synthetic learner regression across lesson/weekly/u
 
 ## Scope
 Read-only source inspection and syntax parsing; no application changes in this audit increment. No live browser, offline, real learner, route destination or full functional certification performed. PR #270 must be merged and main rechecked before declaring rubric alignment deployed.
+
+## Unit 02 canonical synchronization
+
+PRs #270 and #272 verified merged and relevant source guards present on main. Seven Unit 02 lesson documents now reuse the approved Unit 01 chrome and canonical engine reference with distinct lesson context. Existing academic scripts and game attributes retained. Unit 02 loader dispatches a single successful-render event only when score control exists following admission; failure marks the lock/error state. Existing resource bridge listens for that event, and adapter waits for render readiness. Redundant legacy tool and student-experience loaders suppressed for canonical Unit 02 lesson pages. Seven page syntax/unique-reference/dependency checks, four changed script syntax checks, and 28 synthetic bootstrap cases passed. No curriculum, question banks, score thresholds or direct admission policy changed. Live browser, storage isolation and end-to-end progression still pending.
