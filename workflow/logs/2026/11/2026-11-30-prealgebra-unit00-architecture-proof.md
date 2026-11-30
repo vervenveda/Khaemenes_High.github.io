@@ -71,3 +71,7 @@ PR #263 merged and user approved Lesson 01. Audited first mapped lesson of all 1
 ## Algebra I Units 02–04 rubric synchronization
 
 Stacked on PR #264 (not merged at start). All 20 lesson data records have authored readings, examples, guided practice and transfer tasks. Existing dedicated gate and deep reader lifecycle now invoke existing adapter normalization after asynchronous render/reader enhancement; reader collapses under Reading Room, and complete rubric is required before adapter advancement. Existing curriculum, assessment engines and gates unchanged. Three changed scripts parsed. Canonical page chrome on these 20 lesson documents and live validation remain pending. No full course certification.
+
+## Algebra I Units 05–07 rubric synchronization
+
+PRs #264 and #266 verified merged. Extended the existing adapter, deep reader and dedicated-gate callback scopes to Units 05–07, preserving all original mastery gates including second-half midterm admission. All 22 authored lesson records contain reading, examples, guided practice and transfer tasks; all 21 renderer stage mappings matched the seven approved inquiry keys. Three JS syntax checks passed. No lesson HTML, CSS, question bank or learner records changed. Existing Reading Room review and eight-section checklist apply to these lessons. Full page-shell synchronization, browser rendering and evidence persistence verification remain pending; not full course certification.
