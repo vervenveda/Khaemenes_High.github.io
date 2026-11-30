@@ -7,16 +7,16 @@ if(window.KhaemenesMathStorageAdapter)return;
 const memory=new Map();
 let last={available:null,verified:null,persisted:null,memory:false,mode:"unknown",at:null,error:null,key:null};
 const errorText=e=>String(e?.name||e?.message||e||"storage-error");
-function emit(detail){last={...last,...detail,at:new Date().toISOString()};try{window.dispatchEvent(new CustomEvent("khaemenes-math-storage-state",{detail:{...last}}))}catch{}return {...last}}
+function emit(detail,operation="write"){last={...last,...detail,at:new Date().toISOString()};try{window.dispatchEvent(new CustomEvent("khaemenes-math-storage-state",{detail:{...last,operation}}))}catch{}return {...last}}
 function readRaw(key,fallback=null){
  const k=String(key);
  try{
   const value=localStorage.getItem(k);
   if(value!==null)memory.set(k,value);
-  emit({available:true,key:k,error:null,memory:memory.has(k),mode:"protected-local"});
+  emit({available:true,key:k,error:null,memory:memory.has(k),mode:"protected-local"},"read");
   return value===null?(memory.has(k)?memory.get(k):fallback):value;
  }catch(error){
-  emit({available:false,verified:false,persisted:false,key:k,error:errorText(error),memory:memory.has(k),mode:"memory-only"});
+  emit({available:false,verified:false,persisted:false,key:k,error:errorText(error),memory:memory.has(k),mode:"memory-only"},"read");
   return memory.has(k)?memory.get(k):fallback;
  }
 }
