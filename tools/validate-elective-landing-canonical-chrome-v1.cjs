@@ -17,7 +17,7 @@ for(const token of [
 assert(shell.includes('title:"Khaemenes Academy"'),"Official header title drift");
 assert(shell.includes('width:72px!important')&&shell.includes('height:44px!important'),"Lower-left toolbar control geometry drift");
 assert(tools.includes("career-professional-studies")&&tools.includes("psychology-101"),"Universal class tools do not match elective landings");
-for(const token of ["font-size:33px!important","font-size:66px!important","font-size:24px!important","font-size:16px!important","border-radius:7px","grid-template-columns:repeat(2","font:400 16px"])
+for(const token of ["font-size:33px!important","font-size:66px!important","font-size:24px!important","font-size:16px!important","font-size:14px!important","border-radius:7px","grid-template-columns:repeat(2","font:400 16px"])
  assert(css.includes(token),"Landing body contract missing "+token);
 for(const p of pages){
  const html=read(p);
@@ -35,4 +35,4 @@ for(const p of pages){
  assert(!/font-size\s*:\s*(?:[0-9]|1[0-5])px/i.test(html),p+" contains page-local font below 16px");
  assert(html.indexOf('class="elective-breadcrumbs"')<html.indexOf("<main"),p+" breadcrumb must sit directly before main content");
 }
-console.log("PASS elective landing canonical chrome: 8 course pages · exact VNV ticker/header/translator/toolbars · 33/66/24 hero · 3 access buttons · About · 2x2 feature popups · 7px geometry · 16px footer · no competing legacy chrome.");
+console.log("PASS elective landing canonical chrome: 8 course pages · exact VNV ticker/header/translator/toolbars · 33/66/24 hero · 3 access buttons · About · 2x2 feature popups · 7px geometry · 14px footer · no competing legacy chrome.");
