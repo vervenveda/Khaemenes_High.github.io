@@ -172,8 +172,9 @@
    return {status:"diagnostic-only",lessonId:lessonId(),sections:expected.map(([key,label])=>({key,label,present:found.has(key),count:found.get(key)?.size||0})),missing:expected.filter(([key])=>!found.has(key)).map(([key])=>key),masteryScore:score(),completion:"existing-policy-unchanged"};
  }
  function score(){
-   const p=readProgress(),raw=p.lessonScores?.[lessonId()];
-   return numericScore(raw);
+   const p=readProgress(),id=lessonId();
+   const scores=[p.lessonBestScores?.[id],p.lessonScores?.[id]].filter(v=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=100);
+   return scores.length?Math.max(...scores):null;
  }
  function itemComplete(key,mode){
    const p=ensureProgress(),id=lessonId();
@@ -243,7 +244,7 @@
  }
  function gateNext(){
    const next=$("#nextLesson");if(!next)return;
-   const mastered=Number(score())>=threshold(),ready=mastered&&complete();
+   const mastered=Number(score())>=threshold(),ready=mastered&&complete()&&window.KhaemenesPreAlgebraPersistence?.verified?.()!==false;
    const targetHref=next.dataset.targetHref||next.getAttribute("href")||"#";
    const targetTitle=next.dataset.targetTitle||"Next Lesson";
    if(!next.dataset.targetHref&&targetHref&&targetHref!=="#practice"&&targetHref!=="#lessonCompletion")next.dataset.targetHref=targetHref;
