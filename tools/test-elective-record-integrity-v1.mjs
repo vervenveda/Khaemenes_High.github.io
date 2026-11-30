@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const root='electives/grades/grade-09/psych-101/';
+const source=fs.readFileSync(root+'assets/psych101.js','utf8');
+const active='khaemenes_active_learner_v1',registry='khaemenes_family_registry_v1';
+const records=new Map([[active,JSON.stringify('A')],[registry,JSON.stringify({learners:{A:{learnerId:'A'},B:{learnerId:'B'}}})]]);
+const storage={getItem:k=>records.get(k)??null,setItem:(k,v)=>records.set(k,String(v)),removeItem:k=>records.delete(k)};
+function boot(){
+  const window={addEventListener(){}};
+  const document={body:{hasAttribute:()=>false},addEventListener(){}};
+  vm.runInNewContext(source,{window,document,localStorage:storage,location:{reload(){}}});
+  return window.Psych101;
+}
+const a=boot();
+a.setLessonDraft('01-01','sample','A only');
+assert.equal(a.getLesson('01-01').drafts.sample,'A only');
+assert.equal(a.recordDailyReview('01-01',80).passed,true);
+const original=records.get(a.KEYS.progress);
+assert.throws(()=>a.importAll(JSON.stringify({schema:'psych101-grade9-export-v1',learnerId:'B',data:{progress:{lessons:{}}}})),/does not belong/);
+assert.equal(records.get(a.KEYS.progress),original);
+records.set(active,JSON.stringify('B'));
+assert.throws(()=>a.setLessonDraft('01-01','sample','wrong'),/reopen/);
+assert.throws(()=>a.resetAll(),/reopen/);
+assert.throws(()=>a.exportAll(),/reopen/);
+assert.equal(a.getLesson('01-01').drafts,undefined);
+const b=boot();b.setLessonDraft('01-01','sample','B only');
+assert.equal(b.getLesson('01-01').drafts.sample,'B only');
+assert.equal(records.get(a.KEYS.progress),original);
+records.set(active,JSON.stringify('A'));
+assert.throws(()=>a.recordDailyReview('01-01',100),/reopen/);
+const fresh=boot();assert.equal(fresh.getLesson('01-01').drafts.sample,'A only');
+records.set(registry,JSON.stringify({learners:{B:{learnerId:'B'}}}));
+assert.throws(()=>fresh.setNotebook('01-01','wrong'),/reopen/);
+const guest=boot();assert.throws(()=>guest.recordWeeklyScore(1,100),/reopen/);
+assert(!records.has('psych101_grade9_assessments_v1'));
+for(const p of ['courses/electives/discovery-hall.js','courses/electives/career-professional-studies/assets/career.js','courses/electives/career-professional-studies/assets/assessment.js'])new vm.Script(fs.readFileSync(p,'utf8'),{filename:p});
+console.log('PASS: Psychology learner isolation, stale session, import ownership, registry removal, guest writes; three other scripts parse.');
