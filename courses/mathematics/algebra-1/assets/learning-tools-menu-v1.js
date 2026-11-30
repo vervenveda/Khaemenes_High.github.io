@@ -29,6 +29,7 @@ function mount(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 /* Result navigation does not grant mastery; links remain subject to canonical gates. */
 function installNextStep(){
+ if(window.PAGE_REF?.type==="lesson"&&[10,11,12,13].includes(Number(window.PAGE_REF.unit)))return; // Existing rubric adapter owns lesson navigation.
  const path=location.pathname;
  const match=path.match(/\/units\/unit-(\d{2})\/(lessons|assessment|practice)\//);
  if(!match)return;
