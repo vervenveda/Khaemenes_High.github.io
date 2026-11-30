@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <script src="../../../../../shared/course-entry-contract.js?v=20261012"></script>
 <script src="../../../../../shared/learner-scope-v1.js?v=20261012" data-learner-scope="geometry"></script>
@@ -65,7 +65,10 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
   html:root:root body { font-size: 14px !important; }
 }
 </style>
-<script defer src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" data-official-vnv-ecosystem-toolbar="true"></script>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const anchor=document.getElementById("mathLessonChrome");try{window.VNV333Ticker?.mount();const a=document.getElementById("vnv333NetworkTicker");if(a)document.body.insertBefore(a,anchor);window.VNV_TICKER?.autoPopulate({label:"Geometry · Unit 01 · Lesson 01",max:14,before:"#mathLessonChrome"});const b=document.getElementById("vnvTickerAutoPopulate");if(b)document.body.insertBefore(b,anchor);window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Geometry",icon:"K",home:"https://vervenveda.com/",actions:[]});const head=document.getElementById("vnvHeaderAutoPopulate");if(head)document.body.insertBefore(head,anchor)}catch(e){console.warn("Canonical lesson chrome unavailable",e)}},{once:true});</script>
 <style id="geometry-lesson-flow-prototype-v1">
 .lesson-flow-card{text-align:center}
 .lesson-flow-kicker{margin:0 0 8px;color:var(--gold2);font-family:Cinzel,Georgia,serif;font-size:16px!important;letter-spacing:.08em;text-transform:uppercase}
@@ -88,24 +91,17 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
 </style>
 
 </head>
-<body data-lesson-id="u01-l01">
+<body data-lesson-id="u01-l01" data-canonical-geometry-pilot="true"><div id="mathLessonChrome" hidden></div>
 <a class="skip screen-only" href="#lessonMain">Skip to lesson</a>
-<header class="site-header screen-only"><div class="wrap header-inner">
-  <div class="brand-group"><a class="brand-home" href="https://khaemenesacademy.org/">K</a>
-  <a class="brand-copy" href="../../../index.html"><strong>Khaemenes Geometry</strong><small>Open-Age · Printable Visual Lesson</small></a></div>
-  <div class="header-tools"><a class="header-control" href="../index.html">Unit 01</a>
-  <a class="header-control" href="../../../index.html">Course Home</a>
-  <a class="header-control" href="../../../teacher-keys/u01-l01-key.html">Teacher Key</a>
-  <button class="header-control" id="printLesson" type="button">Print / Save PDF</button></div>
-</div></header>
+
 <main class="lesson-shell" id="lessonMain">
 <section class="lesson-header">
   <p class="eyebrow">Unit 01 · Lesson 01 · Foundations, Constructions &amp; Geometric Reasoning</p>
-  <h1>Points, Lines, Planes &amp; Defined Terms</h1>
+  <p class="academy-title">Khaemenes Academy</p><h1>Geometry</h1><p class="geometry-lesson-title">Points, Lines, Planes &amp; Defined Terms</p>
   <p>Use definitions, measurements, constructions, and logical statements to establish a precise geometric argument.</p>
   <div class="lesson-meta"><span class="pill">Open-Age</span><span class="pill">Printable</span><span class="pill">Foundation · Core · Extended</span><span class="pill">Mastery target 80%</span></div>
 </section>
-<div class="lesson-layout">
+<nav class="geometry-lesson-actions screen-only" aria-label="Lesson tools"><a class="btn" href="../index.html">Math Lessons</a><button class="btn" type="button" id="geometryReadingRoom">Reading Room</button><button class="btn" type="button" id="geometryLearningTools">Learning Tools</button><button class="btn" id="printLesson" type="button">Print Lesson</button></nav><div class="lesson-layout">
 <div class="lesson-main">
 <section class="visual-card lesson-flow-card" data-flow-step="recall">
   <p class="lesson-flow-kicker">01 · Recall</p>
@@ -290,10 +286,18 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
 <p><strong>Extended:</strong> Generalize a relationship, create a counterexample, or redesign one problem.</p></section>
 <section class="visual-card"><h3>Connected studio</h3><div class="actions"><a class="btn" href="../../../index.html#practice">Geometry Practice Lab</a></div></section>
 <section class="visual-card"><h3>Local completion</h3><label class="checklist"><span><input id="lessonComplete" type="checkbox"> Mark lesson complete</span></label><textarea id="lessonNote" placeholder="Reflection, evidence, or correction note"></textarea><button class="btn" id="saveLessonNote" type="button">Save Note</button><p id="lessonStatus"></p></section></aside></div></main>
-<footer class="footer screen-only"><div class="wrap footer-inner"><span>KH-MATH-GEO · Printable visual geometry</span><span>Jennifer Kay Pearl · 2026</span></div></footer>
-<script src="../../../assets/lesson-tools.js"></script>
-<script src="../../../assets/geometry-math-lesson-v2-adapter.js?v=2.3.0"></script><!-- KHAEMENES_HIGH_FORMATIVE_EVIDENCE_V1 -->
+<footer class="footer screen-only kme-footer">Khaemenes Academy · Geometry</footer>
+<script src="../../../assets/lesson-tools.js?v=20261130-geometry-pilot"></script>
+<script src="https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1"></script>
+<script>if(document.body.dataset.geometryLessonRender==="ready"&&document.getElementById("lessonMasteryScore"))window.KhaemenesMathEngine?.mount({level:"high-school",courseId:"geometry",unitId:"unit-01",lessonId:"lesson-01",evidenceMode:"procedural",assessmentMode:false,closedBook:false,tools:["calculator","notepad","whiteboard","number-line"],resources:["worksheet","game"],masteryAuthority:"geometry-lesson-tools"});</script>
+<script src="../../../assets/geometry-math-lesson-v2-adapter.js?v=20261130-geometry-pilot"></script><!-- KHAEMENES_HIGH_FORMATIVE_EVIDENCE_V1 -->
 <script src="../../../../../shared/high-school-learning-context-v1.js"></script>
 <script src="../../../../../shared/high-school-formative-evidence-v1.js"></script>
 
-</body></html>
+<script>window.KhaemenesClassToolsConfigV1={id:"math-engine",match:()=>true,toggleLabel:"Tools",ariaLabel:"Mathematics learning tools",tools:[{type:"link",label:"Calculator",href:"https://vervenveda.com/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"},{type:"link",label:"CAD",href:"https://vervenveda.com/proresource_hub.github.io/Protools/Ohmic_CAD_Studio.html"},{type:"link",label:"Games",href:"https://vervenveda.com/arcade.github.io/Geometry/"},{type:"notes",label:"Notes"},{type:"help",label:"Help"}],help:{title:"Geometry learning tools",paragraphs:["Use learning resources to support geometric reasoning. Tools do not award mastery."]}};</script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="canonical-math"></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" defer></script></body></html>
