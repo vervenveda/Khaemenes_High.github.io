@@ -33,6 +33,6 @@ function boot(){
  const note=document.createElement("p");note.className="notice";note.innerHTML="<strong>Strict progression:</strong> each lesson check requires 80% to unlock the next lesson; each unit mastery check requires 80% to unlock the next unit; reviewed Midterm mastery is required throughout Units 07–13; graded weekly checks and the Final follow the same 80% rule.";section.querySelector("h2")?.after(note);
  window.dispatchEvent(new CustomEvent("khaemenes-algebra1-gates-updated",{detail:{status:"ready"}}));
 }
-function start(){addCapstoneRunway();if(authority())return boot();const s=document.createElement("script");s.src=authoritySrc;s.async=false;s.onload=boot;s.onerror=()=>failClosed("The canonical Algebra I mastery record failed to load. No later-unit unlocks were granted.");document.head.appendChild(s)}
+function start(){if(document.documentElement.dataset.mathEntryBlocked==="true")return;addCapstoneRunway();if(authority())return boot();const s=document.createElement("script");s.src=authoritySrc;s.async=false;s.onload=boot;s.onerror=()=>failClosed("The canonical Algebra I mastery record failed to load. No later-unit unlocks were granted.");document.head.appendChild(s)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
