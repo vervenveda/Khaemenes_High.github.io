@@ -348,7 +348,7 @@
  }
  function complete(){
    const items=checklistItems();
-   if(document.body.dataset.algebraPresentation==="prealgebra-pilot"&&[2,3,4].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit))&&!["mystery","discover","learn","reading-room","interactive-lab","challenge","defend","lesson-practice"].every(key=>items.some(x=>x[0]===key)))return false;
+   if(document.body.dataset.algebraPresentation==="prealgebra-pilot"&&[2,3,4,5,6,7].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit))&&!["mystery","discover","learn","reading-room","interactive-lab","challenge","defend","lesson-practice"].every(key=>items.some(x=>x[0]===key)))return false;
    return items.length>0&&items.every(([key,,mode])=>itemComplete(key,mode));
  }
  function setManual(key,value){
@@ -446,7 +446,7 @@
  function normalize(){
    if(document.body?.dataset.algebra1EntryLocked==="true"||document.body?.dataset.masteryLocked==="true"||document.documentElement.dataset.mathEntryBlocked==="true")return;
    const main=$("#main")||$("main");if(main){main.classList.add("khaemenes-math-engine");main.dataset.khaemenesMathEngine=VERSION}
-   if(document.body?.dataset?.mode==="lesson"&&((window.KHAE_UNIT01&&/^[1-6]$/.test(document.body.dataset.lesson))||[2,3,4].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit)))&&main?.querySelector("article.card"))document.body.dataset.algebraPresentation="prealgebra-pilot";
+   if(document.body?.dataset?.mode==="lesson"&&((window.KHAE_UNIT01&&/^[1-6]$/.test(document.body.dataset.lesson))||[2,3,4,5,6,7].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit)))&&main?.querySelector("article.card"))document.body.dataset.algebraPresentation="prealgebra-pilot";
    if(document.body.dataset.algebraPresentation==="prealgebra-pilot"){
      const heading=main?.querySelector(".hero h1");
      if(heading&&!heading.dataset.courseTitle){
