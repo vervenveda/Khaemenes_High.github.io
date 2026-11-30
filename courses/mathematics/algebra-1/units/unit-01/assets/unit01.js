@@ -118,7 +118,7 @@ document.querySelectorAll("[data-synthesis-rubric]").forEach(el=>{el.value=draft
 $("#saveSynthesis")?.addEventListener("click",()=>{draft.saved_at=new Date().toISOString();draft.assessment_id="KH-MATH-A1-U01-SYNTHESIS";draft.classification="browser-local-unverified-synthesis-evidence";if(verifiedWrite(draftKey,draft)){const vals=Object.values(draft.rubric).filter(v=>Number.isFinite(v));const total=vals.length===5?vals.reduce((a,b)=>a+b,0):null;$("#synthesisStatus").textContent=total===null?"Written evidence saved and verified locally. Rubric is not yet complete.":`Written evidence saved and verified locally · Rubric ${total}/20 · ${total>=16?"Recommended synthesis benchmark reached":"Revision recommended"}.`}else{$("#synthesisStatus").textContent="This browser could not verify the synthesis evidence as persistent. Print, copy, or export the work before leaving."}});
 }
 /* The same readiness decision must run before the instructional renderer, not after it. */
-if(window.KhaemenesAlgebra1EntryGate?.blockUnitOnePage?.())return;
+if(["unit","lesson"].includes(document.body.dataset.mode)&&window.KhaemenesAlgebra1EntryGate?.blockUnitOnePage?.())return;
 /* Core lesson must render independently of optional student-experience add-ons. */
 try{
  if(!D||!Array.isArray(D.lessons)||!Array.isArray(D.questions))throw new Error("Unit 01 data unavailable");
