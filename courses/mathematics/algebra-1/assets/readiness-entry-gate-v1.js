@@ -1,6 +1,6 @@
 (()=>{
 "use strict";
-const VERSION="1.1";
+const VERSION="1.2";
 const script=document.currentScript;
 function ensureResponsiveLayout(){
  if(document.querySelector('link[data-algebra1-responsive="v1"]'))return;
@@ -47,13 +47,18 @@ function courseEvidence(){
 }
 function status(){const returning=courseEvidence(),diagnostic=diagnosticComplete();return {ready:diagnostic||returning,diagnostic_complete:diagnostic,returning_learner:returning};}
 function routeLabel(){const s=status();if(s.returning_learner)return "Returning learner · course evidence found";if(s.diagnostic_complete)return "Readiness diagnostic complete";return "Readiness diagnostic required";}
-function gatePanel(){return `<section class="hero"><div class="wrap"><p class="eyebrow">Algebra I · Week 1 Readiness Entrance</p><h1>Begin with the readiness diagnostic.</h1><p class="lead">Before a first-time learner enters Unit 01, complete the 36-question Algebra I readiness diagnostic. It is placement evidence, not a course grade. Returning learners with existing Algebra I course evidence are never forced backward through the entrance.</p><div class="actions"><a class="btn primary" href="${esc(DIAGNOSTIC_URL)}">Open Algebra I Placement Assessment</a><a class="btn" href="${esc(COURSE_URL)}">Course Home</a></div></div></section><section class="block"><div class="wrap"><article class="card"><h2>Why this comes first</h2><p>The diagnostic identifies prerequisite strengths and gaps so Foundation, Core, or Extended support can be chosen intentionally. Passing it at 80% or higher opens the official Unit 01 pathway; the diagnostic score itself does not enter the Algebra I course grade.</p><p class="notice"><strong>Returning learner protection:</strong> if genuine Algebra I lesson, weekly, unit, midterm, final, or course evidence already exists on this device, the entrance gate yields to that evidence and the learner resumes normally.</p></article></div></section>`}
+// Admission is decided at the course entrance. A directly opened, ineligible
+// Unit 01 URL returns to that entrance once; never render a diagnostic panel
+// into the lesson workspace or run a second post-render placement check.
+const ENTRANCE_URL=new URL("../index2.html",script?.src||location.href).href;
 function blockUnitOnePage(){
- const path=location.pathname.toLowerCase();if(!/\/algebra-1\/units\/unit-01\//.test(path))return false;
+ const path=location.pathname.toLowerCase();
+ if(!/\/algebra-1\/units\/unit-01\//.test(path))return false;
  if(document.body.dataset.algebra1EntryLocked==="true")return true;
  const s=status();if(s.ready)return false;
- const main=document.getElementById("main");if(!main)return false;
- document.body.dataset.algebra1EntryLocked="true";main.innerHTML=gatePanel();return true;
+ document.body.dataset.algebra1EntryLocked="true";
+ location.replace(ENTRANCE_URL);
+ return true;
 }
 function markCourseHome(){
  if(!/\/algebra-1\/?(?:index\.html)?$/i.test(location.pathname))return;
@@ -70,10 +75,8 @@ function protectClicks(){document.addEventListener("click",e=>{const a=e.target.
 function boot(){
  markCourseHome();
  protectClicks();
- // The course-specific renderer owns #main. A persistent observer here can
- // conflict with the lesson resource bridge and freeze the browser.
- // Apply the readiness decision once after the synchronous lesson render.
- setTimeout(blockUnitOnePage,0);
+ // Unit 01's existing renderer calls blockUnitOnePage before rendering.
+ // Do not repeat that check after rendering or replace its DOM.
 }
 window.KhaemenesAlgebra1EntryGate={version:VERSION,status,diagnosticComplete,courseEvidence,blockUnitOnePage};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
