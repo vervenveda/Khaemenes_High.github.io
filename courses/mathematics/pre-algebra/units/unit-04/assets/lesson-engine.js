@@ -2,10 +2,11 @@
 const MIN=80,scriptEl=document.currentScript,coreSrc=new URL("../../../assets/prealgebra-lesson-engine-core-v2.js",scriptEl?.src||location.href).href,map=window.UNIT_MAP_FALLBACK,lesson=window.LESSON_DATA;
 const pad=n=>String(n).padStart(2,"0"),unitNo=Number(map?.unit?.number)||Number(location.pathname.match(/unit-(\d+)/)?.[1])||0;
 function read(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}}
-function bestFromResult(r){if(!r||typeof r!=="object")return 0;const attempts=Array.isArray(r.attempts)?r.attempts:[];return Math.max(Number(r.best_percent)||0,Number(r.percent)||0,Number(r.latest_percent)||0,...attempts.map(a=>Number(a?.percent)||0))}
+const percentOrZero=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=100?v:0;
+function bestFromResult(r){if(!r||typeof r!=="object")return 0;const attempts=Array.isArray(r.attempts)?r.attempts:[];return Math.max(percentOrZero(r.best_percent),percentOrZero(r.percent),percentOrZero(r.latest_percent),...attempts.map(a=>percentOrZero(a?.percent)))}
 function unitMastered(n){const prefix=`khaemenes-prealgebra-u${pad(n)}-mastery-v`;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(prefix)&&bestFromResult(read(k))>=MIN)return true}return false}
 function lessonProgress(){return read(map?.unit?.progress_key)||{}}
-function lessonBest(p,id){return Math.max(Number(p?.lessonBestScores?.[id])||0,Number(p?.lessonScores?.[id])||0)}
+function lessonBest(p,id){return Math.max(percentOrZero(p?.lessonBestScores?.[id]),percentOrZero(p?.lessonScores?.[id]))}
 function gate(){if(unitNo>1&&!unitMastered(unitNo-1))return{ok:false,title:`Unit ${unitNo} locked`,message:`Unit ${unitNo-1} requires at least 80% mastery before Unit ${unitNo} begins.`,href:new URL(`../../unit-${pad(unitNo-1)}/`,location.href).href,label:`Return to Unit ${unitNo-1}`};const list=map?.lessons||[],idx=list.findIndex(x=>x.id===lesson?.id);if(idx>0){const prior=list[idx-1],p=lessonProgress();if(lessonBest(p,prior.id)<MIN)return{ok:false,title:`Lesson ${lesson?.number||idx+1} locked`,message:`${prior.title} requires at least 80% mastery before this lesson begins.`,href:new URL(prior.file.split("/").pop(),location.href).href,label:`Return to ${prior.title}`}}return{ok:true}}
 function block(g){document.documentElement.dataset.prealgebraLessonAdmission="blocked";location.replace(new URL("../../../",location.href).href)}
 
