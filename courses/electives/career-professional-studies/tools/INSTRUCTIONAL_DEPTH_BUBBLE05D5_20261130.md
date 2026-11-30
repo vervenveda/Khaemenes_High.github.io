@@ -1,0 +1,7 @@
+# Bubble 05D.5 — Interviewing and professional presence
+
+Baseline ef63b892bfa5572dcb5432ca0c7e756fee49c737. Week 04 merged; PR checks passed, main production and record integrity passed, Chromium main run was still in progress at initial verification. Week 05 previously repeated core instruction, vocabulary, worked examples and guided practice.
+
+Five daily arcs: prepare a two-way evidence conversation; structure truthful STAR answers; listen, clarify and ask questions; conduct an accessible six-question mock interview; revise and defend performance. Distinct goals, contextual vocabulary, worked models, misconceptions, guided practice, authentic evidence, evaluation and reflection. Prior portfolio evidence reused; fictional scenarios, no actual employer contact, no required recording or private disclosure. Assessment focuses on task-relevant evidence rather than accent, disability, appearance or personality. Day 05 links existing weekly mastery check.
+
+Read-back verified five distinct blocks in each of eight sections and weekly assessment link. Edit guards preserved lesson IDs and all draft keys. Existing 14-question bank, 10-question form, 80% mastery and independent engine unchanged. Validator extends through Week 05; cache v12. No stylesheet or authority changes. CI, live device and offline acceptance pending; Weeks 06–13 need instructional hardening. Exact text uniqueness is not full academic quality certification.
