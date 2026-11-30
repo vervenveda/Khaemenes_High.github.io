@@ -204,6 +204,7 @@
  }
  function normalizeSharedLesson(){
    const main=$("#main");if(!main||!$("#score")||!$("#lessonReading"))return false;
+   if($("#algebraSharedRubricStack")&&sharedKeys.every(key=>main.querySelector('[data-checklist-section="'+key+'"]')))return true;
    const groups=[
     ["learning-goals-warmup","Learning Goals & Warm-up",main.querySelector(".card.col8")],
     ["learn","Learn · Mathematical Concepts",main.querySelector(".concept-grid")],
