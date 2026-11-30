@@ -13,9 +13,15 @@
   <title>Pre Algebra · Lesson 1 · Number Families & the Real Number System</title>
 
   <link rel="stylesheet" href="https://vervenveda.com/assets/khaemenes-math-engine-v2.css?v=2.2.1" data-khaemenes-math-engine-style="v2.2.1">
+<style id="math-lesson-shell-style">html:root body #vnvClassToolsToggle{box-sizing:border-box!important;width:72px!important;min-height:44px!important;height:44px!important;padding:4px!important;border-radius:7px!important;font-size:16px!important}
+body > footer.kme-footer{text-align:center;background:#243038;color:#fff8e9;font-size:14px;line-height:1.5;padding:24px 16px!important}body > footer.kme-footer p{font-size:14px!important;color:#fff8e9!important;margin:4px 0}</style>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const anchor=document.getElementById("mathLessonChrome");try{window.VNV333Ticker?.mount();const a=document.getElementById("vnv333NetworkTicker");if(a)document.body.insertBefore(a,anchor);window.VNV_TICKER?.autoPopulate({label:"Mathematics Lesson Quick Links",max:14,before:"#mathLessonChrome"});const b=document.getElementById("vnvTickerAutoPopulate");if(b)document.body.insertBefore(b,anchor);window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Mathematics",icon:"K",home:"https://vervenveda.com/",actions:[]});const h=document.getElementById("vnvHeaderAutoPopulate");if(h)document.body.insertBefore(h,anchor)}catch(e){console.warn("Preview chrome unavailable",e)}},{once:true});</script>
 </head>
 
-<body>
+<body><div id="mathLessonChrome" hidden></div>
   <nav class="kme-breadcrumb-bar" aria-label="Lesson breadcrumb">
     <div class="breadcrumb">
       <a href="../../../">Pre Algebra</a>
@@ -369,36 +375,16 @@ window.KhaemenesClassToolsConfigV1={
   ]
  },
  actions:{
-  translate:({root})=>{
-    const openDialog=()=>{
-      let dialog=document.getElementById("kmeTranslatorDialog");
-      if(!dialog){
-        dialog=document.createElement("dialog");
-        dialog.id="kmeTranslatorDialog";
-        dialog.setAttribute("aria-labelledby","kmeTranslatorHeading");
-        dialog.innerHTML='<div class="kme-translator-card"><h2 id="kmeTranslatorHeading">Translate</h2><p>Choose a language for the public lesson interface.</p><div class="kme-language-grid"></div><button type="button" data-close-translate>Close</button></div>';
-        const labels={en:"English",es:"Español",fr:"Français",ar:"العربية",zh:"中文",de:"Deutsch",ru:"Русский",pt:"Português",hi:"हिन्दी",ja:"日本語",ko:"한국어",it:"Italiano",bn:"বাংলা"};
-        const grid=dialog.querySelector(".kme-language-grid");
-        Object.entries(labels).forEach(([code,label])=>{
-          const b=document.createElement("button");
-          b.type="button";b.textContent=label;b.dataset.lang=code;
-          b.addEventListener("click",()=>{window.VNVLanguage?.setLanguage(code);dialog.close()});
-          grid.append(b);
-        });
-        dialog.querySelector("[data-close-translate]").addEventListener("click",()=>dialog.close());
-        document.body.append(dialog);
-      }
-      dialog.showModal();
-    };
-    if(window.VNVLanguage){openDialog();return}
-    const s=document.createElement("script");
-    s.src="https://vervenveda.com/assets/vnv-language.js";
-    s.onload=openDialog;
-    document.head.append(s);
+  translate:()=>{document.querySelector("[data-vnv-language-slot] select,[data-vnv-language-slot] button")?.focus();
   }
  }
 };
 </script>
-<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.0" defer data-vnv-class-tools="canonical-math"></script><script src="../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0"></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="canonical-math"></script><script src="../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0"></script>
 <script>window.VNV_TICKER?.autoPopulate?.({label:"Pre-Algebra · Unit 01 · Lesson 01",max:14});</script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" defer></script>
 </body></html>
