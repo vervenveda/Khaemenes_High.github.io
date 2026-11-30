@@ -283,9 +283,7 @@ function algebra2Snapshot(){
   const units=Array.isArray(D.units)?D.units:[],totalLessons=units.reduce((sum,u)=>sum+(Array.isArray(u.lessons)?u.lessons.length:0),0)||92;
   let completedLessons=0;
 
-  if(!P.readinessRecorded()){
-    return {courseId:"algebra-2",subject:cfg.subject,courseTitle:cfg.title,status:"assessment",nextLabel:"Begin Algebra II Readiness",nextTitle:"Week 01 · Readiness Diagnostic",nextHref:cfg.home+"diagnostic/",summary:"Complete the Algebra II readiness diagnostic at 80% or higher before the strict course sequence.",progress:{completed:0,total:totalLessons,percent:0},mastery:{best:null,threshold:PASS,mastered:false},source:"algebra2-progression-v1"};
-  }
+  if(!P.courseEntryAllowed())return null;
 
   for(const u of units){
     const unit=Number(u.number);
