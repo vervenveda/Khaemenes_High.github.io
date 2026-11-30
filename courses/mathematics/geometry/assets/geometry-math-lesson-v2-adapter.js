@@ -35,6 +35,8 @@
  const mastered=()=>Number.isFinite(masteryScore())&&masteryScore()>=MASTERY&&(lessonRecord()?.mastery===true||lessonRecord()?.complete===true);
  const shellState=()=>{const p=readJSON(shellKey(),{});p.manual??={};p.opened??={};p.noteSaved??={};return p};
  const saveShell=p=>writeJSON(shellKey(),p);
+ const pilot=()=>document.body.dataset.canonicalGeometryPilot==="true";
+ const flowDefs=[["recall","Learning Goals & Recall","manual"],["see","Visual Model · Reading Room","manual"],["worked","Worked Reasoning","manual"],["explain","Proof & Explanation","manual"],["guided","Guided Practice","manual"],["independent","Independent Worksheet","manual"],["error","Error Analysis","manual"],["transfer","Global Application","manual"],["feedback","Feedback","manual"],["reflect","Reflection","manual"]];
  const sectionDefs=[
   ["learning-intention","Learning Intention","manual"],
   ["visual-model","Visual Model","manual"],
@@ -59,7 +61,7 @@
   if(/lesson mastery gate/.test(text))return "lesson-mastery";
   return "";
  }
- function label(key){return sectionDefs.find(x=>x[0]===key)?.[1]||key}
+ function label(key){return [...flowDefs,...sectionDefs].find(x=>x[0]===key)?.[1]||key}
  function wrapSection(section,key){
   if(!section||!key||section.closest("details.kme-geometry-accordion"))return;
   const details=document.createElement("details");
@@ -73,7 +75,7 @@
   details.addEventListener("toggle",()=>{if(details.open){const p=shellState();p.opened[lessonId()]??={};p.opened[lessonId()][key]=true;saveShell(p);renderChecklist();gateNext()}});
  }
  function normalizeSections(){
-  $$(".lesson-main > section").forEach(section=>{const key=classify(section);if(key)wrapSection(section,key)});
+  $$(".lesson-main > section").forEach(section=>{const key=pilot()?(flowStage(section.dataset.flowStep)||classify(section)):classify(section);if(key)wrapSection(section,key)});
   $$(".lesson-sidebar > section").forEach(section=>{const key=classify(section);if(key)wrapSection(section,key)});
   const completion=$("#lessonMasteryScore")?.closest(".lesson-mastery-gate");
   if(completion&&!completion.closest("details.kme-geometry-accordion"))wrapSection(completion,"lesson-mastery");
@@ -113,23 +115,44 @@
    .kme-geometry-completion-jump{border:0;background:transparent;text-align:left;color:inherit;padding:0;cursor:pointer}
    .kme-geometry-status{margin:14px 0}
    .kme-engine-locked{pointer-events:none;opacity:.55}
+   @media screen{
+   html:root:root body[data-canonical-geometry-pilot="true"]{background:#e6dfce!important;color:#242c29!important;--bg:#fffdf5;--panel:#fffdf5;--panel2:#fff8eb;--ink:#242c29;--muted:#585e55;--line:#bfb5a2;--soft:#d9cdb8;--gold2:#755321}
+   body[data-canonical-geometry-pilot="true"] .lesson-header{background:#242c29!important;color:#fff8eb!important;box-shadow:none!important}
+   body[data-canonical-geometry-pilot="true"] .lesson-header :is(p,h1,span){color:#fff8eb!important}
+   body[data-canonical-geometry-pilot="true"] .lesson-header .pill{background:transparent!important;border-color:#bfb5a2!important}
+   html:root:root body[data-canonical-geometry-pilot="true"] .lesson-header h1{font-size:clamp(33px,6vw,66px)!important}
+   body[data-canonical-geometry-pilot="true"] .academy-title{font:400 clamp(24px,4vw,33px)/1.3 Cinzel,Georgia,serif}
+   body[data-canonical-geometry-pilot="true"] .geometry-lesson-title{font:400 24px/1.4 Cinzel,Georgia,serif}
+   body[data-canonical-geometry-pilot="true"] .geometry-lesson-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+   body[data-canonical-geometry-pilot="true"] :is(.geometry-lesson-actions .btn,.lesson-main .actions .btn,.lesson-sidebar .btn){background:#242c29!important;color:#fff8eb!important;border-radius:7px!important;text-align:center}
+   body[data-canonical-geometry-pilot="true"] .lesson-sidebar{grid-template-columns:1fr!important}
+   body[data-canonical-geometry-pilot="true"] details.kme-geometry-accordion{border:1px solid #bfb5a2;background:#fffdf5;color:#242c29}
+   body[data-canonical-geometry-pilot="true"] details.kme-geometry-accordion>summary{background:#242c29;color:#fff8eb;justify-content:center;position:relative;padding-inline:42px;text-align:center}
+   body[data-canonical-geometry-pilot="true"] details.kme-geometry-accordion>summary::after{position:absolute;right:15px}
+   body[data-canonical-geometry-pilot="true"] :is(.visual-card,.print-sheet,.lesson-mastery-gate,.kme-geometry-completion){background:#fffdf5!important;color:#242c29!important;box-shadow:none!important;border-color:#bfb5a2!important}
+   body[data-canonical-geometry-pilot="true"] .kme-geometry-completion-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+   body[data-canonical-geometry-pilot="true"] .kme-geometry-completion-item{border-color:#bfb5a2;background:#fffdf5;color:#242c29}
+   body[data-canonical-geometry-pilot="true"] .kme-geometry-completion-jump{color:#242c29!important}
+   body[data-canonical-geometry-pilot="true"] footer.kme-footer{background:#242c29!important;color:#fff8eb!important;text-align:center;padding:24px;font-size:14px!important}
+   }
+   @media(max-width:600px){body[data-canonical-geometry-pilot="true"] .kme-geometry-completion-list{grid-template-columns:1fr}}
    @media(max-width:760px){.lesson-shell{width:min(calc(100% - 24px),1180px)!important}.lesson-sidebar{grid-template-columns:1fr!important}.problem-box{padding-left:44px!important}}
    @media print{details.kme-geometry-accordion{border:0!important;background:#fff!important}details.kme-geometry-accordion>summary{display:none!important}details.kme-geometry-accordion:not([open])>.kme-accordion-body{display:block!important}.kme-geometry-completion{display:none!important}html:root:root body{font-size:16px!important}}
   `;
   document.head.append(style);
  }
- function items(){const keys=new Set($$("[data-checklist-section]").map(x=>x.dataset.checklistSection));return sectionDefs.filter(([key])=>keys.has(key))}
+ function items(){const keys=new Set($$("[data-checklist-section]").map(x=>x.dataset.checklistSection));return (pilot()?[...flowDefs,...sectionDefs]:sectionDefs).filter(([key])=>keys.has(key))}
  function done(key,mode){
   if(mode==="mastery")return mastered();
   if(mode==="reflection"){
-   const note=$("#lessonNote")?.value?.trim()||lessonRecord()?.note||"";
+   const note=pilot()?lessonRecord()?.note||"":$("#lessonNote")?.value?.trim()||lessonRecord()?.note||"";
    return String(note).trim().length>=3;
   }
   const p=shellState();
   return p.manual?.[lessonId()]?.[key]===true;
  }
- function complete(){const xs=items();return xs.length>0&&xs.every(([k,,m])=>done(k,m))}
- function setManual(key,value){const def=sectionDefs.find(x=>x[0]===key);if(!def||def[2]!=="manual")return;const p=shellState();p.manual[lessonId()]??={};p.manual[lessonId()][key]=Boolean(value);saveShell(p);renderChecklist();gateNext()}
+ function complete(){const xs=items();return xs.length>0&&(!pilot()||[...flowDefs.map(x=>x[0]),"geometry-practice","vocabulary","learning-pathways","connected-studio","reflection"].every(key=>xs.some(x=>x[0]===key)))&&xs.every(([k,,m])=>done(k,m))}
+ function setManual(key,value){const def=(pilot()?[...flowDefs,...sectionDefs]:sectionDefs).find(x=>x[0]===key);if(!def||def[2]!=="manual")return;const p=shellState();p.manual[lessonId()]??={};p.manual[lessonId()][key]=Boolean(value);saveShell(p);renderChecklist();gateNext()}
  function jump(key){const d=document.querySelector('[data-checklist-section="'+CSS.escape(key)+'"]');if(!d)return;if(d.tagName==="DETAILS")d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>d.querySelector(":scope > summary")?.focus({preventScroll:true}),300)}
  function ensureCompletion(){
   if($("#geometryLessonCompletion"))return;
@@ -157,10 +180,10 @@
  }
  function gateNext(){
   const link=nextLink();if(!link)return;
-  const ready=complete()&&mastered();
+  const ready=complete()&&mastered()&&persistenceHealthy;
   const target=progressionTarget();
   const action=(target?.action||link.textContent||"").trim();
-  const lessonProgression=/Next Lesson|Begin Next Unit/i.test(action);
+  const lessonProgression=pilot()?/Next Lesson|Begin Next Unit|Open Weekly Mastery|Open Unit Mastery|Open Midterm|Open Final|Completion Record/i.test(action):/Next Lesson|Begin Next Unit/i.test(action);
   if(!lessonProgression)return;
   if(target?.href){link.dataset.geometryTargetHref=target.href;link.dataset.geometryTargetTitle=target.title||target.action||"Continue"}
   if(!link.dataset.geometryTargetHref)link.dataset.geometryTargetHref=link.getAttribute("href")||"#";
@@ -174,6 +197,7 @@
  }
  function bind(){
   if(bound)return;bound=true;
+  if(pilot()){$("#geometryReadingRoom")?.addEventListener("click",()=>jump("see"));$("#geometryLearningTools")?.addEventListener("click",()=>$("#vnvClassToolsToggle")?.click());}
   document.addEventListener("change",e=>{const box=e.target.closest("[data-geometry-check]");if(box)setManual(box.dataset.geometryCheck,box.checked)});
   document.addEventListener("click",e=>{
    const jumpBtn=e.target.closest("[data-geometry-jump]");if(jumpBtn)jump(jumpBtn.dataset.geometryJump);
@@ -195,6 +219,7 @@
   setTimeout(()=>{observer?.disconnect();observer=null},3000);
  }
  function normalize(){
+  if(document.body.dataset.masteryLocked==="true"||(pilot()&&document.body.dataset.geometryLessonRender!=="ready"))return;
   const main=$("#lessonMain");if(main){main.classList.add("khaemenes-math-engine");main.dataset.khaemenesMathEngine=VERSION}
   installStyles();normalizeSections();ensureCompletion();renderChecklist();gateNext();bind();observeDynamic();
   document.documentElement.dataset.khaemenesMathEngineActive=VERSION;
