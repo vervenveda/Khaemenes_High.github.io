@@ -378,7 +378,7 @@
        '</span></button></div>';
    }).join("");
    const done=items.filter(([k,,m])=>itemComplete(k,m)).length;
-   const s=score(),ready=complete()&&Number(s)>=threshold();
+   const s=score(),ready=complete()&&Number(s)>=threshold()&&persistenceHealthy;
    const status=$("#lessonCompletionStatus");
    if(status)status.textContent=done+" of "+items.length+" sections complete · Practice mastery: "+(s===null?"not scored":s+"%")+" · "+(ready?"Ready to move forward.":"Complete every box and reach "+threshold()+"% mastery to continue.")+persistenceNote();
  }
@@ -395,7 +395,7 @@
  function suppressLegacyNextStep(){const native=$("#lessonNextStep");if(native&&native!==$("#nextLesson")&&$("#lessonCompletion")){native.hidden=true;native.style.display="none";native.setAttribute("aria-hidden","true")}}
  function gateNext(){
    const next=$("#nextLesson");if(!next)return;
-   const mastered=Number(score())>=threshold(),ready=mastered&&complete(),target=nextLessonTarget();
+   const mastered=Number(score())>=threshold(),ready=mastered&&complete()&&persistenceHealthy,target=nextLessonTarget();
    if(target?.href){next.dataset.targetHref=target.href;next.dataset.targetTitle=target.title||"Continue";next.dataset.targetKind=target.kind||"contract"}
    const targetHref=next.dataset.targetHref||next.getAttribute("href")||"#";
    const targetTitle=next.dataset.targetTitle||"Next Lesson";
@@ -432,6 +432,7 @@
    document.addEventListener("click",e=>{
      if(e.target.closest("#saveNotes,#saveReflection,#markComplete,#submitPractice,#score"))setTimeout(()=>{renderChecklist();gateNext()},20);
      const next=e.target.closest("#nextLesson");
+     if(next){gateNext();}
      if(next&&next.dataset.locked==="true"){e.preventDefault();e.stopImmediatePropagation();$("#lessonCompletion")?.scrollIntoView({behavior:"smooth",block:"start"})}
    },true);
    document.addEventListener("change",e=>{
