@@ -174,6 +174,8 @@
     const profile = contract?.readAcademyProfile?.();
     if (!profile) return { allow: false, title: "Choose your learner", message: "Select your learner in the Academy Family Portal before opening this mathematics course. Course records stay separated by Academy learner.", href: academyHref, label: "Return to Academy sign-in" };
     if (entryMode === "diagnostic") return { allow: true, profile };
+    // Geometry and Algebra II readiness is advisory, not a graded admission gate.
+    if (courseId === "math-geometry" || courseId === "math-algebra2") return { allow: true, profile, pathway: "readiness_optional" };
     if (courseId === "math-algebra1") {
       if (passingReadiness(readScoped(evidenceKey, profile)))
         return { allow: true, profile, pathway: "diagnostic_passed" };
