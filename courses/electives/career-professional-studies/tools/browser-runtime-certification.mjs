@@ -47,12 +47,12 @@ for(let week=1;week<=13;week++){
   }
 }
 
-await page.goto(base+"lessons/week-01/day-01.html",{waitUntil:"domcontentloaded"});
+await page.goto(base+"offline.html",{waitUntil:"load"});
 await page.evaluate(()=>{
   localStorage.setItem("khaemenes_family_registry_v1",JSON.stringify({learners:{careerTest:{learnerId:"careerTest"}}}));
   localStorage.setItem("khaemenes_active_learner_v1",JSON.stringify("careerTest"));
 });
-await page.reload({waitUntil:"domcontentloaded"});
+await page.goto(base+"lessons/week-01/day-01.html",{waitUntil:"load"});
 const firstDraft=page.locator("[data-career-draft]").first();
 await firstDraft.fill("Learner-scoped Career runtime evidence");
 await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.includes("khae-career-v1:careerTest:w01-d01")));
@@ -67,6 +67,39 @@ withDownload: {
     if(!download.suggestedFilename().endsWith(".json"))failures.push("Lesson export did not create JSON");
   }catch{failures.push("Lesson export did not trigger a Chromium download")}
 }
+
+// Exercise actual cross-tab learner switching, not merely a synthetic storage event.
+const control=await context.newPage();
+await control.goto(base+"offline.html",{waitUntil:"domcontentloaded"});
+await control.evaluate(()=>{
+  const registry=JSON.parse(localStorage.getItem("khaemenes_family_registry_v1"));
+  registry.learners.careerOther={learnerId:"careerOther"};
+  localStorage.setItem("khaemenes_family_registry_v1",JSON.stringify(registry));
+  localStorage.setItem("khaemenes_active_learner_v1",JSON.stringify("careerOther"));
+});
+await page.locator("#careerSessionReopen").waitFor({state:"visible"});
+if(await firstDraft.inputValue()!=="" || !(await firstDraft.isDisabled()))failures.push("Stale lesson exposes prior learner draft");
+if(!(await page.locator("[data-export]").isDisabled()))failures.push("Stale lesson permits export");
+if(!(await page.locator("[data-print]").isDisabled()))failures.push("Stale lesson permits print");
+if(!(await page.locator("[data-complete]").isDisabled()))failures.push("Stale lesson permits completion");
+await page.locator("#careerSessionReopen").click();
+await page.waitForFunction(()=>!document.getElementById("careerSessionReopen") && !document.querySelector("[data-career-draft]").disabled);
+if(await firstDraft.inputValue()!=="")failures.push("Second learner inherited first learner draft");
+await firstDraft.fill("Second learner evidence");
+const isolated=await page.evaluate(()=>({
+  first:localStorage.getItem("khae-career-v1:careerTest:w01-d01:retrieval"),
+  second:localStorage.getItem("khae-career-v1:careerOther:w01-d01:retrieval")
+}));
+if(isolated.first!=="Learner-scoped Career runtime evidence"||isolated.second!=="Second learner evidence")failures.push("Learner draft isolation failed");
+await page.goto(base+"assessments/week-01.html",{waitUntil:"domcontentloaded"});
+await page.locator("#assessmentRoot input[type=radio]").first().check();
+await control.evaluate(()=>localStorage.setItem("khaemenes_active_learner_v1",JSON.stringify("careerTest")));
+await page.locator("#careerSessionReopen").waitFor({state:"visible"});
+if(await page.locator("#assessmentRoot input:checked").count())failures.push("Stale assessment retains selected answers");
+if(!(await page.locator("#assessmentRoot button[type=submit]").isDisabled()))failures.push("Stale assessment permits scoring");
+await control.close();
+await page.goto(base+"lessons/week-01/day-01.html",{waitUntil:"domcontentloaded"});
+if(await firstDraft.inputValue()!=="Learner-scoped Career runtime evidence")failures.push("Original learner draft did not recover after switch");
 
 const assessmentPaths=[
  ...Array.from({length:13},(_,i)=>`assessments/week-${String(i+1).padStart(2,"0")}.html`),
@@ -91,4 +124,4 @@ if(!/Previously visited cached lessons may still be available/i.test(await page.
 
 await context.close();await browser.close();await new Promise(resolve=>server.close(resolve));
 if(failures.length){console.error(failures.map(x=>"FAIL: "+x).join("\n"));process.exit(1)}
-console.log("PASS: Career & Professional Studies renders all 65 lessons, 16 mastery surfaces, learner-scoped draft recovery/export, portfolio defense, and commissioned offline registration in Chromium.");
+console.log("PASS: Career & Professional Studies renders all 65 lessons, 16 mastery surfaces, learner-scoped draft recovery/export and cross-tab isolation, portfolio defense, and commissioned offline registration in Chromium.");
