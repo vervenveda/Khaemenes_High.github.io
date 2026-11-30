@@ -8,10 +8,12 @@ html:root body #vnvClassToolsToggle{box-sizing:border-box!important;width:72px!i
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" defer></script>
 <script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{const anchor=document.getElementById("mathLessonChrome");try{window.VNV333Ticker?.mount();const a=document.getElementById("vnv333NetworkTicker");if(a)document.body.insertBefore(a,anchor);window.VNV_TICKER?.autoPopulate({label:"Mathematics Lesson Quick Links",max:14,before:"#mathLessonChrome"});const b=document.getElementById("vnvTickerAutoPopulate");if(b)document.body.insertBefore(b,anchor);window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Mathematics",icon:"K",home:"https://vervenveda.com/",actions:[]});const h=document.getElementById("vnvHeaderAutoPopulate");if(h)document.body.insertBefore(h,anchor)}catch(e){console.warn("Preview chrome unavailable",e)}},{once:true});</script>
-</head><body><div id="mathLessonChrome" hidden></div><header id="inspectionHero"><h1>Mathematics · Lesson Inspection</h1><p>Demonstration only · No student evidence or official mastery</p></header><main id="inspectionMain"><p>Pre-Algebra · Unit 01 · Lesson 01 — Number Families &amp; the Real Number System</p><button id="reload" type="button">Reset demonstration</button><p id="status" role="status">Loading existing lesson source…</p><iframe id="preview" title="Isolated lesson demonstration" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></main><footer id="inspectionFooter">Khaemenes Academy · Mathematics Lesson Inspection</footer>
+</head><body><div id="mathLessonChrome" hidden></div><header id="inspectionHero"><h1>Mathematics · Lesson Inspection</h1><p>Demonstration only · No student evidence or official mastery</p></header><main id="inspectionMain"><p><a href="lesson-preview.html">Pre-Algebra</a> · <a href="lesson-preview.html?course=algebra-1">Algebra I</a></p><p id="inspectionLesson">Pre-Algebra · Unit 01 · Lesson 01 — Number Families &amp; the Real Number System</p><button id="reload" type="button">Reset demonstration</button><p id="status" role="status">Loading existing lesson source…</p><iframe id="preview" title="Isolated lesson demonstration" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></main><footer id="inspectionFooter">Khaemenes Academy · Mathematics Lesson Inspection</footer>
 <script>
 "use strict";
-const source="pre-algebra/units/unit-01/lessons/lesson-01-number-systems.html";
+const algebra=new URLSearchParams(location.search).get("course")==="algebra-1";
+const source=algebra?"algebra-1/units/unit-01/lessons/lesson-01-algebraic-habits-notation-mathematical-argument.html":"pre-algebra/units/unit-01/lessons/lesson-01-number-systems.html";
+if(algebra)document.getElementById("inspectionLesson").textContent="Algebra I · Unit 01 · Lesson 01 — Algebraic Habits, Notation & Mathematical Argument";
 const base=new URL(source,location.href);
 const frame=document.getElementById("preview"),status=document.getElementById("status");
 const storageSource='(()=>{const m=new Map();const store=Object.freeze({getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}});Object.defineProperty(window,"localStorage",{value:store,configurable:false});Object.defineProperty(window,"sessionStorage",{value:store,configurable:false});document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&!(a.getAttribute("href")||"").startsWith("#"))e.preventDefault()},true);document.addEventListener("submit",e=>e.preventDefault(),true);})();';
@@ -23,21 +25,51 @@ async function load(){
  const scripts=[...doc.querySelectorAll("script")];
  const data=scripts.find(s=>!s.src&&s.textContent.startsWith("window.LESSON_DATA="));
  const mount=scripts.find(s=>!s.src&&s.textContent.startsWith("window.KhaemenesMathEngine?.mount("));
- if(!data||!mount)throw Error("Expected canonical lesson data missing");
- const dataText=data.textContent,mountText=mount.textContent;
+ if(!algebra&&(!data||!mount))throw Error("Expected canonical lesson data missing");
+ const dataText=data?.textContent,mountText=mount?.textContent;
  scripts.forEach(s=>s.remove());
  doc.querySelectorAll("footer.kme-footer,iframe,object,embed,form,base,meta[http-equiv],link:not([rel=stylesheet])").forEach(n=>n.remove());
  for(const el of doc.querySelectorAll("*"))for(const attr of [...el.attributes])if(/^on/i.test(attr.name))el.removeAttribute(attr.name);
  for(const el of doc.querySelectorAll("a")){const h=el.getAttribute("href")||"";if(!h.startsWith("#")){el.removeAttribute("href");el.setAttribute("aria-disabled","true")}}
+ // Resolve legacy lesson styles against their original document, not the inspection URL.
+ if(algebra)for(const link of doc.querySelectorAll('link[rel="stylesheet"]'))link.href=new URL(link.getAttribute("href"),base).href;
  const banner=doc.querySelector(".kme-status");if(banner)banner.textContent="Inspection only · All practice data disappears on reset · No official mastery";
  const csp=doc.createElement("meta");csp.httpEquiv="Content-Security-Policy";csp.content="default-src 'none'; script-src 'unsafe-inline' https://vervenveda.com; style-src 'unsafe-inline' https://vervenveda.com; img-src data: https://vervenveda.com; font-src https://vervenveda.com data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'";doc.head.prepend(csp);
  const add=(code)=>{const s=doc.createElement("script");s.textContent=code;doc.body.append(s)};
  const external=(url)=>{const s=doc.createElement("script");s.src=new URL(url,base).href;doc.body.append(s)};
- add(storageSource);add(dataText);
- external("https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1");
- add(mountText);
- external("../assets/lesson-engine-core.js");
- external("../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0");
+ add(storageSource);
+ if(algebra){
+   const main=doc.getElementById("main");if(!main||doc.body.dataset.lesson!=="1")throw Error("Unexpected Algebra I lesson root");
+   main.setAttribute("data-khaemenes-math-engine","");doc.body.dataset.lessonId="u01-l01";
+   // Read the same public instructional renderer. Exclude only its optional post-render
+   // student-experience/menu loaders inside this opaque, non-recording demonstration.
+   const readSource=async rel=>{const response=await fetch(new URL(rel,base),{credentials:"omit",cache:"no-store"});if(!response.ok)throw Error("Inspection dependency unavailable: "+rel);return response.text()};
+   const raw=await readSource("../assets/unit01.js"),boundary=raw.indexOf("if(!window.KhaemenesAlgebra1StudentExperience");
+   if(boundary<0||raw.indexOf("if(!window.KhaemenesAlgebra1StudentExperience",boundary+1)>=0)throw Error("Renderer boundary changed; inspection withheld");
+   const core=raw.slice(0,boundary)+"})();";
+   const adapterRaw=await readSource("../../../assets/algebra1-math-lesson-v2-adapter.js");
+   const adapterBoundary=adapterRaw.indexOf("/* Shared High School mathematics hardening layer.");
+   if(adapterBoundary<0)throw Error("Adapter boundary changed; inspection withheld");
+   let adapter=adapterRaw.slice(0,adapterBoundary);
+   const legacy='const unitMatch=location.pathname.match(/\\/unit-(\\d+)\\//i);';
+   if(adapter.split(legacy).length!==2)throw Error("Adapter unit resolver changed");
+   adapter=adapter.replace(legacy,()=>'const unitMatch=["","01"];');
+   // Inline source must not close its enclosing script element.
+   if(/<\/script/i.test(core)||/<\/script/i.test(adapter))throw Error("Unsafe inspection source");
+   external("../assets/unit01-data.js");
+   external("../../../assets/question-bank.js");
+   external("../assets/unit01-abundant-bank-v1.js");
+   external("../../../assets/misconception-resolver-v1.js");
+   external("https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1");
+   add('window.KhaemenesMathEngine?.mount({level:"high-school",courseId:"algebra-1",unitId:"unit-01",lessonId:"lesson-01",evidenceMode:"procedural",assessmentMode:false,closedBook:false,masteryAuthority:"isolated-demonstration"});');
+   add(core);add(adapter);
+ }else{
+   add(dataText);
+   external("https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1");
+   add(mountText);
+   external("../assets/lesson-engine-core.js");
+   external("../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0");
+ }
  frame.srcdoc="<!doctype html>"+doc.documentElement.outerHTML;
  status.textContent="Isolated demonstration loaded. External navigation, network data requests and permanent storage are disabled.";
  }catch(e){status.textContent="Inspection unavailable: "+e.message}
@@ -45,7 +77,7 @@ async function load(){
 document.getElementById("reload").addEventListener("click",load);load();
 </script><script>
 window.KhaemenesClassToolsConfigV1={id:"math-lesson-inspection",match:()=>true,toggleLabel:"Tools",ariaLabel:"Mathematics inspection tools",tools:[
-{type:"action",label:"Reset",action:"reset"},{type:"action",label:"Lesson",action:"lesson"},{type:"link",label:"Calculator",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"},{type:"action",label:"Translate",action:"translate"},{type:"link",label:"Course",href:"pre-algebra/"},{type:"help",label:"Help"}],actions:{reset:()=>document.getElementById("reload").click(),lesson:()=>document.getElementById("preview").scrollIntoView({block:"start"}),translate:()=>document.querySelector("[data-vnv-language-slot] select,[data-vnv-language-slot] button")?.focus()},help:{title:"Inspection tools",paragraphs:["Reset clears demonstration work only. The header translator applies to the outer inspection page; the isolated lesson does not share learner data or translation state."]}};
+{type:"action",label:"Reset",action:"reset"},{type:"action",label:"Lesson",action:"lesson"},{type:"link",label:"Calculator",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"},{type:"action",label:"Translate",action:"translate"},{type:"link",label:"Course",href:new URLSearchParams(location.search).get("course")==="algebra-1"?"algebra-1/":"pre-algebra/"},{type:"help",label:"Help"}],actions:{reset:()=>document.getElementById("reload").click(),lesson:()=>document.getElementById("preview").scrollIntoView({block:"start"}),translate:()=>document.querySelector("[data-vnv-language-slot] select,[data-vnv-language-slot] button")?.focus()},help:{title:"Inspection tools",paragraphs:["Reset clears demonstration work only. The header translator applies to the outer inspection page; the isolated lesson does not share learner data or translation state."]}};
 </script><script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
