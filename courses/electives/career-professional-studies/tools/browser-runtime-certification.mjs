@@ -111,10 +111,32 @@ for(const path of assessmentPaths){
   if(!response||response.status()!==200){failures.push("Assessment HTTP failure "+path);continue}
   await page.locator("#assessmentRoot form").waitFor({state:"visible",timeout:10000}).catch(()=>{});
   const questions=await page.locator("#assessmentRoot form > section").count();
-  if(questions<10)failures.push("Assessment failed to render expected question set "+path);
+  const expected=path.includes("cumulative")?20:10;
+  if(questions!==expected)failures.push("Assessment failed to render exact question count "+path);
+  const formIds=await page.locator("#assessmentRoot form > section").evaluateAll(cards=>cards.map(c=>c.querySelector("input").name));
+  if(new Set(formIds).size!==expected)failures.push("Duplicate questions in "+path);
   if(pageErrors.length>before)failures.push("Assessment page error "+path+": "+pageErrors.slice(before).join(" | "));
 }
 
+await page.goto(base+"assessments/week-01.html",{waitUntil:"domcontentloaded"});
+const initial=await page.locator("#assessmentRoot form > section").evaluateAll(cards=>cards.map(c=>c.querySelector("input").name));
+await page.locator("#assessmentRoot button[type=submit]").click();
+if(!/Answer all questions/.test(await page.locator("#assessmentStatus").innerText()))failures.push("Incomplete assessment was not blocked");
+await page.evaluate(()=>{
+  const cfg=window.CAREER_ASSESSMENT;
+  for(const card of document.querySelectorAll("#assessmentRoot form > section")){
+    const id=card.querySelector("input").name;
+    const q=cfg.questions[Number(id.slice(1))-1];
+    card.querySelector('input[value="'+q[2]+'"]').checked=true;
+  }
+});
+await page.locator("#assessmentRoot button[type=submit]").click();
+const result=await page.evaluate(()=>JSON.parse(localStorage.getItem("khae-career-assessment-v1:careerTest:week-01")||"null"));
+if(result?.score!==100||result?.verified!==false||result?.questionIds?.length!==10)failures.push("Scored form record is incomplete");
+await page.getByRole("button",{name:"Open another form",exact:true}).click();
+await page.waitForFunction(()=>!!document.querySelector("#assessmentRoot button[type=submit]:not([disabled])"));
+const next=await page.locator("#assessmentRoot form > section").evaluateAll(cards=>cards.map(c=>c.querySelector("input").name));
+if(next.filter(id=>!initial.includes(id)).length<4-1)failures.push("Parallel form did not maximize available unseen items");
 await page.goto(base+"portfolio/",{waitUntil:"domcontentloaded"});
 if(await page.locator("[data-career-draft]").count()<2)failures.push("Portfolio defense lacks expected evidence fields");
 if(!/32\/40/.test(await page.locator("body").innerText()))failures.push("Portfolio defense lost 80% evaluator mastery target");
