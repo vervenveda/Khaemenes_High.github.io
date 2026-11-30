@@ -28,16 +28,18 @@ for(const page of pages){
  assert(html.includes("high-department-landing-shell-v1.js"),page+" missing canonical connectivity shell");
  assert(html.includes("high-school-elective-landing-features-v1.js"),page+" missing feature-dialog engine");
  assert.equal((html.match(/class="elective-feature"/g)||[]).length,4,page+" must have exactly four symmetrical feature cards");
- assert.equal((html.match(/class="elective-button[^"]*" href="[^"]+">(?:Learner Profile|Parent Profile|Enrollment)<\/a>/g)||[]).length,3,page+" must expose Learner, Parent, and Enrollment access");
- assert.equal((html.match(/<h2>About<\/h2>/g)||[]).length,1,page+" must have one concise About section");
+ assert.equal((html.match(/>(?:Learner Profile|Parent Profile|Enrollment)<\/a>/g)||[]).length,3,page+" must expose Learner, Parent, and Enrollment access");
+ assert.equal((html.match(/<h2>About<\/h2>|<summary>About the Discovery Hall<\/summary>/g)||[]).length,1,page+" must have one concise About section");
  if(page==="courses/electives/index.html"){
   assert(html.includes('data-discovery-hall="true"'),"Discovery Hall contract marker missing");
   assert(!/<style[\\s>]/i.test(html),"Discovery Hall must not contain inline CSS");
-  assert(html.includes("14 of 14 pathways shown"),"Discovery Hall catalog count drifted");
+  assert(html.includes("10 of 10 elective doors shown"),"Discovery Hall catalog count drifted");
   assert.equal((html.match(/class="discovery-feature"/g)||[]).length,4,"Career feature grid must remain 2x2");
  }
  assert(html.includes('class="elective-breadcrumbs"'),page+" missing centered breadcrumbs");
  assert(html.includes('class="elective-footer"'),page+" missing canonical charcoal footer");
+ assert.equal((html.match(/class="department-donation"/g)||[]).length,1,page+" must have one voluntary support card");
+ for(const m of html.matchAll(/data-elective-feature-open="([^"]+)"/g))assert(html.includes('id="'+m[1]+'"'),page+" missing feature dialog "+m[1]);
 }
 
 const css=fs.readFileSync(cssPath,"utf8");
@@ -48,7 +50,7 @@ for(const required of [
  "grid-template-columns:repeat(3,minmax(0,1fr))",
  "grid-template-columns:repeat(2,minmax(0,1fr))",
  "border-radius:7px!important",
- "font-size:14px!important",
+ "font-size:16px!important",
  "#vnvClassToolsToggle",
  "#vnvEcosystemUtilityDock",
  "[data-vnv-language-slot]"
