@@ -1,5 +1,7 @@
 (()=>{"use strict";
-const CONFIG=window.KhaemenesAlgebra1DiagnosticConfig;
+const PREVIEW=/\/index2\.html$/.test(location.pathname);
+const source=window.KhaemenesAlgebra1DiagnosticConfig;
+const CONFIG=PREVIEW&&source?{...source,storage_key:source.storage_key+":isolated-preview",result_key:source.result_key+":isolated-preview",export_name:"algebra1-diagnostic-preview-result.json"}:source;
 if(!CONFIG)throw Error('Diagnostic configuration unavailable');
 const PAGE_SIZE=12;
 let section=0;
@@ -47,7 +49,8 @@ function newRetakeForm(previous){
 }
 function questionIndex(position){return draft.form?.order?.[position]??position}
 function optionOrder(questionIndex){return draft.form?.options?.[questionIndex]||[0,1,2,3]}
-function answeredCount(){return Object.keys(draft.answers).filter(k=>Number(k)>=0&&Number(k)<CONFIG.questions.length).length}
+function validAnswer(i){const x=draft.answers[i];return Number.isInteger(x)&&x>=0&&x<CONFIG.questions[i].options.length}
+function answeredCount(){return CONFIG.questions.filter((_,i)=>validAnswer(i)).length}
 function updateProgress(){
   const n=answeredCount(),total=CONFIG.questions.length;
   $("#progressLabel").textContent=n+"/"+total+" answered";
@@ -147,6 +150,7 @@ function hasPassingResult(evidence){
   .some(qualifyingReadinessAttempt)||qualifyingReadinessAttempt(evidence?.lastResult);
 }
 function attachReadinessForCurrentLearner(event){
+ if(PREVIEW){event.preventDefault();$("#readinessNextMessage").textContent="Preview only: no course admission or learner evidence is issued.";return;}
  const contract=window.KhaemenesCourseEntryContract;
  const profile=contract?.readAcademyProfile?.();
  const message=$("#readinessNextMessage");
@@ -199,6 +203,7 @@ function showResult(result){
   const next=$("#readinessNextLink");
   next.href=passed?"../units/unit-01/lessons/lesson-01-algebraic-habits-notation-mathematical-argument.html":"../../pre-algebra/";
   next.textContent=passed?"Use saved readiness · Begin Unit 01 Lesson 01":"Continue to Pre-Algebra";
+  if(PREVIEW){next.href="#assessment";next.textContent="Preview complete";$("#readinessNextMessage").textContent="Preview evidence only. No official learner record or course admission is issued.";return;}
   $("#readinessNextMessage").textContent=passed
     ?"Readiness target met. Open Unit 01, where the lesson mastery gates remain in force."
     :"Readiness below 80%. Review the results, retake this diagnostic, or strengthen foundations in Pre-Algebra.";
@@ -207,7 +212,7 @@ function submit(){
   if(draft.submitted){$("#status").textContent="This attempt is locked. Start a new attempt to retake.";return}
   const count=answeredCount();
   if(count!==CONFIG.questions.length){
-    const missing=CONFIG.questions.findIndex((_,i)=>!Object.prototype.hasOwnProperty.call(draft.answers,String(i)));
+    const missing=CONFIG.questions.findIndex((_,i)=>!validAnswer(i));
     section=Math.floor((draft.form?.order?.indexOf(missing)??missing)/PAGE_SIZE);
     render();
     $("#status").textContent="Answer all 36 questions before scoring. First unanswered item: question "+((draft.form?.order?.indexOf(missing)??missing)+1)+".";
@@ -220,7 +225,7 @@ function submit(){
   const evidence=persistResult(result);
   if(!evidence){draft.submitted=false;saveDraft(false);$("#status").textContent="Result could not be verified in browser storage. Export your work before leaving.";return}
   render();showResult(result);
-  window.KhaemenesMathAssessmentDirective?.show({kind:"readiness",score:result.percent,mastered:result.percent>=80});
+  if(!PREVIEW)window.KhaemenesMathAssessmentDirective?.show({kind:"readiness",score:result.percent,mastered:result.percent>=80});
   $("#status").textContent="Assessment scored. Review any missed items and preserve your exported result.";
   $("#results").scrollIntoView({behavior:"smooth",block:"center"});
 }
