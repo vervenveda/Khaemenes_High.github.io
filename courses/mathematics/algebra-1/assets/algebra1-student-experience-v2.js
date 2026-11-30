@@ -118,6 +118,7 @@ function lessonExperience(){
   if(main.dataset.algebra1MeterBound!=="true"){main.addEventListener("change",update,{passive:true});main.dataset.algebra1MeterBound="true"}update();
 }
 function enhance(){
+  if(document.documentElement.dataset.mathEntryBlocked==="true"||document.body?.dataset.algebra1EntryLocked==="true")return;
   ensureCss();
   const mode=routeMode();
   if(mode==="course")courseDashboard();
