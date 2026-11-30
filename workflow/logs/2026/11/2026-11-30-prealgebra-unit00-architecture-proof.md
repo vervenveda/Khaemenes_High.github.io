@@ -35,3 +35,7 @@ User browser validated approved parallel entrance and diagnostic; reported Chrom
 ## Pre-Algebra lesson admission presentation — 2026-11-30
 
 User reported full-screen placement overlay on Unit 01 Lesson 02. All thirteen official unit lesson-engine wrappers contained a blocking modal. Replaced only the existing block functions with return to the approved course entrance; retained entrance, sequence and unit mastery decisions and all eligible core startup paths. No new runtime/CSS, assessment or learner evidence changes. All 13 proposed scripts parsed and 13 extracted redirect functions passed simulated destination checks; exact reverse replacement proved unrelated source unchanged. Full eligible lesson rendering and deployed browser proof pending. Unit 00 untouched.
+
+## Mathematics lesson inspection — 2026-11-30
+
+Added a separate public inspection surface for Pre-Algebra Unit 01 Lesson 01, using the existing lesson markup, data, canonical bootstrap, instructional core and presentation adapter. Sandbox omits same-origin, forms, popups and top navigation; memory-only storage shim, CSP blocks network data requests, and official identity/evidence scripts are excluded. Existing student lesson files and gates untouched. Static syntax and isolation checks passed; live browser functionality not yet proven. This is a public non-recording demonstration, not authenticated administration. Expand to other lessons/courses only after browser validation.
