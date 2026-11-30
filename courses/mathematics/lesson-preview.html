@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Mathematics · Lesson Inspection</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f0e7;color:#243038;font:400 16px/1.5 Nunito,Arial,sans-serif}header{text-align:center;background:#243038;color:#fff8e9;padding:24px 16px}h1{font:400 33px Georgia,serif;margin:0 0 8px}p{margin:8px 0}main{max-width:1440px;margin:auto;padding:16px}button{font:inherit;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;padding:10px 16px;cursor:pointer}iframe{display:block;width:100%;height:85vh;border:1px solid #c9bea8;border-radius:7px;background:#fffdf8;margin-top:16px}
+</style></head><body><header><h1>Mathematics · Lesson Inspection</h1><p>Demonstration only · No student evidence or official mastery</p></header><main><p>Pre-Algebra · Unit 01 · Lesson 01 — Number Families &amp; the Real Number System</p><button id="reload" type="button">Reset demonstration</button><p id="status" role="status">Loading existing lesson source…</p><iframe id="preview" title="Isolated lesson demonstration" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></main>
+<script>
+"use strict";
+const source="pre-algebra/units/unit-01/lessons/lesson-01-number-systems.html";
+const base=new URL(source,location.href);
+const frame=document.getElementById("preview"),status=document.getElementById("status");
+const storageSource='(()=>{const m=new Map();const store=Object.freeze({getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}});Object.defineProperty(window,"localStorage",{value:store,configurable:false});Object.defineProperty(window,"sessionStorage",{value:store,configurable:false});document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&!(a.getAttribute("href")||"").startsWith("#"))e.preventDefault()},true);document.addEventListener("submit",e=>e.preventDefault(),true);})();';
+async function load(){
+ status.textContent="Loading existing lesson source…";frame.removeAttribute("srcdoc");
+ try{
+ const r=await fetch(base,{credentials:"omit",cache:"no-store"});if(!r.ok)throw Error("Lesson source unavailable");
+ const doc=new DOMParser().parseFromString(await r.text(),"text/html");
+ const scripts=[...doc.querySelectorAll("script")];
+ const data=scripts.find(s=>!s.src&&s.textContent.startsWith("window.LESSON_DATA="));
+ const mount=scripts.find(s=>!s.src&&s.textContent.startsWith("window.KhaemenesMathEngine?.mount("));
+ if(!data||!mount)throw Error("Expected canonical lesson data missing");
+ const dataText=data.textContent,mountText=mount.textContent;
+ scripts.forEach(s=>s.remove());
+ doc.querySelectorAll("iframe,object,embed,form,base,meta[http-equiv],link:not([rel=stylesheet])").forEach(n=>n.remove());
+ for(const el of doc.querySelectorAll("*"))for(const attr of [...el.attributes])if(/^on/i.test(attr.name))el.removeAttribute(attr.name);
+ for(const el of doc.querySelectorAll("a")){const h=el.getAttribute("href")||"";if(!h.startsWith("#")){el.removeAttribute("href");el.setAttribute("aria-disabled","true")}}
+ const banner=doc.querySelector(".kme-status");if(banner)banner.textContent="Inspection only · All practice data disappears on reset · No official mastery";
+ const csp=doc.createElement("meta");csp.httpEquiv="Content-Security-Policy";csp.content="default-src 'none'; script-src 'unsafe-inline' https://vervenveda.com; style-src 'unsafe-inline' https://vervenveda.com; img-src data: https://vervenveda.com; font-src https://vervenveda.com data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'";doc.head.prepend(csp);
+ const add=(code)=>{const s=doc.createElement("script");s.textContent=code;doc.body.append(s)};
+ const external=(url)=>{const s=doc.createElement("script");s.src=new URL(url,base).href;doc.body.append(s)};
+ add(storageSource);add(dataText);
+ external("https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1");
+ add(mountText);
+ external("../assets/lesson-engine-core.js");
+ external("../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0");
+ frame.srcdoc="<!doctype html>"+doc.documentElement.outerHTML;
+ status.textContent="Isolated demonstration loaded. External navigation, network data requests and permanent storage are disabled.";
+ }catch(e){status.textContent="Inspection unavailable: "+e.message}
+}
+document.getElementById("reload").addEventListener("click",load);load();
+</script></body></html>
