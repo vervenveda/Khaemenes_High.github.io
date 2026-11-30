@@ -38,7 +38,10 @@
     quickChecks: {}
   };
 
+  const validPercent=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=100;const percentOrZero=v=>validPercent(v)?v:0;
   let progress = loadJSON(PROGRESS_KEY, clone(DEFAULT_PROGRESS));
+  let persistenceHealthy=true;
+  window.KhaemenesPreAlgebraPersistence=Object.freeze({verified:()=>persistenceHealthy});
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -64,7 +67,7 @@
 
   function saveJSON(key, value) {
     const S=window.KhaemenesMathStorageAdapter;
-    if(S?.writeJSON)return S.writeJSON(key,value).persisted===true;
+    if(S?.writeJSON){const r=S.writeJSON(key,value);return r?.persisted===true&&r?.verified===true;}
     try {
       const raw=JSON.stringify(value);localStorage.setItem(key,raw);
       const ok=localStorage.getItem(key)===raw;if(!ok)throw new Error("write-verification-mismatch");
@@ -89,11 +92,11 @@
 
     const reviewed = new Set(progress.reviewedLessons);
     progress.completedLessons.forEach(id => {
-      if (Number(progress.lessonScores[id]) < CONFIG.masteryThreshold) reviewed.add(id);
+      if (percentOrZero(progress.lessonScores[id]) < CONFIG.masteryThreshold) reviewed.add(id);
     });
 
     progress.completedLessons = Object.entries(progress.lessonScores)
-      .filter(([, score]) => Number(score) >= CONFIG.masteryThreshold)
+      .filter(([, score]) => validPercent(score)&&score >= CONFIG.masteryThreshold)
       .map(([id]) => id);
 
     progress.reviewedLessons = [...reviewed];
@@ -101,7 +104,8 @@
 
   function saveProgress() {
     normalizeProgress();
-    saveJSON(PROGRESS_KEY, progress);
+    persistenceHealthy=saveJSON(PROGRESS_KEY, progress);
+    return persistenceHealthy;
   }
 
   const CHECKLIST_ITEMS = Object.freeze([
@@ -133,7 +137,7 @@
     if (item.mode === "reviewed") return progress.reviewedLessons.includes(lesson.id);
     if (item.mode === "notes") return Boolean((progress.lessonNotes?.[lesson.id] || "").trim());
     if (item.mode === "reflection") return Boolean((progress.reflections?.[lesson.id] || "").trim());
-    if (item.mode === "mastery") return Number(progress.lessonScores?.[lesson.id]) >= CONFIG.masteryThreshold;
+    if (item.mode === "mastery") return percentOrZero(progress.lessonScores?.[lesson.id]) >= CONFIG.masteryThreshold;
     if (item.mode === "quick-check") {
       const state=quickChecksForLesson();
       const total=(lesson.quick_checks || []).length;
@@ -786,6 +790,8 @@
     }
 
     const percent = Math.round((correct / questions.length) * 100);
+    progress.lessonBestScores=progress.lessonBestScores||{};
+    progress.lessonBestScores[lesson.id]=Math.max(percentOrZero(progress.lessonBestScores[lesson.id]),percentOrZero(progress.lessonScores[lesson.id]),percent);
     progress.lessonScores[lesson.id] = percent;
 
     if (percent >= CONFIG.masteryThreshold && !progress.completedLessons.includes(lesson.id)) {
@@ -801,7 +807,7 @@
       "#scoreMessage",
       `Score: ${correct}/${questions.length} (${percent}%). ` +
       (percent >= CONFIG.masteryThreshold
-        ? "Practice mastery reached. The next lesson is now unlocked."
+        ? (persistenceHealthy?"Practice mastery reached. Complete the required lesson checklist.":"Storage could not be verified; export your record before leaving.")
         : `Reach ${CONFIG.masteryThreshold}% to unlock the next lesson. Review the explanations and try again.`)
     );
   }
@@ -942,9 +948,9 @@
     }
 
     if (nextLink) {
-      const mastered = Number(progress.lessonScores?.[lesson.id]) >= CONFIG.masteryThreshold;
+      const mastered = percentOrZero(progress.lessonScores?.[lesson.id]) >= CONFIG.masteryThreshold;
       const checklistReady = checklistComplete();
-      const readyToAdvance = mastered && checklistReady;
+      const readyToAdvance = mastered && checklistReady && persistenceHealthy;
       const targetHref = next ? next.file.split("/").pop() : "../practice/core.html";
       const targetTitle = next ? next.title : "Core Practice";
 
