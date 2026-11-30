@@ -36,7 +36,10 @@
  let bound=false,observing=false;
  const $=(s,r=document)=>r.querySelector(s);
  const $$=(s,r=document)=>[...r.querySelectorAll(s)];
- const lessonId=()=>window.LESSON_DATA?.id||document.body?.dataset?.lessonId||location.pathname.split("/").pop()?.replace(/\.html$/,"")||"lesson";
+ const lessonId=()=>window.LESSON_DATA?.id||(window.PAGE_REF?.type==="lesson"?"u"+String(window.PAGE_REF.unit).padStart(2,"0")+"-l"+String(window.PAGE_REF.lesson).padStart(2,"0"):null)||document.body?.dataset?.lessonId||location.pathname.split("/").pop()?.replace(/\.html$/,"")||"lesson";
+ const sharedLesson=()=>window.PAGE_REF?.type==="lesson"&&[10,11,12,13].includes(Number(window.PAGE_REF.unit));
+ const sharedKeys=["learning-goals-warmup","learn","reading-room","worked-examples","challenge","pathway-support","reflection","lesson-practice"];
+ const sharedRecord=()=>{const key="khaemenes-algebra1-unit"+String(window.PAGE_REF.unit).padStart(2,"0")+"-progress-v1";try{const S=window.KhaemenesMathStorageAdapter;return S?.readJSON?S.readJSON(key,{}):JSON.parse(localStorage.getItem(key)||"{}")}catch{return {}}};
  const threshold=()=>Number(window.LESSON_DATA?.mastery_threshold||80);
  const progressKey=()=>{
    if(window.UNIT_MAP_FALLBACK?.unit?.progress_key)return window.UNIT_MAP_FALLBACK.unit.progress_key;
@@ -199,6 +202,39 @@
    }
    return staged;
  }
+ function normalizeSharedLesson(){
+   const main=$("#main");if(!main||!$("#score")||!$("#lessonReading"))return false;
+   const groups=[
+    ["learning-goals-warmup","Learning Goals & Warm-up",main.querySelector(".card.col8")],
+    ["learn","Learn · Mathematical Concepts",main.querySelector(".concept-grid")],
+    ["reading-room","Reading Room · Read, Reason, Apply",$("#lessonReading")],
+    ["worked-examples","Worked Examples",main.querySelector(".example-grid")],
+    ["challenge","Challenge · Error Analysis",main.querySelector(".card.col4")],
+    ["pathway-support","Pathway Support",$("#lessonPath")?.closest("aside")],
+    ["reflection","Reflection",$("#reflection")?.closest("div[data-algebra-reflection]")],
+    ["lesson-practice","Lesson Practice",$("#score")?.closest("article.card")]
+   ];
+   const side=$("#lessonPath")?.closest("aside");
+   if(side&&!groups[6][2]){
+     const field=$("#reflection"),heading=field?.previousElementSibling,save=$("#saveReflection");
+     if(!field||!heading||!save)return false;
+     const reflection=document.createElement("div");reflection.dataset.algebraReflection="true";reflection.className="card";
+     side.after(reflection);reflection.append(heading,field,save);groups[6][2]=reflection;
+   }
+   if(groups.some(g=>!g[2]))return false;
+   let stack=$("#algebraSharedRubricStack");
+   if(!stack){stack=document.createElement("section");stack.id="algebraSharedRubricStack";stack.className="block";const wrap=document.createElement("div");wrap.className="wrap";stack.append(wrap);main.querySelector(".hero")?.after(stack)}
+   const wrap=stack.firstElementChild;
+   for(const [key,label,node] of groups){
+     if(node.closest("details[data-checklist-section]"))continue;
+     const old=node.closest(".block");
+     const details=document.createElement("details");details.className="kme-lesson-accordion kme-algebra-stage";details.dataset.checklistSection=key;
+     const summary=document.createElement("summary");summary.textContent=label;
+     const body=document.createElement("div");body.className="kme-accordion-body";body.append(node);details.append(summary,body);wrap.append(details);
+     if(old&&old!==stack&&!old.querySelector("article,aside,button,input,textarea,select,a,.concept-grid,.example-grid,.lesson-reading")&&!old.textContent.trim())old.remove();
+   }
+   return sharedKeys.every(key=>main.querySelector('[data-checklist-section="'+key+'"]'));
+ }
  function nextLessonTarget(){
    try{const explicit=window.KhaemenesAlgebra1ProgressionContract?.nextTarget?.();if(explicit?.href)return {href:explicit.href,title:explicit.title||explicit.label||"Continue",kind:explicit.kind||"contract"}}catch{}
    const n=Number(document.body?.dataset?.lesson||0);
@@ -249,6 +285,8 @@
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .hero{background:#202724!important;color:#fff8e9!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .hero :is(h1,h2,p,span,strong){color:#fff8e9!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .hero h1{font-size:clamp(33px,5vw,55px)!important;font-weight:400!important}
+      html:root:root body[data-algebra-shared-ready="true"] #main #algebraSharedRubricStack :is(.concept-grid,.example-grid){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;gap:14px!important}
+      html:root:root body[data-algebra-shared-ready="true"] #main #algebraSharedRubricStack .practice-side{position:static!important;width:100%!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .hero .algebra-lesson-title{font-size:24px!important;line-height:1.35!important;margin:10px auto 14px;max-width:850px}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .block>.wrap.grid{grid-template-columns:minmax(0,1fr)!important;max-width:1040px;gap:14px!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .block>.wrap.grid > *{grid-column:1/-1!important;width:100%;min-width:0}
@@ -285,7 +323,7 @@
    });
  }
  function numericScore(raw){if(raw==null||!["number","string"].includes(typeof raw)||typeof raw==="string"&&!raw.trim())return null;const n=Number(raw);return Number.isFinite(n)&&n>=0&&n<=100?n:null}
- function inquiryStage(label){const t=String(label||"").trim().replace(/^\d+\s*[·.:\-]\s*/,"").toLowerCase();return ({"mystery":"mystery","discover":"discover","learn":"learn","experiment":"interactive-lab","challenge":"challenge","defend":"defend","reflect & retrieve":"lesson-practice","reflect and retrieve":"lesson-practice","lesson check":"lesson-practice"})[t]||""}
+ function inquiryStage(label){const t=String(label||"").trim().replace(/^\d+\s*[·.:\-]\s*/,"").toLowerCase();return ({"observe":"mystery","retrieve":"lesson-practice","mystery":"mystery","discover":"discover","learn":"learn","experiment":"interactive-lab","challenge":"challenge","defend":"defend","reflect & retrieve":"lesson-practice","reflect and retrieve":"lesson-practice","lesson check":"lesson-practice"})[t]||""}
  function inspectInstruction(){
   const main=$("#main")||$("main");if(!main)return {status:"no-lesson-root"};
   const stageKeys=["mystery","discover","learn","interactive-lab","challenge","defend","lesson-practice"];
@@ -317,6 +355,7 @@
    return null;
  }
  function score(){
+   if(sharedLesson()){try{return numericScore(window.KhaemenesAlgebra1MasteryAuthority?.lessonEvidence?.(Number(window.PAGE_REF.unit),Number(window.PAGE_REF.lesson),lessonId())?.best)}catch{return null}}
    const p=readProgress(),raw=p.lessonScores?.[lessonId()];
    if(numericScore(raw)!==null)return numericScore(raw);
    return algebraLegacyScore();
@@ -325,7 +364,7 @@
    const p=ensureProgress(),id=lessonId();
    if(mode==="reviewed")return Array.isArray(p.reviewedLessons)&&p.reviewedLessons.includes(id);
    if(mode==="notes")return Boolean((p.lessonNotes?.[id]||"").trim());
-   if(mode==="reflection")return Boolean((p.reflections?.[id]||"").trim());
+   if(mode==="reflection")return Boolean(((sharedLesson()?sharedRecord()?.reflections?.[id]:p.reflections?.[id])||"").trim());
    if(mode==="evidence"){
      const d=document.querySelector('[data-checklist-section="'+CSS.escape(key)+'"]');
      const fields=d?[...d.querySelectorAll("textarea,input[type=text]")]:[];
@@ -344,11 +383,12 @@
  }
  function checklistItems(){
    const keys=new Set(existingKeys());
-   return ITEMS.filter(([key])=>keys.has(key));
+   return sharedLesson()?sharedKeys.filter(key=>keys.has(key)).map(key=>ITEMS.find(x=>x[0]===key)):ITEMS.filter(([key])=>keys.has(key));
  }
  function complete(){
    const items=checklistItems();
-   if(document.body.dataset.algebraPresentation==="prealgebra-pilot"&&[2,3,4,5,6,7].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit))&&!["mystery","discover","learn","reading-room","interactive-lab","challenge","defend","lesson-practice"].every(key=>items.some(x=>x[0]===key)))return false;
+   if(sharedLesson()&&!sharedKeys.every(key=>items.some(x=>x[0]===key)))return false;
+   if(document.body.dataset.algebraPresentation==="prealgebra-pilot"&&[2,3,4,5,6,7,8,9].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit))&&!["mystery","discover","learn","reading-room","interactive-lab","challenge","defend","lesson-practice"].every(key=>items.some(x=>x[0]===key)))return false;
    return items.length>0&&items.every(([key,,mode])=>itemComplete(key,mode));
  }
  function setManual(key,value){
@@ -444,9 +484,10 @@
    window.addEventListener("storage",()=>{renderChecklist();gateNext()});
  }
  function normalize(){
+   if(sharedLesson()&&document.body.dataset.algebraSharedReady!=="true")return;
    if(document.body?.dataset.algebra1EntryLocked==="true"||document.body?.dataset.masteryLocked==="true"||document.documentElement.dataset.mathEntryBlocked==="true")return;
    const main=$("#main")||$("main");if(main){main.classList.add("khaemenes-math-engine");main.dataset.khaemenesMathEngine=VERSION}
-   if(document.body?.dataset?.mode==="lesson"&&((window.KHAE_UNIT01&&/^[1-6]$/.test(document.body.dataset.lesson))||[2,3,4,5,6,7].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit)))&&main?.querySelector("article.card"))document.body.dataset.algebraPresentation="prealgebra-pilot";
+   if(document.body?.dataset?.mode==="lesson"&&((window.KHAE_UNIT01&&/^[1-6]$/.test(document.body.dataset.lesson))||[2,3,4,5,6,7,8,9].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit)))&&main?.querySelector("article.card"))document.body.dataset.algebraPresentation="prealgebra-pilot";
    if(document.body.dataset.algebraPresentation==="prealgebra-pilot"){
      const heading=main?.querySelector(".hero h1");
      if(heading&&!heading.dataset.courseTitle){
@@ -454,8 +495,11 @@
        heading.textContent="Algebra I";heading.dataset.courseTitle="true";heading.after(subtitle);
      }
    }
+   if(sharedLesson())document.body.dataset.algebraPresentation="prealgebra-pilot";
+   if(sharedLesson()){const heading=main?.querySelector(".hero h1");if(heading&&!heading.dataset.courseTitle){const subtitle=document.createElement("p");subtitle.className="algebra-lesson-title";subtitle.textContent=heading.textContent;heading.textContent="Algebra I";heading.dataset.courseTitle="true";heading.after(subtitle)}}
    installFineTuneStyles();
-   const staged=normalizeStageCards();
+   const staged=sharedLesson()?normalizeSharedLesson():normalizeStageCards();
+   if(sharedLesson()&&!staged)return;
    if(!staged){
     normalizeOpening();
     $$("section").forEach(section=>{normalizeHead(section);const key=keyFor(section);if(key)collapseSection(section,key)});
