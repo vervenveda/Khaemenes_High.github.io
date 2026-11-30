@@ -84,7 +84,7 @@ function after(){const c=config(),A=authority(),D=data(c),mode=document.body?.da
  }else if(mode==="lesson"){
   const result=document.getElementById("result");if(result&&!document.getElementById("dedicatedGateNotice")){const p=document.createElement("p");p.id="dedicatedGateNotice";p.className="notice";p.innerHTML=`<strong>Progression gate:</strong> this lesson check must reach ${MASTERY}%. At an instructional-week boundary, the prior weekly mastery check must also reach ${MASTERY}% before the next lesson opens.`;result.before(p)}
  }
- if(!(mode==="lesson"&&c.unit===2&&document.body.dataset.canonicalAlgebraPilot==="true"))loadStudentExperience();
+ if(!(mode==="lesson"&&[2,3,4].includes(c.unit)&&document.body.dataset.canonicalAlgebraPilot==="true"))loadStudentExperience();
  loadLearningExperience();
  if(mode==="lesson"&&[2,3,4,5,6,7,8,9].includes(c.unit))window.KhaemenesAlgebra1LessonV2?.normalize?.();
 }
