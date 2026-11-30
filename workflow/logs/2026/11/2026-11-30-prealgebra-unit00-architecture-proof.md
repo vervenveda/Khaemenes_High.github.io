@@ -75,3 +75,7 @@ Stacked on PR #264 (not merged at start). All 20 lesson data records have author
 ## Algebra I Units 05–07 rubric synchronization
 
 PRs #264 and #266 verified merged. Extended the existing adapter, deep reader and dedicated-gate callback scopes to Units 05–07, preserving all original mastery gates including second-half midterm admission. All 22 authored lesson records contain reading, examples, guided practice and transfer tasks; all 21 renderer stage mappings matched the seven approved inquiry keys. Three JS syntax checks passed. No lesson HTML, CSS, question bank or learner records changed. Existing Reading Room review and eight-section checklist apply to these lessons. Full page-shell synchronization, browser rendering and evidence persistence verification remain pending; not full course certification.
+
+## Algebra I Units 08–09 rubric synchronization
+
+Stacked on PR #267, still open at start. Extended existing adapter, reader and dedicated gate callbacks to Units 08–09. Mapped Observe to existing mystery key and Retrieve to lesson-practice key without changing source instructional labels. All 13 authored records contain reading, examples, guided practice and transfer tasks; 14 stage mapping and three syntax checks passed. No curriculum, CSS, assessment or learner records changed. Browser validation, persistence and canonical page shell remain pending. Merge #267 before this PR.
