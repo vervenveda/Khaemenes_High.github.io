@@ -1,99 +1,26 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <script src="../../../../../shared/course-entry-contract.js?v=20261012"></script>
 <script src="../../../../../shared/learner-scope-v1.js?v=20261012" data-learner-scope="algebra-2"></script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b10"><meta name="color-scheme" content="dark light"><title>Function Language, Notation &amp; Evaluation · Khaemenes Algebra II</title><link rel="stylesheet" href="../../../assets/styles.css"><style id="khaemenes-typography-standard">
-/* Khaemenes High presentation typography · 55 / 33 / 24 / 14 px.
-   All public pages receive this local, embedded policy for offline use.
-   Only presentation changes. Existing grids, gates, learner records, assessments and STOS are preserved.
-   Font names are optional installed system fonts; no downloads or third-party font services. */
-html:root:root body {
-  font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 400 !important;
-  line-height: 1.65 !important;
-  -webkit-text-size-adjust: 100%;
-  overflow-wrap: break-word;
-}
-html:root:root body :is(button, input, select, textarea) {
-  font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
-}
-html:root:root body :is(h1, h2, h3, h4, h5, h6, .page-title, .hero-title, .brand-title, .display-title, .site-title) {
-  font-family: Cinzel, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-weight: 400 !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body :is(.eyebrow, .kicker, .dialog-eyebrow, .dialog-kicker, .worksheet-kicker) {
-  font-family: Cinzel, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-size: 55px !important;
-  font-weight: 400 !important;
-  line-height: 1.15 !important;
-  letter-spacing: .02em !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body h1 {
-  font-size: 33px !important;
-  line-height: 1.2 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body h2,
-html:root:root body :is(.subtitle, .hero-subtitle, .hero-sub, .academy-comment),
-html:root:root body .hero .comment {
-  font-size: 24px !important;
-  line-height: 1.35 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-/* Do not replace responsive grids or fixed elements; prevent oversized titles from
-   demanding horizontal scrolling on narrow phone and tablet displays. */
-html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-header) {
-  min-width: 0;
-}
-@media print {
-  html:root:root body { font-size: 14px !important; }
-}
-</style>
-<script defer src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" data-official-vnv-ecosystem-toolbar="true"></script>
-<style id="algebra2-lesson-flow-prototype-v1">
-.algebra2-flow-card{text-align:center}
-.algebra2-flow-kicker{margin:0 0 8px;color:var(--gold2);font-family:Cinzel,Georgia,serif;font-size:16px!important;letter-spacing:.08em;text-transform:uppercase}
-.algebra2-flow-card>p,.algebra2-flow-card>ol,.algebra2-flow-card>div{max-width:900px;margin-left:auto;margin-right:auto}
-.algebra2-flow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
-.algebra2-flow-grid article{padding:17px;border:1px solid var(--soft);border-radius:7px;background:var(--bg)}
-.algebra2-flow-grid h3{margin-top:0}
-.algebra2-function-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.algebra2-function-map div{padding:18px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
-.algebra2-function-map span,.algebra2-function-map strong{display:block}
-.algebra2-function-map span{margin-bottom:8px;color:var(--muted)}
-.algebra2-function-map strong{font-size:1.1rem}
-.algebra2-reasoning,.algebra2-guided{display:grid;gap:10px;text-align:left}
-.algebra2-reasoning li,.algebra2-guided li{padding:12px 14px;border:1px solid var(--soft);border-radius:7px;background:var(--bg)}
-.algebra2-check{max-width:760px;margin:16px auto 0;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
-.algebra2-check summary{padding:12px 14px;cursor:pointer;white-space:nowrap}
-.algebra2-check p{padding:0 14px 14px}
-.algebra2-independent{border-top:4px solid var(--gold)}
-.algebra2-support-actions{justify-content:center}
-.algebra2-support-actions .btn{white-space:nowrap}
-@media(max-width:760px){.algebra2-flow-grid,.algebra2-function-map{grid-template-columns:1fr}}
-</style>
 
-</head>
-<body>
-<a class="skip" href="#main">Skip to main content</a>
-<header class="site-header"><div class="wrap header-inner">
-<div class="brand-group"><a class="brand-home" href="https://khaemenesacademy.org/" aria-label="Khaemenes Academy home">K</a><a class="brand-copy" href="../../../"><strong>Khaemenes Algebra II</strong><small>Open-Age Algebra II &amp; Advanced Functions</small></a></div>
-<div class="header-tools"><a class="header-control" href="../../../">Course Home</a><a class="header-control" href="../../../assessments/">Assessments</a><a class="header-control" href="../../../../tools/calculator" target="_blank" rel="noopener">Calculator</a><button class="header-control" id="themeToggle" type="button">◐ Theme</button></div>
-</div></header>
-<script>document.documentElement.dataset.theme=localStorage.getItem("khaemenes-theme")||"dark";addEventListener("DOMContentLoaded",()=>document.getElementById("themeToggle")?.addEventListener("click",()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;localStorage.setItem("khaemenes-theme",t)}));</script>
-<nav class="breadcrumb" aria-label="Breadcrumb"><div class="wrap"><a href="https://khaemenesacademy.org/">Khaemenes Academy</a><span>›</span><a href="../../../">Algebra II</a><span>›</span><a href="../">Unit 01</a><span>›</span><span aria-current="page">Lesson 01</span></div></nav>
-<main id="main" class="wrap" style="padding-bottom:90px">
-<section class="lesson-hero"><p class="eyebrow">Unit 01 · Lesson 01 · Open-Age</p><h1>Function Language, Notation &amp; Evaluation</h1><p>Function notation separates the name of a relationship from the value produced at a chosen input. Evaluation means substituting an allowed input everywhere the variable appears, preserving grouping and units.</p><div class="actions" style="justify-content:center"><a class="btn" href="../">Unit 01 Home</a><a class="btn primary" href="../../../units/unit-01/lessons/u01-l02.html">Next Lesson →</a></div></section>
-<div class="lesson-layout">
-<div class="lesson-main">
-<section class="lesson-section algebra2-flow-card" data-flow-step="recall">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#090b10">
+<title>Function Language, Notation &amp; Evaluation · Khaemenes Algebra II</title>
+
+<link rel="stylesheet" href="https://vervenveda.com/assets/khaemenes-math-engine-v2.css?v=2.2.1" data-khaemenes-math-engine-style="v2.2.3">
+
+
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const anchor=document.getElementById("mathLessonChrome");try{window.VNV333Ticker?.mount();const a=document.getElementById("vnv333NetworkTicker");if(a)document.body.insertBefore(a,anchor);window.VNV_TICKER?.autoPopulate({label:"Algebra II · Unit 01 · Lesson 01",max:14,before:"#mathLessonChrome"});const b=document.getElementById("vnvTickerAutoPopulate");if(b)document.body.insertBefore(b,anchor);window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Algebra II",icon:"K",home:"https://vervenveda.com/",actions:[]});const head=document.getElementById("vnvHeaderAutoPopulate");if(head)document.body.insertBefore(head,anchor)}catch(e){console.warn("Canonical lesson chrome unavailable",e)}},{once:true});</script>
+
+
+<style id="canonical-visual-lesson-style">body{margin:0;background:#e6dfce;color:#242c29;font:400 16px/1.65 Nunito,Arial,sans-serif}#main{width:100%;margin:0 auto}.kme-hero{text-align:center;background:#242c29;color:#fff8eb;padding:34px 14px}.kme-hero :is(h1,p){color:#fff8eb}.kme-hero h1{font:400 clamp(33px,6vw,66px)/1.2 Cinzel,Georgia,serif}.academy-eyebrow{font:400 33px Cinzel,Georgia,serif}.course-subtitle,.lesson-identity{font-size:24px}.wrap{width:min(1100px,calc(100% - 28px));margin:auto}.kme-hero-actions,.kme-algebra2-completion-list,.lesson-flow-grid,.algebra2-flow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kme-hero-actions .btn{background:#fff8eb;color:#242c29}.kme-section{padding:20px 0}.kme-lesson-accordion{margin:0 0 12px;border:1px solid #bfb5a2;border-radius:7px;background:#fffdf5;color:#242c29;overflow:hidden}.kme-lesson-accordion>summary{background:#242c29;color:#fff8eb;min-height:48px;padding:12px 40px;text-align:center;cursor:pointer;font-size:18px}.kme-accordion-body{padding:18px}.visual-card,.print-sheet,.card,.pause-card{background:#fffdf5;color:#242c29;padding:18px;border-radius:7px;text-align:center}.lesson-flow-grid article,.algebra2-flow-grid article,.algebra2-function-map>div,.problem-box,.reasoning-steps li,.guided-prompts li,.kme-algebra2-completion-list label{border:1px solid #d9cdb8;border-radius:7px;padding:12px;background:#fffdf5;color:#242c29}.lesson-flow-grid article,.algebra2-flow-grid article{min-width:0}.algebra2-function-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}.algebra2-function-map span,.algebra2-function-map strong{display:block}.algebra2-reasoning,.algebra2-guided{text-align:left}.algebra2-flow-card{text-align:center}.algebra2-flow-kicker{color:#755321;font-size:16px}.algebra2-flow-card>ol{text-align:left}.lesson-diagram{display:block;width:min(100%,420px);height:auto;margin:16px auto}.worksheet-grid{display:grid;gap:14px}.problem-box{text-align:left}.answer-lines i{display:block;border-bottom:1px solid #bfb5a2;height:30px}.reasoning-steps,.guided-prompts{text-align:left}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #242c29;border-radius:7px;background:#242c29;color:#fff8eb;min-height:44px;padding:8px 14px;font:inherit;text-decoration:none}.btn:disabled{opacity:.6}textarea{width:100%;font:inherit;padding:12px}.kme-algebra2-completion-list label{display:flex;align-items:center;gap:9px;text-align:left}.kme-algebra2-completion-list input{width:18px;height:18px}.pause-card{box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:12px auto!important;justify-self:center!important}.worksheet-head,.name-date{margin:12px 0}.lesson-flow-kicker{font-size:16px;color:#755321}.kme-status{text-align:center;padding:10px}.screen-only{display:block}@media(max-width:600px){.lesson-flow-grid,.algebra2-flow-grid,.algebra2-function-map,.kme-algebra2-completion-list{grid-template-columns:1fr}.kme-accordion-body{padding:10px}}@media print{.kme-hero-actions,#inspectionChecklist,.kme-status{display:none!important}details:not([open])>.kme-accordion-body{display:block!important}} .lesson-layout{width:min(1100px,calc(100% - 28px));margin:20px auto}.lesson-main,.lesson-sidebar{display:block}.kme-algebra2-completion{width:min(1100px,calc(100% - 28px));margin:20px auto;background:#fffdf5;padding:18px;border:1px solid #bfb5a2;border-radius:7px}.kme-algebra2-completion-item{display:flex;align-items:center;gap:10px;border:1px solid #bfb5a2;padding:12px;border-radius:7px}.kme-algebra2-completion-jump{background:none;border:0;text-align:left;color:inherit;font:inherit}.kme-algebra2-completion-jump small{display:block}.kme-engine-locked{opacity:.6}.lesson-mastery-gate input{max-width:100%;font:inherit}.lesson-mastery-gate label{display:block}footer.kme-footer{background:#242c29;color:#fff8eb;text-align:center;padding:24px;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;z-index:9999}.lesson-next-step{text-align:center;padding:16px}.lesson-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.lesson-next-step .actions,.lesson-support-actions{justify-content:center}.lesson-mastery-gate{padding:12px}.kme-algebra2-completion-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:600px){.kme-algebra2-completion-list{grid-template-columns:1fr}}@media print{footer,.screen-only,.kme-hero-actions,.kme-algebra2-completion{display:none!important}.lesson-layout{width:100%;margin:0}.lesson-main>details{display:block!important}.lesson-main>details>summary{display:none!important}.lesson-main>details>.kme-accordion-body{display:block!important}.lesson-main>.pause-card{display:none!important}}#algebra2LessonCompletionStatus{width:100%;max-width:none;margin:18px auto 0;text-align:center!important}#algebra2LessonCompletion .kme-algebra2-completion>p{text-align:center;margin-inline:auto}#geometryAppliedConnectionSlot #khaeAppliedConnection{width:100%;max-width:100%;margin:0 auto;box-sizing:border-box;text-align:center}#geometryAppliedConnectionSlot .actions{justify-content:center}#geometryFormativeEvidenceSlot #khaeHighFormativeEvidence{width:100%!important;max-width:100%!important;margin:0 auto!important;box-sizing:border-box}#geometryFormativeEvidenceSlot,#geometryAppliedConnectionSlot{min-width:0}#main .lesson-section{background:#fffdf5;color:#242c29;padding:14px;text-align:center}#main .a2-depth-visual svg{max-width:100%;height:auto}#main .a2-depth-example-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}#main .lesson-mastery-gate{border:1px solid #bfb5a2;border-radius:7px;margin:12px 0}#main .lesson-evidence-rubric{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}#main .lesson-evidence-rubric select{width:100%}#main .lesson-next-step{width:min(1100px,calc(100% - 28px));margin:auto}</style>
+</head><body data-lesson-id="u01-l01" data-clean-math-shell="true" data-canonical-header-owner="true"><div id="mathLessonChrome" hidden></div><a class="skip" href="#main">Skip to lesson</a><main id="main" class="khaemenes-math-engine" data-khaemenes-math-engine="2.2.1" data-engine-owner="canonical"><header class="hero kme-hero"><div class="wrap"><p class="academy-eyebrow">Khaemenes Academy</p><h1>Algebra II</h1><p class="course-subtitle">High School Mathematics</p><p class="lesson-identity">Unit 01 · Lesson 01 · Function Language, Notation &amp; Evaluation</p><p class="essential-question">Function notation separates the name of a relationship from the value produced at a chosen input. Evaluation means substituting an allowed input everywhere the variable appears, preserving grouping and units.</p><nav class="actions kme-hero-actions"><a class="btn" href="#learn">Main Lesson</a><a class="btn" href="#reading">Reading Room</a><button class="btn" type="button" id="algebra2LearningTools">Learning Tools</button><button class="btn" type="button" id="printLesson">Print Lesson</button></nav></div></header><div class="lesson-layout" id="learn"><div class="lesson-main"><details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="recall"><summary>Learning Goals & Warm-up</summary><div class="kme-accordion-body"><section class="lesson-section algebra2-flow-card" data-flow-step="recall">
   <p class="algebra2-flow-kicker">01 · Recall</p>
   <h2>Recall the difference between an expression and an output</h2>
   <div class="algebra2-flow-grid">
@@ -101,9 +28,8 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
     <article><h3>Output</h3><p><strong>f(−2)</strong> asks for the value produced when the input is −2.</p></article>
   </div>
   <details class="algebra2-check"><summary>Check</summary><p>Function notation names the output of a relationship. It is not multiplication.</p></details>
-</section>
-
-<section class="lesson-section algebra2-flow-card" data-flow-step="see">
+</section></div></details><details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="lesson-record"><summary>Your Lesson Record</summary><div class="kme-accordion-body"><article class="card"><h3>Local lesson record</h3><label><input id="lessonComplete" type="checkbox"> Mark lesson complete</label><p id="lessonStatus"></p><label>Private local note<textarea id="lessonNote" placeholder="Strategy, correction, question, or evidence note"></textarea></label><div class="actions"><button class="btn" id="saveLessonNote" type="button">Save Note</button></div></article></div></details>
+<details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="see" id="reading"><summary>Visual Model · Reading Room</summary><div class="kme-accordion-body"><section class="lesson-section algebra2-flow-card" data-flow-step="see">
   <p class="algebra2-flow-kicker">02 · See</p>
   <h2>See function notation as input → rule → output</h2>
   <div class="algebra2-function-map" role="img" aria-label="Input negative two enters the rule three x squared minus two x plus one and produces output seventeen">
@@ -112,9 +38,8 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
     <div><span>Output</span><strong>17</strong></div>
   </div>
   <p>The input replaces every x in the rule. Parentheses preserve the substituted value before simplifying.</p>
-</section>
-
-<section class="lesson-section algebra2-flow-card" data-flow-step="worked">
+</section></div></details>
+<details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="worked"><summary>Worked Example</summary><div class="kme-accordion-body"><section class="lesson-section algebra2-flow-card" data-flow-step="worked">
   <p class="algebra2-flow-kicker">03 · Worked</p>
   <h2>Follow a complete evaluation</h2>
   <p><strong>Problem:</strong> If f(x)=3x²−2x+1, find f(−2).</p>
@@ -125,16 +50,14 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
     <li><strong>State the result:</strong> f(−2)=17.</li>
   </ol>
   <p class="notice"><strong>Reasoning habit:</strong> write the substituted expression before simplifying.</p>
-</section>
-
-<section class="lesson-section algebra2-flow-card" data-flow-step="explain">
+</section></div></details><details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="represent"><summary>Deep Example Studio</summary><div class="kme-accordion-body"><div id="algebra2DepthSlot"></div></div></details>
+<details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="explain"><summary>Mathematical Explanation</summary><div class="kme-accordion-body"><section class="lesson-section algebra2-flow-card" data-flow-step="explain">
   <p class="algebra2-flow-kicker">04 · Explain</p>
   <h2>Explain what the notation means</h2>
   <p><strong>Sentence frame:</strong> “f(a) means the output of function f when the input is a.”</p>
   <p>For a contextual function, include units. If C(t)=24+0.15t and C(100)=39, explain what 100 represents and what the output 39 represents.</p>
-</section>
-
-<section class="lesson-section algebra2-flow-card" data-flow-step="guided">
+</section></div></details>
+<details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="guided"><summary>Guided Practice</summary><div class="kme-accordion-body"><section class="lesson-section algebra2-flow-card" data-flow-step="guided">
   <p class="algebra2-flow-kicker">05 · Guided</p>
   <h2>Try one with support</h2>
   <p>Evaluate g(3) for g(x)=2x³−5x.</p>
@@ -144,9 +67,8 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
     <li>Combine the terms.</li>
   </ol>
   <details class="algebra2-check"><summary>Check your reasoning</summary><p>g(3)=2(3³)−5(3)=2(27)−15=54−15=<strong>39</strong>.</p></details>
-</section>
-
-<section class="lesson-section algebra2-flow-card algebra2-independent" data-flow-step="independent">
+</section></div></details><article class="pause-card"><h2>3-Minute Reset</h2><p>Rest your eyes, stretch, and return ready to reason.</p></article>
+<details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="independent"><summary>Lesson Practice</summary><div class="kme-accordion-body"><section class="lesson-section algebra2-flow-card algebra2-independent" data-flow-step="independent">
   <p class="algebra2-flow-kicker">06 · Independent</p>
   <h2>Complete the practice independently</h2>
   <ol>
@@ -156,9 +78,8 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
     <li>Use the calculator to verify one result and document the setup.</li>
     <li>Connect symbolic, graphical, numerical, and contextual representations in one paragraph.</li>
   </ol>
-</section>
-
-<section class="lesson-section algebra2-flow-card" data-flow-step="error">
+</section></div></details>
+<details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="error"><summary>Error Analysis</summary><div class="kme-accordion-body"><section class="lesson-section algebra2-flow-card" data-flow-step="error">
   <p class="algebra2-flow-kicker">07 · Error</p>
   <h2>Find the notation mistake</h2>
   <p>A learner reads f(3) as “f times 3.”</p>
@@ -166,9 +87,8 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
     <article><h3>Error</h3><p>The learner treats function notation as multiplication.</p></article>
     <article><h3>Repair</h3><p>f(3) means “the output of function f at input 3.” Substitute 3 for x in the rule.</p></article>
   </div>
-</section>
-
-<section class="lesson-section algebra2-flow-card" data-flow-step="transfer">
+</section></div></details>
+<details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="transfer"><summary>Global Application</summary><div class="kme-accordion-body"><section class="lesson-section algebra2-flow-card" data-flow-step="transfer">
   <p class="algebra2-flow-kicker">08 · Transfer</p>
   <h2>Apply function notation to a real model</h2>
   <p>Create a function for a fee, conversion, measurement, or rate process. Define the input and output units, evaluate the function at two inputs, and state one limitation of the model.</p>
@@ -178,33 +98,24 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
     <a class="btn" href="../../../index.html#practice">Lab</a>
   </div>
   <p class="notice">These supports help practice and verification. They do not award lesson mastery.</p>
-</section>
-
-<section class="lesson-section algebra2-flow-card" data-flow-step="feedback">
+</section></div></details>
+<details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="feedback"><summary>Feedback & Revision</summary><div class="kme-accordion-body"><section class="lesson-section algebra2-flow-card" data-flow-step="feedback">
   <p class="algebra2-flow-kicker">09 · Feedback</p>
   <h2>Check the quality of your reasoning</h2>
   <div class="algebra2-flow-grid">
     <article><h3>Ready</h3><p>Your substitution is visible, grouping is preserved, units are stated when needed, and the result is verified.</p></article>
     <article><h3>Review</h3><p>If any of those pieces are missing, return to Worked, Guided, or Error before submitting mastery evidence.</p></article>
   </div>
-</section>
-
-<section class="lesson-section algebra2-flow-card" data-flow-step="reflect">
+</section></div></details>
+<details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="reflect"><summary>Reflection</summary><div class="kme-accordion-body"><section class="lesson-section algebra2-flow-card" data-flow-step="reflect">
   <p class="algebra2-flow-kicker">10 · Reflect</p>
   <h2>One-minute reflection</h2>
   <p><strong>What is the clearest way to explain the difference between f(x) and multiplication?</strong></p>
   <p>Use the local lesson note below to record a strategy, correction, or question that will help on the next lesson.</p>
-</section>
-</div>
-<aside class="lesson-side">
-<article class="card"><h3>Local lesson record</h3><label><input id="lessonComplete" type="checkbox"> Mark lesson complete</label><p id="lessonStatus"></p><label>Private local note<textarea id="lessonNote" placeholder="Strategy, correction, question, or evidence note"></textarea></label><div class="actions"><button class="btn" id="saveLessonNote" type="button">Save Note</button><button class="btn" id="printLesson" type="button">Print</button></div></article>
-<article class="card"><h3>Connected routes</h3><div class="actions"><a class="btn" href="../practice/foundation.html">Foundation Practice</a><a class="btn" href="../practice/core.html">Core Practice</a><a class="btn" href="../practice/extended.html">Extended Practice</a><a class="btn" href="../assessment/mastery-check.html">Unit Mastery</a><a class="btn" href="../projects/01-project.html">Applied Investigation</a></div></article>
-<article class="card"><h3>Calculator policy</h3><p>Technology supports exploration and verification. Record the expression, settings, exact form, approximation, domain, and reasonableness check.</p><a class="btn primary" href="../../../../tools/calculator" target="_blank" rel="noopener">Open Calculator v4</a></article>
-</aside>
-</div>
-</main>
-<script>document.body.dataset.lessonId="u01-l01";</script><script src="../../../assets/algebra2-unit01-depth-companion-v1.js"></script><script src="../../../assets/lesson-tools.js"></script><footer class="footer"><div class="wrap footer-inner"><span>KH-MATH-A2 · Open-Age Algebra II</span><span>Local-first · Printable · Jennifer Kay Pearl · 2026</span></div></footer><!-- KHAEMENES_HIGH_FORMATIVE_EVIDENCE_V1 -->
-<script src="../../../../../shared/high-school-learning-context-v1.js"></script>
-<script src="../../../../../shared/high-school-formative-evidence-v1.js"></script>
-
-</body></html>
+</section></div></details><details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="pathways"><summary>Learning Pathways & Connected Studio</summary><div class="kme-accordion-body"><article class="card"><h3>Connected routes</h3><div class="actions"><a class="btn" href="../practice/foundation.html">Foundation Practice</a><a class="btn" href="../practice/core.html">Core Practice</a><a class="btn" href="../practice/extended.html">Extended Practice</a><a class="btn" href="../assessment/mastery-check.html">Unit Mastery</a><a class="btn" href="../projects/01-project.html">Applied Investigation</a></div></article></div></details><details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="calculator"><summary>Calculator Policy</summary><div class="kme-accordion-body"><article class="card"><h3>Calculator policy</h3><p>Technology supports exploration and verification. Record the expression, settings, exact form, approximation, domain, and reasonableness check.</p><a class="btn primary" href="../../../../tools/calculator" target="_blank" rel="noopener">Open Calculator v4</a></article></div></details><details class="kme-lesson-accordion kme-algebra2-accordion" data-checklist-section="vocabulary"><summary>Vocabulary Bridge</summary><div class="kme-accordion-body"><div id="algebra2VocabularySlot"><p>Review the unit vocabulary in Vocabulary Studio.</p><a class="btn" id="khae-lesson-vocabulary-studio-link" href="../../../../tools/vocabulary-studio.html?course=algebra-2&amp;unit=01" target="_blank" rel="noopener noreferrer">Vocabulary Studio · Unit 01</a></div></div></details><details class="kme-lesson-accordion kme-algebra2-accordion"><summary>Lesson Evidence</summary><div class="kme-accordion-body"><div id="geometryFormativeEvidenceSlot"></div></div></details></div></div><section id="lessonNextStep" class="lesson-next-step"><div class="actions"><a class="btn" href="../">Unit 01 Home</a><a class="btn primary kme-engine-locked" data-algebra2-progression-action="true" data-algebra2-checklist-locked="true" aria-disabled="true" href="#algebra2LessonCompletion">Next Lesson →</a></div></section></main><footer class="footer screen-only kme-footer">Khaemenes Academy · Algebra II</footer><script src="../../../assets/algebra2-unit01-depth-companion-v1.js?v=20261130-clean"></script><script src="../../../assets/algebra2-math-lesson-v2-adapter.js?v=20261130-clean"></script><script src="https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1"></script><script>document.addEventListener("khae-algebra2-lesson-ready",()=>{window.KhaemenesMathEngine?.mount({level:"high-school",courseId:"algebra-2",unitId:"unit-01",lessonId:"lesson-01",evidenceMode:"procedural",assessmentMode:false,closedBook:false,masteryAuthority:"algebra2-progression"});window.KhaemenesAlgebra2LessonV2?.normalize();},{once:true});</script><script src="../../../assets/lesson-tools.js?v=20261130-clean"></script><script src="../../../../../shared/high-school-learning-context-v1.js"></script><script src="../../../../../shared/high-school-formative-evidence-v1.js?v=20261130-geometry-slot"></script><script>window.KhaemenesClassToolsConfigV1={id:"math-engine",match:()=>true,toggleLabel:"Tools",ariaLabel:"Mathematics learning tools",tools:[{type:"link",label:"Calculator",href:"https://vervenveda.com/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"},{type:"link",label:"Games",href:"../../../../assets/learning-games/"},{type:"notes",label:"Notes"},{type:"help",label:"Help"}],help:{title:"Algebra II learning tools",paragraphs:["Use learning resources to support algebraic reasoning. Tools do not award mastery."]}};</script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="canonical-math"></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" defer></script></body></html>
