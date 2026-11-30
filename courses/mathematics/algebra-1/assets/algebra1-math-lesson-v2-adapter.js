@@ -486,7 +486,7 @@
  }
  function normalize(){
    if(sharedLesson()&&document.body.dataset.algebraSharedReady!=="true")return;
-   if((window.KHAE_UNIT01||Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit)===2)&&document.body.dataset.mode==="lesson"&&document.body.dataset.algebra1LessonRender!=="ready")return;
+   if((window.KHAE_UNIT01||[2,3].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit)))&&document.body.dataset.mode==="lesson"&&document.body.dataset.algebra1LessonRender!=="ready")return;
    if(document.body?.dataset.algebra1EntryLocked==="true"||document.body?.dataset.masteryLocked==="true"||document.documentElement.dataset.mathEntryBlocked==="true")return;
    const main=$("#main")||$("main");if(main){main.classList.add("khaemenes-math-engine");main.dataset.khaemenesMathEngine=VERSION}
    if(document.body?.dataset?.mode==="lesson"&&((window.KHAE_UNIT01&&/^[1-6]$/.test(document.body.dataset.lesson))||[2,3,4,5,6,7,8,9].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit)))&&main?.querySelector("article.card"))document.body.dataset.algebraPresentation="prealgebra-pilot";
