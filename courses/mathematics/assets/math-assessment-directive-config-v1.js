@@ -33,6 +33,12 @@ global.KhaemenesMathAssessmentDirectiveConfig=Object.freeze({
    label:"Begin 6-Week Preparatory Course",
    href:courses["pre-algebra"].unit0
   }),
+  "geometry":Object.freeze({
+   title:"Geometry preparatory support recommended",
+   message:"This readiness result is below 80%. You may strengthen prerequisite skills through the six-week Geometry preparatory pathway before beginning or continuing the official course.",
+   label:"Open Geometry Preparatory Course",
+   href:courses["geometry"].unit0
+  }),
   "algebra-1":Object.freeze({
    title:"Build the Pre-Algebra foundation first",
    message:"This Algebra I readiness result is below 80%. Continue through Pre-Algebra before returning to the Algebra I readiness assessment.",
