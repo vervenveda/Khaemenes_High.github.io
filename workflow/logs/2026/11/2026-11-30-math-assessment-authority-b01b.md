@@ -1,0 +1,9 @@
+# Mathematics Bubble 01B — Algebra II prerequisite authority
+
+PR 296 confirmed merged. Main tree a473b6d7cf6377f37b78cb7fa95766ab8e6d33fe. 68 primary assessment routes: 52 unit mastery, four diagnostics, four weekly centers, eight cumulative exams; one supplementary Pre-Algebra final work page. Inventory is route-level, not full source certification.
+
+Confirmed: Algebra II Unit 01, midterm and final inline gates enforced outdated mandatory readiness. Unit 01 omitted weekly evidence; cumulative exams checked unit summaries rather than full evidence chains. Midterm inline gate did not explicitly require active learner. Shared unit engine and Unit 01 writer use uNN-mastery; progression reader used unit-NN-mastery only.
+
+Repair: three inline missingPrereqs functions delegate to existing KhaemenesAlgebra2Progression.missingFor with the existing record identifier; explicit active profile check and fail-closed unavailable authority. Load existing authority synchronously before inline scripts, with versioned URL. Correct prerequisite guidance. Progression reader recognizes both published unit identifiers through existing numeric mastery validator without rewriting records. Retain lesson/week/unit and reviewed midterm requirements. No third assessment engine introduced.
+
+Validation: exact embedded BANK line equality checked before each HTML update. Targeted source transformations guarded for expected anchors. No runtime/browser test executed in this session; service-worker/offline release, mixed evidence evaluator authority, identity changes during attempts, other consumers of aliases, fixed-form retake policy and remaining assessment routes require verification. No question bank, scoring algorithm, thresholds, record writer or stored learner data intentionally changed. This is a partial Bubble 01B repair, not full ownership certification.
