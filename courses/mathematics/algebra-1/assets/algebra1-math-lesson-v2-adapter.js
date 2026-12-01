@@ -34,6 +34,7 @@
   ["reflection","Reflection","reflection"]
  ];
  let bound=false,observing=false;
+ let unit01ResetTaken=false;
  const $=(s,r=document)=>r.querySelector(s);
  const $$=(s,r=document)=>[...r.querySelectorAll(s)];
  const lessonId=()=>window.LESSON_DATA?.id||(window.PAGE_REF?.type==="lesson"?"u"+String(window.PAGE_REF.unit).padStart(2,"0")+"-l"+String(window.PAGE_REF.lesson).padStart(2,"0"):null)||document.body?.dataset?.lessonId||location.pathname.split("/").pop()?.replace(/\.html$/,"")||"lesson";
@@ -425,11 +426,14 @@
        '<span class="kme-completion-note">'+(auto?'Completes automatically when its activity requirement is met.':'Check when you have reviewed this section.')+'</span>'+
        '</span></button></div>';
    }).join("");
+   if(unit01Rubric()&&$("#optional-three-minute-reset")){
+     target.insertAdjacentHTML("beforeend",'<div class="kme-completion-item'+(unit01ResetTaken?' is-complete':'')+'"><input type="checkbox" id="unit01OptionalResetCheck" aria-label="Optional: mark 3-Minute Reset taken" '+(unit01ResetTaken?'checked':'')+'><button type="button" class="kme-completion-jump" id="unit01OptionalResetJump"><span class="kme-completion-copy"><span class="kme-completion-label">3-Minute Reset</span><span class="kme-completion-note">Optional · Rest, stretch, refocus</span></span></button></div>');
+   }
    const done=items.filter(([k,,m])=>itemComplete(k,m)).length;
    const s=score(),ready=complete()&&Number(s)>=threshold()&&persistenceHealthy;
    const record=$("#unit01LessonRecord");if(record&&unit01Rubric())record.textContent="Saved best lesson score: "+(s===null?"Not yet scored":s+"%")+" · Required mastery: "+threshold()+"%.";
    const status=$("#lessonCompletionStatus");
-   if(status)status.textContent=done+" of "+items.length+" sections complete · Practice mastery: "+(s===null?"not scored":s+"%")+" · "+(ready?"Ready to move forward.":"Complete every box and reach "+threshold()+"% mastery to continue.")+persistenceNote();
+   if(status)status.textContent=done+" of "+items.length+" sections complete · Practice mastery: "+(s===null?"not scored":s+"%")+" · "+(ready?"Ready to move forward.":(unit01Rubric()?"Complete every required box and reach ":"Complete every box and reach ")+threshold()+"% mastery to continue.")+persistenceNote();
  }
  function ensureCompletionCard(){
    if($("#lessonCompletion"))return;
@@ -477,6 +481,8 @@
  function bind(){
    if(bound)return; bound=true;
    if(unit01Rubric()){
+     document.addEventListener("change",e=>{if(e.target.id==="unit01OptionalResetCheck"){unit01ResetTaken=e.target.checked;e.target.closest(".kme-completion-item")?.classList.toggle("is-complete",unit01ResetTaken)}});
+     document.addEventListener("click",e=>{if(e.target.closest("#unit01OptionalResetJump")){const d=$("#optional-three-minute-reset");if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});d.querySelector("summary")?.focus({preventScroll:true})}}});
      const id=lessonId(),p=ensureProgress();
      for(const [selector,field] of [["#guided","lessonNotes"],["#reflection","reflections"]]){
        const el=$(selector);if(!el)continue;el.value=typeof p[field]?.[id]==="string"?p[field][id]:"";
