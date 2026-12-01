@@ -673,159 +673,6 @@ body :is(p,li,small,label,button,input,select,textarea,figcaption,caption,td,th,
 .hero h1 .high-hero-school{}
 @media(max-width:560px){.hero h1{}}
 
-/* Khaemenes Academy · campus landing standard · derived verbatim from Academy Home.
-   Campus-specific hero, body, curriculum and student-grade lessons remain unchanged. */
-
-/* Homepage only. Match Verve N Veda's compact ticker -> identity/nav/menu -> tools.
-   Overrides legacy grid CSS; keeps all original links and menu authority. */
-:root{--khae-header-height:60px!important;--khae-sticky-stack:calc(var(--khae-ticker-height) + var(--khae-header-height))}
-header[data-khae-header]{
- min-height:60px!important;height:auto!important;padding:0!important;
- position:sticky!important;top:var(--khae-ticker-height)!important;
- z-index:2147480000!important
-}
-header[data-khae-header] [data-khae-header-inner]{
- display:grid!important;
- grid-template-columns:minmax(185px,auto) minmax(0,1fr) minmax(0,auto) 42px!important;
- grid-template-rows:minmax(60px,auto)!important;
- width:calc(100% - 24px)!important;max-width:none!important;margin:0 12px!important;
- min-height:60px!important;padding:4px 0!important;gap:8px!important;
- align-items:center!important
-}
-header[data-khae-header] [data-khae-brand]{
- grid-column:1!important;grid-row:1!important;justify-self:start!important;
- display:flex!important;align-items:center!important;gap:8px!important;
- min-width:0!important;max-width:100%!important
-}
-header[data-khae-header] [data-khae-brand-mark]{
- width:32px!important;height:32px!important;flex:0 0 32px!important;
- font:400 16px/1 var(--khae-serif)!important
-}
-header[data-khae-header] [data-khae-brand-name]{
- font:400 clamp(16px,1.12vw,16px)/1.15 var(--khae-serif)!important;
- letter-spacing:.025em!important;white-space:nowrap!important
-}
-header[data-khae-header] [data-khae-brand-sub]{
- display:block!important;margin-top:2px!important;
- font:400 16px/1.15 var(--khae-sans)!important;
- letter-spacing:0!important;text-transform:none!important;
- white-space:nowrap!important
-}
-header[data-khae-header] [data-khae-nav]{
- grid-column:2!important;grid-row:1!important;justify-self:center!important;
- display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
- gap:4px!important;width:100%!important;min-width:0!important;
- padding:0!important;border:0!important;
- overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin
-}
-header[data-khae-header] [data-khae-nav] a{
- display:inline-flex!important;flex:0 0 auto!important;
- min-height:32px!important;padding:6px 8px!important;
- font:400 16px/1.15 var(--khae-sans)!important;
- letter-spacing:.025em!important;white-space:nowrap!important;
- border:0!important;border-radius:7px!important;background:transparent!important;
- text-transform:uppercase!important
-}
-header[data-khae-header] [data-khae-actions]{
- grid-column:3!important;grid-row:1!important;justify-self:end!important;
- display:flex!important;flex-wrap:nowrap!important;
- align-items:center!important;gap:5px!important;width:auto!important;
- min-width:0!important;padding:0!important
-}
-header[data-khae-header] [data-khae-actions] a{
- display:inline-flex!important;flex:0 0 auto!important;
- width:auto!important;min-width:0!important;min-height:32px!important;
- padding:7px 8px!important;font:400 16px/1.2 var(--khae-sans)!important;
- letter-spacing:.015em!important;white-space:nowrap!important;
- overflow-wrap:normal!important;border-radius:7px!important
-}
-header[data-khae-header] [data-vnv-ecosystem-slot]{
- grid-column:4!important;grid-row:1!important;justify-self:end!important;
- align-self:center!important;width:40px!important;min-width:40px!important;height:40px!important;
- display:grid!important;place-items:center!important
-}
-header[data-khae-header] #vnvEcosystemMenuButton{
- width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;
- padding:0!important;display:grid!important;place-items:center!important
-}
-@media(max-width:1150px){
- header[data-khae-header] [data-khae-header-inner]{
-  grid-template-columns:minmax(176px,auto) minmax(0,1fr) minmax(0,auto) 42px!important
- }
- header[data-khae-header] [data-khae-actions] a{font-size:16px!important;padding:6px!important}
-}
-@media(max-width:900px){
- header[data-khae-header] [data-khae-header-inner]{
-  grid-template-columns:minmax(0,1fr) auto 42px!important;
-  grid-template-rows:50px auto!important;gap:0 7px!important
- }
- header[data-khae-header] [data-khae-brand]{grid-column:1!important;grid-row:1!important}
- header[data-khae-header] [data-vnv-ecosystem-slot]{grid-column:3!important;grid-row:1!important}
- header[data-khae-header] [data-khae-nav]{
-  grid-column:1/-1!important;grid-row:2!important;
-  justify-content:center!important;min-height:34px!important;
-  border-top:1px solid var(--khae-line)!important
- }
- header[data-khae-header] [data-khae-actions]{
-  grid-column:2!important;grid-row:1!important;justify-self:end!important
- }
- header[data-khae-header] [data-khae-actions] a{display:none!important}
- header[data-khae-header] [data-khae-actions] a:first-child{display:inline-flex!important}
-}
-@media(max-width:520px){
- header[data-khae-header] [data-khae-header-inner]{
-  width:calc(100% - 16px)!important;margin:0 8px!important;
-  grid-template-columns:minmax(0,1fr) auto 40px!important
- }
- header[data-khae-header] [data-khae-brand-mark]{
-  width:30px!important;height:30px!important;flex-basis:30px!important
- }
- header[data-khae-header] [data-khae-brand-name]{font-size:16px!important}
- header[data-khae-header] [data-khae-brand-sub]{display:none!important}
- header[data-khae-header] [data-khae-nav]{justify-content:flex-start!important}
-}
-
-/* Front Desk polish: smaller regular-weight account navigation. */
-header[data-khae-header] [data-khae-actions]{
-  gap:5px!important;align-items:center!important
-}
-header[data-khae-header] [data-khae-actions] a,
-header[data-khae-header] [data-khae-actions] a:not([data-khae-secondary]){
-  min-height:30px!important;max-height:none!important;
-  padding:5px 9px!important;
-  font:400 16px/1.22 "Brandon Grotesque","Avenir Next","Segoe UI",Arial,sans-serif!important;
-  letter-spacing:0!important;text-transform:none!important;
-  border:1px solid rgba(16,43,67,.29)!important;
-  border-radius:7px!important;
-  background:#fffdf8!important;color:#233e34!important;
-  box-shadow:none!important;white-space:nowrap!important
-}
-header[data-khae-header] [data-khae-actions] a:hover,
-header[data-khae-header] [data-khae-actions] a:focus-visible{
-  background:#f0ede4!important;border-color:#6d8374!important;
-  color:#172b24!important
-}
-@media(max-width:1150px){
-  header[data-khae-header] [data-khae-actions] a{font-size:16px!important;padding:5px 6px!important}
-}
-
-/* Existing High School directory button stays available while the Academy's
-   single far-right hamburger belongs to the ecosystem menu. */
-header[data-khae-header].site-header [data-khae-nav] #menuButton {
- display:inline-flex!important; width:auto!important; min-width:0!important; height:auto!important;
- min-height:32px!important; padding:6px 8px!important; white-space:nowrap!important;
- font:400 16px/1.15 var(--khae-sans)!important; color:#2c3933!important;
- background:transparent!important; border:0!important; border-radius:7px!important;
- text-transform:uppercase!important; letter-spacing:.025em!important
-}
-header[data-khae-header].site-header [data-khae-nav] #menuButton .menu-lines {display:none!important}
-header[data-khae-header].site-header [data-khae-actions] #installButton:disabled,
-header[data-khae-header].site-header [data-khae-actions] #installButton[hidden]{display:none!important}
-/* Do not allow old campus header declarations to shrink or hide the Academy identity. */
-header[data-khae-header] [data-khae-brand-name] strong,
-header[data-khae-header] [data-khae-brand-name]{font-weight:400!important}
-@media print{header[data-khae-header]{position:static!important}}
-
 .legacy-family-tools{margin-top:14px;border:1px solid var(--line,#d7d2c4);border-radius:7px;padding:10px 12px;background:rgba(255,255,255,.48)}.legacy-family-tools>summary{cursor:pointer;font-size:16px;font-weight:600}.legacy-family-tools .portal-links{margin-top:10px}
 
 /* High School homepage only: Academy Front Desk typography and centered visual rhythm. */
@@ -1029,7 +876,7 @@ html:root:root body[data-khae-campus-front-desk="true"] main#main .high-frontdes
 :root{--vnv-333-ticker-height:33px;--vnv-autopopulate-ticker-height:33px;--high-shell-radius:7px}
 body > #vnv333NetworkTicker{top:0!important;margin:0!important;box-shadow:none!important}
 body > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important;margin:0!important}
-body > #vnvHeaderAutoPopulate{top:calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px))!important;margin-top:0!important}
+body > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important;margin-top:0!important}
 body[data-high-universal-shell="true"] .hero{background:#243038!important;background-image:none!important;color:#fff8e9!important}
 body[data-high-universal-shell="true"] .hero .eyebrow{margin:0!important;color:#fff8e9!important;font:400 33px/1.15 Cinzel,Georgia,serif!important;letter-spacing:.03em!important;text-transform:none!important}
 body[data-high-universal-shell="true"] .hero h1{margin:8px auto 0!important;color:#fff8e9!important;font:400 66px/1.05 Cinzel,Georgia,serif!important;letter-spacing:.02em!important}
@@ -1176,15 +1023,6 @@ html:root:root body main :is(p,li,small,summary,label,td,th,figcaption,blockquot
 html:root:root body main :is(a.button,.button,.btn,button:not(.pinned-chip button),.portal-links a,.department-link,.grade-actions a,.course-actions a,.transition-actions a,.tool-link,.high-quick-grid a){font-size:max(16px,1rem)!important;line-height:1.35!important;white-space:normal!important}
 html:root:root body main :is(input,select,textarea){font-size:16px!important}
 html:root:root body main :is(.kicker,.eyebrow){font-size:16px!important;line-height:1.4!important}
-/* Canonical six-control dock stays six controls; High School color treatment only. */
-html:root:root body #vnvEcosystemUtilityDock{background:#172832!important;border:1px solid #be963b!important;box-shadow:0 11px 32px rgba(0,0,0,.3)!important;width:min(396px,calc(100vw - 24px))!important}
-html:root:root body #vnvEcosystemUtilityDock>a,html:root:root body #vnvEcosystemUtilityDock>button{box-sizing:border-box!important;min-height:52px!important;height:auto!important;max-height:none!important;font:400 16px/1.15 Nunito,Arial,sans-serif!important;white-space:normal!important;overflow-wrap:break-word!important;padding:8px 5px!important;color:#fffaf0!important;-webkit-text-fill-color:#fffaf0!important;background:#284653!important;border-color:#66808a!important}
-html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="profile"]{background:#315e86!important;border-color:#8aa5b9!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="updates"]{background:#63394f!important;border-color:#aa8299!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="mentor"]{background:#765626!important;border-color:#c29a4e!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="support"]{background:#28634e!important;border-color:#6c9986!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html:root:root body #vnvEcosystemUtilityDock [data-vnv-tool="beta"]{background:#1e263b!important;border-color:#b29a58!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-@media(max-width:390px){html:root:root body #vnvEcosystemUtilityDock{width:min(354px,calc(100vw - 16px))!important;padding:7px!important;gap:5px!important}html:root:root body #vnvEcosystemUtilityDock>a,html:root:root body #vnvEcosystemUtilityDock>button{font-size:16px!important;padding:6px 3px!important}}
 /* High School local directory and breadcrumb readability: scoped outside shared chrome. */
 html:root:root body .breadcrumb-bar .breadcrumbs{
   font-size:16px!important;line-height:1.45!important;
@@ -2212,19 +2050,19 @@ window.addEventListener("storage",e=>{
 
 
 
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
-
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
+<script>window.VNV333Ticker?.mount?.();</script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script>VNV_TICKER.autoPopulate({label:"High School Quick Links",max:12});</script>
-<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"High School · Grades 9–12","icon":"K","home":"https://vervenveda.com/Khaemenes_Academy.github.io/","actions":[]});</script>
+<script>window.VNV_TICKER?.autoPopulate?.({label:"High School Quick Links",max:12,before:".breadcrumb-bar"});</script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
+<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"High School · Grades 9–12","icon":"K","home":"https://vervenveda.com/","actions":[]});</script>
 <script src="./assets/high-school-main-landing-class-tools-v1.js?v=20261129-header-owner" defer data-high-main-landing-tools="v1"></script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
 <script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
 <script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
-<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-main-landing"></script>
-<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js?v=1.0.3"></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.2" defer data-vnv-class-tools="high-main-landing"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js?v=1.0.11"></script>
 <!-- High School landing-only navigation and contrast repair; no shared ecosystem files modified. -->
 
 
