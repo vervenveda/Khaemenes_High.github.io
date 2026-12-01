@@ -19,20 +19,8 @@ function student(){
  return String(a);
 }
 function slots(){
- const gradeKey=String(Number(grade));
- const language=pins?.readLanguageChoices?.()?.[gradeKey]||null;
- const electiveId=pins?.readElectiveChoices?.()?.[gradeKey]||null;
- let math=grade==="09"?g9?.mathPathway?.()||null:null;
- if(grade==="10"){
-  const id=student();
-  const data=id?records(id):[];
-  math=data.some(r=>r?.courseId==="geometry")?"geometry":data.some(r=>r?.courseId==="algebra-1")?"algebra-1":null;
- }
- const items=catalog?.slots?.(Number(grade),{mathId:math,language,electiveId})||[];
- if(grade==="09")return items;
- return items.map(item=>item.subject==="foreignLanguage"&&language
-   ? {...item,title:language.charAt(0).toUpperCase()+language.slice(1)+" · Language Pathway"}
-   : item);
+ const id=student();
+ return id?catalog?.learnerSlots?.(grade,id,records(id))||[]:[];
 }
 const alias=id=>/^english-(10|11|12)$/.test(id||"")?[id,"ela"+id.slice(-2)]:id?[id]:[];
 function records(id){try{return (continuation?.readLearner?.(id)||[]).filter(r=>r?.learnerId===id&&r?.courseId)}catch{return []}}
