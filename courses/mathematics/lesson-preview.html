@@ -158,7 +158,7 @@ async function load(){
  }
  if(geometry||algebra2)prepareVisualLesson(doc);
  const scripts=[...doc.querySelectorAll("script")];
- const data=scripts.find(s=>!s.src&&s.textContent.startsWith("window.LESSON_DATA="));
+ const data=scripts.find(s=>!s.src&&/\bwindow\.LESSON_DATA\s*=\s*\{/.test(s.textContent));
  const mount=scripts.find(s=>!s.src&&s.textContent.startsWith("window.KhaemenesMathEngine?.mount("));
  if(!checklistMode&&!algebra&&!geometry&&!algebra2&&(!data||!mount))throw Error("Expected canonical lesson data missing");
  const dataText=data?.textContent,mountText=mount?.textContent;
@@ -196,7 +196,24 @@ async function load(){
      if(adapter.split(boot).length!==2||adapter.split(registration).length!==2)throw Error("Inspection adapter boundary changed");
      adapter=adapter.replace(boot," const boot=()=>{normalize()};").replace(registration,"");
      if(/<\/script/i.test(adapter))throw Error("Unsafe adapter source");
-     add("window.LESSON_DATA="+JSON.stringify({id:"inspection-"+paUnit+"-"+paLesson,mastery_threshold:80})+";");
+     // Extract only the authored JSON object; never execute the source lesson script.
+     const rawData=dataText||"",start=rawData.search(/\bwindow\.LESSON_DATA\s*=\s*\{/);
+     if(start<0)throw Error("Authored lesson pathways unavailable");
+     const first=rawData.indexOf("{",start);let depth=0,quoted=false,escaped=false,last=-1;
+     for(let i=first;i<rawData.length;i++){
+       const ch=rawData[i];
+       if(quoted){if(escaped)escaped=false;else if(ch==="\\")escaped=true;else if(ch==='"')quoted=false;continue;}
+       if(ch==='"'){quoted=true;continue;}
+       if(ch==="{")depth++;
+       if(ch==="}"&&--depth===0){last=i+1;break;}
+     }
+     if(last<0)throw Error("Lesson data JSON boundary unavailable");
+     const authored=JSON.parse(rawData.slice(first,last));
+     const pathways=authored.pathways;
+     if(!["Foundation","Core","Extended"].every(name=>typeof pathways?.[name]==="string"&&pathways[name].trim()))throw Error("Incomplete authored pathways");
+     add("window.LESSON_DATA="+JSON.stringify({id:"inspection-"+paUnit+"-"+paLesson,mastery_threshold:80,pathways}).replace(/</g,"\\u003c")+";");
+     // Temporary selection only in the opaque inspection frame; production selection stays in the existing core.
+     add('document.addEventListener("click",event=>{const button=event.target.closest("#pathwayTabs [data-pathway]");if(button)window.KhaemenesPreAlgebraLessonV2?.renderPathwayCards?.(button.dataset.pathway)});');
      add(adapter);
    }
    add("("+checklistDiagnostics.toString()+")("+JSON.stringify(token)+");");
