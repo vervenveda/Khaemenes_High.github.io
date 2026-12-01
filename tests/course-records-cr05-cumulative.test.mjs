@@ -67,3 +67,17 @@ for(const g of grades)test('Grade '+g+' single owner and A-B-A learner switch',a
  assert.equal(report.learner.learnerId,'A');
  assert.equal(rows.find(x=>x.courseId==='english-'+Number(g)).record.assessmentAverage,80);
 });
+
+test('CR-05B explicit numeric provenance and valid snapshot selection',()=>{
+ const window={};new Function('window',catalogue)(window);
+ const f=window.KhaemenesHighEightClass.academicEvidence,slot={id:'english-10'},base={learnerId:'A',courseId:'english-10',updatedAt:new Date().toISOString(),progress:{completed:0,total:10,percent:0},mastery:{best:0,threshold:80}};
+ assert.equal(f(slot,'A',[base]).percent,null);
+ assert.equal(f(slot,'A',[base]).completed,null);
+ assert.equal(f(slot,'A',[base]).best,null);
+ const explicit={...base,numericProvenance:'explicit-finite-v1'};
+ assert.equal(f(slot,'A',[explicit]).percent,0);
+ assert.equal(f(slot,'A',[explicit]).best,0);
+ assert.equal(f(slot,'A',[{...explicit,updatedAt:'2099-01-01'}]).freshness,'unknown');
+ assert.equal(f(slot,'A',[{...explicit,updatedAt:'bad'},{...explicit,courseId:'ela10'}]).percent,0);
+ assert.equal(f(slot,'A',[{...explicit,stale:true}]).percent,null);
+});
