@@ -322,3 +322,14 @@ body[data-elective-landing="v1"] #vnvEcosystemUtilityDock{width:226px!important;
 body[data-elective-landing="v1"] #vnvEcosystemUtilityDock :is(a,button){min-height:44px!important;border-radius:7px!important}
 body[data-elective-landing="v1"] .elective-footer,body[data-elective-landing="v1"] .elective-footer :is(a,div,span,p){font-size:14px!important;color:var(--elective-cream);font-weight:400}
 @media(max-width:340px){body[data-elective-landing="v1"] #vnvEcosystemUtilityDock{width:calc(100vw - 110px)!important}}
+
+/* World Languages landing only — preserve the shared elective visual contract elsewhere. */
+body[data-world-language-landing="true"] :is(.elective-about,.elective-feature,.elective-dialog,.language-pathway-card){background:#fffdf8}
+body[data-world-language-landing="true"] .elective-button:not(.charcoal){background:#fffdf8}
+body[data-world-language-landing="true"] .language-pathway-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:22px;border:1px solid var(--elective-khaki);border-radius:7px}
+body[data-world-language-landing="true"] .language-pathway-card h3{font-size:24px;margin:0}
+body[data-world-language-landing="true"] .language-pathway-card p{margin:0;line-height:1.6}
+body[data-world-language-landing="true"] .language-pathway-card .language-native{font-size:20px}
+body[data-world-language-landing="true"] .language-pathway-card nav{display:grid;gap:7px;margin-top:auto;padding-top:12px}
+body[data-world-language-landing="true"] #language-pathways{scroll-margin-top:150px}
+@media screen{body[data-world-language-landing="true"] > :is(#vnv333NetworkTicker,#vnvTickerAutoPopulate,#vnvHeaderAutoPopulate){position:sticky!important;width:100%!important;margin:0!important;}}
