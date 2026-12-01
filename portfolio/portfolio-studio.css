@@ -79,7 +79,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .portfolio-report-scores{padding-left:20px;margin:6px 0 14px}
 .portfolio-report-scores li{margin:6px 0;overflow-wrap:anywhere}
 .portfolio-report-print-heading{text-align:center;border:3px solid var(--ink);border-radius:7px;padding:15px;background:var(--cream)}
-.portfolio-report-evaluator p{margin:10px 0;overflow-wrap:anywhere}
+.portfolio-report-evaluator{text-align:center}
+.portfolio-report-evaluator p{margin:10px auto;text-align:center;overflow-wrap:anywhere;max-width:100%}
 @media(max-width:800px){.portfolio-report-grid{grid-template-columns:1fr}}
 @media print{
  body.portfolio-report-print .portfolio-hero,
