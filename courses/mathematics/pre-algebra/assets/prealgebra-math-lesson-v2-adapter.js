@@ -251,6 +251,25 @@
    if(prior)tabs.querySelector('[data-pathway="'+CSS.escape(prior)+'"]')?.focus({preventScroll:true});
    return true;
  }
+ function syncVocabularyCards(){
+   const body=$("#vocabBody"),table=body?.closest("table"),wrap=table?.closest(".table-scroll"),section=wrap?.closest('[data-checklist-section="vocabulary-bridge"]');
+   if(!section||!wrap||!section.closest('main[data-engine-owner="canonical"]'))return;
+   const rows=[...body.rows];
+   let stack=section.querySelector(".kme-vocabulary-stack");
+   if(!rows.length||rows.some(row=>row.cells.length!==3)){if(stack)stack.remove();wrap.hidden=false;return;}
+   if(!stack){stack=document.createElement("dl");stack.className="kme-vocabulary-stack";wrap.after(stack);}
+   const label=$("#languageHeading")?.textContent||"Translation",lang=$("#vocabLanguage")?.value||"es";
+   stack.replaceChildren(...rows.map(row=>{
+     const card=document.createElement("div");card.className="kme-vocabulary-card";
+     const term=document.createElement("dt");term.className="kme-vocabulary-term";term.textContent=row.cells[0].textContent;
+     const translation=document.createElement("dd");translation.className="kme-vocabulary-translation";
+     const word=document.createElement("span");word.lang=lang;word.dir="auto";word.textContent=row.cells[1].textContent;
+     translation.append(document.createTextNode(label+": "),word);
+     const definition=document.createElement("dd");definition.className="kme-vocabulary-definition";definition.textContent=row.cells[2].textContent;
+     card.append(term,translation,definition);return card;
+   }));
+   wrap.hidden=true;
+ }
  function renderChecklist(){
    const target=$("#lessonCompletionChecklist");if(!target)return;
    const items=checklistItems();
@@ -342,6 +361,13 @@
     #pathwayTabs .kme-pathway-actions [aria-pressed="true"]{outline:2px solid currentColor;outline-offset:-4px}
     #pathwayPanel[hidden]{display:none!important}
     @media(max-width:640px){#pathwayTabs.kme-active-pathways{grid-template-columns:minmax(0,1fr)!important}}
+/* Vocabulary Bridge: separate full-width term cards, scoped to the lesson. */
+#main :is(#vocabulary,[data-checklist-section="vocabulary-bridge"]) .kme-vocabulary-stack{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px;margin:0;padding:0;min-width:0}
+#main :is(#vocabulary,[data-checklist-section="vocabulary-bridge"]) .kme-vocabulary-card{box-sizing:border-box;width:100%;min-width:0;padding:16px;border:1px solid #bfb5a2;border-radius:7px;background:#fffdf5;color:#243038;text-align:left;overflow-wrap:break-word}
+html:root:root body #main .kme-vocabulary-card .kme-vocabulary-term{font-size:18px!important;font-weight:444!important;line-height:1.4;margin:0 0 8px;text-align:left;color:#243038}
+html:root:root body #main .kme-vocabulary-card :is(.kme-vocabulary-definition,.kme-vocabulary-translation){font-size:16px!important;font-weight:400!important;line-height:1.55;margin:0;text-align:left;color:#243038}
+#main .kme-vocabulary-translation{padding-bottom:7px}
+#main [data-checklist-section="vocabulary-bridge"] .table-scroll[hidden]{display:none!important}
     /* Checklist-only layout: keep the checkbox separate from flexible text. */
     #lessonCompletion .kme-completion-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch;gap:14px}
     #lessonCompletion .kme-completion-item{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;min-width:0;gap:11px}
@@ -448,11 +474,12 @@
    normalizeReset();
    ensureCompletionCard();
    renderPathwayCards();
+   syncVocabularyCards();
    renderChecklist();gateNext();bind();
    document.documentElement.dataset.khaemenesMathEngineActive=VERSION;
    registerRubric();
  }
- const api={version:VERSION,normalize,renderChecklist,renderPathwayCards,gateNext,inspectInstruction};
+ const api={version:VERSION,normalize,renderChecklist,renderPathwayCards,syncVocabularyCards,gateNext,inspectInstruction};
  window.KhaemenesPreAlgebraLessonV2=Object.freeze(api);
  const boot=()=>{syncCanonicalShell();normalize()};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
