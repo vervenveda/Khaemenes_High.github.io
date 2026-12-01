@@ -1,413 +1,97 @@
 <!doctype html>
-<!--
-====================================================================
-KHAEMENES PRE-ALGEBRA · UNIT 02 · LESSON 04
-Organized file tree version
-
-Repository file tree:
-Khaemenes_High.github.io/
-└── courses/
-    └── mathematics/
-        └── pre-algebra/
-            ├── units/
-            │   └── unit-02/
-            │       ├── assets/
-            │       │   ├── unit.css
-            │       │   └── lesson-engine.js
-            │       └── lessons/
-            │           └── lesson-04-adding-integers.html
-            └── learning-games/
-                └── unit-02-04-integer-sum-lab/
-                    └── index.html
-
-Inside-this-file editing map:
-01 · Head metadata and lesson-specific CSS
-02 · Tablet/overflow rescue CSS
-03 · Header and hero
-04 · Learning goals and lesson record
-05 · Concept cards
-06 · Deeper Concept Study Guide
-07 · Math Break game link
-08 · Worked examples
-09 · Pathway support
-10 · Vocabulary bridge
-11 · Global application
-12 · Practice assignment
-13 · Reflection and lesson navigation
-14 · LESSON_DATA, UNIT_MAP_FALLBACK, VOCAB_FALLBACK
-15 · Shared lesson engine connection
-====================================================================
--->
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <script src="../../../../../shared/course-entry-contract.js?v=20261012"></script>
 <script src="../../../../../shared/learner-scope-v1.js?v=20261012" data-learner-scope="pre-algebra"></script>
+<!-- KHAEMENES_HIGH_FORMATIVE_EVIDENCE_V1 -->
+<script src="../../../../../shared/high-school-learning-context-v1.js" defer></script>
+<script src="../../../../../shared/high-school-formative-evidence-v1.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Pre-Algebra Unit 2 Lesson 4: Adding Integers.">
+  <meta name="theme-color" content="#202724">
+  <title>Pre Algebra · Lesson 4 · Adding Integers</title>
 
-<!-- =========================================================
-     01 · HEAD METADATA + LESSON CSS
-     ========================================================= -->
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Pre-Algebra Unit 2 Lesson 4: Adding Integers with Models &amp; Meaning.">
-<meta name="theme-color" content="#0b1730">
-<title>Lesson 4 · Adding Integers with Models &amp; Meaning</title>
-<link rel="stylesheet" href="../assets/unit.css">
-<style>
-.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}.lesson-main,.lesson-side{padding:1.35rem}.lesson-side{position:static;top:auto}.objective-list{display:grid;gap:.55rem;padding:0;list-style:none}.objective-list li{padding:.75rem;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}.objective-list li::before{content:"✓";margin-inline-end:.55rem;color:var(--green);font-weight:900}.warmup{display:grid;gap:.6rem}.warmup li{color:var(--muted)}.concept-grid{grid-template-columns:repeat(3,1fr)}.concept{padding:1rem}.concept h3{font-size:1.05rem;margin-bottom:.35rem}.concept p{margin:0;color:var(--muted);font-size:.84rem}.example-list{display:grid;gap:.85rem}.example{padding:1.1rem}.example h3{font-size:1.08rem;margin-bottom:.55rem}.example ol{color:var(--muted)}.answer{padding:.65rem;border-radius:9px;background:color-mix(in srgb,var(--green) 10%,var(--bg2));color:var(--green);font-weight:850}.pathway-tabs{display:flex;gap:.45rem;flex-wrap:wrap}.pathway-tabs button{min-height:40px;padding:.55rem .75rem;border:1px solid var(--line);border-radius:99px;background:var(--bg2);color:var(--muted);font-weight:850}.pathway-tabs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#16120a}.pathway-panel{margin-top:.8rem;padding:1rem;border:1px solid var(--line);border-radius:11px;background:var(--bg2);color:var(--muted)}.vocab-table{width:100%;border-collapse:collapse}.vocab-table th,.vocab-table td{padding:.65rem;border-bottom:1px solid var(--line);text-align:start}.vocab-table th{color:var(--gold2);font-size:.75rem;text-transform:uppercase}.vocab-table td{font-size:.84rem}.vocab-controls{display:flex;justify-content:flex-end;margin-bottom:.7rem}.question-list{display:grid;gap:.8rem}.question{padding:1rem;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}.question fieldset{border:0;padding:0;margin:0}.question legend{font-weight:850}.options{display:grid;gap:.45rem;margin-top:.65rem}.option{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem;border:1px solid transparent;border-radius:9px}.option:hover{border-color:var(--blue)}.feedback{margin-top:.6rem;padding:.65rem;border-radius:9px}.feedback.correct{background:color-mix(in srgb,var(--green) 12%,var(--bg2));color:var(--green)}.feedback.incorrect{background:color-mix(in srgb,var(--danger) 9%,var(--bg2));color:var(--danger)}.side-actions{display:grid;gap:.55rem;margin-top:1rem}.side-actions .btn{width:100%}.lesson-nav{display:flex;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}@media(max-width:960px){.lesson-layout{grid-template-columns:1fr}.lesson-side{position:static}.concept-grid{grid-template-columns:1fr}}
-
-/* =========================================================
-   KHAEMENES ORGANIZATION + DEEP CONCEPT STUDY GUIDE
-   CSS only · no scoring, mastery, storage, or lesson engine logic changed
-   ========================================================= */
-.concept-study-card{
-  max-width:999px;
-  margin:auto;
-  padding:1.35rem;
-}
-.concept-study-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:1rem;
-  margin-top:1rem;
-}
-.concept-study-step{
-  padding:1rem;
-  border:1px solid var(--line);
-  border-radius:11px;
-  background:var(--bg2);
-}
-.concept-study-step h3{
-  margin:.1rem 0 .45rem;
-  font-size:1.05rem;
-}
-.concept-study-step p{
-  margin:0;
-  color:var(--muted);
-  line-height:1.7;
-}
-.math-break-card{
-  max-width:999px;
-  margin:auto;
-  padding:1.35rem;
-}
-.math-break-card p{
-  color:var(--muted);
-  line-height:1.7;
-}
-
-/* =========================================================
-   TABLET CHOICE + OVERFLOW RESCUE
-   CSS only · no scoring, mastery, storage, or lesson logic changed
-   ========================================================= */
-html,
-body{
-  max-width:100%;
-  overflow-x:clip;
-}
-.wrap,
-.lesson-layout,
-.lesson-main,
-.lesson-side,
-.card,
-.question,
-.option,
-.notice,
-.field,
-.actions,
-.header-inner,
-.practice-meter,
-.vocab-table,
-.concept-study-card,
-.math-break-card{
-  min-width:0!important;
-  max-width:100%!important;
-}
-p,
-li,
-dd,
-dt,
-label,
-legend,
-h1,
-h2,
-h3,
-h4,
-.lead,
-.notice,
-.help-text,
-.option,
-.question,
-.answer,
-.feedback,
-.pathway-panel,
-.vocab-table th,
-.vocab-table td,
-.concept-study-step{
-  overflow-wrap:anywhere!important;
-  word-break:normal!important;
-  hyphens:auto;
-}
-.option{
-  display:grid!important;
-  grid-template-columns:28px minmax(0,1fr)!important;
-  align-items:start!important;
-  overflow:hidden!important;
-}
-.option input[type="radio"],
-.option input[type="checkbox"]{
-  width:22px!important;
-  min-width:22px!important;
-  max-width:22px!important;
-  height:22px!important;
-  margin:2px 0 0 0!important;
-  padding:0!important;
-  flex:0 0 22px!important;
-}
-.option label,
-.option span{
-  min-width:0!important;
-  max-width:100%!important;
-  overflow-wrap:anywhere!important;
-}
-.vocab-table{
-  width:100%!important;
-}
-img,
-svg,
-video,
-canvas{
-  max-width:100%!important;
-  height:auto;
-}
-.btn,
-.nav-button,
-.theme-button,
-button{
-  max-width:100%!important;
-  white-space:normal!important;
-}
-@media(max-width:1024px){
-  .lesson-layout,
-  .concept-grid,
-  .quick-check-grid,
-  .concept-study-grid{
-    grid-template-columns:1fr!important;
-  }
-  .lesson-side{
-    position:static!important;
-    width:100%!important;
-    max-width:none!important;
-  }
-  .header-actions,
-  .actions{
-    width:100%;
-  }
-}
-@media(max-width:760px){
-  .wrap,
-  .lesson-layout,
-  .header-inner{
-    width:min(calc(100% - 24px),var(--content-max,var(--max,100%)))!important;
-  }
-  .lesson-main,
-  .lesson-side,
-  .card,
-  .panel,
-  .question,
-  .example,
-  .concept-study-card,
-  .math-break-card{
-    padding:14px!important;
-  }
-  h1{
-    font-size:clamp(2rem,12vw,4rem)!important;
-  }
-}
-
-@media screen{
-  .lesson-layout{grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important}
-  .lesson-side{position:static!important;top:auto!important;width:100%!important}
-  .side-actions{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:.55rem!important}
-  .side-actions .btn{width:100%!important;min-width:0!important;text-align:center!important}
-}
-@media screen and (max-width:960px){
-  .side-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .side-actions>*:last-child:nth-child(odd){grid-column:1/-1}
-}
-@media screen and (max-width:600px){
-  .side-actions{grid-template-columns:minmax(0,1fr)!important}
-  .side-actions>*:last-child:nth-child(odd){grid-column:auto}
-}
-</style>
-<style id="khaemenes-typography-standard">
-/* Khaemenes High presentation typography · 55 / 33 / 24 / 14 px.
-   All public pages receive this local, embedded policy for offline use.
-   Only presentation changes. Existing grids, gates, learner records, assessments and STOS are preserved.
-   Font names are optional installed system fonts; no downloads or third-party font services. */
-html:root:root body {
-  font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
-  font-size: 18px !important;
-  font-weight: 400 !important;
-  line-height: 1.65 !important;
-  -webkit-text-size-adjust: 100%;
-  overflow-wrap: break-word;
-}
-html:root:root body :is(button, input, select, textarea) {
-  font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
-}
-html:root:root body :is(h1, h2, h3, h4, h5, h6, .page-title, .hero-title, .brand-title, .display-title, .site-title) {
-  font-family: Cinzel, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-weight: 400 !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body :is(.eyebrow, .kicker, .dialog-eyebrow, .dialog-kicker, .worksheet-kicker) {
-  font-family: Cinzel, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-size: 18px !important;
-  font-weight: 400 !important;
-  line-height: 1.15 !important;
-  letter-spacing: .02em !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body h1 {
-  font-size: clamp(33px, 5vw, 66px) !important;
-  line-height: 1.2 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body h2,
-html:root:root body :is(.subtitle, .hero-subtitle, .hero-sub, .academy-comment),
-html:root:root body .hero .comment {
-  font-size: 24px !important;
-  line-height: 1.35 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-/* Do not replace responsive grids or fixed elements; prevent oversized titles from
-   demanding horizontal scrolling on narrow phone and tablet displays. */
-html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-header) {
-  min-width: 0;
-}
-@media print {
-  html:root:root body { font-size: 12pt !important; }
-}
-</style>
-<style id="khaemenes-unit02-lesson04-responsive-v1">
-/* Lesson 04 typography, layout and print only; scored practice and learner evidence untouched. */
-@media screen{
- html:root:root body :is(.concept p,.lesson-reading p,.lesson-reading li,.help-text,.question legend,.option,.vocab-table td,.vocab-table th,.practice-meter-row){font-size:16px;line-height:1.65}
- html:root:root body :is(.concept p,.lesson-reading p,.lesson-reading li){font-size:18px}
- html:root:root body :is(.lesson-layout,.lesson-main,.lesson-side,.question,.option){min-width:0}
- html:root:root body :is(.btn,.nav-button,button,input,select,textarea){font-size:16px;max-width:100%}
-}
-@media screen and (max-width:1100px){
- html:root:root body .lesson-layout{grid-template-columns:minmax(0,1fr)}
- html:root:root body .lesson-side{position:static}
-}
-@media print{
- html:root:root body{background:#fff!important;color:#111!important}
- html:root:root body :is(.lesson-reading,.example,.question){box-shadow:none!important;break-inside:avoid-page}
-}
-</style>
-<script src="https://vervenveda.com/assets/vnv-333-ticker.js" data-vnv-333-ticker="official"></script>
-<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script>window.VNV_TICKER?.autoPopulate?.({label:"Pre-Algebra · Unit 02 · Adding Integers with Models & Meaning",max:14});</script>
-<script src="https://vervenveda.com/assets/vnv-language.js" defer data-official-vnv-language="true"></script>
-<link rel="stylesheet" href="https://vervenveda.com/assets/khaemenes-math-engine-v2.css?v=2.2.1" data-khaemenes-math-engine-style="v2">
-<script src="../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0" defer data-prealgebra-math-v2="canonical"></script>
+  <link rel="stylesheet" href="https://vervenveda.com/assets/khaemenes-math-engine-v2.css?v=2.2.1" data-khaemenes-math-engine-style="v2.2.1">
+<style id="math-lesson-shell-style">html:root body #vnvClassToolsToggle{box-sizing:border-box!important;width:72px!important;min-height:44px!important;height:44px!important;padding:4px!important;border-radius:7px!important;font-size:16px!important}
+body > footer.kme-footer{text-align:center;background:#243038;color:#fff8e9;font-size:14px;line-height:1.5;padding:24px 16px!important}body > footer.kme-footer p{font-size:14px!important;color:#fff8e9!important;margin:4px 0}</style>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const anchor=document.getElementById("mathLessonChrome");try{window.VNV333Ticker?.mount();const a=document.getElementById("vnv333NetworkTicker");if(a)document.body.insertBefore(a,anchor);window.VNV_TICKER?.autoPopulate({label:"Mathematics Lesson Quick Links",max:14,before:"#mathLessonChrome"});const b=document.getElementById("vnvTickerAutoPopulate");if(b)document.body.insertBefore(b,anchor);window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Mathematics",icon:"K",home:"https://vervenveda.com/",actions:[]});const h=document.getElementById("vnvHeaderAutoPopulate");if(h)document.body.insertBefore(h,anchor)}catch(e){console.warn("Lesson chrome unavailable",e)}},{once:true});</script>
 </head>
-<body>
-<!-- =========================================================
-     03 · PAGE BODY
-     ========================================================= -->
-<a class="skip" href="#main">Skip to main content</a>
-<!-- =========================================================
-     03 · HEADER + NAVIGATION
-     ========================================================= -->
-<header class="site-header">
-<div class="wrap header-inner">
-<a class="brand" href="../">
-<span class="brand-mark">K</span>
-<span class="brand-copy">
-<strong>UNIT 2</strong>
-<small>Lesson 4 · Signed Number Reasoning</small>
-</span>
-</a>
-<div class="header-actions">
-<a class="nav-button secondary" href="../#lessons">All Lessons</a>
-<a class="nav-button" href="../../../">Course Home</a>
-<button class="theme-button" id="themeToggle" type="button">◐</button>
-</div>
-</div>
-</header>
-<main id="main">
-<!-- =========================================================
-     HERO · LESSON TITLE
-     ========================================================= -->
-<section class="hero">
-<div class="wrap">
-<p class="eyebrow">Lesson 4 · 55–70 minutes</p>
-<h1>Adding Integers with Models &amp; Meaning</h1>
-<p class="lead">How can movement and zero pairs explain every integer sum?</p>
-<div class="actions">
-<a class="btn primary" href="#learn">Begin Lesson</a><a class="btn" href="#math-break" aria-label="Jump to this lesson’s learning game">🎮 Learning Game ↓</a>
-<button class="btn" id="printLesson" type="button">Print Lesson</button>
-</div>
-</div>
-</section>
-<!-- =========================================================
-     04 · LEARNING GOALS + LESSON RECORD
-     ========================================================= -->
-<section id="learn">
-<div class="wrap lesson-layout">
-<article class="card lesson-main">
-<p class="eyebrow">Learning goals</p>
-<ul class="objective-list" id="objectives">
-</ul>
-<h2 style="margin-top:1.5rem">Warm-up</h2>
-<ol class="warmup" id="warmup">
-</ol>
-</article>
-<section class="card lesson-side" aria-label="Your lesson record">
-<p class="eyebrow">Your lesson record</p>
-<div class="field">
-<label for="pathwaySelect">Pathway support</label>
-<select id="pathwaySelect">
-<option>Foundation</option>
-<option selected>Core</option>
-<option>Extended</option>
-</select>
-</div>
-<p class="notice" id="lessonStatus">Complete the practice to save a lesson score.</p>
-<div class="side-actions">
-<a class="btn" href="#concept-guide">Concept Guide</a>
-<a class="btn" href="#concepts">Concept Cards</a>
-<a class="btn" href="#math-break">Math Break</a>
-<a class="btn" href="#practice">Practice</a>
-<button class="btn primary" id="markComplete" type="button">Save Lesson Review</button>
-<button class="btn" id="exportLesson" type="button">Export Lesson Record</button>
-</div>
-</aside>
-</div>
-</section>
-<!-- =========================================================
-     05 · CONCEPT DEVELOPMENT CARDS
-     ========================================================= -->
-<section id="concepts">
-<div class="wrap">
-<div class="section-head">
-<p class="eyebrow">Concept development</p>
-<h2>Build the idea before memorizing the procedure.</h2>
-</div>
-<div class="grid concept-grid" id="conceptGrid">
-</div>
-</div>
-</section>
-<!-- =========================================================
-     06 · DEEPER CONCEPT STUDY GUIDE
-     ========================================================= -->
-<section id="concept-guide">
-  <div class="wrap">
+
+<body><div id="mathLessonChrome" hidden></div>
+  <nav class="kme-breadcrumb-bar" aria-label="Lesson breadcrumb">
+    <div class="breadcrumb">
+      <a href="../../../">Pre Algebra</a>
+      <span aria-hidden="true">›</span>
+      <a href="../">Unit 2</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Lesson 4</span>
+    </div>
+  </nav>
+
+  <main id="main" class="khaemenes-math-engine" data-khaemenes-math-engine="2.2.1" data-engine-owner="canonical">
+    <div class="kme-status" role="status">
+      Live lesson · Local progress and lesson evidence may be saved on this device
+    </div>
+
+    <header class="hero kme-hero">
+      <div class="wrap">
+        <p class="academy-eyebrow">Khaemenes Academy</p>
+        <h1>Pre Algebra</h1>
+        <p class="course-subtitle">High School Mathematics</p>
+        <p class="lesson-identity">Unit 02 · Lesson 04 · Adding Integers with Models &amp; Meaning</p>
+        <p class="essential-question">How can movement and zero pairs explain every integer sum?</p>
+
+        <nav class="actions kme-hero-actions" aria-label="Lesson shortcuts">
+          <a class="btn" href="#learn">Main Lesson</a>
+          <a class="btn" href="#reading">Reading Room</a>
+          <a class="btn" href="#math-break">Learning Game</a>
+          <button class="btn" id="printLesson" type="button">Print Lesson</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="kme-section" id="learn" data-math-phase="remember" aria-label="Lesson opening">
+      <div class="wrap kme-opening-stack">
+        <details class="kme-lesson-accordion" data-checklist-section="learning-goals-warmup">
+          <summary>Learning Goals &amp; Warm-up</summary>
+          <div class="kme-accordion-body">
+            <section class="lesson-main" aria-labelledby="learningGoalsTitle">
+              <h2 id="learningGoalsTitle" class="card-title">Learning Goals</h2>
+              <ul class="objective-list" id="objectives"></ul>
+
+              <h2 class="card-title">Warm-up</h2>
+              <ol class="warmup" id="warmup"></ol>
+            </section>
+          </div>
+        </details>
+
+        <details class="kme-lesson-accordion" data-checklist-section="lesson-record">
+          <summary>Your Lesson Record</summary>
+          <div class="kme-accordion-body">
+            <section class="lesson-side" aria-label="Your lesson record">
+              <div class="field">
+                <label for="pathwaySelect">Pathway Support</label>
+                <select id="pathwaySelect">
+                  <option>Foundation</option>
+                  <option selected>Core</option>
+                  <option>Extended</option>
+                </select>
+              </div>
+
+              <p class="notice" id="lessonStatus">Complete the practice to save a lesson score.</p>
+
+              <div class="side-actions"><a class="btn" href="#reading">Reading</a><a class="btn" href="#integer-lab">Interactive Lab</a><a class="btn" href="#math-break">Math Break</a><a class="btn" href="#practice">Practice</a><button class="btn" id="markComplete" type="button">Save Lesson Review</button><button class="btn" id="exportLesson" type="button">Export Lesson Record</button></div>
+            </section>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="learn" aria-labelledby="conceptTitle"><div class="wrap"><header class="section-head"><h2 id="conceptTitle">Concept Development</h2><p>Build the reasoning before applying a rule.</p></header><div class="concept-grid" id="conceptGrid"></div><div id="concept-guide">
     <div class="section-head">
       <p class="eyebrow">Concept study guide</p>
       <h2>Make integer addition visible before using the shortcut.</h2>
@@ -436,13 +120,24 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
       </div>
       <p class="notice">Student move: write one sentence for each sum — “The answer is ___ because the stronger movement is ___ by ___ units.”</p>
     </article>
-  </div>
-</section>
-<!-- =========================================================
-     07 · MATH BREAK · SKILL GAME
-     ========================================================= -->
-<section class="section-tight" id="math-break">
-  <div class="wrap">
+  </div></div></section>
+
+    <section class="kme-section" id="reading" data-math-phase="learn"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="reading-room"><summary>Reading Room</summary><div class="kme-accordion-body"><article class="reading-card lesson-reading"><h3>Read the mathematics</h3><p>Addition combines signed changes. A positive and a negative counter form a zero pair. Same signs: add magnitudes and keep the sign. Unlike signs: subtract magnitudes and keep the sign of the larger magnitude.</p><p>Use the concept guide and explain one example in your own words.</p></article></div></details></div></section>
+
+    <section class="kme-section" id="integer-lab" data-math-phase="learn"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="interactive-lab"><summary>Interactive Integer Lab</summary><div class="kme-accordion-body"><article class="card"><h3>Explore and verify</h3><p>Use five positive and eight negative counters. Cancel zero pairs. Then model −4+(−3) and explain why no pairs cancel.</p><details><summary>Check your reasoning</summary><p>Five pairs cancel, leaving −3. Seven negative counters give −7.</p></details></article></div></details></div></section>
+
+    <section class="kme-section" data-math-phase="guided"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="quick-check"><summary>Quick Check</summary><div class="kme-accordion-body"><header class="section-head"><p>Try four ideas before the worked examples.</p></header><p class="help-text">This check is for practice and is not graded.</p><div class="quick-check-grid" id="quickCheckList"></div></div></details></div></section>
+
+    <section class="kme-section" aria-labelledby="resetTitle">
+      <div class="wrap">
+        <div class="pause-card">
+          <h2 id="resetTitle" class="card-title">3-Minute Reset</h2>
+          <p>Step away from the screen for three minutes. Rest your eyes, stretch your shoulders and hands, get a sip of water if you need one, then return ready to continue. This pause is part of the lesson—not lost time.</p><p>When you return, explain one signed-number model from this lesson.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kme-section" id="math-break" data-math-phase="practice-break"><div class="wrap">
     <article class="card lesson-main math-break-card">
       <p class="eyebrow">Math Break · Skill Game</p>
       <h2>Integer Sum Lab</h2>
@@ -456,135 +151,166 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
         </a>
       </div>
     </article>
-  </div>
-</section>
-<!-- =========================================================
-     08 · WORKED EXAMPLES
-     ========================================================= -->
-<section>
-<div class="wrap">
-<div class="section-head">
-<p class="eyebrow">Worked examples</p>
-<h2>Follow the reasoning one step at a time.</h2>
-</div>
-<div class="example-list" id="exampleList">
-</div>
-</div>
-</section>
-<!-- =========================================================
-     09 · PATHWAY SUPPORT
-     ========================================================= -->
-<section>
-<div class="wrap">
-<div class="section-head">
-<p class="eyebrow">Pathway support</p>
-<h2>Choose support or extension for this skill.</h2>
-</div>
-<article class="card lesson-main">
-<div class="pathway-tabs" id="pathwayTabs">
-</div>
-<div class="pathway-panel" id="pathwayPanel">
-</div>
-</article>
-</div>
-</section>
-<!-- =========================================================
-     10 · VOCABULARY BRIDGE
-     ========================================================= -->
-<section>
-<div class="wrap">
-<div class="section-head">
-<p class="eyebrow">Vocabulary bridge</p>
-<h2>Connect mathematical language across languages.</h2>
-</div>
-<article class="card lesson-main">
-<div class="vocab-controls field">
-<label for="vocabLanguage">Bridge language</label>
-<select id="vocabLanguage">
-</select>
-</div>
-<table class="vocab-table">
-<thead>
-<tr>
-<th>English</th>
-<th id="languageHeading">Translation</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody id="vocabBody">
-</tbody>
-</table>
-</article>
-</div>
-</section>
-<!-- =========================================================
-     11 · GLOBAL APPLICATION
-     ========================================================= -->
-<section>
-<div class="wrap">
-<div class="section-head">
-<p class="eyebrow">Global application</p>
-<h2>Use the mathematics in a real setting.</h2>
-</div>
-<p class="notice" id="application">
-</p>
-</div>
-</section>
-<!-- =========================================================
-     12 · PRACTICE ASSIGNMENT
-     ========================================================= -->
-<section id="practice">
-<div class="wrap">
-<div class="section-head">
-<p class="eyebrow">Lesson practice</p>
-<h2>Check understanding and study the explanations.</h2>
-</div>
-<form class="question-list" id="questionList">
-</form>
-<div class="actions">
-<button class="btn primary" id="submitPractice" type="button">Submit Assignment</button>
-<button class="btn" id="resetPractice" type="button">Reset Practice</button>
-</div>
-<p class="notice" id="scoreMessage" aria-live="polite">No practice score yet.</p>
-</div>
-</section>
-<!-- =========================================================
-     13 · REFLECTION + LESSON NAVIGATION
-     ========================================================= -->
-<section>
-<div class="wrap">
-<div class="section-head">
-<p class="eyebrow">Reflection</p>
-<h2>Explain what changed in your thinking.</h2>
-</div>
-<article class="card lesson-main">
-<div class="field">
-<label for="reflection">What idea, strategy, or error will you remember?</label>
-<textarea id="reflection">
-</textarea>
-</div>
-<div class="actions">
-<button class="btn primary" id="saveReflection" type="button">Save Reflection</button>
-</div>
-<p id="reflectionMessage" aria-live="polite">
-</p>
-<nav class="lesson-nav">
-<a class="btn" id="previousLesson" href="#">← Previous</a>
-<a class="btn primary" id="nextLesson" href="#">Next →</a>
-</nav>
-</article>
-</div>
-</section>
-</main>
-<footer class="footer">
-<div class="wrap footer-inner">
-<span>KH-MATH-PA-U02-L4</span>
-<span>Local progress · Multilingual vocabulary · Printable</span>
-</div>
-</footer>
-<!-- =========================================================
-     14 · LESSON DATA + UNIT MAP + VOCABULARY DATA
-     ========================================================= -->
+  </div></section>
+
+    <section class="kme-section" data-math-phase="worked-example" aria-labelledby="examplesTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="worked-examples">
+          <summary id="examplesTitle">Worked Examples</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Follow the reasoning step by step.</p></header>
+            <div class="example-list" id="exampleList"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="guided" aria-labelledby="pathwayTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="pathway-support">
+          <summary id="pathwayTitle">Pathway Support</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Choose the amount of support that helps you think.</p></header>
+            <article class="card">
+              <div class="pathway-tabs" id="pathwayTabs"></div>
+              <div class="pathway-panel" id="pathwayPanel"></div>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="reference" aria-labelledby="vocabTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="vocabulary-bridge">
+          <summary id="vocabTitle">Vocabulary Bridge</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Connect mathematical language across languages.</p></header>
+            <article class="card vocab-card">
+              <div class="vocab-toolbar">
+                <div class="field vocab-field">
+                  <label for="vocabLanguage">Bridge Language</label>
+                  <select id="vocabLanguage"></select>
+                </div>
+              </div>
+              <div class="table-scroll" tabindex="0" aria-label="Vocabulary table">
+                <table class="vocab-table">
+                  <thead><tr><th>English</th><th id="languageHeading">Translation</th><th>Meaning</th></tr></thead>
+                  <tbody id="vocabBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="apply" aria-labelledby="applicationTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="global-application">
+          <summary id="applicationTitle">Global Application</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Apply signed-number reasoning in a real setting.</p></header>
+            <p class="notice" id="application"></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="guided" aria-labelledby="notesTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="guided-notes">
+          <summary id="notesTitle">Guided Notes</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Translate the idea into your own language.</p></header>
+            <article class="card guided-note">
+              <div class="field">
+                <label for="guidedNotes">Explain −8+5 using zero pairs and a number line. Compare with adding two negatives.</label>
+                <textarea id="guidedNotes"></textarea>
+              </div>
+              <div class="actions kme-field-actions">
+                <button class="btn" id="saveNotes" type="button">Save Guided Notes</button>
+              </div>
+              <p id="notesMessage" aria-live="polite"></p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" id="practice" data-math-phase="your-turn" aria-labelledby="practiceTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="lesson-practice">
+          <summary id="practiceTitle">Lesson Practice</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head">
+              <p>Check understanding across 20 questions and study every explanation.</p>
+              <p class="help-text">Reach <strong data-mastery-threshold>80%</strong> to unlock Lesson 5.</p>
+            </header>
+
+            <div class="practice-meter" aria-label="Practice completion">
+              <div class="practice-meter-row">
+                <strong>Practice Progress</strong>
+                <span id="practiceProgressLabel">0 of 20 answered</span>
+              </div>
+              <div class="progress-track" id="practiceProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            </div>
+
+            <form class="question-list" id="questionList"></form>
+
+            <div class="actions kme-practice-actions">
+              <button class="btn" id="submitPractice" type="button">Submit Assignment</button>
+              <button class="btn" id="resetPractice" type="button">Reset Practice</button>
+            </div>
+            <p class="notice" id="scoreMessage" aria-live="polite">No practice score yet.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="exit" aria-labelledby="reflectionTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="reflection">
+          <summary id="reflectionTitle">Reflection</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Explain what changed in your thinking.</p></header>
+            <article class="card">
+              <div class="field">
+                <label for="reflection">Which integer strategy or error will you remember, and why?</label>
+                <textarea id="reflection"></textarea>
+              </div>
+              <div class="actions kme-field-actions">
+                <button class="btn" id="saveReflection" type="button">Save Reflection</button>
+              </div>
+              <p id="reflectionMessage" aria-live="polite"></p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" id="lessonCompletion" aria-labelledby="lessonCompletionTitle">
+      <div class="wrap">
+        <article class="kme-completion-card">
+          <header class="section-head">
+            <h2 id="lessonCompletionTitle">Lesson Completion Checklist</h2>
+            <p>Complete every required section and reach at least 80% mastery before moving forward.</p>
+          </header>
+          <div id="lessonCompletionChecklist" class="kme-completion-list" aria-live="polite"></div>
+          <div class="kme-completion-status" id="lessonCompletionStatus" role="status"></div>
+          <nav class="lesson-nav" aria-label="Lesson navigation">
+            <a class="btn" id="previousLesson" href="#">Previous Lesson</a>
+            <a class="btn" id="nextLesson" href="#">Next Lesson</a>
+          </nav>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kme-footer">
+    <p>Khaemenes Academy · Pre Algebra · Unit 02 · Lesson 04</p>
+    <p>Local progress · 80% mastery · Multilingual vocabulary · Printable</p>
+  </footer>
 <script>
 window.LESSON_DATA = {
   "id": "l04",
@@ -1501,15 +1227,56 @@ window.VOCAB_FALLBACK = {
     }
   ]
 };
-</script>
-<!-- =========================================================
-     15 · SHARED LESSON ENGINE CONNECTION
-     ========================================================= -->
-<script src="../assets/lesson-engine.js">
-</script>
-<!-- KHAEMENES_HIGH_FORMATIVE_EVIDENCE_V1 -->
-<script src="../../../../../shared/high-school-learning-context-v1.js"></script>
-<script src="../../../../../shared/high-school-formative-evidence-v1.js"></script>
 
-</body>
-</html>
+// Unit 02 formative rubric supplement; original assignment bank preserved.
+window.LESSON_DATA.quick_checks=[{"prompt":"−6+(−4)","options":["−2","10","−10"],"answer":2,"explanation":"Both changes are negative."},{"prompt":"−7+10","options":["−17","3","−3"],"answer":1,"explanation":"Seven pairs leave three positives."},{"prompt":"Sum of zero","options":["−5+(−5)","5+5","−5+5"],"answer":2,"explanation":"Opposites cancel."},{"prompt":"Balance −3, deposit 8","options":["−11","−5","5"],"answer":2,"explanation":"−3+8=5."}];
+</script>
+
+<!-- =========================
+     23. LESSON ENGINE
+     ========================= -->
+<script src="https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1"></script>
+<script>window.KhaemenesMathEngine?.mount({level:"high-school",courseId:"pre-algebra",unitId:"unit-02",lessonId:"lesson-04",evidenceMode:"procedural",assessmentMode:false,closedBook:false,tools:["calculator","notepad","whiteboard","number-line"],resources:["worksheet","game"],masteryAuthority:"unit-02-core"});</script>
+<script src="../assets/lesson-engine.js"></script>
+<script>
+window.KhaemenesClassToolsConfigV1={
+ id:"math-engine",
+ match:()=>true,
+ toggleLabel:"Tools",
+ ariaLabel:"Mathematics learning tools",
+ tools:[
+  {type:"lesson-games",label:"Games",sub:""},
+  {type:"materials",label:"Materials",sub:""},
+  {type:"notes",label:"Notes",sub:""},
+  {type:"link",label:"Calculator",sub:"",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"},
+  {type:"action",label:"Translate",sub:"",action:"translate"},
+  {type:"link",label:"Parent",sub:"",href:"https://vervenveda.com/Khaemenes_Academy.github.io/family/"},
+  {type:"link",label:"Search",sub:"",href:"https://vervenveda.com/PLERASearch.github.io/"},
+  {type:"help",label:"Help",sub:""}
+ ],
+ materials:{
+  title:"Learning Materials",
+  intro:"Open resources matched to this lesson.",
+  links:[{label:"Scientific Calculator",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"}]
+ },
+ help:{
+  title:"Mathematics Tools",
+  paragraphs:[
+   "Lessons stay primary. Use tools only when they support the mathematics you are doing.",
+   "Assessment rules still apply. Closed-book assessments may restrict tools."
+  ]
+ },
+ actions:{
+  translate:()=>{document.querySelector("[data-vnv-language-slot] select,[data-vnv-language-slot] button")?.focus();
+  }
+ }
+};
+</script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="canonical-math"></script><script src="../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0"></script>
+<script>window.VNV_TICKER?.autoPopulate?.({label:"Pre-Algebra · Unit 02 · Lesson 04",max:14});</script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" defer></script>
+</body></html>
