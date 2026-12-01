@@ -155,6 +155,43 @@ test("complete first half permits midterm without readiness",()=>{
   const s=mergeState(Array.from({length:6},(_,i)=>fullUnit(i+1)));
   assert.equal(boot(s).P.missingFor({recordKey:"midterm"}).length,0);
 });
+test("formal mastery refuses incomplete, duplicate, foreign-unit and unbalanced forms",()=>{
+  const source=fs.readFileSync(path.resolve(here,"../../assets/unit-assessment-engine-v3.js"),"utf8");
+  const match=source.match(/    function formalUnitFormValid\(form, unit\) \{[\s\S]*?\n    \}/);
+  assert.ok(match,"formal form guard must exist in the actual engine");
+  const valid=vm.runInNewContext("("+match[0].trim()+")");
+  const dims=["procedural-fluency","multi-step-application","representation-interpretation","error-analysis","transfer-reasoning"];
+  const form=dims.flatMap((dimension,d)=>Array.from({length:5},(_,i)=>({id:"fixture-"+d+"-"+i,unit:2,lesson:i+1,dimension})));
+  assert.equal(valid(form,2),true);
+  assert.equal(valid(form.slice(0,24),2),false);
+  assert.equal(valid([...form.slice(0,24),form[0]],2),false);
+  assert.equal(valid(form.map((q,i)=>i===0?{...q,unit:3}:q),2),false);
+  assert.equal(valid(form.map((q,i)=>i===0?{...q,dimension:dims[1]}:q),2),false);
+  assert.equal(valid(form.map((q,i)=>i===0?{...q,lesson:0}:q),2),false);
+  assert.equal(valid(form,0),false);
+  assert.match(source,/const requested = formalUnit \? 25 :/);
+  assert.match(source,/if \(formalUnit && !formalUnitFormValid\(set, Number\(cfg.units\?\.\[0\]\)\)\) \{\s*set = \[\];/);
+});
+test("all thirteen Algebra II depth banks support a balanced 25-question form",()=>{
+  const names=["algebra2-depth-bank-v1.js",...["02-03","04-05","06-07","08-09","10-11","12-13"].map(x=>"algebra2-depth-bank-units"+x+"-v1.js")];
+  const questions=names.flatMap(name=>{
+    const source=fs.readFileSync(path.resolve(here,"../../assets",name),"utf8");
+    const match=source.match(/(?:window\.ALGEBRA2_DEPTH_QUESTIONS\s*=|const incoming\s*=)\s*(\[[\s\S]*?\]);/);
+    assert.ok(match,name+" must contain a parseable bank");return JSON.parse(match[1]);
+  });
+  assert.equal(new Set(questions.map(q=>q.id)).size,questions.length,"depth bank question IDs must be unique");
+  const dims=["procedural-fluency","multi-step-application","representation-interpretation","error-analysis","transfer-reasoning"];
+  let deficit=0;
+  for(let unit=1;unit<=13;unit++){
+    const rows=questions.filter(q=>q.unit===unit);
+    const counts=dims.map(d=>rows.filter(q=>q.dimension===d).length);
+    assert.ok(counts.every(n=>n>=5),"Unit "+unit+" cannot provide five questions in each dimension");
+    const missing=counts.reduce((sum,n)=>sum+Math.max(0,10-n),0);deficit+=missing;
+    console.log("BANK CAPACITY · Unit "+unit+" · "+rows.length+" items · minimum unavoidable repeat "+missing+"/25");
+  }
+  console.log("BANK CAPACITY · "+questions.length+" unique items · "+deficit+" additional dimension-aligned items for two disjoint forms (before lesson/difficulty constraints)");
+});
+
 const failures=results.filter(r=>!r.pass);
 for(const r of results)console.log((r.pass?"PASS":"FAIL")+" · "+r.name+(r.error?" · "+r.error:""));
 if(failures.length){console.error("ALGEBRA2_HOLD_VALIDATION=FAIL ("+failures.length+"/"+results.length+")");process.exit(1)}
