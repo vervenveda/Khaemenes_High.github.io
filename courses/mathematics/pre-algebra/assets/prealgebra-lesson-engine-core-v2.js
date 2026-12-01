@@ -32,7 +32,7 @@ function renderReadingSections(){
   return `<article class="reading-card lesson-reading"><h3>${esc(x.heading)}</h3>${paragraphs.map(t=>`<p>${esc(t)}</p>`).join("")}${bullets.length?`<ul>${bullets.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${typeof x.takeaway==="string"&&x.takeaway?`<div class="takeaway"><strong>Keep:</strong> ${esc(x.takeaway)}</div>`:""}${typeof x.check==="string"&&x.check?`<div class="checkline"><strong>Checkpoint:</strong> ${esc(x.check)}</div>`:""}</article>`;
  }).join("");
 }
-function render(){if($("#objectives"))$("#objectives").innerHTML=(lesson.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join("");renderWarmup();if($("#conceptGrid"))$("#conceptGrid").innerHTML=(lesson.concepts||[]).map(c=>`<article class="card concept"><h3>${esc(c.heading||c.title)}</h3><p>${esc(c.body)}</p></article>`).join("");if($("#exampleList"))$("#exampleList").innerHTML=(lesson.examples||[]).map(e=>`<article class="card example"><h3>${esc(e.problem)}</h3><ol>${(e.steps||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="answer">${esc(e.answer)}</p></article>`).join("");if($("#application")){if(typeof lesson.application==="string")$("#application").textContent=lesson.application;else $("#application").innerHTML=`<h3>${esc(lesson.application?.title||"Application")}</h3><p>${esc(lesson.application?.body||"")}</p>`}renderReadingSections();renderPathways();renderLanguages();renderVocabulary();renderQuestions();renderRecord();renderNotes();renderNavigation()}
+function render(){if($("#objectives"))$("#objectives").innerHTML=(lesson.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join("");renderWarmup();if($("#conceptGrid"))$("#conceptGrid").innerHTML=(lesson.concepts||[]).map(c=>`<article class="card concept"><h3>${esc(c.heading||c.title)}</h3><p>${esc(c.body)}</p></article>`).join("");if($("#exampleList"))$("#exampleList").innerHTML=(lesson.examples||[]).map(e=>`<article class="card example"><h3>${esc(e.problem)}</h3><ol>${(e.steps||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="answer">${esc(e.answer)}</p></article>`).join("");if($("#application")){if(typeof lesson.application==="string")$("#application").textContent=lesson.application;else $("#application").innerHTML=`<h3>${esc(lesson.application?.title||"Application")}</h3><p>${esc(lesson.application?.body||"")}</p>`}renderReadingSections();renderQuickChecks();renderPathways();renderLanguages();renderVocabulary();renderQuestions();renderRecord();renderNotes();renderNavigation()}
 function renderPathways(){const s=progress.pathway||"Core",select=$("#pathwaySelect"),tabs=$("#pathwayTabs"),panel=$("#pathwayPanel");if(select)select.value=s;if(tabs)tabs.innerHTML=Object.keys(lesson.pathways||{}).map(n=>`<button type="button" data-pathway="${esc(n)}" aria-pressed="${n===s}">${esc(n)}</button>`).join("");if(panel)panel.textContent=lesson.pathways?.[s]||""}
 function renderLanguages(){const s=$("#vocabLanguage");if(!s||!vocabulary?.languages)return;const c=s.value||"es";s.innerHTML=Object.entries(vocabulary.languages).filter(([id])=>id!=="en").map(([id,label])=>`<option value="${esc(id)}">${esc(label)}</option>`).join("");if([...s.options].some(o=>o.value===c))s.value=c}
 function renderVocabulary(){const s=$("#vocabLanguage"),body=$("#vocabBody");if(!s||!body||!vocabulary?.terms)return;const lang=s.value||"es";if($("#languageHeading"))$("#languageHeading").textContent=vocabulary.languages?.[lang]||"Translation";const terms=(lesson.vocab_ids||[]).map(id=>vocabulary.terms.find(t=>t.id===id)).filter(Boolean);body.innerHTML=terms.map(t=>`<tr><td><strong>${esc(t.en)}</strong></td><td>${esc(t[lang]||t.en)}</td><td>${esc(t.definition)}</td></tr>`).join("")}
@@ -40,6 +40,35 @@ function renderVocabulary(){const s=$("#vocabLanguage"),body=$("#vocabBody");if(
 // Original radio values preserve scoring at the 80% lesson gate.
 function shuffledOrder(q){const order=q.options.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}if(order.length>1&&order.every((v,i)=>v===i)){[order[0],order[1]]=[order[1],order[0]]}return order}
 const QUESTION_ORDERS=(lesson.questions||[]).map(shuffledOrder);
+const QUICK_CHECKS=Array.isArray(lesson.quick_checks)?lesson.quick_checks:[];
+const QUICK_CHECK_ORDERS=QUICK_CHECKS.map(q=>Array.isArray(q?.options)?shuffledOrder(q):[]);
+function renderQuickChecks(){
+ const host=$("#quickCheckList");
+ if(!host||host.childElementCount||host.textContent.trim()||!QUICK_CHECKS.length)return;
+ if(!QUICK_CHECKS.every(q=>q&&typeof q.prompt==="string"&&Array.isArray(q.options)&&q.options.length>=2&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length))return;
+ host.innerHTML=QUICK_CHECKS.map((q,i)=>`<article class="question quick-check" data-quick-check="${i}"><fieldset><legend><span class="question-number">${i+1}</span>${esc(q.prompt)}</legend><div class="options">${QUICK_CHECK_ORDERS[i].map(j=>`<label class="option"><input type="radio" name="quick${i}" value="${j}"><span>${esc(q.options[j])}</span></label>`).join("")}</div><button class="btn compact quick-check-button" type="button" data-check="${i}">Check</button><div class="feedback" id="quick-feedback-${i}" role="status" aria-live="polite" hidden></div></fieldset></article>`).join("");
+}
+function checkQuick(index){
+ const check=QUICK_CHECKS[index],feedback=$(`#quick-feedback-${index}`);
+ if(!Number.isInteger(index)||!check||!feedback||!Array.isArray(check.options)||!Number.isInteger(check.answer)||check.answer<0||check.answer>=check.options.length)return;
+ const selected=$(`input[name="quick${index}"]:checked`);
+ feedback.hidden=false;
+ if(!selected||!/^\d+$/.test(selected.value)||Number(selected.value)>=check.options.length){feedback.className="feedback incorrect";feedback.textContent="Choose an answer first.";return}
+ const correct=Number(selected.value)===check.answer;
+ try{
+  const raw=localStorage.getItem(PROGRESS_KEY),current=raw===null?JSON.parse(JSON.stringify(progress)):JSON.parse(raw);
+  if(!current||typeof current!=="object"||Array.isArray(current))throw Error("invalid-progress-record");
+  const prior=current.quickChecks&&typeof current.quickChecks==="object"&&!Array.isArray(current.quickChecks)?current.quickChecks:{};
+  current.quickChecks={...prior,[lesson.id]:{...prior[lesson.id],[index]:correct}};
+  const verified=persist(current),stored=JSON.parse(localStorage.getItem(PROGRESS_KEY)||"null");
+  persistenceHealthy=verified&&stored?.quickChecks?.[lesson.id]?.[index]===correct;
+  if(persistenceHealthy){progress=stored;normalize()}else if(!persistenceError)persistenceError="quick-check-write-not-verified";
+ }catch(error){persistenceHealthy=false;persistenceError=String(error?.message||error||"storage-unavailable")}
+ feedback.className=`feedback ${correct?"correct":"incorrect"}`;
+ feedback.textContent=`${correct?"Correct.":"Try again."} ${check.explanation||""}${persistenceHealthy?"":" Evidence could not be verified as saved. Retry before continuing."}`;
+ window.KhaemenesPreAlgebraLessonV2?.renderChecklist?.();renderNavigation();
+}
+$("#quickCheckList")?.addEventListener("click",event=>{const button=event.target.closest("[data-check]");if(button)checkQuick(Number(button.dataset.check))});
 function renderQuestions(){const host=$("#questionList");if(!host)return;host.innerHTML=(lesson.questions||[]).map((q,i)=>`<article class="question"><fieldset><legend>${i+1}. ${esc(q.prompt)}</legend><div class="options">${QUESTION_ORDERS[i].map(j=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span>${esc(q.options[j])}</span></label>`).join("")}</div><div class="feedback" id="feedback-${i}" hidden></div></fieldset></article>`).join("")}
 window.KhaemenesPreAlgebraPersistence=Object.freeze({verified:()=>persistenceHealthy});
 function best(id=lesson.id){return percentOrZero(progress.lessonBestScores?.[id])}function mastered(id=lesson.id){return best(id)>=MIN}
