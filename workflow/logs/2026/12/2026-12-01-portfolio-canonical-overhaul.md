@@ -1,0 +1,7 @@
+# Student Portfolio canonical overhaul — 2026-12-01
+
+Founder screenshot showed absent hero, incomplete ticker/header, relic Ecosystem launcher and long unorganized workspace. Existing semantic header was vulnerable to canonical header replacement. Restore hero as section and top-level canonical mount anchor. Gateway index traced for auto ticker, campus phrases, interlingual core, Linguistics loader v1.1.1, header-slot language 20261124, class tools v1.6.1 and ecosystem toolbar. Use established 333 and header v2.2.0 references; remove translator reparenting and use canonical header language slot.
+
+Four feature dialogs: Learning Evidence, My Saved Work, Academic Reports, Records & Backups. Existing panels moved into native accordions without cloning or replacing controls. Preserve IDs, original record-owning inline script, report/receipt/connection/workspace scripts and grade-aware back route. Preserve report deep links, quick subject selection, print/restore disclosure state. Existing report remains unofficial; Account Cloud uncommissioned. No academic data changes. Existing learner registration overrides URL grade as before.
+
+Single existing CSS owner extended with scoped presentation. Static IDs, shell, syntax and deep-link checks passed. Live browser, toolbar size equivalence, actual learner records, print output and responsive rendering remain pending. Review page unchanged.
