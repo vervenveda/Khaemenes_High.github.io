@@ -91,13 +91,13 @@ table{width:100%;border-collapse:collapse}th,td{padding:.7rem;border-bottom:1px 
 <link rel="stylesheet" href="../../../assets/vervenveda-parchment.css" data-vervenveda-parchment>
 <link rel="stylesheet" href="../../../assets/grade09-subject-parchment.css?v=20261013" data-grade09-consistency>
 <style id="khaemenes-typography-standard">
-/* Khaemenes High presentation typography · 55 / 33 / 24 / 14 px.
+/* Khaemenes High presentation typography · 55 / 33 / 24 / 16 px.
    All public pages receive this local, embedded policy for offline use.
    Only presentation changes. Existing grids, gates, learner records, assessments and STOS are preserved.
    Font names are optional installed system fonts; no downloads or third-party font services. */
 html:root:root body {
   font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
-  font-size: 14px !important;
+  font-size: 16px !important;
   font-weight: 400 !important;
   line-height: 1.65 !important;
   -webkit-text-size-adjust: 100%;
@@ -148,8 +148,30 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
 <link rel="stylesheet" href="science9-vnv-ka-blueprint-v1.css" data-ka-blueprint="science9-v1">
   
 <script src="/Khaemenes_High.github.io/assets/high-school-root-worker-recovery-v1.js" defer data-high-root-worker-recovery="v1"></script>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script id="science9-top-stack">
+document.addEventListener("DOMContentLoaded",function(){
+ const anchor=document.getElementById("science9ChromeAnchor");
+ if(!anchor||anchor.parentElement!==document.body)return;
+ try{
+  window.VNV333Ticker?.mount();
+  const first=document.getElementById("vnv333NetworkTicker");
+  if(first)document.body.insertBefore(first,anchor);
+  window.VNV_TICKER?.autoPopulate({label:"Science 9 Quick Links",max:14,before:"#science9ChromeAnchor"});
+  const second=document.getElementById("vnvTickerAutoPopulate");
+  if(second)document.body.insertBefore(second,anchor);
+  window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"High School · Integrated Science 9",icon:"K",home:"https://vervenveda.com/",actions:[]});
+  const header=document.getElementById("vnvHeaderAutoPopulate");
+  if(header)document.body.insertBefore(header,anchor);
+  document.body.dataset.science9ChromeStatus=first&&second&&header?"ready":"incomplete";
+ }catch(error){document.body.dataset.science9ChromeStatus="incomplete";console.error("Science 9 chrome initialization",error);}
+},{once:true});
+</script>
 </head>
 <body data-science9-require-entry class="ka-science9-blueprint">
+<div id="science9ChromeAnchor" hidden aria-hidden="true"></div>
 <a class="grade9-skip-link" href="#content">Skip to student science workspace</a>
 <div class="app">
 
@@ -161,9 +183,10 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
 <section class="hero">
 <p class="academy-eyebrow">Khaemenes Academy</p>
 <h1>Integrated Science 9</h1>
-<p><strong>Life, Matter, Energy and Earth Systems.</strong> This self-contained classroom combines a complete 36-week integrated curriculum, Foundation/Core/Extended pathways, phenomenon-based instruction, safe investigations, data and graph tools, CER writing, generated mastery checks, formal assessment links, reports, and local backups.</p>
+<p class="science-hero-descriptor">Life, Matter, Energy and Earth Systems</p>
+<details class="science-about"><summary>About Integrated Science 9</summary><p>This 36-week classroom offers Foundation, Core and Extended pathways, phenomenon-based lessons, safe investigations, data and graph tools, claim–evidence–reasoning writing, mastery checks, assessment links, reports and local backups.</p></details>
 <p class="small">Student work is stored locally in this browser. Export a backup regularly. Public student navigation does not expose answer keys.</p>
-<div class="heroLinks noPrint"><a class="button secondary" href="https://vervenveda.com/Khaemenes_High.github.io/courses/science/integrated-science-9/">Complete Course Hall</a><a class="button ghost" href="https://vervenveda.com/Khaemenes_High.github.io/courses/science/integrated-science-9/diagnostic/">Safety &amp; Diagnostic</a><a class="button secondary" href="https://vervenveda.com/Khaemenes_High.github.io/courses/science/integrated-science-9/assessments/">Assessment Center</a></div>
+<div class="heroLinks noPrint"><a class="button secondary" href="#content">Student Workspace</a><a class="button ghost" href="https://vervenveda.com/Khaemenes_High.github.io/courses/science/integrated-science-9/diagnostic/">Safety &amp; Diagnostic</a><a class="button secondary" href="https://vervenveda.com/Khaemenes_High.github.io/courses/science/integrated-science-9/assessments/">Assessment Center</a><a class="button secondary" href="science-evidence-portfolio.html">Investigation Portfolio</a></div>
 </section>
 <aside class="sidebar">
 <div class="brand"><div class="seal">K</div><div><h2>Integrated Science 9</h2><p>36 Week Student Portal</p></div></div>
@@ -182,9 +205,10 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
 <details class="sideBox science-week-drawer"><summary>Browse All 36 Weeks</summary><div class="weekList" id="weekList"></div></details>
 </aside>
 
-<div class="ticker"><div class="tickerTrack"><span>Observe before interpreting</span><span>Safety before materials and procedures</span><span>Use SI units and record uncertainty</span><span>Distinguish evidence, models, inference and worldview</span><span>Correct work and reassess essential outcomes</span><span>Life · Matter · Energy · Earth Systems · Engineering</span><span>Observe before interpreting</span><span>Safety before materials and procedures</span><span>Use SI units and record uncertainty</span><span>Distinguish evidence, models, inference and worldview</span><span>Correct work and reassess essential outcomes</span><span>Life · Matter · Energy · Earth Systems · Engineering</span></div></div>
+
 <nav class="tabs noPrint" aria-label="Science 9 workspace tabs"><button class="tab active" data-view="dashboard">Dashboard</button><button class="tab" data-view="week">Lessons</button><button class="tab" data-view="scope">Scope</button><button class="tab" data-view="lab">Lab</button><button class="tab" data-view="assessments">Tests</button><button class="tab" data-view="reports">Reports</button><button class="tab" data-view="standards">Mastery</button></nav>
 <section id="content" tabindex="-1" aria-label="Student science workspace"></section>
+<section class="science-support noPrint"><h2>Support Free Education</h2><p>Voluntary contributions help maintain free educational resources. Access never depends on donating.</p><a class="button" href="https://vervenveda.com/#support">Support Free Access</a></section>
 <p class="footer">Khaemenes Academy · Integrated Science 9 · Jennifer Kay Pearl · 2026</p>
 </main>
 </div>
@@ -193,9 +217,12 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
 <script src="science9-dashboard-app-v1.js"></script>
 <script src="../../shared/high-school-science-continuation.js?v=20261016"></script>
 
-<div style="position:relative;max-width:1000px;margin:20px auto;padding:14px;text-align:center"><a href="science-evidence-portfolio.html" style="display:inline-block;padding:12px 20px;border:1px solid currentColor;border-radius:7px;color:inherit">View Science Investigation Portfolio (saved evidence)</a></div>
+
 <script src="academic-network-bridge.js" defer></script>
-<script src="../../../assets/vnv-language.js" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
 <script src="../../shared/high-school-class-tools-universal-v1.js" defer data-high-class-tools-universal="v1"></script>
 <script src="../../../assets/high-navigation-v1.js" defer></script>
 
