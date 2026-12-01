@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#07131d">
+  <meta name="theme-color" content="#f4f0e7">
   <meta name="color-scheme" content="dark light">
   <title>Science 9 Readiness Diagnostic · Khaemenes Science 9</title>
   <link rel="stylesheet" href="../course-ui.css">
@@ -15,15 +15,23 @@
 <link rel="stylesheet" href="readiness-vnv-ka-blueprint-v1.css" data-ka-blueprint="science9-readiness">
   <link rel="stylesheet" href="/Khaemenes_High.github.io/assets/high-school-assessment-shell-v1.css" data-high-assessment-shell-style="v1">
 </head>
-<body class="ka-science9-readiness" data-high-assessment-shell="true">
+<body class="ka-science9-readiness ka-science9-readiness-assessment" data-high-assessment-shell="true">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <nav class="course-breadcrumb" aria-label="Breadcrumb"><div class="wrap"><a href="../../../../index.html">High School</a><span aria-hidden="true">›</span><a href="../../../../grades/grade-09/">Grade 9</a><span aria-hidden="true">›</span><a href="../">Science 9</a><span aria-hidden="true">›</span><span aria-current="page">Readiness Diagnostic</span></div><button class="readiness-theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">☼</button></nav>
 <main id="main">
-<section class="unit-hero" id="intro"><div class="unit-shell"><p class="academy-eyebrow">Khaemenes Academy</p><p class="eyebrow">24 Questions · Untimed · Local Results</p><h1>Science 9 Readiness Diagnostic</h1><p class="unit-lead">Identify strengths and review needs across scientific practices, measurement, evidence, life science, chemistry, physics, and Earth science. NAIB uses the result to recommend either direct entry to the 36-week core course or the six-week Science Foundations Bridge. This is guidance—not a permanent grade or label.</p><div class="unit-nav"><button class="btn primary" id="startButton" type="button">Begin Diagnostic</button><a class="btn" href="./">Return to Unit 00</a></div></div></section>
+<section class="unit-hero readiness-title"><div class="unit-shell"><p class="academy-eyebrow">Khaemenes Academy</p><h1>Science 9 Readiness Diagnostic</h1><p class="unit-lead">Grade 9 · Integrated Science · Readiness &amp; Placement</p><nav class="readiness-access" aria-label="Academy access"><a class="btn" href="../../../../grades/grade-09/student-profile/">Learner Profile</a><a class="btn" href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Parent Profile</a><a class="btn" href="https://vervenveda.com/Khaemenes_Academy.github.io/family/enrollment/">Enrollment</a></nav></div></section>
+<section id="intro" class="unit-shell readiness-intro"><article class="card readiness-about"><h2>About the Diagnostic</h2><p>Identify strengths and review needs across scientific practices, measurement, evidence, life science, chemistry, physics and Earth science. NAIB recommends direct entry to the 36-week core course or the six-week Science Foundations Bridge. This is guidance, not a permanent grade.</p><div class="unit-nav"><button class="btn primary" id="startButton" type="button">Begin Diagnostic</button><a class="btn" href="./">Return to Unit 00</a></div></article>
+<section class="readiness-features" aria-labelledby="readiness-features-title"><h2 id="readiness-features-title">Course Features</h2><div class="readiness-feature-grid">
+<details class="card"><summary>Readiness &amp; Placement</summary><p>24 untimed questions help identify your learning pathway.</p><a class="btn" href="#startButton">Begin readiness</a></details>
+<details class="card"><summary>Laboratory Safety</summary><p>Complete safety verification before laboratory work.</p><a class="btn" href="safety-verification.html">Safety Verification</a></details>
+<details class="card"><summary>Foundations Bridge</summary><p>Six weeks of preparatory science support when recommended.</p><a class="btn" href="../foundations/">View Foundations</a></details>
+<details class="card"><summary>Science Records</summary><p>Review learner-scoped Unit 00 evidence and readiness results.</p><a class="btn" href="student-record.html">Unit Record</a></details>
+</div></section></section>
+<details class="unit-shell readiness-learner-details"><summary>Active learner &amp; record recovery</summary><div id="scienceLearnerMount"></div></details>
 <section id="diagnostic" hidden><div class="unit-shell app-layout"><article class="card question-panel"><div class="question-top"><span class="domain-label" id="domainLabel"></span><span class="pill" id="questionNumber"></span></div><details class="science-readiness-progress" id="scienceReadinessProgress"><summary>View Progress &amp; Question Navigator <span aria-hidden="true">+</span></summary><div class="science-readiness-progress-content"><div class="question-dots" id="questionDots"></div><p class="notice">Answer every question. You may return to any question before submitting.</p></div></details><h2 id="questionPrompt"></h2><div class="options" id="options"></div><div class="app-nav"><button class="btn" id="previousButton" type="button">Previous</button><button class="btn primary" id="nextButton" type="button">Next</button></div><div class="science-readiness-submit"><button class="btn primary" id="submitButton" type="button" disabled>Submit Diagnostic</button></div></article></div></section>
 <section id="results" hidden><div class="unit-shell"><article class="card result-panel"><p class="eyebrow">NAIB readiness report</p><div class="score" id="score"></div><h2 id="recommendation"></h2><p class="notice" id="resultMessage"></p><div class="domain-results" id="domainGrid"></div><div class="model-note" id="routeNote"></div><div class="unit-nav no-print"><a class="btn primary" id="routeButton" href="../foundations/">Open Recommended Path</a><a class="btn" href="./">Return to Unit 00</a><button class="btn" id="printResults" type="button">Print Results</button><button class="btn" id="retakeButton" type="button">Retake</button></div></article><div class="review-list" id="reviewList"></div></div></section>
-</main>
+<section class="unit-shell card readiness-support"><h2>Support Free Education</h2><p>Voluntary contributions sustain free learning resources. Access never depends on donating.</p><a class="btn" href="https://vervenveda.com/#support">Support Free Access</a></section></main>
 <footer class="footer"><div class="wrap footer-inner"><span>Khaemenes Academy™ · International Integrated Science 9</span><span>Unit 00 · Local-first student records</span></div></footer><div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 
@@ -31,12 +39,24 @@
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
 <script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
-<script src="https://vervenveda.com/assets/vnv-language.js?v=20261108-cream-buttons" defer data-official-vnv-language="true"></script>
-<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-assessment"></script>
-<script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
-<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script>VNV_TICKER.autoPopulate({label:"Science 9 Readiness",max:14});</script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
-<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"Integrated Science 9 · Readiness","icon":"K","home":"https://vervenveda.com/Khaemenes_Academy.github.io/","actions":[]});</script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.3" defer data-vnv-class-tools="high-assessment"></script>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const anchor=document.querySelector(".skip-link");
+ try{
+ window.VNV333Ticker?.mount();
+ const first=document.getElementById("vnv333NetworkTicker");if(first)document.body.insertBefore(first,anchor);
+ window.VNV_TICKER?.autoPopulate({label:"Science 9 Readiness",max:14});
+ const second=document.getElementById("vnvTickerAutoPopulate");if(second)document.body.insertBefore(second,anchor);
+ window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Integrated Science 9 · Readiness",icon:"K",home:"https://vervenveda.com/",actions:[]});
+ const header=document.getElementById("vnvHeaderAutoPopulate");if(header)document.body.insertBefore(header,anchor);
+ document.body.dataset.readinessChromeStatus=first&&second&&header?"ready":"incomplete";
+ }catch(error){document.body.dataset.readinessChromeStatus="incomplete";console.error(error)}
+},{once:true});
+</script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" data-official-vnv-ecosystem-toolbar="true"></script>
 </body></html>
