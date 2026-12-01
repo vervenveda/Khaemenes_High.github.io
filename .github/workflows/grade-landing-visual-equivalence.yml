@@ -5,6 +5,7 @@ on:
       - 'tools/grade-landing-visual-equivalence.py'
       - '.github/workflows/grade-landing-visual-equivalence.yml'
       - 'grades/grade-*/index.html'
+      - 'grades/grade-*/grade*-benchmark-v1.css'
       - 'grades/shared/high-grade-landing-benchmark-v2.css'
   workflow_dispatch:
 permissions:
