@@ -1,341 +1,285 @@
-<!doctype html><html lang="en" data-theme="dark"><head>
+<!doctype html>
+<html lang="en">
+<head>
 <script src="../../../../../shared/course-entry-contract.js?v=20261012"></script>
 <script src="../../../../../shared/learner-scope-v1.js?v=20261012" data-learner-scope="pre-algebra"></script>
+<!-- KHAEMENES_HIGH_FORMATIVE_EVIDENCE_V1 -->
+<script src="../../../../../shared/high-school-learning-context-v1.js" defer></script>
+<script src="../../../../../shared/high-school-formative-evidence-v1.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Pre-Algebra Unit 1 Lesson 2: Factors, Multiples &amp; Number Structure.">
+  <meta name="theme-color" content="#202724">
+  <title>Pre Algebra · Lesson 2 · Factors, Multiples &amp; Number Structure</title>
 
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Pre-Algebra Unit 1 Lesson 2: Factors, Multiples &amp; Number Structure."><meta name="theme-color" content="#0b1730"><title>Lesson 2 · Factors, Multiples &amp; Number Structure</title><link rel="stylesheet" href="../assets/unit.css">
-<!--
-============================================================
-KHAEMENES HIGH · PRE-ALGEBRA · UNIT 01 · LESSON 02
-Organized editor map · Factors, Multiples & Number Structure
-============================================================
+  <link rel="stylesheet" href="https://vervenveda.com/assets/khaemenes-math-engine-v2.css?v=2.2.1" data-khaemenes-math-engine-style="v2.2.1">
+<style id="math-lesson-shell-style">html:root body #vnvClassToolsToggle{box-sizing:border-box!important;width:72px!important;min-height:44px!important;height:44px!important;padding:4px!important;border-radius:7px!important;font-size:16px!important}
+body > footer.kme-footer{text-align:center;background:#243038;color:#fff8e9;font-size:14px;line-height:1.5;padding:24px 16px!important}body > footer.kme-footer p{font-size:14px!important;color:#fff8e9!important;margin:4px 0}</style>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const anchor=document.getElementById("mathLessonChrome");try{window.VNV333Ticker?.mount();const a=document.getElementById("vnv333NetworkTicker");if(a)document.body.insertBefore(a,anchor);window.VNV_TICKER?.autoPopulate({label:"Mathematics Lesson Quick Links",max:14,before:"#mathLessonChrome"});const b=document.getElementById("vnvTickerAutoPopulate");if(b)document.body.insertBefore(b,anchor);window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Mathematics",icon:"K",home:"https://vervenveda.com/",actions:[]});const h=document.getElementById("vnvHeaderAutoPopulate");if(h)document.body.insertBefore(h,anchor)}catch(e){console.warn("Lesson chrome unavailable",e)}},{once:true});</script>
+</head>
 
-REPOSITORY FILE TREE
-pre-algebra/
-├── learning-games/
-│   └── factors-multiples              ← Lesson 2 Math Break game
-└── units/
-    └── unit-01/
-        ├── index.html                 ← Unit 1 landing page
-        ├── assets/
-        │   ├── unit.css               ← Shared unit styling
-        │   └── lesson-engine.js       ← Shared lesson renderer/scoring engine
-        └── lessons/
-            └── lesson-02-factors-multiples.html  ← THIS FILE
+<body><div id="mathLessonChrome" hidden></div>
+  <nav class="kme-breadcrumb-bar" aria-label="Lesson breadcrumb">
+    <div class="breadcrumb">
+      <a href="../../../">Pre Algebra</a>
+      <span aria-hidden="true">›</span>
+      <a href="../">Unit 1</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Lesson 2</span>
+    </div>
+  </nav>
 
-INSIDE THIS FILE MAP
-01 · Metadata + stylesheet link
-02 · Lesson-specific CSS and tablet answer-choice repair
-03 · Header + breadcrumb
-04 · Hero / begin lesson
-05 · Learning goals + warm-up
-06 · Concept development
-07 · Reading room
-08 · Interactive factor-pair lab
-09 · Quick check
-10 · 33-second reset
-11 · Math Break · Factor Pair Builder game
-12 · Worked examples
-13 · Guided notes
-14 · Pathway support
-15 · Vocabulary bridge
-16 · Global application
-17 · Lesson practice / 80% mastery
-18 · Reflection + next lesson navigation
-19 · LESSON_DATA question bank and answer key
-20 · UNIT_MAP_FALLBACK + VOCAB_FALLBACK
-21 · lesson-engine.js connection
+  <main id="main" class="khaemenes-math-engine" data-khaemenes-math-engine="2.2.1" data-engine-owner="canonical">
+    <div class="kme-status" role="status">
+      Live lesson · Local progress and lesson evidence may be saved on this device
+    </div>
 
-SAFE EDITING NOTES
-- Do not remove id="questionList", id="submitPractice", id="scoreMessage", or script src="../assets/lesson-engine.js".
-- Do not rename window.LESSON_DATA unless lesson-engine.js is updated too.
-- The Math Break game link must stay relative from units/unit-01/lessons/:
-  ../../../learning-games/factors-multiples
-============================================================
--->
-<style>
-.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr) 333px;gap:24px;align-items:start}
-.lesson-main,.lesson-side{padding:24px}.lesson-side{position:sticky;top:88px}
-.objective-list{display:grid;gap:11px;padding:0;list-style:none}.objective-list li{padding:14px;border:1px solid var(--line);border-radius:7px;background:var(--bg2)}.objective-list li::before{content:"✓";margin-inline-end:11px;color:var(--green);font-weight:444}
-.warmup{display:grid;gap:11px}.warmup li{color:var(--muted);padding-inline-start:7px}
-.concept-grid{grid-template-columns:repeat(3,1fr)}.concept{padding:24px}.concept h3{font-size:24px;margin-bottom:11px}.concept p{margin:0;color:var(--muted);font-size:14px}
-.reading-stack{display:grid;gap:24px;max-width:999px;margin:auto}.lesson-reading{padding:33px}.lesson-reading h3{font-size:24px;margin-bottom:14px}.lesson-reading p,.lesson-reading li{color:var(--muted);font-size:14px;line-height:1.75}.lesson-reading ul{display:grid;gap:7px}.takeaway{margin-top:24px;padding:14px;border-left:3px solid var(--gold);border-radius:7px;background:var(--bg2);color:var(--ink)}
-.factor-lab{max-width:999px;margin:auto}.factor-lab-card{padding:33px}.factor-lab-controls{display:grid;grid-template-columns:minmax(180px,333px) auto;gap:14px;align-items:end}.factor-presets{display:flex;flex-wrap:wrap;gap:7px;margin:24px 0}.factor-preset{min-width:55px;min-height:44px;padding:7px 11px;border:1px solid var(--line);border-radius:7px;background:var(--bg2);color:var(--muted);font-weight:444}.factor-preset:hover{border-color:var(--gold);color:var(--gold2)}.factor-lab-summary h3{font-size:24px;margin:7px 0}.factor-lab-summary p{color:var(--muted)}.factor-pair-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:24px 0}.factor-pair{display:flex;justify-content:space-between;gap:11px;padding:14px;border:1px solid var(--line);border-radius:7px;background:var(--bg2)}.factor-pair strong{font-family:var(--serif);color:var(--forest-deep)}.factor-pair span{color:var(--muted)}.factor-list{padding:14px;border-left:3px solid var(--gold);background:var(--bg2);border-radius:7px;color:var(--muted)}.set-explorer{display:grid;gap:14px}.set-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.set-tab{min-height:66px;padding:11px;border:1px solid var(--line);border-radius:7px;background:var(--bg2);color:var(--muted);display:grid;place-items:center;gap:3px}.set-tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#16120a}.set-symbol{font-family:var(--serif);font-size:24px}.set-panel{padding:24px}.set-details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 0}.set-details div{padding:14px;border:1px solid var(--line);border-radius:7px;background:var(--bg2)}.set-details dt{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--gold)}.set-details dd{margin:7px 0 0;color:var(--muted)}
-.example-list{display:grid;gap:14px}.example{padding:24px}.example h3{font-size:24px;margin-bottom:11px}.example ol{color:var(--muted);display:grid;gap:7px}.answer{padding:14px;border-radius:7px;background:color-mix(in srgb,var(--green) 10%,var(--bg2));color:var(--green);font-weight:444}
-.pathway-tabs{display:flex;gap:7px;flex-wrap:wrap}.pathway-tabs button{min-height:44px;padding:11px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--muted);font-weight:444}.pathway-tabs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#16120a}.pathway-panel{margin-top:14px;padding:24px;border:1px solid var(--line);border-radius:7px;background:var(--bg2);color:var(--muted)}
-.vocab-table{width:100%;border-collapse:collapse}.vocab-table th,.vocab-table td{padding:14px;border-bottom:1px solid var(--line);text-align:start}.vocab-table th{color:var(--gold2);font-size:11px;text-transform:uppercase}.vocab-table td{font-size:14px}.vocab-controls{display:flex;justify-content:flex-end;margin-bottom:14px}
-.question-list,.quick-check-grid{display:grid;gap:14px}.quick-check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.question{padding:24px;border:1px solid var(--line);border-radius:21px;background:var(--panel);box-shadow:var(--shadow-card)}.question fieldset{border:0;padding:0;margin:0}.question legend{font-weight:444;font-size:14px;line-height:1.55}.question-number{display:inline-grid;place-items:center;width:33px;height:33px;margin-inline-end:11px;border-radius:50%;background:var(--forest);color:#fff;font-family:var(--serif)}.options{display:grid;gap:7px;margin-top:14px}.option{display:flex;gap:11px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:7px;background:var(--bg2)}.option:hover{border-color:var(--blue)}.option input{margin-top:3px}.feedback{margin-top:11px;padding:14px;border-radius:7px}.feedback.correct{background:color-mix(in srgb,var(--green) 12%,var(--bg2));color:var(--green)}.feedback.incorrect{background:color-mix(in srgb,var(--danger) 9%,var(--bg2));color:var(--danger)}.quick-check-button{margin-top:14px}
-.side-actions{display:grid;gap:11px;margin-top:24px}.side-actions .btn{width:100%}.lesson-nav{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:24px}.lesson-nav .locked{opacity:.66;border-style:dashed}
-.practice-meter{display:grid;gap:7px;margin-bottom:24px}.practice-meter-row{display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:11px}.progress-track{height:11px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}.progress-track::before{content:"";display:block;width:var(--value,0%);height:100%;background:var(--gold);transition:width .2s ease}
-.guided-note{max-width:888px;margin:auto}.guided-note textarea{min-height:144px}.pause-card{max-width:777px;margin:auto;text-align:center;padding:33px;border:1px dashed var(--line-strong);border-radius:21px;background:var(--bg2)}.pause-card strong{display:block;font-family:var(--serif);font-size:24px;color:var(--forest-deep);margin-bottom:11px}
-.mastery-modal{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:24px}.mastery-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(7px)}.mastery-modal-card{position:relative;width:min(100%,666px);padding:33px;border:1px solid var(--line);border-radius:21px;background:var(--panel);box-shadow:0 33px 66px rgba(0,0,0,.28);text-align:center}.mastery-modal-card h2{font-size:33px}
-@media(max-width:999px){.lesson-layout{grid-template-columns:1fr}.lesson-side{position:static}.concept-grid{grid-template-columns:1fr}.factor-pair-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:666px){.quick-check-grid,.factor-lab-controls,.factor-pair-grid{grid-template-columns:1fr}.lesson-main,.lesson-side,.lesson-reading,.factor-lab-card{padding:14px}.question{padding:14px}}
-@media print{.theme-button,.header-actions,.side-actions,.pathway-tabs,.vocab-controls,.quick-check-button,#submitPractice,#resetPractice,#saveNotes,#saveReflection,.lesson-nav,.mastery-modal,.pause-card{display:none!important}.lesson-side{position:static}.lesson-layout{grid-template-columns:1fr}.question,.lesson-reading,.example{break-inside:avoid;box-shadow:none}.feedback{display:none!important}.option{background:#fff;color:#000}section{padding-block:24px}}
+    <header class="hero kme-hero">
+      <div class="wrap">
+        <p class="academy-eyebrow">Khaemenes Academy</p>
+        <h1>Pre Algebra</h1>
+        <p class="course-subtitle">High School Mathematics</p>
+        <p class="lesson-identity">Unit 01 · Lesson 02 · Factors, Multiples &amp; Number Structure</p>
+        <p class="essential-question">How do factors and multiples reveal the structure of a whole number?</p>
 
-/* =========================================================
-   TABLET CHOICE + OVERFLOW RESCUE
-   CSS only · no lesson engine or mastery logic changed
-   ========================================================= */
-html,body{
-  max-width:100%;
-  overflow-x:clip;
-}
+        <nav class="actions kme-hero-actions" aria-label="Lesson shortcuts">
+          <a class="btn" href="#learn">Main Lesson</a>
+          <a class="btn" href="#reading">Reading Room</a>
+          <a class="btn" href="#math-break">Learning Game</a>
+          <button class="btn" id="printLesson" type="button">Print Lesson</button>
+        </nav>
+      </div>
+    </header>
 
-.wrap,
-.lesson-layout,
-.lesson-main,
-.lesson-side,
-.card,
-.question,
-.option,
-.notice,
-.field,
-.actions,
-.factor-lab,
-.factor-lab-card,
-.factor-pair,
-.pathway-panel,
-.example,
-.lesson-reading{
-  min-width:0!important;
-  max-width:100%!important;
-}
+    <section class="kme-section" id="learn" data-math-phase="remember" aria-label="Lesson opening">
+      <div class="wrap kme-opening-stack">
+        <details class="kme-lesson-accordion" data-checklist-section="learning-goals-warmup">
+          <summary>Learning Goals &amp; Warm-up</summary>
+          <div class="kme-accordion-body">
+            <section class="lesson-main" aria-labelledby="learningGoalsTitle">
+              <h2 id="learningGoalsTitle" class="card-title">Learning Goals</h2>
+              <ul class="objective-list" id="objectives"></ul>
 
-p,li,dd,dt,label,legend,h1,h2,h3,h4,
-.lead,.notice,.help-text,.answer,.feedback,
-.pathway-panel,.factor-list,.factor-pair span,
-.vocab-table th,.vocab-table td{
-  overflow-wrap:anywhere!important;
-  word-break:normal!important;
-  hyphens:auto;
-}
+              <h2 class="card-title">Warm-up</h2>
+              <ol class="warmup" id="warmup"></ol>
+            </section>
+          </div>
+        </details>
 
-.option{
-  display:grid!important;
-  grid-template-columns:28px minmax(0,1fr)!important;
-  align-items:start!important;
-  gap:11px!important;
-}
+        <details class="kme-lesson-accordion" data-checklist-section="lesson-record">
+          <summary>Your Lesson Record</summary>
+          <div class="kme-accordion-body">
+            <section class="lesson-side" aria-label="Your lesson record">
+              <div class="field">
+                <label for="pathwaySelect">Pathway Support</label>
+                <select id="pathwaySelect">
+                  <option>Foundation</option>
+                  <option selected>Core</option>
+                  <option>Extended</option>
+                </select>
+              </div>
 
-.option input[type="radio"],
-.option input[type="checkbox"]{
-  width:22px!important;
-  min-width:22px!important;
-  max-width:22px!important;
-  height:22px!important;
-  margin:1px 0 0!important;
-  padding:0!important;
-  justify-self:start!important;
-}
+              <p class="notice" id="lessonStatus">Complete the practice to save a lesson score.</p>
 
-.option > *{
-  min-width:0!important;
-}
+              <div class="side-actions"><a class="btn" href="#reading">Reading</a><a class="btn" href="#factor-lab-section">Factor Lab</a><a class="btn" href="#math-break">Math Break</a><a class="btn" href="#practice">Practice</a><button class="btn" id="markComplete" type="button">Save Lesson Review</button><button class="btn" id="exportLesson" type="button">Export Lesson Record</button></div>
+            </section>
+          </div>
+        </details>
+      </div>
+    </section>
 
-.vocab-table{
-  width:100%!important;
-  max-width:100%!important;
-}
+    <section class="kme-section" data-math-phase="learn" aria-labelledby="conceptTitle"><div class="wrap"><header class="section-head"><h2 id="conceptTitle">Concept Development</h2><p>See how whole numbers are built.</p></header><div class="concept-grid" id="conceptGrid"></div></div></section>
 
-table{
-  max-width:100%!important;
-}
+    <section class="kme-section" id="reading" data-math-phase="learn"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="reading-room"><summary>Reading Room</summary><div class="kme-accordion-body"><header class="section-head"><p>Read factors and multiples as number structure.</p><p class="help-text">Move one panel at a time. Each idea returns in the lab, examples, and practice.</p></header><div class="reading-stack" id="readingSections"></div></div></details></div></section>
 
-pre,code,kbd,samp,.math,.formula{
-  white-space:pre-wrap!important;
-  overflow-wrap:anywhere!important;
-}
+    <section class="kme-section" id="factor-lab-section" data-math-phase="learn"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="interactive-lab"><summary>Interactive factor-pair lab</summary><div class="kme-accordion-body"><header class="section-head"><p>Build every rectangle a number can make.</p><p class="help-text">Choose a preset or enter any whole number from 1 through 144.</p></header><div class="factor-lab" id="factorLab"></div></div></details></div></section>
 
-img,svg,video,canvas{
-  max-width:100%!important;
-  height:auto;
-}
+    <section class="kme-section" data-math-phase="guided"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="quick-check"><summary>Quick Check</summary><div class="kme-accordion-body"><header class="section-head"><p>Try four ideas before the worked examples.</p></header><p class="help-text">This check is for practice and is not graded.</p><div class="quick-check-grid" id="quickCheckList"></div></div></details></div></section>
 
-@media(max-width:1024px){
-  .lesson-layout{
-    grid-template-columns:1fr!important;
-  }
+    <section class="kme-section" aria-labelledby="resetTitle">
+      <div class="wrap">
+        <div class="pause-card">
+          <h2 id="resetTitle" class="card-title">3-Minute Reset</h2>
+          <p>Step away from the screen for three minutes. Rest your eyes, stretch your shoulders and hands, get a sip of water if you need one, then return ready to continue. This pause is part of the lesson—not lost time.</p><p>Look away from the screen, relax your shoulders, and picture one factor pair as a rectangle. When you return, name its two dimensions.</p>
+        </div>
+      </div>
+    </section>
 
-  .lesson-side{
-    position:static!important;
-    width:100%!important;
-    max-width:none!important;
-  }
-
-  .concept-grid,
-  .quick-check-grid,
-  .factor-lab-controls,
-  .factor-pair-grid,
-  .grid-2,
-  .grid-3,
-  .grid-4{
-    grid-template-columns:1fr!important;
-  }
-
-  .header-actions,
-  .actions{
-    width:100%;
-  }
-
-  .btn,
-  .nav-button,
-  .theme-button,
-  button{
-    max-width:100%!important;
-    white-space:normal!important;
-  }
-}
-
-@media(max-width:760px){
-  .wrap,
-  .lesson-layout,
-  .header-inner{
-    width:min(calc(100% - 24px),var(--content-max,var(--max,100%)))!important;
-  }
-
-  .lesson-main,
-  .lesson-side,
-  .lesson-reading,
-  .factor-lab-card,
-  .card,
-  .question,
-  .example{
-    padding:14px!important;
-  }
-
-  h1{
-    font-size:clamp(2rem,12vw,4rem)!important;
-  }
-}
-
-</style><style id="khaemenes-typography-standard">
-/* Khaemenes High presentation typography · 55 / 33 / 24 / 14 px.
-   All public pages receive this local, embedded policy for offline use.
-   Only presentation changes. Existing grids, gates, learner records, assessments and STOS are preserved.
-   Font names are optional installed system fonts; no downloads or third-party font services. */
-html:root:root body {
-  font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 400 !important;
-  line-height: 1.65 !important;
-  -webkit-text-size-adjust: 100%;
-  overflow-wrap: break-word;
-}
-html:root:root body :is(button, input, select, textarea) {
-  font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
-}
-html:root:root body :is(h1, h2, h3, h4, h5, h6, .page-title, .hero-title, .brand-title, .display-title, .site-title) {
-  font-family: Cinzel, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-weight: 400 !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body :is(.eyebrow, .kicker, .dialog-eyebrow, .dialog-kicker, .worksheet-kicker) {
-  font-family: Cinzel, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-size: 55px !important;
-  font-weight: 400 !important;
-  line-height: 1.15 !important;
-  letter-spacing: .02em !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body h1 {
-  font-size: 33px !important;
-  line-height: 1.2 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body h2,
-html:root:root body :is(.subtitle, .hero-subtitle, .hero-sub, .academy-comment),
-html:root:root body .hero .comment {
-  font-size: 24px !important;
-  line-height: 1.35 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-/* Do not replace responsive grids or fixed elements; prevent oversized titles from
-   demanding horizontal scrolling on narrow phone and tablet displays. */
-html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-header) {
-  min-width: 0;
-}
-@media print {
-  html:root:root body { font-size: 14px !important; }
-}
-</style>
-  <link rel="stylesheet" href="https://vervenveda.com/assets/khaemenes-math-engine-v2.css?v=2.2.1" data-khaemenes-math-engine-style="v2">
-<script src="../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0" defer data-prealgebra-math-v2="canonical"></script>
-</head><body>
-
-<!-- PAGE START · ACCESSIBILITY SKIP LINK -->
-<a class="skip" href="#main">Skip to main content</a>
-
-<!-- SECTION 03 · HEADER + BREADCRUMB ACCESS -->
-<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../"><span class="brand-mark">K</span><span class="brand-copy"><strong>UNIT 1</strong><small>Lesson 2 · Number Structure</small></span></a><div class="header-actions"><a class="nav-button secondary" href="../#lessons">All Lessons</a><a class="nav-button" href="../../../">Course Home</a><button class="theme-button" id="themeToggle" type="button" aria-label="Switch theme">◐</button></div></div></header>
-
-<!-- MAIN LESSON CONTENT -->
-<main id="main">
-
-<!-- SECTION 04 · HERO / BEGIN LESSON -->
-<section class="hero"><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../">Pre-Algebra</a><span>›</span><a href="../">Unit 1</a><span>›</span><span aria-current="page">Lesson 2</span></nav><p class="eyebrow">Lesson 2 · 60–75 minutes</p><h1>Factors, Multiples &amp; Number Structure</h1><p class="lead">How do factors and multiples reveal the structure of a whole number?</p><div class="actions"><a class="btn primary" href="#learn">Begin Lesson</a><a class="btn" href="#math-break" aria-label="Jump to this lesson’s learning game">🎮 Learning Game ↓</a><button class="btn" id="printLesson" type="button">Print Lesson</button></div></div></section>
-
-<!-- SECTION 05 · LEARNING GOALS + WARM-UP -->
-<section id="learn"><div class="wrap lesson-layout"><article class="card lesson-main"><p class="eyebrow">Learning goals</p><ul class="objective-list" id="objectives"></ul><h2 style="margin-top:24px">Warm-up</h2><ol class="warmup" id="warmup"></ol></article><aside class="card lesson-side"><p class="eyebrow">Your lesson record</p><div class="field"><label for="pathwaySelect">Pathway support</label><select id="pathwaySelect"><option>Foundation</option><option selected>Core</option><option>Extended</option></select></div><p class="notice" id="lessonStatus">Complete the practice to save a lesson score.</p><div class="side-actions"><a class="btn" href="#reading">Reading</a><a class="btn" href="#factor-lab-section">Factor Lab</a><a class="btn" href="#math-break">Math Break</a><a class="btn" href="#practice">Practice</a><button class="btn primary" id="markComplete" type="button">Save Lesson Review</button><button class="btn" id="exportLesson" type="button">Export Lesson Record</button></div></aside></div></section>
-
-<!-- SECTION 06 · CONCEPT DEVELOPMENT -->
-<section><div class="wrap"><div class="section-head"><p class="eyebrow">Concept development</p><h2>See how whole numbers are built.</h2></div><div class="grid concept-grid" id="conceptGrid"></div></div></section>
-
-<!-- SECTION 07 · READING ROOM -->
-<section id="reading"><div class="wrap"><div class="section-head"><p class="eyebrow">Reading room</p><h2>Read factors and multiples as number structure.</h2><p class="help-text">Move one panel at a time. Each idea returns in the lab, examples, and practice.</p></div><div class="reading-stack" id="readingSections"></div></div></section>
-
-<!-- SECTION 08 · INTERACTIVE FACTOR-PAIR LAB -->
-<section id="factor-lab-section"><div class="wrap"><div class="section-head"><p class="eyebrow">Interactive factor-pair lab</p><h2>Build every rectangle a number can make.</h2><p class="help-text">Choose a preset or enter any whole number from 1 through 144.</p></div><div class="factor-lab" id="factorLab"></div></div></section>
-
-<!-- SECTION 09 · QUICK CHECK · NOT GRADED -->
-<section><div class="wrap"><div class="section-head"><p class="eyebrow">Quick check · Not graded</p><h2>Try four ideas before the worked examples.</h2></div><div class="quick-check-grid" id="quickCheckList"></div></div></section>
-
-<!-- SECTION 10 · 33-SECOND RESET -->
-<section class="section-tight"><div class="wrap"><div class="pause-card"><strong>33-second reset</strong><p>Look away from the screen, relax your shoulders, and picture one factor pair as a rectangle. When you return, name its two dimensions.</p></div></div></section>
-
-<!-- SECTION 11 · MATH BREAK · SKILL GAME -->
-<section class="section-tight" id="math-break">
-  <div class="wrap">
-    <article class="card lesson-main">
-      <p class="eyebrow">Math Break · Skill Game</p>
-      <h2>Factor Pair Builder</h2>
+    <section class="kme-section" id="math-break" data-math-phase="practice-break" aria-labelledby="gameTitle"><div class="wrap"><header class="section-head"><h2 id="gameTitle">Math Break</h2><p>Practice the same skill in a short learning game.</p></header><article class="card">
+      
+      <h3>Factor Pair Builder</h3>
       <p class="help-text">
         Take a short practice break. Build arrays, discover factor pairs,
         and return to the worked examples with the structure fresh in your mind.
       </p>
       <div class="actions">
-        <a class="btn primary" href="../../../../assets/learning-games/factors-and-multiples/index.html?course=prealgebra">
+        <a class="btn" href="../../../../assets/learning-games/factors-and-multiples/index.html?course=prealgebra">
           Open Factor Pair Builder
         </a>
       </div>
-    </article>
-  </div>
-</section>
+    </article></div></section>
 
-<!-- SECTION 12 · WORKED EXAMPLES -->
-<section><div class="wrap"><div class="section-head"><p class="eyebrow">Worked examples</p><h2>Follow the reasoning one factor pair at a time.</h2></div><div class="example-list" id="exampleList"></div></div></section>
+    <section class="kme-section" data-math-phase="worked-example" aria-labelledby="examplesTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="worked-examples">
+          <summary id="examplesTitle">Worked Examples</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Follow the reasoning one factor pair at a time.</p></header>
+            <div class="example-list" id="exampleList"></div>
+          </div>
+        </details>
+      </div>
+    </section>
 
-<!-- SECTION 13 · GUIDED NOTES -->
-<section><div class="wrap"><div class="section-head"><p class="eyebrow">Guided notes</p><h2>Translate the idea into your own language.</h2></div><article class="card lesson-main guided-note"><div class="field"><label for="lessonNotes">In your own words, explain the difference between a factor and a multiple. Include one equation that shows both relationships.</label><textarea id="lessonNotes"></textarea></div><div class="actions"><button class="btn primary" id="saveNotes" type="button">Save Guided Notes</button></div><p id="notesMessage" aria-live="polite"></p></article></div></section>
+    <section class="kme-section" data-math-phase="guided" aria-labelledby="pathwayTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="pathway-support">
+          <summary id="pathwayTitle">Pathway Support</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Choose the amount of support that helps you think.</p></header>
+            <article class="card">
+              <div class="pathway-tabs" id="pathwayTabs"></div>
+              <div class="pathway-panel" id="pathwayPanel"></div>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
 
-<!-- SECTION 14 · PATHWAY SUPPORT -->
-<section><div class="wrap"><div class="section-head"><p class="eyebrow">Pathway support</p><h2>Choose the amount of support that helps you think.</h2></div><article class="card lesson-main"><div class="pathway-tabs" id="pathwayTabs"></div><div class="pathway-panel" id="pathwayPanel"></div></article></div></section>
+    <section class="kme-section" data-math-phase="reference" aria-labelledby="vocabTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="vocabulary-bridge">
+          <summary id="vocabTitle">Vocabulary Bridge</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Connect mathematical language across languages.</p></header>
+            <article class="card vocab-card">
+              <div class="vocab-toolbar">
+                <div class="field vocab-field">
+                  <label for="vocabLanguage">Bridge Language</label>
+                  <select id="vocabLanguage"></select>
+                </div>
+              </div>
+              <div class="table-scroll" tabindex="0" aria-label="Vocabulary table">
+                <table class="vocab-table">
+                  <thead><tr><th>English</th><th id="languageHeading">Translation</th><th>Meaning</th></tr></thead>
+                  <tbody id="vocabBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
 
-<!-- SECTION 15 · VOCABULARY BRIDGE -->
-<section><div class="wrap"><div class="section-head"><p class="eyebrow">Vocabulary bridge</p><h2>Connect mathematical language across languages.</h2></div><article class="card lesson-main"><div class="vocab-controls field"><label for="vocabLanguage">Bridge language</label><select id="vocabLanguage"></select></div><table class="vocab-table"><thead><tr><th>English</th><th id="languageHeading">Translation</th><th>Meaning</th></tr></thead><tbody id="vocabBody"></tbody></table></article></div></section>
+    <section class="kme-section" data-math-phase="apply" aria-labelledby="applicationTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="global-application">
+          <summary id="applicationTitle">Global Application</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Use factor structure to organize people fairly.</p></header>
+            <p class="notice" id="application"></p>
+          </div>
+        </details>
+      </div>
+    </section>
 
-<!-- SECTION 16 · GLOBAL APPLICATION -->
-<section><div class="wrap"><div class="section-head"><p class="eyebrow">Global application</p><h2>Use factor structure to organize people fairly.</h2></div><p class="notice" id="application"></p></div></section>
+    <section class="kme-section" data-math-phase="guided" aria-labelledby="notesTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="guided-notes">
+          <summary id="notesTitle">Guided Notes</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Translate the idea into your own language.</p></header>
+            <article class="card guided-note">
+              <div class="field">
+                <label for="guidedNotes">In your own words, explain the difference between a factor and a multiple. Include one equation that shows both relationships.</label>
+                <textarea id="guidedNotes"></textarea>
+              </div>
+              <div class="actions kme-field-actions">
+                <button class="btn" id="saveNotes" type="button">Save Guided Notes</button>
+              </div>
+              <p id="notesMessage" aria-live="polite"></p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
 
-<!-- SECTION 17 · LESSON PRACTICE / 80% MASTERY -->
-<section id="practice"><div class="wrap"><div class="section-head"><p class="eyebrow">Lesson practice · 20 questions</p><h2>Reach <span data-mastery-threshold>80%</span> to unlock Lesson 3.</h2><p class="help-text">Your selected answers autosave in this browser. Explanations appear after scoring.</p></div><div class="practice-meter"><div class="practice-meter-row"><span id="practiceAnswered">0 of 20 answered</span><span>Mastery: 16 / 20</span></div><div class="progress-track" id="practiceProgress" style="--value:0%"></div></div><form class="question-list" id="questionList"></form><div class="actions"><button class="btn primary" id="submitPractice" type="button">Submit Assignment</button><button class="btn" id="resetPractice" type="button">Reset Practice</button></div><p class="notice" id="scoreMessage" aria-live="polite">No practice score yet.</p></div></section>
+    <section class="kme-section" id="practice" data-math-phase="your-turn" aria-labelledby="practiceTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="lesson-practice">
+          <summary id="practiceTitle">Lesson Practice</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head">
+              <p>Check understanding across 20 questions and study every explanation.</p>
+              <p class="help-text">Reach <strong data-mastery-threshold>80%</strong> to unlock Lesson 3.</p>
+            </header>
 
-<!-- SECTION 18 · REFLECTION + NEXT LESSON NAVIGATION -->
-<section><div class="wrap"><div class="section-head"><p class="eyebrow">Reflection</p><h2>Explain what changed in your thinking.</h2></div><article class="card lesson-main"><div class="field"><label for="reflection">What factor or multiple idea will you remember, and why?</label><textarea id="reflection"></textarea></div><div class="actions"><button class="btn primary" id="saveReflection" type="button">Save Reflection</button></div><p id="reflectionMessage" aria-live="polite"></p><nav class="lesson-nav"><a class="btn" id="previousLesson" href="#">← Previous</a><a class="btn primary" id="nextLesson" href="#">Next →</a></nav></article></div></section></main><footer class="footer"><div class="wrap footer-inner"><span>KH-MATH-PA-U01-L2</span><span>Local progress · 80% mastery · Multilingual vocabulary · Printable</span></div></footer>
+            <div class="practice-meter" aria-label="Practice completion">
+              <div class="practice-meter-row">
+                <strong>Practice Progress</strong>
+                <span id="practiceProgressLabel">0 of 20 answered</span>
+              </div>
+              <div class="progress-track" id="practiceProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            </div>
 
-<!-- SECTION 19 · LESSON DATA QUESTION BANK + ANSWER KEY -->
+            <form class="question-list" id="questionList"></form>
+
+            <div class="actions kme-practice-actions">
+              <button class="btn" id="submitPractice" type="button">Submit Assignment</button>
+              <button class="btn" id="resetPractice" type="button">Reset Practice</button>
+            </div>
+            <p class="notice" id="scoreMessage" aria-live="polite">No practice score yet.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="exit" aria-labelledby="reflectionTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="reflection">
+          <summary id="reflectionTitle">Reflection</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Explain what changed in your thinking.</p></header>
+            <article class="card">
+              <div class="field">
+                <label for="reflection">What factor or multiple idea will you remember, and why?</label>
+                <textarea id="reflection"></textarea>
+              </div>
+              <div class="actions kme-field-actions">
+                <button class="btn" id="saveReflection" type="button">Save Reflection</button>
+              </div>
+              <p id="reflectionMessage" aria-live="polite"></p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" id="lessonCompletion" aria-labelledby="lessonCompletionTitle">
+      <div class="wrap">
+        <article class="kme-completion-card">
+          <header class="section-head">
+            <h2 id="lessonCompletionTitle">Lesson Completion Checklist</h2>
+            <p>Complete every required section and reach at least 80% mastery before moving forward.</p>
+          </header>
+          <div id="lessonCompletionChecklist" class="kme-completion-list" aria-live="polite"></div>
+          <div class="kme-completion-status" id="lessonCompletionStatus" role="status"></div>
+          <nav class="lesson-nav" aria-label="Lesson navigation">
+            <a class="btn" id="previousLesson" href="#">Previous Lesson</a>
+            <a class="btn" id="nextLesson" href="#">Next Lesson</a>
+          </nav>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kme-footer">
+    <p>Khaemenes Academy · Pre Algebra · Unit 01 · Lesson 02</p>
+    <p>Local progress · 80% mastery · Multilingual vocabulary · Printable</p>
+  </footer>
 <script>window.LESSON_DATA={"id":"l02","number":2,"slug":"factors-multiples","title":"Factors, Multiples & Number Structure","duration":"60–75 minutes","essential_question":"How do factors and multiples reveal the structure of a whole number?","objectives":["List all positive factor pairs of a whole number systematically.","Generate multiples and identify common multiples.","Distinguish clearly between factors and multiples.","Use arrays, rectangles, and equal-group models to represent factor relationships.","Explain how perfect squares affect the number of positive factors."],"vocab_ids":["factor","factor-pair","multiple","common-factor","common-multiple"],"warmup":["Draw every rectangular array that can be made with 18 tiles. Label each rectangle with its dimensions.","Write the first six positive multiples of 6. Circle any that are also multiples of 4."],"concepts":[{"heading":"Factors divide evenly","body":"A positive factor of n divides n with no remainder. Factor pairs are multiplication partners whose product is n."},{"heading":"Multiples extend forever","body":"A positive multiple of n is n times a positive whole number. Unlike a factor list, a multiple list never ends."},{"heading":"Structure is visible","body":"Rectangles, arrays, and equal groups make factor relationships visible. Perfect squares contain one repeated middle pair such as 6 × 6."}],"reading_sections":[{"heading":"Factors are the building dimensions of a whole number","paragraphs":["Suppose 24 objects must be arranged in equal rows with no objects left over. Every possible rectangular arrangement corresponds to a factor pair of 24.","Because 1 × 24, 2 × 12, 3 × 8, and 4 × 6 all equal 24, the positive factors are 1, 2, 3, 4, 6, 8, 12, and 24. Listing pairs prevents you from accidentally skipping a factor."],"bullets":["A factor divides a whole number exactly.","Factor pairs multiply to the original number.","For a positive whole number, the list of positive factors is finite."],"takeaway":"To find every factor, search for multiplication pairs in order and stop when the pair begins to reverse."},{"heading":"Multiples describe repeated groups","paragraphs":["Multiples answer a different question: what values can be produced by repeatedly taking groups of the same size? The positive multiples of 6 begin 6, 12, 18, 24, 30, 36, and continue forever.","This is why the language matters. In the statement 6 × 8 = 48, both 6 and 8 are factors of 48, while 48 is a multiple of both 6 and 8."],"bullets":["Factors point inward toward a number's structure.","Multiples point outward to repeated products.","Every positive whole number is both a factor and a multiple of itself."],"takeaway":"Ask whether you are dividing the number into equal groups (factors) or building repeated groups (multiples)."},{"heading":"Common factors and common multiples connect two numbers","paragraphs":["A common factor divides two or more numbers evenly. For 18 and 24, the common positive factors are 1, 2, 3, and 6.","A common multiple appears in the multiple lists of two or more numbers. For 4 and 6, common multiples include 12, 24, 36, and so on. Later, these ideas become the foundation for greatest common factor and least common multiple."],"bullets":["Common factors are useful for equal grouping and simplifying.","Common multiples are useful for repeating schedules and synchronization."],"takeaway":"A shared divisor is a common factor; a shared repeated product is a common multiple."},{"heading":"Perfect squares have a special middle pair","paragraphs":["When a number is a perfect square, one factor pair uses the same factor twice. For 36, the pair 6 × 6 sits in the middle.","Most factors arrive in two different partners, so they contribute two factors at a time. The repeated middle factor of a perfect square contributes only one new factor. That is why perfect squares have an odd number of positive factors."],"bullets":["36 has factor pairs 1×36, 2×18, 3×12, 4×9, and 6×6.","Its positive factors are 1, 2, 3, 4, 6, 9, 12, 18, 36 — nine factors."],"takeaway":"A repeated square pair explains why perfect squares have an odd number of positive factors."}],"factor_lab":{"presets":[12,18,24,36,48,60]},"quick_checks":[{"prompt":"Which is a factor pair of 42?","options":["5 and 8","6 and 7","3 and 12","4 and 11"],"answer":1,"explanation":"6 × 7 = 42."},{"prompt":"Which statement correctly describes 8 and 56?","options":["56 is a factor of 8.","8 is a factor of 56.","8 is not related to 56 by multiplication.","56 is smaller than a factor of 8."],"answer":1,"explanation":"56 ÷ 8 = 7, so 8 is a factor of 56 and 56 is a multiple of 8."},{"prompt":"Which number is a common multiple of 6 and 9?","options":["12","18","27","45"],"answer":1,"explanation":"18 = 6 × 3 and 18 = 9 × 2."},{"prompt":"Why does 25 have an odd number of positive factors?","options":["It is odd.","It is a perfect square.","It is a multiple of 5.","All odd numbers have odd factor counts."],"answer":1,"explanation":"The middle pair 5 × 5 repeats one factor, giving 1, 5, 25."}],"examples":[{"problem":"List all positive factors of 36.","steps":["Begin with 1 × 36.","Test the next whole numbers: 2 × 18, 3 × 12, 4 × 9.","5 does not divide 36 evenly.","6 × 6 is the middle pair, so the search can stop."],"answer":"1, 2, 3, 4, 6, 9, 12, 18, 36."},{"problem":"Find the first three common multiples of 4 and 6.","steps":["List multiples of 4: 4, 8, 12, 16, 20, 24, 28, 32, 36…","List multiples of 6: 6, 12, 18, 24, 30, 36…","Select values appearing in both lists."],"answer":"12, 24, and 36."},{"problem":"A theater has 48 chairs. What rectangular row arrangements are possible?","steps":["Translate row arrangements into factor pairs of 48.","List systematically: 1×48, 2×24, 3×16, 4×12, 6×8.","Each pair gives two orientations unless the dimensions are equal."],"answer":"The factor-pair dimensions are 1×48, 2×24, 3×16, 4×12, and 6×8."},{"problem":"Explain why 49 has exactly three positive factors.","steps":["49 = 1 × 49.","49 = 7 × 7.","The square pair repeats 7 rather than introducing a different partner."],"answer":"The positive factors are 1, 7, and 49."}],"pathways":{"Foundation":"Use the Factor-Pair Lab, tiles, rectangles, and skip-counting lists. Record each factor with its multiplication partner before writing the complete factor list.","Core":"Use systematic factor-pair searches, multiplication facts, and common-factor/common-multiple comparisons. Explain why your list is complete.","Extended":"Investigate the connection between perfect squares and odd factor counts. Predict whether a number has an odd or even number of positive factors before listing them."},"application":"A community club has 24 students. Find every possible equal-sized team arrangement with no one left over. For each arrangement, identify the number of teams and students per team, then explain which arrangements would be practical for a group activity.","guided_note_prompt":"In your own words, explain the difference between a factor and a multiple. Include one equation that shows both relationships.","questions":[{"prompt":"Which number is a factor of 54?","options":["5","6","8","11"],"answer":1,"explanation":"54 ÷ 6 = 9 with no remainder."},{"prompt":"Which list contains only positive multiples of 8?","options":["8, 12, 16","4, 8, 12","8, 18, 28","8, 16, 24"],"answer":3,"explanation":"8×1=8, 8×2=16, and 8×3=24."},{"prompt":"Which is a factor pair of 48?","options":["6 and 8","5 and 9","4 and 10","3 and 15"],"answer":0,"explanation":"6 × 8 = 48."},{"prompt":"How many positive factors does 16 have?","options":["3","4","5","8"],"answer":2,"explanation":"The positive factors are 1, 2, 4, 8, and 16."},{"prompt":"Which number is a common multiple of 5 and 6?","options":["20","24","30","35"],"answer":2,"explanation":"30 = 5 × 6 and is divisible by both 5 and 6."},{"prompt":"Which statement is true for every positive whole number n?","options":["n has infinitely many positive multiples.","n has infinitely many positive factors.","Every factor of n is larger than n.","n cannot be its own factor."],"answer":0,"explanation":"A positive whole number has infinitely many positive multiples: n, 2n, 3n, 4n, and so on."},{"prompt":"Which is NOT a factor of 72?","options":["8","9","12","14"],"answer":3,"explanation":"72 ÷ 14 is not a whole number."},{"prompt":"What is the missing partner in the factor pair 7 × ___ = 84?","options":["10","12","11","14"],"answer":1,"explanation":"84 ÷ 7 = 12."},{"prompt":"Which list shows all positive factor pairs of 20?","options":["1×20, 2×10, 4×5","1×20, 2×10, 3×7, 4×5","1×20, 4×5","2×10, 4×5, 5×4"],"answer":0,"explanation":"The systematic pairs are 1×20, 2×10, and 4×5."},{"prompt":"Which number is a common factor of 30 and 42?","options":["4","8","6","10"],"answer":2,"explanation":"30 ÷ 6 = 5 and 42 ÷ 6 = 7."},{"prompt":"Which number is a common multiple of 8 and 12?","options":["16","24","20","36"],"answer":1,"explanation":"24 = 8 × 3 and 24 = 12 × 2."},{"prompt":"If 9 is a factor of a number, which number could it be?","options":["46","58","62","54"],"answer":3,"explanation":"54 = 9 × 6."},{"prompt":"Which equation proves that 15 is a factor of 90?","options":["90 + 15 = 105","90 − 15 = 75","90 × 15 = 1350","15 × 6 = 90"],"answer":3,"explanation":"A factor relationship is demonstrated by a whole-number product: 15 × 6 = 90."},{"prompt":"What is the sixth positive multiple of 7?","options":["35","42","49","56"],"answer":1,"explanation":"7, 14, 21, 28, 35, 42; the sixth is 42."},{"prompt":"A number has factor pairs 1×45, 3×15, and 5×9. Which number is it?","options":["35","40","45","50"],"answer":2,"explanation":"Each listed pair has product 45."},{"prompt":"Why can you stop searching for new factor pairs of 60 after checking 7?","options":["The next whole number, 8, is greater than √60, so later pairs would repeat earlier partners.","7 is always the last possible factor.","60 has exactly seven factors.","Multiples stop after 7."],"answer":0,"explanation":"√60 is about 7.75. After checking factors through 7, later factor pairs reverse pairs already found."},{"prompt":"Which perfect square has exactly five positive factors?","options":["25","16","36","49"],"answer":1,"explanation":"16 has factors 1, 2, 4, 8, and 16 — five positive factors."},{"prompt":"There are 32 students. Which equal team size is impossible with no students left over?","options":["6","2","4","8"],"answer":0,"explanation":"32 ÷ 6 is not a whole number, so groups of 6 leave students over."},{"prompt":"A bell rings every 4 minutes and another every 10 minutes. Which time is a common multiple of both intervals?","options":["14 minutes","24 minutes","30 minutes","20 minutes"],"answer":3,"explanation":"20 is divisible by both 4 and 10."},{"prompt":"Which statement best explains why 36 has an odd number of positive factors?","options":["36 is even.","36 is divisible by 3.","36 is a perfect square, so the middle factor pair is 6×6.","All multiples of 6 have odd factor counts."],"answer":2,"explanation":"Most factors pair with a different partner, but the square pair 6×6 contributes only one distinct factor."}],"mastery_threshold":80};
 
 /* SECTION 20 · UNIT MAP FALLBACK */
@@ -344,9 +288,51 @@ window.UNIT_MAP_FALLBACK={"schema_version":"1.0","unit":{"id":"KH-MATH-PA-U01","
 /* SECTION 20 · VOCABULARY FALLBACK */
 window.VOCAB_FALLBACK={"schema_version": "1.0", "unit": "KH-MATH-PA-U01", "languages": {"en": "English", "es": "Español", "fr": "Français", "ar": "العربية", "pt": "Português"}, "terms": [{"id": "natural-number", "en": "natural number", "definition": "A counting number, usually 1, 2, 3, and so on.", "es": "número natural", "fr": "nombre naturel", "ar": "عدد طبيعي", "pt": "número natural"}, {"id": "whole-number", "en": "whole number", "definition": "A natural number or zero.", "es": "número entero no negativo", "fr": "nombre entier naturel", "ar": "عدد كلي", "pt": "número inteiro não negativo"}, {"id": "integer", "en": "integer", "definition": "A whole number, its opposite, or zero.", "es": "entero", "fr": "entier relatif", "ar": "عدد صحيح", "pt": "número inteiro"}, {"id": "rational-number", "en": "rational number", "definition": "A number that can be written as a/b, where a and b are integers and b is not zero.", "es": "número racional", "fr": "nombre rationnel", "ar": "عدد نسبي", "pt": "número racional"}, {"id": "irrational-number", "en": "irrational number", "definition": "A real number that cannot be written as a ratio of integers; its decimal does not terminate or repeat.", "es": "número irracional", "fr": "nombre irrationnel", "ar": "عدد غير نسبي", "pt": "número irracional"}, {"id": "real-number", "en": "real number", "definition": "Any rational or irrational number that can be located on the number line.", "es": "número real", "fr": "nombre réel", "ar": "عدد حقيقي", "pt": "número real"}, {"id": "factor", "en": "factor", "definition": "A whole number that divides another whole number with no remainder.", "es": "factor", "fr": "facteur", "ar": "عامل", "pt": "fator"}, {"id": "factor-pair", "en": "factor pair", "definition": "Two whole-number factors whose product is a given number.", "es": "par de factores", "fr": "paire de facteurs", "ar": "زوج عوامل", "pt": "par de fatores"}, {"id": "multiple", "en": "multiple", "definition": "A product of a number and a whole number.", "es": "múltiplo", "fr": "multiple", "ar": "مضاعف", "pt": "múltiplo"}, {"id": "common-factor", "en": "common factor", "definition": "A factor shared by two or more numbers.", "es": "factor común", "fr": "facteur commun", "ar": "عامل مشترك", "pt": "fator comum"}, {"id": "common-multiple", "en": "common multiple", "definition": "A multiple shared by two or more numbers.", "es": "múltiplo común", "fr": "multiple commun", "ar": "مضاعف مشترك", "pt": "múltiplo comum"}, {"id": "prime-number", "en": "prime number", "definition": "A whole number greater than 1 with exactly two positive factors: 1 and itself.", "es": "número primo", "fr": "nombre premier", "ar": "عدد أولي", "pt": "número primo"}, {"id": "composite-number", "en": "composite number", "definition": "A whole number greater than 1 with more than two positive factors.", "es": "número compuesto", "fr": "nombre composé", "ar": "عدد مركب", "pt": "número composto"}, {"id": "prime-factorization", "en": "prime factorization", "definition": "A number written as a product of prime factors.", "es": "factorización prima", "fr": "décomposition en facteurs premiers", "ar": "تحليل إلى العوامل الأولية", "pt": "fatoração em primos"}, {"id": "divisibility-rule", "en": "divisibility rule", "definition": "A pattern used to decide whether one whole number divides another without calculating the full quotient.", "es": "regla de divisibilidad", "fr": "règle de divisibilité", "ar": "قاعدة القابلية للقسمة", "pt": "regra de divisibilidade"}, {"id": "greatest-common-factor", "en": "greatest common factor", "definition": "The largest positive factor shared by two or more whole numbers.", "es": "máximo común divisor", "fr": "plus grand commun diviseur", "ar": "العامل المشترك الأكبر", "pt": "máximo divisor comum"}, {"id": "least-common-multiple", "en": "least common multiple", "definition": "The smallest positive multiple shared by two or more whole numbers.", "es": "mínimo común múltiplo", "fr": "plus petit commun multiple", "ar": "المضاعف المشترك الأصغر", "pt": "mínimo múltiplo comum"}, {"id": "exponent", "en": "exponent", "definition": "A number that tells how many times a base is used as a factor.", "es": "exponente", "fr": "exposant", "ar": "أس", "pt": "expoente"}, {"id": "base", "en": "base", "definition": "The repeated factor in an exponential expression.", "es": "base", "fr": "base", "ar": "أساس", "pt": "base"}, {"id": "numerical-expression", "en": "numerical expression", "definition": "A mathematical phrase containing numbers and operations but no equality sign.", "es": "expresión numérica", "fr": "expression numérique", "ar": "عبارة عددية", "pt": "expressão numérica"}, {"id": "order-of-operations", "en": "order of operations", "definition": "Grouping, exponents, multiplication/division left to right, then addition/subtraction left to right.", "es": "orden de las operaciones", "fr": "priorité des opérations", "ar": "ترتيب العمليات", "pt": "ordem das operações"}, {"id": "estimate", "en": "estimate", "definition": "A close, useful approximation rather than an exact value.", "es": "estimación", "fr": "estimation", "ar": "تقدير", "pt": "estimativa"}, {"id": "compatible-numbers", "en": "compatible numbers", "definition": "Nearby numbers chosen because they are easy to calculate mentally.", "es": "números compatibles", "fr": "nombres compatibles", "ar": "أعداد متوافقة", "pt": "números compatíveis"}, {"id": "reasonableness", "en": "reasonableness", "definition": "Whether an answer makes sense given the quantities, operations, and context.", "es": "razonabilidad", "fr": "caractère raisonnable", "ar": "معقولية", "pt": "razoabilidade"}, {"id": "expression", "en": "expression", "definition": "A mathematical phrase made of numbers, variables, operations, or grouping symbols that represents a value.", "es": "expresión", "fr": "expression", "ar": "عبارة رياضية", "pt": "expressão"}, {"id": "evaluate", "en": "evaluate", "definition": "To determine the value of a numerical or variable expression by carrying out the indicated operations correctly.", "es": "evaluar", "fr": "évaluer", "ar": "يُقيِّم", "pt": "avaliar"}]};</script>
 
-<!-- SECTION 21 · SHARED LESSON ENGINE CONNECTION -->
-<script src="../assets/lesson-engine.js"></script><!-- KHAEMENES_HIGH_FORMATIVE_EVIDENCE_V1 -->
-<script src="../../../../../shared/high-school-learning-context-v1.js"></script>
-<script src="../../../../../shared/high-school-formative-evidence-v1.js"></script>
-<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
+<!-- =========================
+     23. LESSON ENGINE
+     ========================= -->
+<script src="https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1"></script>
+<script>window.KhaemenesMathEngine?.mount({level:"high-school",courseId:"pre-algebra",unitId:"unit-01",lessonId:"lesson-02",evidenceMode:"procedural",assessmentMode:false,closedBook:false,tools:["calculator","notepad","whiteboard","number-line"],resources:["worksheet","game"],masteryAuthority:"unit-01-core"});</script>
+<script src="../assets/lesson-engine.js"></script>
+<script>
+window.KhaemenesClassToolsConfigV1={
+ id:"math-engine",
+ match:()=>true,
+ toggleLabel:"Tools",
+ ariaLabel:"Mathematics learning tools",
+ tools:[
+  {type:"lesson-games",label:"Games",sub:""},
+  {type:"materials",label:"Materials",sub:""},
+  {type:"notes",label:"Notes",sub:""},
+  {type:"link",label:"Calculator",sub:"",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"},
+  {type:"action",label:"Translate",sub:"",action:"translate"},
+  {type:"link",label:"Parent",sub:"",href:"https://vervenveda.com/Khaemenes_Academy.github.io/family/"},
+  {type:"link",label:"Search",sub:"",href:"https://vervenveda.com/PLERASearch.github.io/"},
+  {type:"help",label:"Help",sub:""}
+ ],
+ materials:{
+  title:"Learning Materials",
+  intro:"Open resources matched to this lesson.",
+  links:[{label:"Scientific Calculator",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"}]
+ },
+ help:{
+  title:"Mathematics Tools",
+  paragraphs:[
+   "Lessons stay primary. Use tools only when they support the mathematics you are doing.",
+   "Assessment rules still apply. Closed-book assessments may restrict tools."
+  ]
+ },
+ actions:{
+  translate:()=>{document.querySelector("[data-vnv-language-slot] select,[data-vnv-language-slot] button")?.focus();
+  }
+ }
+};
+</script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="canonical-math"></script><script src="../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0"></script>
+<script>window.VNV_TICKER?.autoPopulate?.({label:"Pre-Algebra · Unit 01 · Lesson 02",max:14});</script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" defer></script>
 </body></html>
