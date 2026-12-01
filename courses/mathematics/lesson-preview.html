@@ -14,8 +14,8 @@ html:root body #vnvClassToolsToggle{box-sizing:border-box!important;width:72px!i
 const course=new URLSearchParams(location.search).get("course"),algebra=course==="algebra-1",geometry=course==="geometry",algebra2=course==="algebra-2";
 const source=algebra2?"algebra-2/units/unit-01/lessons/u01-l01.html":geometry?"geometry/units/unit-01/lessons/u01-l01.html":algebra?"algebra-1/units/unit-01/lessons/lesson-01-algebraic-habits-notation-mathematical-argument.html":"pre-algebra/units/unit-01/lessons/lesson-01-number-systems.html";
 if(algebra)document.getElementById("inspectionLesson").textContent="Algebra I · Unit 01 · Lesson 01 — Algebraic Habits, Notation & Mathematical Argument";
-if(geometry)document.getElementById("inspectionLesson").textContent="Geometry · Unit 01 · Lesson 01 — Points, Lines, Planes & Defined Terms · clean architecture pilot";
-if(algebra2)document.getElementById("inspectionLesson").textContent="Algebra II · Unit 01 · Lesson 01 — Function Language, Notation & Evaluation · clean architecture pilot";
+if(geometry)document.getElementById("inspectionLesson").textContent="Geometry · Unit 01 · Lesson 01 — Points, Lines, Planes & Defined Terms";
+if(algebra2)document.getElementById("inspectionLesson").textContent="Algebra II · Unit 01 · Lesson 01 — Function Language, Notation & Evaluation";
 document.getElementById("inspectionCourse").textContent=algebra2?"Algebra II":geometry?"Geometry":algebra?"Algebra I":"Pre-Algebra";
 const base=new URL(source,location.href);
 const frame=document.getElementById("preview"),status=document.getElementById("status");
@@ -46,40 +46,30 @@ function resizeReporter(token){
 }
 const storageSource='(()=>{const m=new Map();const store=Object.freeze({getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}});Object.defineProperty(window,"localStorage",{value:store,configurable:false});Object.defineProperty(window,"sessionStorage",{value:store,configurable:false});document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&!(a.getAttribute("href")||"").startsWith("#"))e.preventDefault()},true);document.addEventListener("submit",e=>e.preventDefault(),true);})();';
 
-function prepareVisualLesson(doc,advanced=false){
- const original=doc.querySelector(advanced?"#main":"#lessonMain");
- if(!original)throw Error("Geometry lesson source unavailable");
+function prepareVisualLesson(doc){
+ const main=doc.querySelector('main[data-engine-owner="canonical"]');
+ if(!main||!main.querySelector("details.kme-lesson-accordion"))throw Error("Canonical lesson structure unavailable");
  const order=["recall","see","worked","explain","guided","independent","error","transfer","feedback","reflect"];
- const titles=["Learning Goals & Recall","Visual Model · Reading Room","Worked Reasoning",advanced?"Mathematical Explanation":"Proof & Explanation","Guided Practice",advanced?"Independent Practice":"Independent Worksheet","Error Analysis","Global Application","Feedback","Reflection"];
- const nodes=order.map(key=>original.querySelector('[data-flow-step="'+key+'"]'));
- const worksheet=original.querySelector(".print-sheet"),support=[...original.querySelectorAll(advanced?".lesson-side > article":".lesson-sidebar > section")];
- if(nodes.some(n=>!n)||(advanced?support.length!==3:!worksheet||support.length!==4))throw Error("Geometry authored content structure changed");
- const svgCount=original.querySelectorAll("svg").length;
- const title=advanced?"Algebra II":"Geometry",lesson=advanced?"Function Language, Notation &amp; Evaluation":"Points, Lines, Planes &amp; Defined Terms",objective=advanced?"Use function notation to evaluate allowed inputs, preserve grouping and interpret outputs.":"Use definitions, measurements, constructions, and logical statements to establish a precise geometric argument.";
- // Fresh canonical document: no Geometry CSS, legacy header, tool loaders, workflow or scoring code.
- doc.head.replaceChildren();
- doc.documentElement.removeAttribute("data-theme");
- doc.body.replaceChildren();
- for(const attr of [...doc.body.attributes])doc.body.removeAttribute(attr.name);
- const meta=doc.createElement("meta");meta.name="viewport";meta.content="width=device-width,initial-scale=1";doc.head.append(meta);
- const css=doc.createElement("link");css.rel="stylesheet";css.href="https://vervenveda.com/assets/khaemenes-math-engine-v2.css?v=2.2.1";doc.head.append(css);
- const main=doc.createElement("main");main.id="main";main.className="khaemenes-math-engine";main.dataset.khaemenesMathEngine="2.2.1";main.dataset.engineOwner="canonical";doc.body.append(main);
- main.innerHTML='<div class="kme-status" role="status">Inspection only · No official mastery or learner records</div><header class="hero kme-hero"><div class="wrap"><p class="academy-eyebrow">Khaemenes Academy</p><h1>'+title+'</h1><p class="course-subtitle">High School Mathematics</p><p class="lesson-identity">Unit 01 · Lesson 01 · '+lesson+'</p><p class="essential-question">'+objective+'</p><nav class="actions kme-hero-actions"><a class="btn" href="#learn">Math Lessons</a><a class="btn" href="#reading">Reading Room</a><a class="btn" href="#support">Learning Tools</a><button class="btn" id="geometryPrint" type="button">Print Lesson</button></nav></div></header>';
- const stack=doc.createElement("section");stack.className="kme-section";stack.id="learn";const wrap=doc.createElement("div");wrap.className="wrap";stack.append(wrap);main.append(stack);
- const accordion=(key,title,node)=>{const d=doc.createElement("details");d.className="kme-lesson-accordion";d.dataset.inspectionSection=key;if(key==="see")d.id="reading";const sum=doc.createElement("summary");sum.textContent=title;const b=doc.createElement("div");b.className="kme-accordion-body";b.append(node);d.append(sum,b);wrap.append(d);return b};
- nodes.forEach((node,i)=>{const b=accordion(order[i],titles[i],node);if(order[i]==="independent"&&worksheet)b.append(worksheet)});
- const reset=doc.createElement("article");reset.className="pause-card";reset.innerHTML="<h2>3-Minute Reset</h2><p>Rest your eyes, stretch, and return ready to reason.</p>";wrap.insertBefore(reset,wrap.children[5]);
- if(advanced){support.slice(1).forEach((node,i)=>accordion(["pathways","studio"][i],["Pathway Support & Connected Routes","Calculator Policy"][i],node));wrap.querySelector('[data-inspection-section="pathways"]').id="support";}else{support.slice(0,3).forEach((node,i)=>accordion(["vocabulary","pathways","studio"][i],["Vocabulary Bridge","Pathway Support","Connected Studio"][i],node));wrap.querySelector('[data-inspection-section="vocabulary"]').id="support";}
- const record=doc.createElement("section");record.className="card";record.innerHTML='<h2>Your Lesson Record · Demonstration</h2><label for="demoNote">Reflection and evidence (temporary)</label><textarea id="demoNote" rows="4"></textarea><p>Official mastery continues to use the existing course authority. This preview cannot record an official score.</p>';accordion("record","Your Lesson Record",record);
- const complete=doc.createElement("article");complete.className="card";complete.id="inspectionChecklist";complete.innerHTML='<h2>Lesson Completion Checklist</h2><p>Try the ten instructional review markers. These are demonstration controls only.</p><div class="inspection-check-grid">'+order.map((key,i)=>'<label><input type="checkbox" data-demo-check="'+key+'"> '+titles[i]+'</label>').join("")+'</div><p id="demoProgress" role="status">0 of 10 sections reviewed</p><button class="btn" id="demoNext" disabled>Next Lesson · demonstration only</button>';wrap.append(complete);
- if(main.querySelectorAll("svg").length!==svgCount)throw Error("Geometry diagram preservation failed");
- const style=doc.createElement("style");style.textContent='body{margin:0;background:#e6dfce;color:#242c29;font:400 16px/1.65 Nunito,Arial,sans-serif}#main{width:100%;margin:0 auto}.kme-hero{text-align:center;background:#242c29;color:#fff8eb;padding:34px 14px}.kme-hero :is(h1,p){color:#fff8eb}.kme-hero h1{font:400 clamp(33px,6vw,66px)/1.2 Cinzel,Georgia,serif}.academy-eyebrow{font:400 33px Cinzel,Georgia,serif}.course-subtitle,.lesson-identity{font-size:24px}.wrap{width:min(1100px,calc(100% - 28px));margin:auto}.kme-hero-actions,.inspection-check-grid,.lesson-flow-grid,.algebra2-flow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kme-hero-actions .btn{background:#fff8eb;color:#242c29}.kme-section{padding:20px 0}.kme-lesson-accordion{margin:0 0 12px;border:1px solid #bfb5a2;border-radius:7px;background:#fffdf5;color:#242c29;overflow:hidden}.kme-lesson-accordion>summary{background:#242c29;color:#fff8eb;min-height:48px;padding:12px 40px;text-align:center;cursor:pointer;font-size:18px}.kme-accordion-body{padding:18px}.visual-card,.print-sheet,.card,.pause-card{background:#fffdf5;color:#242c29;padding:18px;border-radius:7px;text-align:center}.lesson-flow-grid article,.algebra2-flow-grid article,.algebra2-function-map>div,.problem-box,.reasoning-steps li,.guided-prompts li,.inspection-check-grid label{border:1px solid #d9cdb8;border-radius:7px;padding:12px;background:#fffdf5;color:#242c29}.lesson-flow-grid article,.algebra2-flow-grid article{min-width:0}.algebra2-function-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}.algebra2-function-map span,.algebra2-function-map strong{display:block}.algebra2-reasoning,.algebra2-guided{text-align:left}.algebra2-flow-card{text-align:center}.algebra2-flow-kicker{color:#755321;font-size:16px}.algebra2-flow-card>ol{text-align:left}.lesson-diagram{display:block;width:min(100%,420px);height:auto;margin:16px auto}.worksheet-grid{display:grid;gap:14px}.problem-box{text-align:left}.answer-lines i{display:block;border-bottom:1px solid #bfb5a2;height:30px}.reasoning-steps,.guided-prompts{text-align:left}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #242c29;border-radius:7px;background:#242c29;color:#fff8eb;min-height:44px;padding:8px 14px;font:inherit;text-decoration:none}.btn:disabled{opacity:.6}textarea{width:100%;font:inherit;padding:12px}.inspection-check-grid label{display:flex;align-items:center;gap:9px;text-align:left}.inspection-check-grid input{width:18px;height:18px}.pause-card{margin:12px 0}.worksheet-head,.name-date{margin:12px 0}.lesson-flow-kicker{font-size:16px;color:#755321}.kme-status{text-align:center;padding:10px}.screen-only{display:block}@media(max-width:600px){.lesson-flow-grid,.algebra2-flow-grid,.algebra2-function-map,.inspection-check-grid{grid-template-columns:1fr}.kme-accordion-body{padding:10px}}@media print{.kme-hero-actions,#inspectionChecklist,.kme-status{display:none!important}details:not([open])>.kme-accordion-body{display:block!important}}';doc.head.append(style);
+ if(order.some(key=>!main.querySelector('[data-flow-step="'+key+'"]')))throw Error("Canonical instructional flow incomplete");
+ // Preserve authored accordions, diagrams, worksheet and exact lesson stylesheet.
+ // Production scripts are removed by the shared isolation pipeline below.
+ for(const child of [...doc.body.children])if(child!==main)child.remove();
+ const banner=doc.createElement("p");banner.className="kme-status";banner.setAttribute("role","status");banner.textContent="Inspection only · No official mastery or learner records";main.prepend(banner);
+ const status=main.querySelector("#lessonStatus");if(status)status.textContent="Demonstration only — no official completion or score is saved.";
+ for(const slot of main.querySelectorAll("#geometryAppliedConnectionSlot,#geometryFormativeEvidenceSlot"))if(!slot.textContent.trim())slot.textContent="Production evidence and connected activities are not mounted in isolated visual inspection.";
+ const next=main.querySelector("#lessonNextStep");if(next)for(const link of next.querySelectorAll("a")){link.removeAttribute("href");link.setAttribute("aria-disabled","true")}
 }
-function geometryInteraction(){
- const update=()=>{const all=[...document.querySelectorAll("[data-demo-check]")],n=all.filter(x=>x.checked).length;document.getElementById("demoProgress").textContent=n+" of "+all.length+" sections reviewed · no official mastery"};
- document.getElementById("inspectionChecklist").addEventListener("change",update);
- document.getElementById("geometryPrint").addEventListener("click",()=>{document.getElementById("demoProgress").textContent="Printing is disabled in the isolated inspection; official print behavior will be tested after approval."});
- document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{const target=document.getElementById(a.getAttribute("href").slice(1));if(target?.tagName==="DETAILS")target.open=true}));
+function visualInspectionInteraction(){
+ const main=document.querySelector('main[data-engine-owner="canonical"]');
+ const status=main.querySelector("#lessonStatus");
+ const tell=message=>{if(status)status.textContent=message;};
+ const reveal=selector=>{const target=main.querySelector(selector);if(target){if(target.tagName==="DETAILS")target.open=true;target.scrollIntoView({block:"start"});}};
+ main.querySelector("#geometryReadingRoom")?.addEventListener("click",()=>reveal("#reading"));
+ for(const id of ["geometryLearningTools","algebra2LearningTools"])main.querySelector("#"+id)?.addEventListener("click",()=>reveal('[data-checklist-section="learning-pathways"],[data-checklist-section="pathways"]'));
+ main.querySelector("#lessonComplete")?.addEventListener("change",()=>tell("Demonstration marker only — no official mastery recorded."));
+ main.querySelector("#saveLessonNote")?.addEventListener("click",()=>tell("Note remains in this temporary demonstration until reset."));
+ main.querySelector("#printLesson")?.addEventListener("click",()=>tell("Printing is disabled in isolated inspection."));
+ main.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{const target=document.getElementById(a.getAttribute("href").slice(1));if(target?.tagName==="DETAILS")target.open=true}));
 }
 
 async function load(){
@@ -90,7 +80,7 @@ async function load(){
  try{
  const r=await fetch(base,{credentials:"omit",cache:"no-store"});if(!r.ok)throw Error("Lesson source unavailable");
  const doc=new DOMParser().parseFromString(await r.text(),"text/html");
- if(geometry||algebra2)prepareVisualLesson(doc,algebra2);
+ if(geometry||algebra2)prepareVisualLesson(doc);
  const scripts=[...doc.querySelectorAll("script")];
  const data=scripts.find(s=>!s.src&&s.textContent.startsWith("window.LESSON_DATA="));
  const mount=scripts.find(s=>!s.src&&s.textContent.startsWith("window.KhaemenesMathEngine?.mount("));
@@ -101,16 +91,14 @@ async function load(){
  for(const el of doc.querySelectorAll("*"))for(const attr of [...el.attributes])if(/^on/i.test(attr.name))el.removeAttribute(attr.name);
  for(const el of doc.querySelectorAll("a")){const h=el.getAttribute("href")||"";if(!h.startsWith("#")){el.removeAttribute("href");el.setAttribute("aria-disabled","true")}}
  // Resolve legacy lesson styles against their original document, not the inspection URL.
- if(algebra)for(const link of doc.querySelectorAll('link[rel="stylesheet"]'))link.href=new URL(link.getAttribute("href"),base).href;
+ if(algebra||geometry||algebra2)for(const link of doc.querySelectorAll('link[rel="stylesheet"]'))link.href=new URL(link.getAttribute("href"),base).href;
  const banner=doc.querySelector(".kme-status");if(banner)banner.textContent="Inspection only · All practice data disappears on reset · No official mastery";
  const csp=doc.createElement("meta");csp.httpEquiv="Content-Security-Policy";csp.content="default-src 'none'; script-src 'unsafe-inline' https://vervenveda.com; style-src 'unsafe-inline' https://vervenveda.com; img-src data: https://vervenveda.com; font-src https://vervenveda.com data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'";doc.head.prepend(csp);
  const add=(code)=>{const s=doc.createElement("script");s.textContent=code;doc.body.append(s)};
  const external=(url)=>{const s=doc.createElement("script");s.src=new URL(url,base).href;doc.body.append(s)};
  add(storageSource);
  if(geometry||algebra2){
-   external("https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1");
-   add('window.KhaemenesMathEngine?.mount({level:"high-school",courseId:"'+(algebra2?"algebra-2":"geometry")+'",unitId:"unit-01",lessonId:"lesson-01",evidenceMode:"procedural",assessmentMode:false,closedBook:false,masteryAuthority:"isolated-demonstration"});');
-   add("("+geometryInteraction.toString()+")();");
+   add("("+visualInspectionInteraction.toString()+")();");
  }else if(algebra){
    const main=doc.getElementById("main");if(!main||doc.body.dataset.lesson!=="1")throw Error("Unexpected Algebra I lesson root");
    main.setAttribute("data-khaemenes-math-engine","");doc.body.dataset.lessonId="u01-l01";
@@ -146,14 +134,14 @@ async function load(){
  if(generation!==loadGeneration)return;
  // Remove viewport-height dependencies only in the isolated preview so it can shrink.
  const sizing=doc.createElement("style");
- sizing.textContent="html:root,html:root body,html:root body #main{min-height:0!important;height:auto!important}html:root body{margin-bottom:0!important;padding-bottom:0!important}html:root body .pause-card{box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:12px auto!important;justify-self:center!important;text-align:center!important}";
+ sizing.textContent="html:root,html:root body,html:root body #main,html:root body #lessonMain{min-height:0!important;height:auto!important}html:root body{margin-bottom:0!important;padding-bottom:0!important}html:root body .pause-card{box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:12px auto!important;justify-self:center!important;text-align:center!important}";
  doc.head.append(sizing);
  // The outer course hero is the sole title hero. Keep the inner shortcut navigation, but remove duplicate title text only after the renderer has initialized.
  add(`(()=>{const tidy=()=>{const h=document.querySelector("main .hero,main .lesson-header,main .lesson-hero");if(!h)return;const nav=h.querySelector(".actions,.hero-actions,nav");if(nav){const holder=document.createElement("div");holder.className="inspection-shortcuts";holder.append(nav);h.replaceWith(holder)}else h.remove()};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",tidy,{once:true}):tidy()})();`);
  add("("+resizeReporter.toString()+")("+JSON.stringify(token)+");");
  frame.srcdoc="<!doctype html>"+doc.documentElement.outerHTML;
  status.textContent="Isolated demonstration loaded. External navigation, network data requests and permanent storage are disabled.";
- }catch(e){if(generation===loadGeneration)status.textContent="Inspection unavailable: "+e.message}
+ }catch(e){if(generation===loadGeneration){status.textContent="Inspection unavailable: "+e.message;frame.style.height="auto";frame.srcdoc="<!doctype html><html><body><p role=\"alert\">Lesson inspection unavailable. See the status below and reset to retry.</p></body></html>"}}
 }
 document.getElementById("reload").addEventListener("click",load);load();
 </script><script>
