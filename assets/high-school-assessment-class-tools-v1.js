@@ -22,7 +22,7 @@ function ensureTranslatorPanel(root){
 }
 const algebraDiagnostic=/\/mathematics\/algebra-1\/diagnostic\/(?:index\.html)?$/i.test(location.pathname);
 function headerTranslator(){
- if(!algebraDiagnostic)return false;
+ if(!algebraDiagnostic&&!document.body.classList.contains('ka-science9-readiness-assessment'))return false;
  const slot=document.querySelector("#vnvHeaderAutoPopulate [data-vnv-language-slot]"),switcher=document.getElementById("vnv-language-switch");
  if(!slot)return false;
  if(switcher&&switcher.parentElement!==slot)slot.append(switcher);
