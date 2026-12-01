@@ -386,8 +386,9 @@ async function loadA1UnitMaps(){
   if(a1UnitMapsPromise)return a1UnitMapsPromise;
   a1UnitMapsPromise=Promise.all(Array.from({length:13},(_,index)=>{
     const unit=index+1,url=`${A1_HOME}units/unit-${pad(unit)}/unit-map.json`;
-    return fetch(url,{credentials:"same-origin"}).then(response=>{if(!response.ok)throw new Error(`Unit ${unit} map ${response.status}`);return response.json()});
-  })).then(maps=>new Map(maps.map(map=>[Number(map?.unit?.number??map?.unit),map]).filter(([unit])=>Number.isFinite(unit)))).catch(()=>null);
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),4000);
+    return fetch(url,{credentials:"same-origin",signal:controller.signal}).then(response=>{if(!response.ok)throw new Error(`Unit ${unit} map ${response.status}`);return response.json()}).finally(()=>clearTimeout(timer));
+  })).then(maps=>new Map(maps.map(map=>[Number(map?.unit?.number??map?.unit),map]).filter(([unit])=>Number.isFinite(unit)))).catch(()=>{a1UnitMapsPromise=null;return null});
   return a1UnitMapsPromise;
 }
 function lessonURLFromMap(map,lesson){
