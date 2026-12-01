@@ -206,7 +206,7 @@ html:root:root body[data-grade="10"] .top.grade09-local-masthead .shell.hero>p:n
 <style id="grade10-class-checkpoints-4x4-20261105">
 /* Grade 10 only: 16 centered checkpoints, four equal columns at desktop width.
    Grade 09 and Grades 11–12 are not affected. */
-body[data-grade="10"] .grade10-schedule-data-only{display:none!important}
+
 body[data-grade="10"] #upperGradeAcademicCheckpoints{
   width:min(100%,1080px);max-width:1080px;margin:24px auto 0!important;
   border:3px solid #243038!important;border-radius:7px;
@@ -255,7 +255,7 @@ body[data-grade="10"] .grade10-checkpoints-disclosure #upperGradeAcademicCheckpo
   max-width:none;padding:20px!important;
 }
 </style>
-<link rel="stylesheet" href="../../shared/high-profile-support-footer-parity.css?v=20261106-grade09-approved">
+<link rel="stylesheet" href="../../shared/high-profile-support-footer-parity.css?v=20261201-profile-parity">
 <style id="grade10-retired-manager-20261106">
 /* Grade 10 only: retire the redundant page card, preserving original
    course-manager nodes and their registered-grade data bindings. */
@@ -433,12 +433,7 @@ body[data-grade="10"] #khaeCheckpointsDisclosure{display:none!important}
   </div>
 </div>
 <main>
-<!-- Grade 10: retain the declarative eight-class data mount for the
-     grade-aware schedule/continuation adapters, but retire the visible Schedule Bar.
-     The approved daily-focus module owns the visible 16 Checkpoints below. -->
-<div class="shell grade09-priority-schedule grade10-schedule-data-only" hidden aria-hidden="true">
-  <div data-grade09-schedule-bar id="grade09BlueprintSchedule"></div>
-</div><aside aria-label="Student Learning Portfolio" style="max-width:1050px;margin:14px auto;padding:16px;border:1px solid #b9a37f;background:#fff5de;color:#221f1b;border-radius:7px"><h2 style="font-size:24px;font-weight:400">Student Learning Portfolio</h2><p>Keep reflections, writing evidence, project references and independent practice summaries in a learner-specific workspace, separate from daily lesson instructions. Families and teachers can review an exported copy together. Back up reports to a dependable device.</p><p><a href="../../../portfolio/index.html?grade=10">Open My Portfolio Workspace →</a></p></aside>
+<section class="shell grade09-priority-schedule" aria-labelledby="upperScheduleTitle"><h2 id="upperScheduleTitle">My Schedule Bar</h2><p>Review your eight class pathways, current learning steps and pinned classes.</p><div data-grade09-schedule-bar id="grade09BlueprintSchedule"><p role="status">Loading your class overview…</p></div><p><a class="btn grade-profile-action" href="schedule/">Open My Full Schedule</a></p></section><aside aria-label="Student Learning Portfolio" style="max-width:1050px;margin:14px auto;padding:16px;border:1px solid #b9a37f;background:#fff5de;color:#221f1b;border-radius:7px"><h2 style="font-size:24px;font-weight:400">Student Learning Portfolio</h2><p>Keep reflections, writing evidence, project references and independent practice summaries in a learner-specific workspace, separate from daily lesson instructions. Families and teachers can review an exported copy together. Back up reports to a dependable device.</p><p><a href="../../../portfolio/index.html?grade=10">Open My Portfolio Workspace →</a></p></aside>
   
   <section class="section">
     <div class="shell grid">
@@ -504,6 +499,7 @@ body[data-grade="10"] #khaeCheckpointsDisclosure{display:none!important}
       </section>
     </div>
   </section>
+<section class="shell grade-profile-archive" aria-labelledby="gradeProfileArchiveTitle"><h2 id="gradeProfileArchiveTitle">Save Your Learning Journey</h2><p>Keep a backup of your learning evidence in your Student Portfolio. Review and export your saved work before switching devices.</p><a class="btn grade-profile-action" href="../../../portfolio/index.html?grade=10">Open My Portfolio &amp; Export</a></section>
 </main>
 <style id="grade09-contribute-footer-20261103">
 /* Local Grade 09 visual correction only: no global ecosystem overrides. */
@@ -582,7 +578,7 @@ html body .grade09-contribute-panel .grade09-contribute-action:focus-visible{
 <script src="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-learning-continuation.js"></script>
 <script src="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-student-profile-v2.js"></script>
 <script src="../../shared/high-school-profile-grade-context.js"></script>
-<script src="../../shared/grade09-blueprint-upper-grade.js?v=20261120-eight-tools-standalone-schedule"></script>
+<script src="../../shared/grade09-blueprint-upper-grade.js?v=20261201-profile-parity"></script>
 <!-- Use Grade 09's proven learner-scoped portrait, frame, selected details,
      and image/background studio, not a second independent photo backend. -->
 <script src="../../grade-09/student-profile/student-profile-preferences.js"></script>
@@ -598,12 +594,15 @@ html body .grade09-contribute-panel .grade09-contribute-action:focus-visible{
 <script src="../../shared/student-ecosystem-tools.js?v=upper-grade-parity-2"></script>
 <script src="../../shared/upper-grade-explore-parity.js?v=upper-grade-parity-2"></script>
 <script src="../../shared/student-learning-journey.js?v=upper-grade-parity-2"></script>
-<script src="../../../assets/vnv-language.js" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
 <script>VNV_TICKER.autoPopulate({label:"Grade 10 Profile Quick Links",max:14});</script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
-<script>VNV_HEADER.mount({replaceLegacy:true,title:"Grade 10 Student Profile",subtitle:"Khaemenes Academy · High School",icon:"10",home:"https://vervenveda.com/Khaemenes_Academy.github.io/",actions:[]});</script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
+<script>VNV_HEADER.mount({replaceLegacy:true,title:"Grade 10 Student Profile",subtitle:"Khaemenes Academy · High School",icon:"K",home:"https://vervenveda.com/Khaemenes_Academy.github.io/",actions:[]});</script>
 <script id="vnv-high-profile-class-tools-config">
 (()=>{"use strict";
  if(window.KhaemenesClassToolsConfigV1?.id==="high-school-profile")return;
@@ -616,27 +615,6 @@ html body .grade09-contribute-panel .grade09-contribute-action:focus-visible{
   target.querySelector("a,button,input,select,textarea")?.focus?.({preventScroll:true});
   return true;
  };
- function ensureProfileLanguagePanel(root){
-  if(!root)return null;
-  let panel=root.querySelector("[data-vct-language-panel]");
-  if(!panel){
-   panel=document.createElement("div");
-   panel.className="vct-pop";
-   panel.dataset.vctLanguagePanel="1";
-   panel.hidden=true;
-   const h=document.createElement("h2");h.textContent="Language";
-   const p=document.createElement("p");p.textContent="Choose the interface language for Verve N Veda and Khaemenes Academy.";
-   panel.append(h,p);
-   root.querySelector("#vnvClassToolsPanel")?.append(panel);
-  }
-  const translator=document.getElementById("vnv-language-switch");
-  if(translator && !panel.contains(translator)){
-   panel.append(translator);
-   translator.style.setProperty("margin","7px auto","important");
-   translator.style.setProperty("max-width","100%","important");
-  }
-  return panel;
- }
  window.KhaemenesClassToolsConfigV1={
   id:"high-school-profile",
   match:()=>/\/grades\/grade-(09|10|11|12)\/student-profile\/(?:index\.html)?$/i.test(location.pathname),
@@ -658,14 +636,11 @@ html body .grade09-contribute-panel .grade09-contribute-action:focus-visible{
   ],
   actions:{
    classes:()=>openLocal("#courseManagerGrid")||openLocal('[aria-labelledby="manageClassesTitle"]'),
-   language:({root})=>{
-    const panel=ensureProfileLanguagePanel(root);
-    if(!panel)return false;
-    const open=panel.hidden;
-    root.querySelectorAll(".vct-pop").forEach(p=>p.hidden=true);
-    panel.hidden=!open;
-    if(open)panel.querySelector("select,button")?.focus?.();
-    return true;
+   language:()=>{
+    const slot=document.querySelector("#vnvHeaderAutoPopulate [data-vnv-language-slot]");
+    const control=slot?.querySelector("select,button,input");
+    if(!control)return false;
+    control.focus();return true;
    }
   },
   help:{title:"Student Profile Tools",paragraphs:[]}
@@ -673,30 +648,6 @@ html body .grade09-contribute-panel .grade09-contribute-action:focus-visible{
 })();
 </script>
 <script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools-toolbar="profile"></script>
-<script id="vnv-profile-translator-relocation">
-(()=>{"use strict";
- const relocate=()=>{
-  const root=document.getElementById("vnvClassToolsToolbar");
-  const translator=document.getElementById("vnv-language-switch");
-  if(!root||!translator)return false;
-  const api=window.KhaemenesClassToolsConfigV1;
-  let panel=root.querySelector("[data-vct-language-panel]");
-  if(!panel){
-   panel=document.createElement("div");panel.className="vct-pop";panel.dataset.vctLanguagePanel="1";panel.hidden=true;
-   const h=document.createElement("h2");h.textContent="Language";
-   const p=document.createElement("p");p.textContent="Choose the interface language for Verve N Veda and Khaemenes Academy.";
-   panel.append(h,p);root.querySelector("#vnvClassToolsPanel")?.append(panel);
-  }
-  if(!panel.contains(translator))panel.append(translator);
-  translator.style.setProperty("margin","7px auto","important");
-  translator.style.setProperty("max-width","100%","important");
-  return true;
- };
- const observer=new MutationObserver(()=>{if(relocate())observer.disconnect()});
- if(!relocate())observer.observe(document.documentElement,{subtree:true,childList:true});
- window.addEventListener("pageshow",relocate);
-})();
-</script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js?v=20261106-student-boundary-106"></script>
 <script src="../../shared/learning-today-placement.js?v=9362d9e6"></script>
 <script src="../../shared/student-rooms-placement.js?v=20261107-empty-wrapper-v2"></script>
@@ -706,7 +657,7 @@ html body .grade09-contribute-panel .grade09-contribute-action:focus-visible{
 <script src="../../shared/upper-grade-klasaipeer-studio.js?v=20261108-whiteboard-save-v1"></script>
 <script src="../../shared/high-klasaipeer-student-experience.js?v=20261106-five-improvements"></script>
 
-<script src="../../shared/high-profile-support-footer-parity.js?v=20261106-grade09-approved"></script>
+<script src="../../shared/high-profile-support-footer-parity.js?v=20261201-profile-parity"></script>
 <script src="../../shared/high-school-course-catalogue.js?v=20261106-cross-grade"></script>
 <script src="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-guest-tour-invitation.js?v=20261106-guest-tour-01"></script>
 <script src="../../../assets/vnv-dual-ticker-v1.js" defer data-high-dual-ticker-guard="1"></script>
