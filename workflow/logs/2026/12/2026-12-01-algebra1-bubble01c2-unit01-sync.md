@@ -1,0 +1,5 @@
+# Algebra I Bubble 01C.2 — Unit 01 instructional synchronization
+
+Base: f20a9b9cc38931eff36664dbb5bf643084eecf60 (merged #348).
+
+Six specimen sets mapped to existing Unit 01 data and renderer; 17 rubric stages per lesson. Existing authored objectives, concepts, reading, examples, guided practice, transfer and questions remain in canonical data. Supplemental warm-up, discovery, experiment, defense, formative reveal checks, pathways, vocabulary, notes and reflection extracted from the merged specimens. Practice remains the existing live scoring card (including Lesson 06 optional game). Existing writing and transfer keys retained. Guided notes/reflection use adapter progress fields; lesson record review is explicit; ungraded reveal-style quick checks use a Unit 01-only manual review checklist item, not fabricated correctness. Full 17-key presence required for checklist completion. No stylesheet, gate, bank, scoring function or entry HTML change. Unit 01 completion-card placement corrected to avoid moving the section twice. Static structural checks only; JS syntax, live browser, persistence and progression regression required in 01C.3 before deployment approval.

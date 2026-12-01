@@ -37,6 +37,7 @@
  const $=(s,r=document)=>r.querySelector(s);
  const $$=(s,r=document)=>[...r.querySelectorAll(s)];
  const lessonId=()=>window.LESSON_DATA?.id||(window.PAGE_REF?.type==="lesson"?"u"+String(window.PAGE_REF.unit).padStart(2,"0")+"-l"+String(window.PAGE_REF.lesson).padStart(2,"0"):null)||document.body?.dataset?.lessonId||location.pathname.split("/").pop()?.replace(/\.html$/,"")||"lesson";
+ const unit01Rubric=()=>document.body?.dataset?.mode==="lesson"&&!!window.KHAE_UNIT01&&!!document.querySelector("#rubric-learning-goals-warmup");
  const sharedLesson=()=>window.PAGE_REF?.type==="lesson"&&[10,11,12,13].includes(Number(window.PAGE_REF.unit));
  const sharedKeys=["learning-goals-warmup","learn","reading-room","worked-examples","challenge","pathway-support","reflection","lesson-practice"];
  const sharedRecord=()=>{const key="khaemenes-algebra1-unit"+String(window.PAGE_REF.unit).padStart(2,"0")+"-progress-v1";try{const S=window.KhaemenesMathStorageAdapter;return S?.readJSON?S.readJSON(key,{}):JSON.parse(localStorage.getItem(key)||"{}")}catch{return {}}};
@@ -172,6 +173,7 @@
    return "";
  }
  function normalizeStageCards(){
+   if(unit01Rubric())return true;
    const cards=$$("#main article.card");
    if(!cards.length)return false;
    let staged=false;
@@ -253,7 +255,7 @@
    const section=document.createElement("section");
    section.className="kme-section"; section.id="lessonCompletion";
    section.innerHTML='<div class="wrap"><article class="kme-completion-card"><header class="section-head"><h2>Lesson Completion Checklist</h2><p>Open every lesson stage, complete the written evidence, and reach at least '+threshold()+'% on Lesson Check before moving forward.</p></header><div id="lessonCompletionChecklist" class="kme-completion-list" aria-live="polite"></div><div class="kme-completion-status" id="lessonCompletionStatus" role="status"></div><nav class="lesson-nav" aria-label="Lesson navigation"><a class="btn locked" id="nextLesson" data-target-href="'+target.href+'" data-target-title="'+target.title+'" href="#lessonCompletion" aria-disabled="true">Next Lesson · Locked until checklist + '+threshold()+'% mastery</a></nav></article></div>';
-   last.closest(".block,.section")?.after(section) || last.after(section);
+   const block=last.closest(".block,.section");if(unit01Rubric()&&block)block.after(section);else last.after(section);
  }
  function installFineTuneStyles(){
    if($("#khaemenesAlgebraFineTune"))return;
@@ -387,16 +389,17 @@
  }
  function checklistItems(){
    const keys=new Set(existingKeys());
-   return sharedLesson()?sharedKeys.filter(key=>keys.has(key)).map(key=>ITEMS.find(x=>x[0]===key)):ITEMS.filter(([key])=>keys.has(key));
+   return sharedLesson()?sharedKeys.filter(key=>keys.has(key)).map(key=>ITEMS.find(x=>x[0]===key)):ITEMS.filter(([key])=>keys.has(key)).map(item=>unit01Rubric()&&item[0]==="quick-check"?[item[0],item[1],"manual"]:item);
  }
  function complete(){
    const items=checklistItems();
+   if(unit01Rubric()&&ITEMS.some(([key])=>!items.some(x=>x[0]===key)))return false;
    if(sharedLesson()&&!sharedKeys.every(key=>items.some(x=>x[0]===key)))return false;
    if(document.body.dataset.algebraPresentation==="prealgebra-pilot"&&(window.KHAE_UNIT01||[2,3,4,5,6,7,8,9].includes(Number(window.KhaemenesAlgebra1DedicatedGateConfig?.unit)))&&!["mystery","discover","learn","reading-room","interactive-lab","challenge","defend","lesson-practice"].every(key=>items.some(x=>x[0]===key)))return false;
    return items.length>0&&items.every(([key,,mode])=>itemComplete(key,mode));
  }
  function setManual(key,value){
-   const entry=ITEMS.find(x=>x[0]===key);
+   const entry=unit01Rubric()?checklistItems().find(x=>x[0]===key):ITEMS.find(x=>x[0]===key);
    if(!entry||entry[2]!=="manual")return;
    const p=ensureProgress(),id=lessonId();
    p[MANUAL_KEY][id][key]=Boolean(value);
@@ -424,6 +427,7 @@
    }).join("");
    const done=items.filter(([k,,m])=>itemComplete(k,m)).length;
    const s=score(),ready=complete()&&Number(s)>=threshold()&&persistenceHealthy;
+   const record=$("#unit01LessonRecord");if(record&&unit01Rubric())record.textContent="Saved best lesson score: "+(s===null?"Not yet scored":s+"%")+" · Required mastery: "+threshold()+"%.";
    const status=$("#lessonCompletionStatus");
    if(status)status.textContent=done+" of "+items.length+" sections complete · Practice mastery: "+(s===null?"not scored":s+"%")+" · "+(ready?"Ready to move forward.":"Complete every box and reach "+threshold()+"% mastery to continue.")+persistenceNote();
  }
@@ -472,6 +476,14 @@
  }
  function bind(){
    if(bound)return; bound=true;
+   if(unit01Rubric()){
+     const id=lessonId(),p=ensureProgress();
+     for(const [selector,field] of [["#guided","lessonNotes"],["#reflection","reflections"]]){
+       const el=$(selector);if(!el)continue;el.value=typeof p[field]?.[id]==="string"?p[field][id]:"";
+       el.addEventListener("input",()=>{const current=ensureProgress();if(!current[field]||typeof current[field]!=="object")current[field]={};current[field][id]=el.value;writeProgress(current);renderChecklist();gateNext()});
+     }
+     $("#unit01ReviewRecord")?.addEventListener("click",()=>{const current=ensureProgress();if(!Array.isArray(current.reviewedLessons))current.reviewedLessons=[];if(!current.reviewedLessons.includes(id))current.reviewedLessons.push(id);writeProgress(current);renderChecklist();gateNext()});
+   }
    document.addEventListener("change",e=>{const i=e.target.closest("#lessonCompletionChecklist [data-checklist-key]");if(i)setManual(i.dataset.checklistKey,i.checked)});
    document.addEventListener("click",e=>{const b=e.target.closest("#lessonCompletionChecklist [data-nav-section]");if(b)jump(b.dataset.navSection)});
    document.addEventListener("click",e=>{
