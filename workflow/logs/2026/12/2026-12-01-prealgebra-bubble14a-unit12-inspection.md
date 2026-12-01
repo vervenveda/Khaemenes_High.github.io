@@ -15,4 +15,4 @@ Eight sibling inspection pages built from approved Unit 11 shell. All three orig
 | 7 Compound Probability, Tree Diagrams & Simulation | 12 | 20 | 4 | 3 | probability-quest |
 | 8 Sampling, Bias, Association & Evidence-Aware Decisions | 12 | 20 | 4 | 3 | statistics-detective |
 
-Static generation checks passed. Independent remote readback, live browser and functional acceptance, and permanent cutover remain outstanding. Existing learner gates remain in force. Permanent migration 90/103; projected 98/103 after cutover.
+Static generation checks passed. Independent remote readback passed: 24/24 original embedded objects match by value; 96 rubric markers, 160 scored questions, 32 formative checks with valid answer selections, 24 reading cards, eight correct footer identities and eight registered game links. No residual Unit 11 identifiers detected. Live browser and functional acceptance and permanent cutover remain outstanding. Existing learner gates remain in force. Permanent migration 90/103; projected 98/103 after cutover.
