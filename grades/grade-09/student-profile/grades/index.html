@@ -183,7 +183,7 @@ exportButton.onclick=()=>{
 printButton.onclick=printRecords;
 window.addEventListener("beforeprint",()=>{reportUnavailable();try{const checked=checkedReport();if(checked)catalog.printReport(printHost,"09",checked.learner,checked.rows,checked.createdAt);}catch{reportUnavailable();}});
 window.addEventListener('afterprint',()=>printHost.replaceChildren());
-window.addEventListener('storage',event=>{if(['khaemenes_active_learner_v1','khaemenes_family_registry_v1','khaemenes.learning.continuation.v1'].includes(event.key)||registry?.shouldRefreshForStorageKey?.(event.key)||/khaemenes-high-(language|elective)-choices-v1/.test(String(event.key||'')))void render()});
+window.addEventListener('storage',event=>{if(['khaemenes_active_learner_v1','khaemenes_family_registry_v1','khaemenes.learning.continuation.v1'].includes(event.key)||registry?.shouldRefreshForStorageKey?.(event.key)||/khaemenes-high-(language|elective)-choices-v1/.test(String(event.key||'')))requestRefresh()});
 for(const event of ['khaemenes-family-changed','khaemenes-student-profile-changed','pageshow','focus'])window.addEventListener(event,()=>{requestRefresh();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestRefresh();});
 window.addEventListener('khaemenes-course-pins-changed',()=>requestRefresh());
