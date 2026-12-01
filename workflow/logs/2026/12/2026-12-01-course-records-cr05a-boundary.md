@@ -1,0 +1,5 @@
+# CR-05A — Learner boundary consolidation — 2026-12-01
+
+PR #385 confirmed merged. Removed only the legacy high-profile-room-boundary.js include from Grade 11 and 12 Course Records; Grade 9 and 10 already have one owner. Shared legacy script and all other rooms unchanged. Existing Course Records engine immediately clears personalized cards and disables outputs on identity mismatch, then rebuilds for verified current learner. No styling, course gates, storage, export schemas or engine edits.
+
+Extended permanent tests with A→B→A same-grade learner switch across all four grades. Equivalent synthetic harness executed 164/164 assertions: 96 previous plus 68 new, including absence of competing script, immediate concealment, print/export guard, restoration, and correct learner/evidence attribution. Four page scope checks confirm only expected script removal. Native Node CLI and browser integration not executed; real DOM, event producers, profile switching, print and cold offline remain pending. CR-R01 source conflict corrected on branch; final certification remains HOLD. Next CR-05B publisher numerical provenance and freshness.
