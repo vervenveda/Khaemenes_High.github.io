@@ -50,6 +50,9 @@ html:root:root body[data-records-review] #vnv-global-support a.vnv-support-butto
 html:root:root body[data-records-review] footer.footer,html:root:root body[data-records-review] footer.footer :is(strong,p,span,a,nav){background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;font-size:14px!important;text-align:center}
 @media(max-width:480px){html:root:root body[data-records-review] #gradeReportDoors .grade09-record-card .actions{grid-template-columns:1fr}}
 }
+
+/* Keep the navigation bar continuous with the charcoal title hero. */
+@media screen{html:root:root body[data-records-review] .grade09-records-nav,html:root:root body[data-records-review] .grade09-records-nav .navlinks{background:#243038!important;background-image:none!important;border:0!important;box-shadow:none!important}html:root:root body[data-records-review] .grade09-records-nav .navlinks a{background:#fff8e9!important;color:#243038!important;-webkit-text-fill-color:#243038!important;border:1px solid #fff8e9!important;border-radius:7px!important}}
 </style>  </head>
 <body data-records-review="true">
 <header data-vnv-header-legacy hidden aria-hidden="true"></header>
@@ -128,4 +131,32 @@ void render();
 <script>window.VNV_TICKER?.autoPopulate?.({label:"Grade 09 Course Records",max:14});</script>
 <script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
 <script>window.VNV_HEADER?.mount?.({replaceLegacy:true,title:"Grade 09 Course Records",subtitle:"Khaemenes Academy · High School",icon:"K",home:"https://vervenveda.com/Khaemenes_Academy.github.io/",actions:[]});</script>
+<script id="vnv-course-records-tools-config">
+/* Page configuration for the official gateway toolbar; no local toolbar implementation. */
+window.KhaemenesClassToolsConfigV1=Object.freeze({
+ id:"vnv-high-course-records",match:()=>/\/grades\/grade-09\/student-profile\/grades\/(?:index\.html)?$/i.test(location.pathname),
+ toggleLabel:"Tools",ariaLabel:"Verve N Veda course records tools",
+ tools:[
+ {type:"link",label:"Search",sub:"Search ecosystem",href:"https://vervenveda.com/PLERASearch.github.io/"},
+ {type:"ecosystem-list",label:"Learning",sub:"Education resources",filter:{category:"education",limit:12}},
+ {type:"ecosystem-list",label:"Research",sub:"Research resources",filter:{category:"research",limit:12}},
+ {type:"ecosystem-list",label:"Creative",sub:"Art, music and creativity",filter:{category:"creative",limit:12}},
+ {type:"link",label:"Calculator",sub:"Scientific calculator",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"},
+ {type:"action",label:"Language",sub:"Header translator",action:"language"},
+ {type:"link",label:"Profile",sub:"Student dashboard",href:"../"},
+ {type:"link",label:"Schedule",sub:"Academic dashboard",href:"../schedule/"},
+ {type:"link",label:"Portfolio",sub:"Academic reports",href:"../../../../portfolio/index.html?grade=09"},
+ {type:"action",label:"Print",sub:"Print course records",action:"print"},
+ {type:"action",label:"Export",sub:"Export local summary",action:"export"},
+ {type:"help",label:"Instructions",sub:"How to use these tools"}
+ ],
+ actions:{
+ language:()=>{const control=document.querySelector("#vnvHeaderAutoPopulate [data-vnv-language-slot] select,#vnvHeaderAutoPopulate [data-vnv-language-slot] button");if(!control)return false;control.focus();return true;},
+ print:()=>{window.print();return true;},
+ export:()=>{const button=document.getElementById("exportGrades");if(!button||typeof button.onclick!=="function")return false;button.click();return true;}
+ },
+ help:{title:"Verve N Veda Course Records Tools",paragraphs:["Learning, Research and Creative resources come from the canonical ecosystem directory.","Print and Export use the existing Course Records controls. Source courses remain authoritative for grades, mastery and assessment records."]}
+});
+</script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools-toolbar="course-records"></script>
 </body></html>
