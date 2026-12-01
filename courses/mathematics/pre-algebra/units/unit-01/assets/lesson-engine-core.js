@@ -105,7 +105,7 @@
 
   function saveProgress() {
     normalizeProgress();
-    if(window.KhaemenesPreAlgebraLessonV2){try{const stored=JSON.parse(localStorage.getItem(PROGRESS_KEY)||"null");if(stored?.sectionChecks)progress.sectionChecks=stored.sectionChecks;}catch{}}
+    if(window.KhaemenesPreAlgebraLessonV2){try{const stored=JSON.parse(localStorage.getItem(PROGRESS_KEY)||"null");if(stored?.sectionChecks)progress.sectionChecks=stored.sectionChecks;if(stored?.lessonNotes&&typeof stored.lessonNotes==="object")progress.lessonNotes=stored.lessonNotes;}catch{}}
     persistenceHealthy=saveJSON(PROGRESS_KEY, progress);
     return persistenceHealthy;
   }
@@ -867,17 +867,35 @@
     renderNavigation();
   }
 
+  const notesField = () => $("#guidedNotes") || $("#lessonNotes");
+
   function renderNotes() {
-    const notes = $("#guidedNotes");
-    if (notes) notes.value = progress.lessonNotes[lesson.id] || "";
+    const notes = notesField();
+    if (notes) notes.value = typeof progress.lessonNotes?.[lesson.id] === "string" ? progress.lessonNotes[lesson.id] : "";
   }
 
   function saveNotes() {
-    const notes = $("#guidedNotes");
+    const notes = notesField();
     if (!notes) return;
-    progress.lessonNotes[lesson.id] = notes.value.trim();
-    saveProgress();
-    setMessage("#notesMessage", "Guided notes saved in this browser.");
+    try {
+      const raw = localStorage.getItem(PROGRESS_KEY);
+      const current = raw === null ? clone(progress) : JSON.parse(raw);
+      if (!current || typeof current !== "object" || Array.isArray(current)) throw new Error("invalid-progress-record");
+      const prior = current.lessonNotes && typeof current.lessonNotes === "object" && !Array.isArray(current.lessonNotes) ? current.lessonNotes : {};
+      const value = notes.value.trim();
+      current.lessonNotes = {...prior, [lesson.id]: value};
+      const verified = saveJSON(PROGRESS_KEY, current);
+      const stored = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
+      persistenceHealthy = verified && stored?.lessonNotes?.[lesson.id] === value;
+      if (persistenceHealthy) {
+        progress = stored;
+        normalizeProgress();
+      }
+    } catch (error) {
+      persistenceHealthy = false;
+      console.warn("[Lesson Engine] Guided notes could not be verified.", error);
+    }
+    setMessage("#notesMessage", persistenceHealthy ? "Guided notes saved in this browser." : "Guided notes could not be verified as saved. Copy your notes before leaving and retry.");
     renderCompletionChecklist();
     renderNavigation();
   }
