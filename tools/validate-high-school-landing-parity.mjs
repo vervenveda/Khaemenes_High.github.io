@@ -26,13 +26,16 @@ for(const g of expected){
  const p="grades/grade-"+g+"/index.html",s=read(p),pre="Grade "+Number(g)+": ";
  const allScripts=scripts(s);
  const studentLinks=links(s).filter(u=>u.startsWith("student-profile/"));
- const cssPath="grades/grade-"+g+"/grade"+g+"-benchmark-v1.css";
+ const cssPath="grades/shared/high-grade-landing-benchmark-v2.css";
  const css=exists(cssPath)?read(cssPath):"";
 
  check(count(s,/<h1\b/g)===1,pre+"exactly one primary heading");
  check(classCount(s,"front-card")===3,pre+"exactly three Front Desk cards");
  check(classCount(s,"course-card")===8,pre+"exactly eight course cards");
- check(classCount(s,"support-card")===3,pre+"exactly three support cards");
+ const support=s.match(/<section\b[^>]*\bid="support"[^>]*>([\s\S]*?)<\/section>/)?.[1]||"";
+ const donation=s.match(/<section\b[^>]*\bid="support-free-education"[^>]*>([\s\S]*?)<\/section>/)?.[1]||"";
+ check(classCount(support,"support-card")===3,pre+"exactly three student support cards");
+ check(classCount(donation,"support-card")===1&&classCount(s,"support-card")===4,pre+"separate voluntary support card retained");
  check(classCount(s,"status")===8,pre+"every course has a numbered status");
 
  check(!/class=["'][^"']*(?:site-header|ribbon|breadcrumbs)[^"']*["']|id=["']highNavigationBreadcrumbs["']/.test(s),
@@ -58,7 +61,8 @@ for(const g of expected){
  check(!s.includes('href="https://vervenveda.com/Khaemenes_Academy.github.io/student/"'),
    pre+"no retired general student profile href");
 
- check(exists(cssPath)&&s.includes('./grade'+g+'-benchmark-v1.css'),
+ const localStyles=[...s.matchAll(/<link\b[^>]*\brel=["']stylesheet["'][^>]*>/gi)].map(m=>m[0]);
+ check(exists(cssPath)&&localStyles.length===1&&localStyles[0].includes('href="../shared/high-grade-landing-benchmark-v2.css"')&&localStyles[0].includes('data-grade-benchmark-owner="true"')&&count(s,/<style\b/gi)===0,
    pre+"benchmark stylesheet is the presentation owner");
  check(css.includes(":focus-visible"),pre+"benchmark keyboard focus styles retained");
  check(/font-size\s*:\s*(?:16px|1rem)/.test(css),pre+"benchmark readable text floor retained");
