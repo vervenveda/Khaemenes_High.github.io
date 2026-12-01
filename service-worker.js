@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_VERSION = "khaemenes-high-v44-topology-hardening-20261123";
+const CACHE_VERSION = "khaemenes-high-v45-grade-benchmark-20261201";
 // Generated from canonical game-registry.json; validated by tools/test-math-game-offline-cache.mjs.
 // Every canonical game and its shared runtime must be available on a newly installed offline worker.
 const GAME_PRECACHE_FILES = [
@@ -482,7 +482,7 @@ const COURSE_OFFLINE_FILES = [
   "./courses/mathematics/algebra-2/index.html"
 ];
 const COURSE_VISUAL_FILES = ["./assets/math-course-visual-unifier.css?v=20261013"];
-const NAVIGATION_OFFLINE_FILES = ["./assets/high-navigation-v1.js", "./assets/high-navigation-v1.css"];
+const NAVIGATION_OFFLINE_FILES = ["./assets/high-navigation-v1.js", "./assets/high-navigation-v1.css", "./grades/shared/high-grade-landing-benchmark-v2.css"];
 const PRECACHE_FILES = [...new Set([...GAME_PRECACHE_FILES, ...GAME_RUNTIME_FILES, ...COURSE_OFFLINE_FILES, ...COURSE_VISUAL_FILES, ...NAVIGATION_OFFLINE_FILES, ...OTHER_PRECACHE_FILES])];
 
 const SENSITIVE_CACHE_PATTERNS = [
