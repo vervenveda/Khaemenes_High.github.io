@@ -695,6 +695,7 @@
         <td>${escapeHTML(term[language] || term.en)}</td>
         <td>${escapeHTML(term.definition)}</td>
       </tr>`).join("");
+    window.KhaemenesPreAlgebraLessonV2?.syncVocabularyCards?.();
   }
 
   // Each lesson receives one randomized display order per page load. Radio values

@@ -16,7 +16,7 @@ const blueprint=algebra&&new URLSearchParams(location.search).get("blueprint")==
 const blueprintLesson=blueprint&&/^[1-6]$/.test(new URLSearchParams(location.search).get("lesson")||"")?Number(new URLSearchParams(location.search).get("lesson")):1;
 const blueprintTitles=["Algebraic Habits, Notation & Mathematical Argument","The Real Number System & Interval Representations","Operations, Properties & Order of Operations","Units, Rates & Dimensional Analysis","Precision, Rounding, Significant Figures & Percent Error","Algebra Readiness Synthesis & Error Analysis"];
 const checklistMode=!algebra&&!geometry&&!algebra2&&new URLSearchParams(location.search).get("checklist")==="1";
-const inspectionRelease="pa-cg05a1-20261201";
+const inspectionRelease="pa-vb01-20261201";
 const paInventory={"10":["lessons/lesson-01-coordinate-plane-ordered-pairs-quadrants.html","lessons/lesson-02-patterns-sequences-rules.html","lessons/lesson-03-relations-inputs-outputs-functions.html","lessons/lesson-04-tables-graphs-equations-words.html","lessons/lesson-05-rate-change-tables-graphs-contexts.html","lessons/lesson-06-slope-intercepts-linear-equations.html","lessons/lesson-07-linear-nonlinear-function-notation.html","lessons/lesson-08-linear-modelling-prediction-residuals.html"],"11":["lessons/lesson-01-measurement-systems-units-precision.html","lessons/lesson-02-angles-lines-transversals-polygons.html","lessons/lesson-03-perimeter-circumference-composite-boundaries.html","lessons/lesson-04-area-polygons-circles-composite-figures.html","lessons/lesson-05-scale-drawings-similarity-dilations.html","lessons/lesson-06-right-triangles-pythagorean-distance.html","lessons/lesson-07-surface-area-nets-volume.html","lessons/lesson-08-coordinate-geometry-design-constraints-error.html"],"12":["lessons/lesson-01-data-questions-variables-populations-samples.html","lessons/lesson-02-frequency-tables-dot-plots-histograms-box-plots.html","lessons/lesson-03-measures-center-mean-median-mode-weighted-mean.html","lessons/lesson-04-variability-range-iqr-mad-outliers.html","lessons/lesson-05-comparing-distributions-misleading-displays.html","lessons/lesson-06-probability-models-sample-spaces-relative-frequency.html","lessons/lesson-07-compound-probability-tree-diagrams-simulation.html","lessons/lesson-08-sampling-bias-association-evidence-decisions.html"],"13":["lessons/lesson-01-frame-meaningful-safe-answerable-question.html","lessons/lesson-02-select-variables-mathematics-data-representations.html","lessons/lesson-03-build-calculate-verify-revise-model.html","lessons/lesson-04-test-assumptions-sensitivity-uncertainty-fairness.html","lessons/lesson-05-communicate-defend-reflect-readiness.html"],"00":["lessons/lesson-01-number-foundations.html","lessons/lesson-02-rational-proportional.html","lessons/lesson-03-algebraic-reasoning.html","lessons/lesson-04-functions-coordinates.html","lessons/lesson-05-geometry-measurement.html","lessons/lesson-06-data-probability.html"],"01":["lessons/lesson-01-number-systems.html","lessons/lesson-02-factors-multiples.html","lessons/lesson-03-primes-divisibility.html","lessons/lesson-04-gcf-lcm.html","lessons/lesson-05-order-operations.html","lessons/lesson-06-estimation-reasonableness.html"],"02":["lessons/lesson-01-integers-in-context.html","lessons/lesson-02-opposites-absolute-value.html","lessons/lesson-03-compare-order-integers.html","lessons/lesson-04-adding-integers.html","lessons/lesson-05-subtracting-integers.html","lessons/lesson-06-multiply-divide-integers.html","lessons/lesson-07-coordinate-plane-signed-change.html","lessons/lesson-08-multi-step-integer-applications.html"],"03":["lessons/lesson-01-rational-numbers-fraction-meaning.html","lessons/lesson-02-equivalent-fractions-simplifying.html","lessons/lesson-03-compare-order-rational-numbers.html","lessons/lesson-04-add-subtract-rational-numbers.html","lessons/lesson-05-multiply-fractions-mixed-numbers.html","lessons/lesson-06-divide-fractions-complex-fractions.html","lessons/lesson-07-decimal-operations-repeating-decimals.html","lessons/lesson-08-conversions-estimation-applications.html"],"04":["lessons/lesson-01-ratio-meaning-equivalent-ratios.html","lessons/lesson-02-ratio-tables-double-number-lines.html","lessons/lesson-03-rates-unit-rates-fair-comparisons.html","lessons/lesson-04-proportional-tables-graphs-equations.html","lessons/lesson-05-solving-proportions-direct-variation.html","lessons/lesson-06-scale-drawings-maps-similar-figures.html","lessons/lesson-07-proportional-vs-nonproportional.html","lessons/lesson-08-conversions-multistep-proportional-modelling.html"],"05":["lessons/lesson-01-percent-meaning-benchmarks-equivalent-forms.html","lessons/lesson-02-finding-percent-of-quantity.html","lessons/lesson-03-finding-percent-rate-or-whole.html","lessons/lesson-04-percent-increase-decrease-relative-change.html","lessons/lesson-05-discounts-tax-tips-commission.html","lessons/lesson-06-markup-profit-loss-break-even.html","lessons/lesson-07-simple-interest-fees-financial-comparisons.html","lessons/lesson-08-percentage-points-repeated-change-decisions.html"],"06":["lessons/lesson-01-exponent-meaning-powers-grouping.html","lessons/lesson-02-zero-negative-exponents-patterns.html","lessons/lesson-03-exponent-properties-equivalent-expressions.html","lessons/lesson-04-square-cube-roots-perfect-powers.html","lessons/lesson-05-estimating-irrational-roots.html","lessons/lesson-06-scientific-notation-powers-ten.html","lessons/lesson-07-operations-scientific-notation-applications.html"],"07":["lessons/lesson-01-variables-terms-coefficients-constants.html","lessons/lesson-02-translating-words-contexts-expressions.html","lessons/lesson-03-evaluating-expressions-substitution.html","lessons/lesson-04-properties-operations-equivalent-structure.html","lessons/lesson-05-distributive-property-factoring.html","lessons/lesson-06-combining-like-terms-simplifying.html","lessons/lesson-07-formulas-multivariable-expressions.html","lessons/lesson-08-structural-modelling-patterns-error-analysis.html"],"08":["lessons/lesson-01-equality-solutions-balance-model.html","lessons/lesson-02-one-step-addition-subtraction.html","lessons/lesson-03-one-step-multiplication-division.html","lessons/lesson-04-two-step-equations-operation-order.html","lessons/lesson-05-multistep-distribution-like-terms.html","lessons/lesson-06-variables-both-sides-identities-contradictions.html","lessons/lesson-07-rearranging-formulas-literal-equations.html","lessons/lesson-08-context-equations-verification-error-analysis.html"],"09":["lessons/lesson-01-inequality-meaning-symbols-solution-sets.html","lessons/lesson-02-number-line-graphs-interval-descriptions.html","lessons/lesson-03-one-step-inequalities-order-preservation.html","lessons/lesson-04-negative-multipliers-reversal.html","lessons/lesson-05-multistep-variables-both-sides.html","lessons/lesson-06-compound-inequalities-and-or.html","lessons/lesson-07-contextual-constraints-discrete-solutions.html"]};
 const params=new URLSearchParams(location.search);
 const requestedUnit=params.get("unit")??"01";
@@ -197,18 +197,34 @@ async function load(){
      adapter=adapter.replace(boot," const boot=()=>{normalize()};").replace(registration,"");
      if(/<\/script/i.test(adapter))throw Error("Unsafe adapter source");
      // Extract only the authored JSON object; never execute the source lesson script.
-     const rawData=dataText||"",start=rawData.search(/\bwindow\.LESSON_DATA\s*=\s*\{/);
-     if(start<0)throw Error("Authored lesson pathways unavailable");
-     const first=rawData.indexOf("{",start);let depth=0,quoted=false,escaped=false,last=-1;
-     for(let i=first;i<rawData.length;i++){
-       const ch=rawData[i];
-       if(quoted){if(escaped)escaped=false;else if(ch==="\\")escaped=true;else if(ch==='"')quoted=false;continue;}
-       if(ch==='"'){quoted=true;continue;}
-       if(ch==="{")depth++;
-       if(ch==="}"&&--depth===0){last=i+1;break;}
-     }
-     if(last<0)throw Error("Lesson data JSON boundary unavailable");
-     const authored=JSON.parse(rawData.slice(first,last));
+     const parseAuthored=(rawData,name)=>{
+       const start=rawData.search(new RegExp("\\bwindow\\."+name+"\\s*=\\s*\\{"));
+       if(start<0)throw Error("Authored "+name+" unavailable");
+       const first=rawData.indexOf("{",start);let depth=0,quoted=false,escaped=false,last=-1;
+       for(let i=first;i<rawData.length;i++){
+         const ch=rawData[i];
+         if(quoted){if(escaped)escaped=false;else if(ch==="\\")escaped=true;else if(ch==='"')quoted=false;continue;}
+         if(ch==='"'){quoted=true;continue;}
+         if(ch==="{")depth++;
+         if(ch==="}"&&--depth===0){last=i+1;break;}
+       }
+       if(last<0)throw Error("Authored JSON boundary unavailable");
+       return JSON.parse(rawData.slice(first,last));
+     };
+     const authored=parseAuthored(dataText||"","LESSON_DATA");
+     const vocabSource=scripts.find(s=>!s.src&&/\bwindow\.VOCAB_FALLBACK\s*=\s*\{/.test(s.textContent))?.textContent||"";
+     const vocab=parseAuthored(vocabSource,"VOCAB_FALLBACK");
+     const terms=(authored.vocab_ids||[]).map(id=>vocab.terms.find(t=>t.id===id)).filter(Boolean);
+     const safeVocabulary=JSON.stringify({languages:vocab.languages,terms}).replace(/</g,"\\u003c");
+     add("("+function(v){
+       const select=document.getElementById("vocabLanguage"),body=document.getElementById("vocabBody"),heading=document.getElementById("languageHeading");
+       if(!select||!body||!heading)return;
+       select.disabled=false;
+       for(const [id,label] of Object.entries(v.languages||{})){if(id==="en")continue;const option=document.createElement("option");option.value=id;option.textContent=label;select.append(option);}
+       if([...select.options].some(o=>o.value==="es"))select.value="es";
+       const render=()=>{const lang=select.value||"es";heading.textContent=v.languages[lang]||"Translation";body.replaceChildren(...v.terms.map(t=>{const row=document.createElement("tr");for(const value of [t.en,t[lang]||t.en,t.definition]){const cell=document.createElement("td");cell.textContent=value;row.append(cell);}return row;}));window.KhaemenesPreAlgebraLessonV2?.syncVocabularyCards?.();};
+       select.addEventListener("change",render);render();
+     }.toString()+")("+safeVocabulary+");");
      const pathways=authored.pathways;
      if(!["Foundation","Core","Extended"].every(name=>typeof pathways?.[name]==="string"&&pathways[name].trim()))throw Error("Incomplete authored pathways");
      add("window.LESSON_DATA="+JSON.stringify({id:"inspection-"+paUnit+"-"+paLesson,mastery_threshold:80,pathways}).replace(/</g,"\\u003c")+";");
