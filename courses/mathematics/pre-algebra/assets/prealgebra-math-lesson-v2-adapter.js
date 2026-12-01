@@ -269,18 +269,6 @@
    }
    return ready;
  }
- function observeQuickChecks(){
-   document.addEventListener("click",event=>{
-     const button=event.target.closest("[data-check]");
-     if(!button)return;
-     setTimeout(()=>{
-       const i=Number(button.dataset.check);
-       const f=$("#quick-feedback-"+i);if(!f)return;
-       const correct=f.classList.contains("correct");
-       const p=ensureProgress(),id=lessonId();p[QUICK_KEY][id][i]=correct;writeProgress(p);renderChecklist();gateNext();
-     },0);
-   });
- }
  function bind(){
    if(bound)return; bound=true;
    document.addEventListener("change",e=>{const i=e.target.closest("#lessonCompletionChecklist [data-checklist-key]");if(i)setManual(i.dataset.checklistKey,i.checked)});
@@ -293,7 +281,6 @@
    document.addEventListener("change",e=>{
      if(e.target.closest("#questionList,#pathwaySelect,#vocabLanguage"))setTimeout(()=>{renderChecklist();gateNext()},20);
    });
-   observeQuickChecks();
    window.addEventListener("storage",()=>{renderChecklist();gateNext()});
  }
  function installReadabilityFloor(){
@@ -378,7 +365,7 @@
        {type:"lesson-games",label:"Games"},{type:"materials",label:"Materials"},{type:"action",label:"Notes",action:"notes"},{type:"link",label:"Calculator",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"},
        {type:"action",label:"Translate",action:"translate"},{type:"action",label:"Theme",action:"theme"},{type:"action",label:"Pin Class",action:"pin"},{type:"action",label:"Student",action:"student"},{type:"action",label:"Mentor",action:"mentor"},
        {type:"link",label:"Unit",href:"../#lessons"},{type:"link",label:"Course",href:"../../../"},{type:"help",label:"Help"}],
-       actions:{notes:()=>{const el=document.getElementById("guidedNotes")||document.getElementById("reflection")||document.querySelector('[data-checklist-section="guided-notes"]');if(el){const details=el.closest("details");if(details)details.open=true;el.scrollIntoView({block:"center"});el.focus?.();}},translate:()=>slot?.querySelector("select,button")?.focus(),theme:()=>clickControl("themeToggle"),pin:({button})=>{clickControl("pinPreAlgebraClass");const original=document.getElementById("pinPreAlgebraClass");if(original)button.setAttribute("aria-pressed",original.getAttribute("aria-pressed")||"false");},student:()=>{const a=document.getElementById("studentHomeButton");if(a)a.click();else location.href="/Khaemenes_High.github.io/grades/grade-09/student-profile/";},mentor:()=>{const a=document.getElementById("mentorHelpButton");if(a)a.click();else location.href="/Khaemenes_High.github.io/mentor/";}},
+       actions:{notes:()=>{const el=document.getElementById("guidedNotes")||document.getElementById("lessonNotes")||document.getElementById("reflection")||document.querySelector('[data-checklist-section="guided-notes"]');if(el){const details=el.closest("details");if(details)details.open=true;el.scrollIntoView({block:"center"});el.focus?.();}},translate:()=>slot?.querySelector("select,button")?.focus(),theme:()=>clickControl("themeToggle"),pin:({button})=>{clickControl("pinPreAlgebraClass");const original=document.getElementById("pinPreAlgebraClass");if(original)button.setAttribute("aria-pressed",original.getAttribute("aria-pressed")||"false");},student:()=>{const a=document.getElementById("studentHomeButton");if(a)a.click();else location.href="/Khaemenes_High.github.io/grades/grade-09/student-profile/";},mentor:()=>{const a=document.getElementById("mentorHelpButton");if(a)a.click();else location.href="/Khaemenes_High.github.io/mentor/";}},
        materials:{title:"Learning Materials",intro:"Resources matched to this lesson."},help:{title:"Mathematics Tools",paragraphs:["These tools support the existing lesson. They do not alter mastery or assessment rules."]}};
      const loaded=await Promise.allSettled([load(asset+"vnv-class-tools-toolbar.js?v=1.6.1",()=>!!window.VNVClassToolsToolbar),load(asset+"vnv-ecosystem-toolbar.js")]);
      if(blocked())return;
