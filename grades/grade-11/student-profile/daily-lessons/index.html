@@ -67,18 +67,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .g11-footer{line-height:1.65}
 .g11-footer a{display:inline-block;margin:4px 8px;min-height:36px}
 @media(max-width:560px){.g11-breadcrumbs{padding:12px 4px;gap:7px}}
+
+/* Approved freshman Daily Lessons presentation parity. */
+html:root:root body[data-daily-visual-review]:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEcosystemMenuButton,#vnvEnrichedMenuButton,#khaeLocalEcosystemToggle){display:none!important}
+body[data-daily-visual-review] :is(#vnv333NetworkTicker,#vnvTickerAutoPopulate,#vnvHeaderAutoPopulate){width:100%!important;max-width:none!important;margin-inline:0!important}
+body[data-daily-visual-review] .g11-rooms{order:0}
+body[data-daily-visual-review] main :is(h2,h3){text-align:center;margin-inline:auto}
+body[data-daily-visual-review] main .g11-card>p{text-align:center;max-width:900px;margin-inline:auto}
+body[data-daily-visual-review] .g11-actions{justify-content:center;align-items:stretch}
+body[data-daily-visual-review] .g11-actions>.g11-button{flex:0 1 220px}
+body[data-daily-visual-review] :is(.g11-button,.g11-rooms a){background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;border:1px solid #243038!important;border-radius:7px!important;min-height:40px;padding:7px 14px;text-align:center}
+body[data-daily-visual-review] .daily-hero-actions>.g11-button{border-color:#fff8e9!important;flex-basis:180px}
+body[data-daily-visual-review] #g11ClassDoors{scroll-margin-top:150px}
+html:root:root body[data-daily-visual-review] #vnv-global-support{box-sizing:border-box;width:min(1100px,calc(100% - 32px))!important;margin-inline:auto!important;border:1px solid #c5b492!important;border-radius:7px!important;background:#fffdf8!important;color:#243038!important;text-align:center!important}
+html:root:root body[data-daily-visual-review] #vnv-global-support :is(h2,h3,p,small,span):not(a *){color:#243038!important;-webkit-text-fill-color:#243038!important;text-align:center!important}
+html:root:root body[data-daily-visual-review] #vnv-global-support a.vnv-support-button{background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;border-radius:7px!important;min-height:40px;padding:7px 16px}
+html:root:root body[data-daily-visual-review] .g11-footer,html:root:root body[data-daily-visual-review] .g11-footer :is(nav,a,div){background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;font-size:14px!important;text-align:center}
 </style>  </head>
-<body data-grade="11">
+<body data-grade="11" data-daily-visual-review="true">
 <header data-vnv-header-legacy hidden aria-hidden="true"></header>
 
 <nav class="g11-rooms g11-shell" aria-label="Grade 11 student profile rooms"><a href="../daily-lessons/" aria-current="page">Daily Lessons</a>
 <a href="../grades/" >Grades</a>
 <a href="../games/" >Games</a>
 <a href="../profile/" >My Profile</a>
-<a href="../settings/" >Settings</a><a href="../../">Exit to Grade 11</a></nav><nav class="g11-breadcrumbs" aria-label="Breadcrumb"><a href="../../../../">High School</a><span aria-hidden="true">›</span><a href="../../">Grade 11</a><span aria-hidden="true">›</span><a href="../">Student Dashboard</a><span aria-hidden="true">›</span><strong aria-current="page">Daily Lessons</strong></nav><div class="g11-hero"><p class="eyebrow">Khaemenes Academy</p><h1>Daily Lessons</h1><p>Grade 11 · A calm daily study flow, your eight subjects, practical habits, and your personal notes.</p></div>
+<a href="../settings/" >Settings</a><a href="../../">Exit to Grade 11</a></nav><nav class="g11-breadcrumbs" aria-label="Breadcrumb"><a href="../../../../">High School</a><span aria-hidden="true">›</span><a href="../../">Grade 11</a><span aria-hidden="true">›</span><a href="../">Student Dashboard</a><span aria-hidden="true">›</span><strong aria-current="page">Daily Lessons</strong></nav><div class="g11-hero"><p class="eyebrow">Khaemenes Academy</p><h1>Daily Lessons</h1><p>Grade 11 · A calm daily study flow, your eight subjects, practical habits, and your personal notes.</p><div class="g11-actions daily-hero-actions"><a class="g11-button" href="#g11ClassDoors" id="dailyClassesAnchor">Classes</a><a class="g11-button" href="../">Student Home</a></div></div>
 <main class="g11-shell g11-content"><p class="g11-note" role="status" id="g11RoomMessage">Checking the registered learner…</p><div class="g11-grid" id="g11RoomContent"><details class="g11-card g11-wide g11-class-doors" id="g11ClassDoors" aria-label="Grade 11 class doors"><summary>Class Doors · Eight Subjects <span>Expand course links</span></summary><p>Open your current classes and continue lessons from the course that owns them. Pinned courses are personal shortcuts, not enrollment or grades.</p><div class="g11-grid" id="g11SubjectCards"></div></details>
 <section class="g11-card g11-wide" data-owner-only><h2>To Do Today</h2><p>Ten learner-owned daily activities shared with your student dashboard. Personal checkmarks never award course credits, scores, or mastery.</p><div id="g11DailyChecks" class="g11-list"></div><p id="g11DailyStatus" class="g11-status" role="status"></p></section>
-<section class="g11-card g11-wide" data-owner-only><h2>My Study Note</h2><p>Your short daily journal stays in this browser and belongs to your selected Grade 11 learner.</p><label for="g11DailyNote">Today's plan or reflection</label><textarea id="g11DailyNote" maxlength="1600"></textarea><div class="g11-actions"><button type="button" id="g11SaveNote" class="g11-button">Save My Note</button><button type="button" id="g11ClearNote" class="g11-button secondary">Clear Today's Note</button></div><p id="g11NoteStatus" role="status" class="g11-status"></p></section></div></main>
+<section class="g11-card g11-wide" data-owner-only><h2>My Study Note</h2><p>Your short daily journal stays in this browser and belongs to your selected Grade 11 learner.</p><label for="g11DailyNote">Today's plan or reflection</label><textarea id="g11DailyNote" maxlength="1600"></textarea><div class="g11-actions"><button type="button" id="g11SaveNote" class="g11-button">Save My Note</button><button type="button" id="g11ClearNote" class="g11-button secondary">Clear Today's Note</button></div><p id="g11NoteStatus" role="status" class="g11-status"></p></section><section class="g11-card g11-wide daily-help"><h2>Need Help?</h2><p>Return to Student Home, review your academic schedule, or visit the Family Portal for support.</p><div class="g11-actions"><a class="g11-button" href="../">Student Home</a><a class="g11-button" href="../schedule/">My Schedule</a><a class="g11-button" href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Family Portal</a></div></section></div></main>
 <footer class="g11-footer">Khaemenes Academy · Grade 11 · Daily Lessons<div>Local learner work remains separate from course grading and parent authority.</div><nav aria-label="Footer navigation"><a href="../">Student Dashboard</a><a href="../../">Grade 11</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Family Portal</a></nav></footer>
 <script src="../../../../courses/shared/high-school-course-pins.js"></script>
 <script src="../../../../courses/shared/high-school-eight-class.js"></script>
@@ -204,11 +220,15 @@ document.getElementById("g11ClearNote").onclick=()=>{
 
 })();</script>
 <script src="../../../shared/high-profile-room-boundary.js"></script>
-<script src="../../../../assets/vnv-language.js" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
 <script>window.VNV_TICKER?.autoPopulate?.({label:"Grade 11 Student Tools",max:14});</script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
-<script>window.VNV_HEADER?.mount?.({replaceLegacy:true,title:"Grade 11 Daily Lessons",subtitle:"Khaemenes Academy · High School",icon:"11",home:"https://vervenveda.com/Khaemenes_Academy.github.io/",actions:[{label:"PROFILE",href:"../profile/"},{label:"LESSONS",href:"../daily-lessons/"},{label:"GRADES",href:"../grades/"},{label:"GAMES",href:"../games/"},{label:"HOME",href:"../"}]});</script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
+<script>window.VNV_HEADER?.mount?.({replaceLegacy:true,title:"Grade 11 Daily Lessons",subtitle:"Khaemenes Academy · High School",icon:"K",home:"https://vervenveda.com/Khaemenes_Academy.github.io/",actions:[]});</script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
+<script>document.getElementById("dailyClassesAnchor").addEventListener("click",()=>{document.getElementById("g11ClassDoors").open=true;});</script>
 </body></html>
