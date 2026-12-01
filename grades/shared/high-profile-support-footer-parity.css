@@ -28,21 +28,21 @@ body[data-grade="12"] footer.grade09-dashboard-footer small{
 body[data-grade="10"] .grade09-contribute-panel,
 body[data-grade="11"] .grade09-contribute-panel,
 body[data-grade="12"] .grade09-contribute-panel{
- background:#243038!important;background-image:none!important;
- color:#fff8e9!important;border:1px solid #b48b45!important;
+ background:#fffaf2!important;background-image:none!important;
+ color:#243038!important;border:1px solid #b48b45!important;
  border-radius:7px!important;text-align:center!important;
 }
 body[data-grade="10"] .grade09-contribute-panel :is(h2,h3,h4),
 body[data-grade="11"] .grade09-contribute-panel :is(h2,h3,h4),
 body[data-grade="12"] .grade09-contribute-panel :is(h2,h3,h4){
- color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;
+ color:#243038!important;-webkit-text-fill-color:#243038!important;
  text-align:center!important;font-family:Cinzel,Georgia,serif!important;
  font-weight:400!important;
 }
 body[data-grade="10"] .grade09-contribute-panel :is(p,small,span),
 body[data-grade="11"] .grade09-contribute-panel :is(p,small,span),
 body[data-grade="12"] .grade09-contribute-panel :is(p,small,span){
- color:#f0e6d4!important;-webkit-text-fill-color:#f0e6d4!important;
+ color:#243038!important;-webkit-text-fill-color:#243038!important;
 }
 html:root:root body[data-grade="10"] :is(#vnv-global-support a.vnv-support-button,.grade09-contribute-panel a.grade09-contribute-action,.grade09-contribute-panel button.grade09-contribute-action),
 html:root:root body[data-grade="11"] :is(#vnv-global-support a.vnv-support-button,.grade09-contribute-panel a.grade09-contribute-action,.grade09-contribute-panel button.grade09-contribute-action),
@@ -65,3 +65,11 @@ html:root:root body[data-grade="11"] :is(#vnv-global-support a.vnv-support-butto
 html:root:root body[data-grade="12"] :is(#vnv-global-support a.vnv-support-button,.grade09-contribute-panel .grade09-contribute-action):focus-visible{
  outline:3px solid #b48b45!important;outline-offset:3px!important;
 }
+
+/* Approved Grade 9 visual parity, scoped to upper-grade student profiles. */
+html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]):has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEcosystemMenuButton,#vnvEnrichedMenuButton,#khaeLocalEcosystemToggle){display:none!important}
+html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) #vnv-global-support{background:#fffaf2!important;color:#243038!important}
+html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) #vnv-global-support :is(h2,h3,p,small,span):not(a *){color:#243038!important;-webkit-text-fill-color:#243038!important}
+html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade-profile-archive{margin:14px auto;padding:22px;border:1px solid #bba77e;border-radius:7px;background:#f7f1e5!important;text-align:center!important;color:#243038!important}
+html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade-profile-archive :is(h2,p){color:#243038!important;-webkit-text-fill-color:#243038!important}
+html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade-profile-action{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 14px;border-radius:7px;background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;font-size:16px}
