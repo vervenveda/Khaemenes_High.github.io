@@ -83,7 +83,7 @@ const registry=window.KhaemenesGrade09Courses,pins=window.KhaemenesHighCoursePin
 const status=document.getElementById('recordsIdentityStatus'),exportButton=document.getElementById('exportGrades'),printButton=document.getElementById('printGrades');
 if(!host||!status||!exportButton||!printButton)return;
 let sequence=0,renderedOwner=null;
-function dependenciesReady(){return typeof registry?.resolveContinueFor==='function'&&typeof registry?.getCourse==='function'&&typeof registry?.mathPathway==='function'&&typeof registry?.shouldRefreshForStorageKey==='function'&&typeof pins?.readLanguageChoices==='function'&&typeof pins?.activeLearner==='function'&&typeof window.KhaemenesHighEightClass?.learnerSlots==='function'&&typeof window.KhaemenesHighEightClass?.recordDestination==='function'&&typeof window.KhaemenesHighEightClass?.continuationDestination==='function'&&typeof window.KhaemenesLearningContinuation?.readLearner==='function'&&typeof window.KhaemenesStudentProfileV2?.activeLearner==='function'&&typeof window.KhaemenesHighProfileGradeContext?.active==='function'&&typeof window.KhaemenesCourseEntryContract?.readAcademyProfile==='function';}
+function dependenciesReady(){return typeof registry?.resolveContinueFor==='function'&&typeof registry?.getCourse==='function'&&typeof registry?.mathPathway==='function'&&typeof registry?.shouldRefreshForStorageKey==='function'&&typeof pins?.readLanguageChoices==='function'&&typeof pins?.activeLearner==='function'&&typeof window.KhaemenesHighEightClass?.learnerSlots==='function'&&typeof window.KhaemenesHighEightClass?.recordDestination==='function'&&typeof window.KhaemenesHighEightClass?.continuationDestination==='function'&&typeof window.KhaemenesHighEightClass?.academicEvidence==='function'&&typeof window.KhaemenesHighEightClass?.evidenceLines==='function'&&typeof window.KhaemenesLearningContinuation?.readLearner==='function'&&typeof window.KhaemenesStudentProfileV2?.activeLearner==='function'&&typeof window.KhaemenesHighProfileGradeContext?.active==='function'&&typeof window.KhaemenesCourseEntryContract?.readAcademyProfile==='function';}
 function verifiedLearner(){
  try{
   const ctx=window.KhaemenesHighProfileGradeContext?.active?.();
@@ -102,10 +102,7 @@ function printRecords(){if(!readyOwner()){void render();return false}window.prin
 
 const catalog=window.KhaemenesHighEightClass;
 let renderedSlots=[];
-function selectedSlots(owner){
- const records=window.KhaemenesLearningContinuation.readLearner(owner);
- return catalog.learnerSlots("09",owner,records);
-}
+
 function sourceCourse(slot){
  const known=slot.id?registry.getCourse(slot.id):null;
  return known||(slot.id&&slot.href?{title:slot.title,home:slot.href,className:""}:null);
@@ -119,7 +116,8 @@ async function render(){
  if(!owner)return;
  const fragment=document.createDocumentFragment();
  try{
- const slots=selectedSlots(owner);
+ const records=window.KhaemenesLearningContinuation.readLearner(owner);
+ const slots=catalog.learnerSlots('09',owner,records);
  if(slots.length!==8){clearView("Course selections could not be verified. Return to Student Home.");return;}
  for(const slot of slots){
   const subject=slot.label,id=slot.id,course=sourceCourse(slot);
@@ -129,6 +127,11 @@ async function render(){
   const card=make('article','lesson-card grade09-record-card '+(course?.className||'')),chips=make('div','chip-row');
   chips.append(make('span','chip',subject),make('span','chip','Source course is authoritative'));
   card.append(chips,make('h3','',course?.title||slot.title),make('p','',course?(next?.detail||'Open the source course for its official grade, mastery, assessment, and evidence records.'):(slot.subject==='math'?'Choose your mathematics pathway through Student Home. No placement is inferred.':'Choose a language in your Student Profile schedule to connect this course. No grade is inferred.')));
+  const evidence=catalog.academicEvidence(slot,owner,records);
+  const evidenceBlock=make('div','course-evidence');
+  evidenceBlock.append(make('h3','','Published Academic Evidence'));
+  for(const [label,value] of catalog.evidenceLines(evidence))evidenceBlock.append(make('p','',label+': '+value));
+  card.append(evidenceBlock);
   const actions=make('div','actions');
   const record=catalog.recordDestination(id);
   if(record){const link=make('a','btn',record.label);link.href=record.href;actions.append(link)}
@@ -166,10 +169,11 @@ exportButton.onclick=()=>{
 };
 printButton.onclick=printRecords;
 window.addEventListener('beforeprint',()=>{if(!readyOwner())clearView('Select a registered Grade 9 learner to print private course records.');});
-window.addEventListener('storage',event=>{if(['khaemenes_active_learner_v1','khaemenes_family_registry_v1'].includes(event.key)||registry?.shouldRefreshForStorageKey?.(event.key)||/khaemenes-high-(language|elective)-choices-v1/.test(String(event.key||'')))void render()});
+window.addEventListener('storage',event=>{if(['khaemenes_active_learner_v1','khaemenes_family_registry_v1','khaemenes.learning.continuation.v1'].includes(event.key)||registry?.shouldRefreshForStorageKey?.(event.key)||/khaemenes-high-(language|elective)-choices-v1/.test(String(event.key||'')))void render()});
 for(const event of ['khaemenes-family-changed','khaemenes-student-profile-changed','pageshow','focus'])window.addEventListener(event,()=>{void render();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void render();});
 window.addEventListener('khaemenes-course-pins-changed',()=>void render());
+window.addEventListener('khaemenes-learning-continuation-changed',()=>void render());
 void render();
 })();
 </script>
