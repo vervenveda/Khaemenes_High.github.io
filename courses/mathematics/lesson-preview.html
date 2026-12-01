@@ -168,7 +168,7 @@ async function load(){
    if(!main||!main.querySelector("#lessonCompletion"))throw Error("Expected checklist structure missing");
    for(const child of [...doc.body.children])if(child!==main)child.remove();
    const notice=doc.createElement("p");notice.className="notice";notice.textContent="Checklist inspection only · Practice engines and official evidence are not mounted. Checkboxes are temporary.";main.prepend(notice);
-   for(const el of main.querySelectorAll("button,input,select,textarea"))if(!el.closest("#lessonCompletion"))el.disabled=true;
+   for(const el of main.querySelectorAll("button,input,select,textarea"))if(!el.closest("#lessonCompletion")&&!(paUnit==="00"&&el.matches("#pathways button[data-review-section]")))el.disabled=true;
  }
  scripts.forEach(s=>s.remove());
  doc.querySelectorAll("footer.kme-footer,iframe,object,embed,form,base,meta[http-equiv],link:not([rel=stylesheet])").forEach(n=>n.remove());
