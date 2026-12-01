@@ -346,3 +346,13 @@ html:root:root body.ka-science9-readiness-assessment .footer-inner :is(span){fon
 @media(max-width:600px){html:root:root body.ka-science9-readiness-assessment :is(.readiness-access,.readiness-feature-grid){grid-template-columns:1fr}html:root:root body.ka-science9-readiness-assessment .course-breadcrumb{grid-template-columns:minmax(0,1fr) 44px}html:root:root body.ka-science9-readiness-assessment .course-breadcrumb .wrap{grid-column:1}html:root:root body.ka-science9-readiness-assessment .readiness-theme-toggle{grid-column:2}}
 }
 @media print{body.ka-science9-readiness-assessment :is(.readiness-access,.readiness-support,.readiness-learner-details){display:none!important}}
+
+/* LP03B: one header owner, no obsolete breadcrumb theme toggle. */
+@media screen{
+html:root:root body.ka-science9-readiness-assessment .course-breadcrumb{display:block!important}
+html:root:root body.ka-science9-readiness-assessment .course-breadcrumb .wrap{margin-inline:auto!important;justify-content:center!important}
+body.ka-science9-readiness-assessment:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuButton,#vnvEcosystemMenuButton,#khaeLocalEcosystemToggle){display:none!important}
+html:root:root body.ka-science9-readiness-assessment #intro{background:transparent!important;padding:0!important}
+html:root:root body.ka-science9-readiness-assessment .readiness-features{background:transparent!important;padding:16px 0!important}
+html:root:root body.ka-science9-readiness-assessment :is(.readiness-about,.readiness-support){background:#fffdf8!important;color:#202724!important}
+}
