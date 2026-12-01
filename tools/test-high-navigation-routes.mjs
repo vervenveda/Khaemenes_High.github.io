@@ -38,7 +38,7 @@ for(const file of pages){
   assert.ok(source.includes("vnv-language.js"),file+" missing language loader");
   assert.ok(source.includes("vnv-class-tools-toolbar.js"),file+" missing class-tools toolbar");
   assert.ok(source.includes("vnv-ecosystem-toolbar.js"),file+" missing ecosystem toolbar");
-  assert.ok(source.includes("grade"+g+"-benchmark-v1.css"),file+" missing benchmark stylesheet");
+  assert.ok(source.includes("../shared/high-grade-landing-benchmark-v2.css"),file+" missing benchmark stylesheet");
   assert.ok(source.includes('class="grade'+g+'-local-links"'),file+" missing benchmark local navigation");
   assert.ok(source.includes('data-high-profile-door="true"')&&source.includes('data-high-profile-editor-door="true"'),
     file+" missing grade-local profile doors");
