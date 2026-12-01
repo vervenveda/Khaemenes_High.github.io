@@ -586,6 +586,13 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Inspection is a live, isolated diagnostic. Never substitute an offline lesson
+  // or an older inspection shell for an explicitly requested inspection route.
+  if (url.pathname.endsWith("/courses/mathematics/lesson-preview.html")||
+      (url.searchParams.has("inspection_release")&&/\/courses\/mathematics\/pre-algebra\/(?:units\/unit-\d{2}\/lessons\/[^/]+\.html|assets\/prealgebra-math-lesson-v2-adapter\.js)$/.test(url.pathname))) {
+    event.respondWith(fetch(request,{cache:"no-store"}));
+    return;
+  }
   if (shouldNeverCache(url)) {
     event.respondWith(fetch(request, { cache: "no-store" }));
     return;

@@ -16,11 +16,16 @@ const blueprint=algebra&&new URLSearchParams(location.search).get("blueprint")==
 const blueprintLesson=blueprint&&/^[1-6]$/.test(new URLSearchParams(location.search).get("lesson")||"")?Number(new URLSearchParams(location.search).get("lesson")):1;
 const blueprintTitles=["Algebraic Habits, Notation & Mathematical Argument","The Real Number System & Interval Representations","Operations, Properties & Order of Operations","Units, Rates & Dimensional Analysis","Precision, Rounding, Significant Figures & Percent Error","Algebra Readiness Synthesis & Error Analysis"];
 const checklistMode=!algebra&&!geometry&&!algebra2&&new URLSearchParams(location.search).get("checklist")==="1";
+const inspectionRelease="pa-cg05a1-20261201";
 const paInventory={"10":["lessons/lesson-01-coordinate-plane-ordered-pairs-quadrants.html","lessons/lesson-02-patterns-sequences-rules.html","lessons/lesson-03-relations-inputs-outputs-functions.html","lessons/lesson-04-tables-graphs-equations-words.html","lessons/lesson-05-rate-change-tables-graphs-contexts.html","lessons/lesson-06-slope-intercepts-linear-equations.html","lessons/lesson-07-linear-nonlinear-function-notation.html","lessons/lesson-08-linear-modelling-prediction-residuals.html"],"11":["lessons/lesson-01-measurement-systems-units-precision.html","lessons/lesson-02-angles-lines-transversals-polygons.html","lessons/lesson-03-perimeter-circumference-composite-boundaries.html","lessons/lesson-04-area-polygons-circles-composite-figures.html","lessons/lesson-05-scale-drawings-similarity-dilations.html","lessons/lesson-06-right-triangles-pythagorean-distance.html","lessons/lesson-07-surface-area-nets-volume.html","lessons/lesson-08-coordinate-geometry-design-constraints-error.html"],"12":["lessons/lesson-01-data-questions-variables-populations-samples.html","lessons/lesson-02-frequency-tables-dot-plots-histograms-box-plots.html","lessons/lesson-03-measures-center-mean-median-mode-weighted-mean.html","lessons/lesson-04-variability-range-iqr-mad-outliers.html","lessons/lesson-05-comparing-distributions-misleading-displays.html","lessons/lesson-06-probability-models-sample-spaces-relative-frequency.html","lessons/lesson-07-compound-probability-tree-diagrams-simulation.html","lessons/lesson-08-sampling-bias-association-evidence-decisions.html"],"13":["lessons/lesson-01-frame-meaningful-safe-answerable-question.html","lessons/lesson-02-select-variables-mathematics-data-representations.html","lessons/lesson-03-build-calculate-verify-revise-model.html","lessons/lesson-04-test-assumptions-sensitivity-uncertainty-fairness.html","lessons/lesson-05-communicate-defend-reflect-readiness.html"],"00":["lessons/lesson-01-number-foundations.html","lessons/lesson-02-rational-proportional.html","lessons/lesson-03-algebraic-reasoning.html","lessons/lesson-04-functions-coordinates.html","lessons/lesson-05-geometry-measurement.html","lessons/lesson-06-data-probability.html"],"01":["lessons/lesson-01-number-systems.html","lessons/lesson-02-factors-multiples.html","lessons/lesson-03-primes-divisibility.html","lessons/lesson-04-gcf-lcm.html","lessons/lesson-05-order-operations.html","lessons/lesson-06-estimation-reasonableness.html"],"02":["lessons/lesson-01-integers-in-context.html","lessons/lesson-02-opposites-absolute-value.html","lessons/lesson-03-compare-order-integers.html","lessons/lesson-04-adding-integers.html","lessons/lesson-05-subtracting-integers.html","lessons/lesson-06-multiply-divide-integers.html","lessons/lesson-07-coordinate-plane-signed-change.html","lessons/lesson-08-multi-step-integer-applications.html"],"03":["lessons/lesson-01-rational-numbers-fraction-meaning.html","lessons/lesson-02-equivalent-fractions-simplifying.html","lessons/lesson-03-compare-order-rational-numbers.html","lessons/lesson-04-add-subtract-rational-numbers.html","lessons/lesson-05-multiply-fractions-mixed-numbers.html","lessons/lesson-06-divide-fractions-complex-fractions.html","lessons/lesson-07-decimal-operations-repeating-decimals.html","lessons/lesson-08-conversions-estimation-applications.html"],"04":["lessons/lesson-01-ratio-meaning-equivalent-ratios.html","lessons/lesson-02-ratio-tables-double-number-lines.html","lessons/lesson-03-rates-unit-rates-fair-comparisons.html","lessons/lesson-04-proportional-tables-graphs-equations.html","lessons/lesson-05-solving-proportions-direct-variation.html","lessons/lesson-06-scale-drawings-maps-similar-figures.html","lessons/lesson-07-proportional-vs-nonproportional.html","lessons/lesson-08-conversions-multistep-proportional-modelling.html"],"05":["lessons/lesson-01-percent-meaning-benchmarks-equivalent-forms.html","lessons/lesson-02-finding-percent-of-quantity.html","lessons/lesson-03-finding-percent-rate-or-whole.html","lessons/lesson-04-percent-increase-decrease-relative-change.html","lessons/lesson-05-discounts-tax-tips-commission.html","lessons/lesson-06-markup-profit-loss-break-even.html","lessons/lesson-07-simple-interest-fees-financial-comparisons.html","lessons/lesson-08-percentage-points-repeated-change-decisions.html"],"06":["lessons/lesson-01-exponent-meaning-powers-grouping.html","lessons/lesson-02-zero-negative-exponents-patterns.html","lessons/lesson-03-exponent-properties-equivalent-expressions.html","lessons/lesson-04-square-cube-roots-perfect-powers.html","lessons/lesson-05-estimating-irrational-roots.html","lessons/lesson-06-scientific-notation-powers-ten.html","lessons/lesson-07-operations-scientific-notation-applications.html"],"07":["lessons/lesson-01-variables-terms-coefficients-constants.html","lessons/lesson-02-translating-words-contexts-expressions.html","lessons/lesson-03-evaluating-expressions-substitution.html","lessons/lesson-04-properties-operations-equivalent-structure.html","lessons/lesson-05-distributive-property-factoring.html","lessons/lesson-06-combining-like-terms-simplifying.html","lessons/lesson-07-formulas-multivariable-expressions.html","lessons/lesson-08-structural-modelling-patterns-error-analysis.html"],"08":["lessons/lesson-01-equality-solutions-balance-model.html","lessons/lesson-02-one-step-addition-subtraction.html","lessons/lesson-03-one-step-multiplication-division.html","lessons/lesson-04-two-step-equations-operation-order.html","lessons/lesson-05-multistep-distribution-like-terms.html","lessons/lesson-06-variables-both-sides-identities-contradictions.html","lessons/lesson-07-rearranging-formulas-literal-equations.html","lessons/lesson-08-context-equations-verification-error-analysis.html"],"09":["lessons/lesson-01-inequality-meaning-symbols-solution-sets.html","lessons/lesson-02-number-line-graphs-interval-descriptions.html","lessons/lesson-03-one-step-inequalities-order-preservation.html","lessons/lesson-04-negative-multipliers-reversal.html","lessons/lesson-05-multistep-variables-both-sides.html","lessons/lesson-06-compound-inequalities-and-or.html","lessons/lesson-07-contextual-constraints-discrete-solutions.html"]};
 const params=new URLSearchParams(location.search);
-const paUnit=Object.hasOwn(paInventory,params.get("unit")||"")?params.get("unit"):"01";
-const requestedLesson=params.get("lesson")||"01";
-const paFile=paInventory[paUnit].find(p=>p.startsWith("lessons/lesson-"+requestedLesson+"-"))||paInventory[paUnit][0];
+const requestedUnit=params.get("unit")??"01";
+const requestedLesson=params.get("lesson")??"01";
+const validUnit=Object.hasOwn(paInventory,requestedUnit);
+const paUnit=validUnit?requestedUnit:"01";
+const selectedFile=paInventory[paUnit].find(p=>p.startsWith("lessons/lesson-"+requestedLesson+"-"));
+const invalidSelection=checklistMode&&(!validUnit||!selectedFile||!/^\d{2}$/.test(requestedLesson));
+const paFile=selectedFile||paInventory[paUnit][0];
 const paLesson=paFile.match(/lesson-(\d{2})-/)[1];
 const source=checklistMode?("pre-algebra/units/unit-"+paUnit+"/"+paFile):blueprint?("algebra-1/units/unit-01/inspection/lesson-"+String(blueprintLesson).padStart(2,"0")+"-blueprint.html"):algebra2?"algebra-2/units/unit-01/lessons/u01-l01.html":geometry?"geometry/units/unit-01/lessons/u01-l01.html":algebra?"algebra-1/units/unit-01/lessons/lesson-01-algebraic-habits-notation-mathematical-argument.html":"pre-algebra/units/unit-01/lessons/lesson-01-number-systems.html";
 if(algebra)document.getElementById("inspectionLesson").textContent=blueprint?"Algebra I · Unit 01 · Lesson "+String(blueprintLesson).padStart(2,"0")+" — "+blueprintTitles[blueprintLesson-1]+" · Blueprint inspection":"Algebra I · Unit 01 · Lesson 01 — Algebraic Habits, Notation & Mathematical Argument";
@@ -40,14 +45,14 @@ if(!algebra&&!geometry&&!algebra2){
  const fill=()=>{lesson.replaceChildren();for(const file of paInventory[unit.value]){const n=file.match(/lesson-(\d{2})-/)[1];lesson.add(new Option("Lesson "+n+" · "+file.replace(/^lessons\/lesson-\d{2}-/,"").replace(/\.html$/,"").replace(/-/g," "),n))}};
  fill();lesson.value=paLesson;unit.addEventListener("change",fill);
  for(const [name,value] of [["Fit available width","auto"],["Desktop · 1200px","1200"],["Tablet · 768px","768"],["Mobile · 390px","390"]])width.add(new Option(name,value));
- const open=document.createElement("button");open.type="button";open.textContent="Inspect checklist";open.addEventListener("click",()=>{location.href="lesson-preview.html?course=pre-algebra&checklist=1&unit="+unit.value+"&lesson="+lesson.value});
+ const open=document.createElement("button");open.type="button";open.textContent="Inspect checklist";open.addEventListener("click",()=>{location.href="lesson-preview.html?course=pre-algebra&checklist=1&unit="+unit.value+"&lesson="+lesson.value+"&inspection_release="+inspectionRelease});
  const applyWidth=()=>{frame.style.maxWidth=width.value==="auto"?"100%":width.value+"px";frame.style.marginInline="auto"};
  width.addEventListener("change",applyWidth);
  const jump=document.createElement("button");jump.type="button";jump.textContent="Show checklist";jump.addEventListener("click",()=>{if(checklistMode&&resizeToken)frame.contentWindow.postMessage({type:"math-checklist-jump",token:resizeToken},"*")});jump.disabled=!checklistMode;
  controls.append(label("Unit",unit),label("Lesson",lesson),open,label("Viewport",width),jump);
- auditStatus=document.createElement("p");auditStatus.setAttribute("role","status");auditStatus.textContent=checklistMode?"Waiting for rendered checklist measurements…":"Select any lesson to inspect its checklist; full lesson demonstration remains available above.";
+ auditStatus=document.createElement("p");auditStatus.setAttribute("role","status");auditStatus.textContent=checklistMode?"Inspection release "+inspectionRelease+" · Waiting for rendered checklist measurements…":"Select any lesson to inspect its checklist; full lesson demonstration remains available above.";
  const panel=document.createElement("section");panel.setAttribute("aria-label","Pre-Algebra checklist inspection");panel.append(controls,auditStatus);frame.before(panel);
- if(checklistMode)document.getElementById("inspectionLesson").textContent="Unit "+paUnit+" · Lesson "+paLesson+" — Checklist inspection";
+ if(checklistMode)document.getElementById("inspectionLesson").textContent=invalidSelection?"Invalid lesson selection — inspection withheld":"Requested Unit "+paUnit+" · "+(paUnit==="00"?"Week ":"Lesson ")+paLesson+" — verifying source";
 }
 let resizeToken="",loadGeneration=0;
 window.addEventListener("message",event=>{
@@ -58,7 +63,7 @@ window.addEventListener("message",event=>{
    const expected=paUnit==="00"?14:12;
    if(![data.width,data.cards,data.columns,data.targets,data.overflow,data.narrow,data.overlap].every(n=>Number.isInteger(n)&&n>=0&&n<=10000))return;
    const pass=data.cards===expected&&data.targets===expected&&data.columns===(data.width<=640?1:2)&&data.overflow===0&&data.narrow===0&&data.overlap===0;
-   auditStatus.textContent=(pass?"Layout checks passed":"Layout checks require review")+" · Frame "+data.width+"px · Cards "+data.cards+"/"+expected+" · Columns "+data.columns+" · Targets "+data.targets+"/"+expected+" · Overflow "+data.overflow+" · Narrow text "+data.narrow+" · Overlap "+data.overlap+". Navigation clicks and mastery behavior require separate testing.";
+   auditStatus.textContent=(pass?"Layout checks passed":"Layout checks require review")+" · Verified Unit "+paUnit+" / "+paLesson+" · "+inspectionRelease+" · Frame "+data.width+"px · Cards "+data.cards+"/"+expected+" · Columns "+data.columns+" · Targets "+data.targets+"/"+expected+" · Overflow "+data.overflow+" · Narrow text "+data.narrow+" · Overlap "+data.overlap+". Navigation clicks and mastery behavior require separate testing.";
    return;
  }
  if(data.type!=="math-inspection-height"||!Number.isFinite(data.height)||data.height<1||data.height>100000)return;
@@ -138,8 +143,19 @@ async function load(){
  const token=resizeToken;
  status.textContent="Loading existing lesson source…";frame.removeAttribute("srcdoc");frame.style.height="85vh";
  try{
- const r=await fetch(base,{credentials:"omit",cache:"no-store"});if(!r.ok)throw Error("Lesson source unavailable");
+ if(invalidSelection)throw Error("Invalid Pre-Algebra unit or lesson; no substitute lesson will be loaded");
+ const requestURL=new URL(base);
+ if(checklistMode)requestURL.searchParams.set("inspection_release",inspectionRelease);
+ const r=await fetch(requestURL,{credentials:"omit",cache:"no-store",redirect:"error"});if(!r.ok)throw Error("Lesson source unavailable");
+ if(new URL(r.url).pathname!==base.pathname)throw Error("Lesson response path does not match requested source");
  const doc=new DOMParser().parseFromString(await r.text(),"text/html");
+ if(checklistMode){
+   const identity=doc.querySelector("main .lesson-identity")?.textContent.trim()||"";
+   const match=identity.match(/^Unit\s+(\d{1,2})\s*·\s*(Week|Lesson)\s+(\d{1,2})\s*·\s*(.+)$/i);
+   if(!match||match[1].padStart(2,"0")!==paUnit||match[3].padStart(2,"0")!==paLesson||match[2].toLowerCase()!==(paUnit==="00"?"week":"lesson"))throw Error("Lesson identity mismatch: requested Unit "+paUnit+" / "+paLesson+"; received "+(identity||"unidentified lesson"));
+   if(generation!==loadGeneration)return;
+   document.getElementById("inspectionLesson").textContent=identity+" · Checklist inspection";
+ }
  if(geometry||algebra2)prepareVisualLesson(doc);
  const scripts=[...doc.querySelectorAll("script")];
  const data=scripts.find(s=>!s.src&&s.textContent.startsWith("window.LESSON_DATA="));
@@ -170,7 +186,8 @@ async function load(){
      if(!reviewNavigation||/<\/script/i.test(reviewNavigation))throw Error("Preparatory review navigation unavailable");
      add(reviewNavigation);
    }else{
-     const response=await fetch(new URL("../../../assets/prealgebra-math-lesson-v2-adapter.js",base),{credentials:"omit",cache:"no-store"});
+     const adapterURL=new URL("../../../assets/prealgebra-math-lesson-v2-adapter.js",base);adapterURL.searchParams.set("inspection_release",inspectionRelease);
+     const response=await fetch(adapterURL,{credentials:"omit",cache:"no-store",redirect:"error"});
      if(!response.ok)throw Error("Checklist adapter unavailable");
      const raw=await response.text(),boundary="/* Shared High School mathematics hardening layer.";
      if(raw.split(boundary).length!==2)throw Error("Adapter boundary changed");
@@ -229,7 +246,7 @@ async function load(){
  add("("+resizeReporter.toString()+")("+JSON.stringify(token)+");");
  frame.srcdoc="<!doctype html>"+doc.documentElement.outerHTML;
  status.textContent=checklistMode?"Isolated checklist loaded. Practice and official evidence are disabled.":"Isolated demonstration loaded. External navigation, network data requests and permanent storage are disabled.";
- }catch(e){if(generation===loadGeneration){status.textContent="Inspection unavailable: "+e.message;frame.style.height="auto";frame.srcdoc="<!doctype html><html><body><p role=\"alert\">Lesson inspection unavailable. See the status below and reset to retry.</p></body></html>"}}
+ }catch(e){if(generation===loadGeneration){if(checklistMode){document.getElementById("inspectionLesson").textContent="Checklist inspection unavailable";if(auditStatus)auditStatus.textContent="Inspection withheld: "+e.message;}status.textContent="Inspection unavailable: "+e.message;frame.style.height="auto";frame.srcdoc="<!doctype html><html><body><p role=\"alert\">Lesson inspection unavailable. See the status below and reset to retry.</p></body></html>"}}
 }
 document.getElementById("reload").addEventListener("click",load);load();
 </script><script>

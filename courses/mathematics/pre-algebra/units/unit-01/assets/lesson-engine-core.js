@@ -152,8 +152,11 @@
     return CHECKLIST_ITEMS.every(checklistItemComplete);
   }
 
+  // The canonical shell owns checklist presentation, even while its adapter is loading.
+  const canonicalChecklistOwner=()=>document.querySelector('main[data-engine-owner="canonical"]')!==null;
   function renderCompletionChecklist() {
     if(window.KhaemenesPreAlgebraLessonV2){window.KhaemenesPreAlgebraLessonV2.renderChecklist();return;}
+    if(canonicalChecklistOwner())return;
     const target=$("#lessonCompletionChecklist");
     if (!target) return;
     const manual=manualChecksForLesson();
@@ -976,6 +979,15 @@
 
     if (nextLink) {
       if(window.KhaemenesPreAlgebraLessonV2){window.KhaemenesPreAlgebraLessonV2.gateNext();return;}
+      if(canonicalChecklistOwner()){
+        nextLink.href="#lessonCompletion";
+        nextLink.dataset.locked="true";
+        nextLink.setAttribute("aria-disabled","true");
+        nextLink.classList.add("locked");
+        nextLink.classList.remove("is-ready");
+        nextLink.textContent="Next Lesson · Waiting for checklist verification";
+        return;
+      }
       const mastered = bestLessonScore(lesson.id) >= CONFIG.masteryThreshold;
       const checklistReady = checklistComplete();
       const readyToAdvance = mastered && checklistReady && persistenceHealthy;
@@ -1123,11 +1135,11 @@
     $("#questionList")?.addEventListener("change", savePracticeDraft);
     $("#lessonCompletionChecklist")?.addEventListener("change", event => {
       const input=event.target.closest("input[data-checklist-key]");
-      if(input&&!window.KhaemenesPreAlgebraLessonV2) setManualChecklistItem(input.dataset.checklistKey,input.checked);
+      if(input&&!window.KhaemenesPreAlgebraLessonV2&&!canonicalChecklistOwner()) setManualChecklistItem(input.dataset.checklistKey,input.checked);
     });
     $("#lessonCompletionChecklist")?.addEventListener("click", event => {
       const jump=event.target.closest("[data-nav-section]");
-      if(jump) jumpToChecklistSection(jump.dataset.navSection);
+      if(jump&&!window.KhaemenesPreAlgebraLessonV2&&!canonicalChecklistOwner()) jumpToChecklistSection(jump.dataset.navSection);
     });
     $("#submitPractice")?.addEventListener("click", scorePractice);
     $("#resetPractice")?.addEventListener("click", resetPractice);
