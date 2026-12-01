@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#243038"><meta name="referrer" content="strict-origin-when-cross-origin">
+<html lang="en" data-khae-course-entry-mode="identity-only"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#243038"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grade 10 · Grades & Progress · Khaemenes Academy</title>
 <meta name="description" content="Grade 10 Grades & Progress in Khaemenes Academy High School.">
 <style id="grade10-profile-room-styles">
@@ -97,25 +97,31 @@ html:root:root body[data-records-review] .g10-footer,html:root:root body[data-re
 <main class="g10-shell g10-content"><p class="g10-note" role="status" id="g10RoomMessage">Checking the registered learner…</p><div class="g10-grid" id="g10RoomContent"><section class="g10-card g10-wide"><h2>Eight-Class Progress &amp; Report Doors</h2><p>Only course-published continuation or mastery evidence is displayed. Unreported completion is never a zero grade.</p><div class="g10-grid" id="g10GradeCards"></div><div class="g10-actions"><button id="g10ExportReport" disabled class="g10-button" type="button" data-owner-only>Export Reported Course Summary</button><button class="g10-button secondary" type="button" id="recordsPrint" disabled>Print This View</button></div><p id="g10ReportStatus" role="status" class="g10-status"></p></section>
 <section class="g10-card g10-wide"><h2>What counts as a grade?</h2><p>The original course's assessments, corrections, and authorized records determine grades and mastery. A pin, schedule card, or personal daily checklist never creates a grade.</p><a class="g10-button" href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Open Family Records</a></section></div></main>
 <footer class="g10-footer">Khaemenes Academy · Grade 10 · Grades & Progress<div>Local learner work remains separate from course grading and parent authority.</div></footer>
+<script src="../../../../courses/shared/course-entry-contract.js"></script>
 <script src="../../../../courses/shared/high-school-course-pins.js"></script>
 <script src="../../../../courses/shared/high-school-eight-class.js"></script>
+<script src="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-learning-continuation.js"></script>
 <script src="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-student-profile-v2.js"></script>
 <script src="../../../shared/high-school-profile-grade-context.js"></script>
-<script src="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-learning-continuation.js"></script>
+
+
+
+
 <script>(()=>{
 "use strict";
 const profile=window.KhaemenesStudentProfileV2,catalog=window.KhaemenesHighEightClass;
 const cardsHost=document.getElementById("g10GradeCards"),exportControl=document.getElementById("g10ExportReport"),printControl=document.getElementById("recordsPrint"),reportStatus=document.getElementById("g10ReportStatus");
 let renderedOwner=null;
+function dependenciesReady(){return typeof catalog?.slots==="function"&&typeof profile?.activeLearner==="function"&&typeof window.KhaemenesHighCoursePins?.activeLearner==="function"&&typeof window.KhaemenesHighProfileGradeContext?.active==="function"&&typeof window.KhaemenesCourseEntryContract?.readAcademyProfile==="function"&&typeof window.KhaemenesLearningContinuation?.readLearner==="function";}
 function verifiedOwner(){
  try{const ctx=window.KhaemenesHighProfileGradeContext?.active?.();
- return ctx?.grade==="10"&&ctx.learnerId&&profile?.activeLearner?.()?.learnerId===ctx.learnerId&&window.KhaemenesHighCoursePins?.activeLearner?.()===ctx.learnerId?ctx.learnerId:null;
+ return ctx?.grade==="10"&&ctx.learnerId&&profile?.activeLearner?.()?.learnerId===ctx.learnerId&&window.KhaemenesHighCoursePins?.activeLearner?.()===ctx.learnerId&&window.KhaemenesCourseEntryContract?.readAcademyProfile?.()?.learnerId===ctx.learnerId?ctx.learnerId:null;
  }catch{return null}
 }
-function ready(){return !!renderedOwner&&verifiedOwner()===renderedOwner}
+function ready(){return dependenciesReady()&&!!renderedOwner&&verifiedOwner()===renderedOwner}
 function clear(){renderedOwner=null;cardsHost.replaceChildren();exportControl.disabled=true;printControl.disabled=true;reportStatus.textContent="";document.querySelectorAll("[data-owner-only]").forEach(x=>x.hidden=true);}
 function render(){
- clear();const learnerId=verifiedOwner(),valid=!!learnerId;
+ clear();if(!dependenciesReady()){document.getElementById("g10RoomMessage").textContent="Academic services unavailable. Reconnect and reload this page. No private report can be generated.";return;}const learnerId=verifiedOwner(),valid=!!learnerId;
  try{
 const host=document.getElementById("g10RoomContent"),message=document.getElementById("g10RoomMessage");
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
