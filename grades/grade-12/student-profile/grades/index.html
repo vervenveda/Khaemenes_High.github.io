@@ -112,7 +112,7 @@ html:root:root body[data-records-review] .g12-footer,html:root:root body[data-re
 const profile=window.KhaemenesStudentProfileV2,catalog=window.KhaemenesHighEightClass;
 const cardsHost=document.getElementById("g12GradeCards"),exportControl=document.getElementById("g12ExportReport"),printControl=document.getElementById("recordsPrint"),reportStatus=document.getElementById("g12ReportStatus");
 let renderedOwner=null;
-function dependenciesReady(){return typeof catalog?.learnerSlots==="function"&&typeof profile?.activeLearner==="function"&&typeof window.KhaemenesHighCoursePins?.activeLearner==="function"&&typeof window.KhaemenesHighProfileGradeContext?.active==="function"&&typeof window.KhaemenesCourseEntryContract?.readAcademyProfile==="function"&&typeof window.KhaemenesLearningContinuation?.readLearner==="function";}
+function dependenciesReady(){return typeof catalog?.learnerSlots==="function"&&typeof catalog?.recordDestination==="function"&&typeof catalog?.continuationDestination==="function"&&typeof profile?.activeLearner==="function"&&typeof window.KhaemenesHighCoursePins?.activeLearner==="function"&&typeof window.KhaemenesHighProfileGradeContext?.active==="function"&&typeof window.KhaemenesCourseEntryContract?.readAcademyProfile==="function"&&typeof window.KhaemenesLearningContinuation?.readLearner==="function";}
 function verifiedOwner(){
  try{const ctx=window.KhaemenesHighProfileGradeContext?.active?.();
  return ctx?.grade==="12"&&ctx.learnerId&&profile?.activeLearner?.()?.learnerId===ctx.learnerId&&window.KhaemenesHighCoursePins?.activeLearner?.()===ctx.learnerId&&window.KhaemenesCourseEntryContract?.readAcademyProfile?.()?.learnerId===ctx.learnerId?ctx.learnerId:null;
@@ -125,7 +125,7 @@ function render(){
  try{
 const host=document.getElementById("g12RoomContent"),message=document.getElementById("g12RoomMessage");
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
-const url=(raw)=>typeof raw==="string"&&/^https:\/\//i.test(raw)?raw:null;
+
 
 if(!valid){message.textContent="Select a registered Grade 12 learner in the Family Portal before accessing personal information. No other learner's records or settings are shown.";document.querySelectorAll("[data-owner-only]").forEach(x=>x.hidden=true)}
 else message.textContent="Your existing Grade 12 learner record is selected. Course scores and mastery are managed only by their source courses.";
@@ -146,8 +146,14 @@ for(const slot of slots){
  const best=entry?.mastery?.best;
  if(best!==null&&best!==undefined)card.append(make("p","Best published mastery: "+best+"%"));
  const isLanguage=slot.subject==="foreignLanguage";
- const href=isLanguage?"https://vervenveda.com/Khaemenes_Linguistics.github.io/Halls/high-school-language-directory/?grade=12":url(entry?.nextHref)||url(slot.href);
- if(href){const link=make("a",isLanguage?"Choose Foreign Language":"Open Source Course");link.className="g12-button";link.href=href;if(isLanguage)link.setAttribute("aria-label","Browse Academy foreign language electives");card.append(link)}
+ const record=catalog.recordDestination(slot.id);
+ const actions=make("div");actions.className="g12-actions";
+ const add=(label,href)=>{if(!href)return;const link=make("a",label);link.className="g12-button";link.href=href;actions.append(link)};
+ if(record)add(record.label,record.href);
+ add(isLanguage?"Choose Foreign Language":"Open Course",isLanguage?"https://vervenveda.com/Khaemenes_Linguistics.github.io/Halls/high-school-language-directory/?grade=12":slot.href);
+ const next=!isLanguage&&entry&&!entry.stale&&entry.status!=="paused"?catalog.continuationDestination(slot,entry.nextHref):null;
+ if(next&&next!==record?.href)add(/readiness|diagnostic/i.test(new URL(next).pathname)?"Open Readiness":"Continue Learning",next);
+ card.append(actions);
  cards.append(card);
 }
 if(!valid){cards.append(make("p","Registered Grade 12 learner required. No other student's information is displayed."))}
