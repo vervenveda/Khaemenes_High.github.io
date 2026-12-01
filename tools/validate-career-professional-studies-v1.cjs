@@ -10,7 +10,7 @@ let lessons=0;
 for(let w=1;w<=13;w++)for(let d=1;d<=5;d++){const p=base+`/lessons/week-${String(w).padStart(2,"0")}/day-${String(d).padStart(2,"0")}.html`;assert(exists(p),"Missing "+p);const html=read(p);for(const token of ["Core Lesson","Vocabulary","Worked Model","Guided Practice","Independent Application","Test & Revise","Reflection & Transfer"])assert(html.includes(token),p+" missing "+token);lessons++}
 assert.equal(lessons,65);
 // Guard hardened instructional arcs; extend as each week is revised.
-const hardenedWeeks=[1,2,3,4,5,6,7,8,9,10,11];
+const hardenedWeeks=[1,2,3,4,5,6,7,8,9,10,11,12,13];
 for(const w of hardenedWeeks){
  const pages=Array.from({length:5},(_,i)=>read(base+"/lessons/week-"+String(w).padStart(2,"0")+"/day-"+String(i+1).padStart(2,"0")+".html"));
  for(const n of [1,2,3,4,5,6,7,8]){
@@ -21,6 +21,7 @@ for(const w of hardenedWeeks){
  const titles=pages.map(html=>html.match(/<h1>([^<]+)<\/h1>/)?.[1]);assert.equal(new Set(titles).size,5);
  assert(pages[4].includes("assessments/week-"+String(w).padStart(2,"0")+".html"),"Missing weekly mastery route");
  if(w%4===0)assert(pages[4].includes("assessments/cumulative-"+String(w/4).padStart(2,"0")+".html"),"Missing cumulative checkpoint route");
+ if(w===13)assert(pages.slice(3).every(page=>page.includes('href="../../portfolio/index.html">Professional portfolio workspace')),"Missing culminating portfolio workspace route");
 }
 
 for(let w=1;w<=13;w++)assert(exists(base+`/assessments/week-${String(w).padStart(2,"0")}.html`),"Missing weekly assessment "+w);
