@@ -11,7 +11,7 @@ const grade12Copy=grade==="12";
 if(!["10","11","12"].includes(grade))return;
 const catalog=window.KhaemenesHighEightClass,pins=window.KhaemenesHighCoursePins,
   profile=window.KhaemenesStudentProfileV2,continuation=window.KhaemenesLearningContinuation;
-if(!catalog||!pins)return;
+if(!catalog||!pins){const host=document.querySelector("[data-grade09-schedule-bar]");if(host)host.textContent="Class overview unavailable. Open My Full Schedule.";return;}
 const highRoot="https://vervenveda.com/Khaemenes_High.github.io/";
 // All upper grades now own their own Grade 09-style profile editor.
 const builder=highRoot+"grades/grade-"+grade+"/student-profile/profile/";
@@ -36,14 +36,14 @@ function mountProfileFirst(){
  row.querySelector(".grade09-profile-actions")?.remove();
  if(!tools){tools=document.createElement("section");tools.id="grade09BlueprintTools";const head=document.createElement("h2");head.textContent="My Profile Tools";tools.append(head)}
  if(tools.parentElement!==top)top.append(tools);
- if(grade10Copy){
-  let pinned=$("grade10PinnedClasses");
+ if(grade10Copy||grade11Copy||grade12Copy){
+  let pinned=$("grade"+grade+"PinnedClasses");
   if(!pinned){
-   pinned=make("section");pinned.id="grade10PinnedClasses";pinned.className="grade09-pinned-classes";
-   pinned.setAttribute("aria-labelledby","grade10PinnedClassesTitle");
-   const h=make("h2","My Pinned Classes");h.id="grade10PinnedClassesTitle";
+   pinned=make("section");pinned.id="grade"+grade+"PinnedClasses";pinned.className="grade09-pinned-classes";
+   pinned.setAttribute("aria-labelledby","grade"+grade+"PinnedClassesTitle");
+   const h=make("h2","My Pinned Classes");h.id="grade"+grade+"PinnedClassesTitle";
    const p=make("p","Open the exact lesson or required step you are working on. Pin or unpin classes from Schedule at any time.");
-   const grid=make("div");grid.className="grade09-pinned-class-grid";grid.dataset.grade10PinnedClassGrid="true";
+   const grid=make("div");grid.className="grade09-pinned-class-grid";grid.dataset.upperGradePinnedClassGrid="true";
    pinned.append(h,p,grid);
   }
   if(pinned.parentElement!==top)top.append(pinned);
@@ -196,7 +196,7 @@ function selectLearner(){
   redirect.href=info?highRoot+"grades/grade-"+info.grade+"/student-profile/":"https://vervenveda.com/Khaemenes_Academy.github.io/family/";
   $("learningTodaySummary").textContent="This campus is for Grade "+grade+". Your registered learner's schedules, progress, and saved work remain unchanged.";
   $("learningTodayActions").replaceChildren(link(info?"Go to Grade "+info.grade:"Choose My Learner",redirect.href,"btn gold"));
-  list.replaceChildren();schedule.replaceChildren();
+  list.replaceChildren();if(schedule)schedule.replaceChildren(make("p","Select your registered learner to view your class overview."));
   if(tools){
    if(grade==="11"||grade==="12"){
     // Keep the universal eight-button rail visible when visiting another grade.
@@ -387,7 +387,8 @@ function renderSchedule(items){
   card.append(make("span",String(item.index).padStart(2,"0")),make("strong",item.label));
   const detail=make("small",item.title);card.append(detail);
   if(selected.has(item.id))card.append(make("span","★ Pinned"));
-  const url=step(item).dest;
+  const current=step(item);const url=current.dest;
+  if(current.detail)card.append(make("p",current.detail));
   if(url&&identity()){
    const resourceDoor=Boolean(href(item)&&url===href(item));
    card.append(link(resourceDoor?"Course Options":"Class",url,"btn secondary"));
@@ -427,8 +428,7 @@ function renderCourses(items){
  }
 }
 function renderPinnedClasses(items){
- if(!grade10Copy)return;
- const host=document.querySelector("[data-grade10-pinned-class-grid]");
+ const host=document.querySelector("[data-upper-grade-pinned-class-grid]");
  if(!host)return;
  host.replaceChildren();
  const selected=new Set(readPins());
@@ -452,6 +452,7 @@ function renderPinnedClasses(items){
   }
   const unpin=make("button","Unpin");unpin.type="button";unpin.className="grade09-pinned-class-unpin";
   unpin.setAttribute("aria-label","Unpin "+item.title+" from My Profile");
+  unpin.style.setProperty("color","#243038","important");unpin.style.setProperty("-webkit-text-fill-color","#243038","important");unpin.style.setProperty("background","#fffaf0","important");
   unpin.addEventListener("click",()=>{
    const old=readPins(),next=old.filter(x=>x!==item.id);
    if(pins.writePins(next)){window.dispatchEvent(new CustomEvent("khaemenes-course-pins-changed"));render()}
@@ -534,32 +535,32 @@ function khaeCanonicalProfileShell(){
     color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;
     font-size:16px!important;font-weight:400!important;text-align:center!important
    }
-   html:root:root body[data-grade="10"] #grade10PinnedClasses{
+   html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade09-pinned-classes{
     box-sizing:border-box;width:100%!important;max-width:1100px!important;margin:0 auto 14px!important;
     padding:16px!important;border:1px solid #b48b45!important;border-radius:7px!important;
     background:#fffaf0!important;color:#243038!important
    }
-   html:root:root body[data-grade="10"] #grade10PinnedClasses>h2{
+   html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade09-pinned-classes>h2{
     margin:0 0 7px!important;text-align:center!important;font:400 24px/1.3 Cinzel,Georgia,serif!important
    }
-   html:root:root body[data-grade="10"] #grade10PinnedClasses>p{margin:0 auto 14px!important;text-align:center!important;max-width:760px}
-   html:root:root body[data-grade="10"] .grade09-pinned-class-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:11px!important}
-   html:root:root body[data-grade="10"] .grade09-pinned-class-card{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;padding:14px;border:1px solid #c8b997;border-radius:7px;background:#fffdf8}
-   html:root:root body[data-grade="10"] .grade09-pinned-class-subject{font-size:14px!important;letter-spacing:.08em;text-transform:uppercase;color:#685738}
-   html:root:root body[data-grade="10"] .grade09-pinned-class-card h3{margin:6px 0 8px;font:400 18px/1.35 Cinzel,Georgia,serif}
-   html:root:root body[data-grade="10"] .grade09-pinned-class-card p{margin:0 0 12px;font-size:16px!important;line-height:1.45}
-   html:root:root body[data-grade="10"] .grade09-pinned-class-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-top:auto}
-   html:root:root body[data-grade="10"] .grade09-pinned-class-actions :is(a,button){
+   html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade09-pinned-classes>p{margin:0 auto 14px!important;text-align:center!important;max-width:760px}
+   html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade09-pinned-class-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:11px!important}
+   html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade09-pinned-class-card{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;padding:14px;border:1px solid #c8b997;border-radius:7px;background:#fffdf8}
+   html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade09-pinned-class-subject{font-size:14px!important;letter-spacing:.08em;text-transform:uppercase;color:#685738}
+   html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade09-pinned-class-card h3{margin:6px 0 8px;font:400 18px/1.35 Cinzel,Georgia,serif}
+   html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade09-pinned-class-card p{margin:0 0 12px;font-size:16px!important;line-height:1.45}
+   html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade09-pinned-class-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-top:auto}
+   html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade09-pinned-class-actions :is(a,button){
     box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 11px;
     border:1px solid #b48b45;border-radius:7px;background:#243038;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;
     text-decoration:none;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif;cursor:pointer
    }
-   html:root:root body[data-grade="10"] .grade09-pinned-class-unpin{background:#fffaf0!important;color:#243038!important;-webkit-text-fill-color:#243038!important}
+   html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade09-pinned-class-unpin{background:#fffaf0!important;color:#243038!important;-webkit-text-fill-color:#243038!important}
    html:root:root body[data-grade="10"] #vnvClassToolsToolbar{
     width:max-content!important;min-width:0!important;max-width:calc(100vw - 24px)!important
    }
-   @media(max-width:900px){html:root:root body[data-grade="10"] .grade09-pinned-class-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-   @media(max-width:520px){html:root:root body[data-grade="10"] .grade09-pinned-class-grid{grid-template-columns:1fr!important}}
+   @media(max-width:900px){html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade09-pinned-class-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+   @media(max-width:520px){html:root:root body:is([data-grade="10"],[data-grade="11"],[data-grade="12"]) .grade09-pinned-class-grid{grid-template-columns:1fr!important}}
    html:root:root body details.khae-profile-accordion{
     box-sizing:border-box;width:min(calc(100% - 33px),1100px)!important;
     max-width:1100px!important;margin:14px auto!important;border:1px solid #b48b45!important;
@@ -601,6 +602,8 @@ function khaeCanonicalProfileShell(){
  const wrap=node=>{
    if(!node||!node.isConnected||node===identity||node===rail||node.closest("dialog")||node.closest("details.khae-profile-accordion"))return;
    if(node.closest("#khaeProfileToolRail"))return;
+   if(node.hidden||node.getAttribute("aria-hidden")==="true")return;
+   if(/^Pre[- ]Algebra$/i.test(titleFor(node))){node.hidden=true;node.setAttribute("aria-hidden","true");return;}
    const details=document.createElement("details");
    details.className="khae-profile-accordion";
    details.open=false;
@@ -616,7 +619,7 @@ function khaeCanonicalProfileShell(){
    for(const child of [...top.children]){
     // Only the public identity/photo hero and Profile Tools rail remain exposed.
     // Daily To Do and every other lower profile surface are accordions.
-    if(child===identity||child===rail||(grade10Copy&&child.id==="grade10PinnedClasses"))continue;
+    if(child===identity||child===rail||child.id==="grade"+grade+"PinnedClasses")continue;
     if(child.id==="grade09BlueprintTools"&&child.querySelector("#khaeProfileToolRail")){
       for(const nested of [...child.children]){
         if(nested===rail||nested.contains?.(rail))continue;
