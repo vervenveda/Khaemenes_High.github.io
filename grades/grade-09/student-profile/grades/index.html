@@ -61,7 +61,7 @@ html:root:root body[data-records-review] footer.footer,html:root:root body[data-
 <nav class="shell crumbs grade09-records-crumbs" aria-label="Breadcrumb"><a href="../../../../">High School</a><span>›</span><a href="../../">Grade 09</a><span>›</span><a href="../">Student Dashboard</a><span>›</span><strong aria-current="page">Grades</strong></nav>
 <div class="top grade09-local-masthead"><div class="shell nav grade09-records-nav"><nav class="navlinks" aria-label="Course Records quick links"><a href="../">Dashboard</a><a href="../daily-lessons/">Daily Lessons</a><a href="../games/">Games</a><a href="../../">Exit to Grade 09</a></nav></div><div class="shell hero"><p class="eyebrow">Khaemenes Academy</p><h1>Course Records</h1><h2 class="grade09-records-subtitle">Grades &amp; Reports · Grade 09</h2><p>This room gathers the course report doors. The individual courses remain the source of truth for grades, mastery, unlocks, and assessment records.</p></div></div>
 <main><section class="section"><div class="shell grid">
-<article class="card col12"><h2>Report Doors</h2><p>Open each course to review official progress. This page can later read synced course snapshots once every course exports a common record format.</p><div class="actions"><button class="btn secondary" id="printGrades" disabled>Print This Page</button><button class="btn" id="exportGrades" disabled>Export Local Summary</button></div></article>
+<article class="card col12"><h2>Report Doors</h2><p>Open each course to review official progress. This page can later read synced course snapshots once every course exports a common record format.</p><div class="actions"><button class="btn secondary" id="printGrades" disabled>Print This Page</button><button type="button" id="recordsRetry" class="btn">Refresh Records</button><button class="btn" id="exportGrades" disabled>Export Local Summary</button></div></article>
 <p id="recordsIdentityStatus" class="col12" role="status" style="text-align:center">Verifying registered learner…</p>
 <div id="gradeReportDoors" class="col12 lesson-grid" aria-live="polite"></div>
 <section class="card col12"><h2>Parent Review Note</h2><p>Parents should always be able to open records and export progress. Student profile preferences should never hide grade access from the parent or guardian.</p></section>
@@ -82,7 +82,7 @@ html:root:root body[data-records-review] footer.footer,html:root:root body[data-
 <script>
 (()=>{
 "use strict";
-const registry=window.KhaemenesGrade09Courses,pins=window.KhaemenesHighCoursePins,host=document.getElementById('gradeReportDoors');
+let registry=window.KhaemenesGrade09Courses,pins=window.KhaemenesHighCoursePins;const host=document.getElementById('gradeReportDoors');
 const status=document.getElementById('recordsIdentityStatus'),exportButton=document.getElementById('exportGrades'),printButton=document.getElementById('printGrades');
 if(!host||!status||!exportButton||!printButton)return;
 let sequence=0,renderedOwner=null;
@@ -101,9 +101,9 @@ function clearView(message){
 }
 function currentOwner(owner){return !!owner&&verifiedLearner()?.learnerId===owner}
 function readyOwner(){return dependenciesReady()&&currentOwner(renderedOwner)?renderedOwner:null}
-function printRecords(){if(!checkedReport()){void render();return false}window.print();return true}
+function printRecords(){if(!checkedReport()){requestRefresh();return false}window.print();return true}
 
-const catalog=window.KhaemenesHighEightClass;
+let catalog=window.KhaemenesHighEightClass;
 let renderedSlots=[],renderedRows=null;
 const printHost=document.getElementById('recordsPrintReport');
 
@@ -114,6 +114,7 @@ function sourceCourse(slot){
 const make=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n};
 async function render(){
  const ticket=++sequence;
+ registry=window.KhaemenesGrade09Courses;pins=window.KhaemenesHighCoursePins;catalog=window.KhaemenesHighEightClass;
  if(!dependenciesReady()){clearView('Academic services unavailable. Reconnect and reload this page. No private report can be generated.');return;}
  const owner=verifiedLearner()?.learnerId;
  clearView(owner?"Loading course records…":"Select a registered Grade 9 learner through Student Home to view private course records.");
@@ -125,9 +126,14 @@ async function render(){
  if(slots.length!==8){clearView("Course selections could not be verified. Return to Student Home.");return;}
  for(const slot of slots){
   const subject=slot.label,id=slot.id,course=sourceCourse(slot);
-  const next=id&&registry.getCourse(id)?await registry.resolveContinueFor(id):null;
+  let next=null,continuationFailed=false;
+  if(id&&registry.getCourse(id)){
+   let timer;
+   try{next=await Promise.race([Promise.resolve().then(()=>registry.resolveContinueFor(id)),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Continuation timed out")),5000);})]);}
+   catch{continuationFailed=true;}finally{clearTimeout(timer);}
+  }
   if(ticket!==sequence)return;
-  if(!currentOwner(owner)){void render();return;}
+  if(!currentOwner(owner)){requestRefresh();return;}
   const card=make('article','lesson-card grade09-record-card '+(course?.className||'')),chips=make('div','chip-row');
   chips.append(make('span','chip',subject),make('span','chip','Source course is authoritative'));
   card.append(chips,make('h3','',course?.title||slot.title),make('p','',course?(next?.detail||'Open the source course for its official grade, mastery, assessment, and evidence records.'):(slot.subject==='math'?'Choose your mathematics pathway through Student Home. No placement is inferred.':'Choose a language in your Student Profile schedule to connect this course. No grade is inferred.')));
@@ -136,6 +142,7 @@ async function render(){
   evidenceBlock.append(make('h3','','Published Academic Evidence'));
   for(const [label,value] of catalog.evidenceLines(evidence))evidenceBlock.append(make('p','',label+': '+value));
   card.append(evidenceBlock);
+  if(continuationFailed)card.append(make('p','','Learning continuation unavailable. Use the course entrance or retry. Published evidence is retained.'));
   const actions=make('div','actions');
   const record=catalog.recordDestination(id);
   if(record){const link=make('a','btn',record.label);link.href=record.href;actions.append(link)}
@@ -145,15 +152,16 @@ async function render(){
   if(destination&&destination!==record?.href){const cont=make('a','btn secondary',/readiness/i.test(next.actionLabel||'')?'Open Readiness':'Continue Learning');cont.href=destination;actions.append(cont)}
   if(slot.subject==='math'&&!course){const choose=make('a','btn','Choose Mathematics');choose.href='../schedule/';actions.append(choose)}
 
-  for(const link of actions.querySelectorAll('a'))link.addEventListener('click',event=>{if(!currentOwner(owner)||renderedOwner!==owner){event.preventDefault();void render();}});
+  for(const link of actions.querySelectorAll('a'))link.addEventListener('click',event=>{if(!currentOwner(owner)||renderedOwner!==owner){event.preventDefault();requestRefresh();}});
   card.append(actions);fragment.append(card);
  }
  if(ticket!==sequence)return;
- if(!currentOwner(owner)){void render();return;}
- host.replaceChildren(fragment);renderedSlots=slots;renderedRows=catalog.reportRows(slots,owner,records);renderedOwner=owner;status.textContent='Registered Grade 9 learner verified.';exportButton.disabled=false;printButton.disabled=false;
+ if(!currentOwner(owner)){requestRefresh();return;}
+ host.replaceChildren(fragment);renderedSlots=slots;renderedRows=catalog.reportRows(slots,owner,records);renderedOwner=owner;status.textContent='Registered Grade 9 learner verified.'+offlineNote();exportButton.disabled=false;printButton.disabled=false;
  }catch{if(ticket===sequence)clearView('Course Records could not be loaded. Return to Student Home or reload to try again.');}
 }
 function checkedReport(){
+ try{
  const learner=verifiedLearner();
  if(!learner||learner.learnerId!==readyOwner()||!renderedRows)return null;
  const published=window.KhaemenesLearningContinuation.readLearner(learner.learnerId);
@@ -161,25 +169,44 @@ function checkedReport(){
  const rows=catalog.reportRows(slots,learner.learnerId,published);
  if(!rows||catalog.reportFingerprint(rows)!==catalog.reportFingerprint(renderedRows)||!currentOwner(learner.learnerId))return null;
  return {learner,rows,createdAt:new Date().toISOString()};
+ }catch{return null;}
 }
 function summary(){
  const checked=checkedReport();if(!checked)return null;
  return {kind:'khaemenes-grade09-eight-class-summary',reportVersion:2,createdAt:checked.createdAt,learner:checked.learner,note:catalog.REPORT_NOTICE,classes:checked.rows};
 }
 exportButton.onclick=()=>{
- const data=summary();if(!data||!currentOwner(data.learner.learnerId)){void render();return false;}
+ const data=summary();if(!data||!currentOwner(data.learner.learnerId)){requestRefresh();return false;}
  const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');
  a.href=u;a.download='khaemenes-grade09-eight-class-summary.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),800);return true;
 };
 printButton.onclick=printRecords;
-window.addEventListener('beforeprint',()=>{const checked=checkedReport();catalog?.printReport?.(printHost,'09',checked?.learner,checked?.rows,checked?.createdAt);});
+window.addEventListener("beforeprint",()=>{reportUnavailable();try{const checked=checkedReport();if(checked)catalog.printReport(printHost,"09",checked.learner,checked.rows,checked.createdAt);}catch{reportUnavailable();}});
 window.addEventListener('afterprint',()=>printHost.replaceChildren());
 window.addEventListener('storage',event=>{if(['khaemenes_active_learner_v1','khaemenes_family_registry_v1','khaemenes.learning.continuation.v1'].includes(event.key)||registry?.shouldRefreshForStorageKey?.(event.key)||/khaemenes-high-(language|elective)-choices-v1/.test(String(event.key||'')))void render()});
-for(const event of ['khaemenes-family-changed','khaemenes-student-profile-changed','pageshow','focus'])window.addEventListener(event,()=>{void render();});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)void render();});
-window.addEventListener('khaemenes-course-pins-changed',()=>void render());
-window.addEventListener('khaemenes-learning-continuation-changed',()=>void render());
-void render();
+for(const event of ['khaemenes-family-changed','khaemenes-student-profile-changed','pageshow','focus'])window.addEventListener(event,()=>{requestRefresh();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestRefresh();});
+window.addEventListener('khaemenes-course-pins-changed',()=>requestRefresh());
+window.addEventListener('khaemenes-learning-continuation-changed',()=>requestRefresh());
+
+// Collapse same-turn refreshes; invalidate private output immediately on identity changes.
+let refreshQueued=false,refreshRunning=false,refreshAgain=false;
+function requestRefresh(){
+ if(renderedOwner&&verifiedLearner()?.learnerId!==renderedOwner){clearView('Refreshing course records…');}
+ if(refreshRunning){sequence++;clearView('Refreshing course records…');refreshAgain=true;return;}
+ if(refreshQueued)return;
+ refreshQueued=true;
+ Promise.resolve().then(async()=>{
+  refreshQueued=false;refreshRunning=true;
+  try{await render();}catch{clearView('Course records unavailable. Retry or reload.');}
+  finally{refreshRunning=false;if(refreshAgain){refreshAgain=false;requestRefresh();}}
+ });
+}
+function offlineNote(){return typeof navigator!=="undefined"&&navigator.onLine===false?" Offline: showing locally available evidence only.":"";}
+function reportUnavailable(){printHost.replaceChildren();const p=document.createElement("p");p.textContent="No verified learner report is available.";printHost.append(p);}
+window.addEventListener("online",requestRefresh);window.addEventListener("offline",requestRefresh);
+const retry=document.getElementById("recordsRetry");if(retry)retry.onclick=requestRefresh;
+requestRefresh();
 })();
 </script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
