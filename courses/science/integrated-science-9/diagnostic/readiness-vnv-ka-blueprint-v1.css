@@ -306,3 +306,43 @@ body.ka-science9-readiness #diagnostic .app-nav{justify-content:center;flex-wrap
 body.ka-science9-readiness #diagnostic .option{font-size:16px}
 @media(max-width:560px){body.ka-science9-readiness #diagnostic .question-dots{grid-template-columns:repeat(6,minmax(0,1fr))}body.ka-science9-readiness #diagnostic .question-panel{padding:18px}}
 }
+
+/* LP03: readiness-only canonical shell; preserve Unit 00 and academic state. */
+@media screen{
+html:root:root body.ka-science9-readiness-assessment{display:block!important;min-height:100dvh;background:#f4f0e7!important;color:#202724!important;color-scheme:light;font-size:16px!important}
+html:root:root body.ka-science9-readiness-assessment > #vnv333NetworkTicker{top:0!important}
+html:root:root body.ka-science9-readiness-assessment > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important}
+html:root:root body.ka-science9-readiness-assessment > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important;background:#f4f0e7!important;color:#202724!important;border-top:0!important}
+html:root:root body.ka-science9-readiness-assessment #vnvHeaderAutoPopulate .vnv-header-inner{min-height:43px!important;padding:5px 11px!important}
+html:root:root body.ka-science9-readiness-assessment #vnvHeaderAutoPopulate :is(.vnv-header-home,.vnv-header-title,.vnv-header-subtitle){color:#202724!important;-webkit-text-fill-color:#202724!important;font-size:16px!important}
+html:root:root body.ka-science9-readiness-assessment .course-breadcrumb{position:relative!important;inset:auto!important;display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;margin:0!important;padding:10px 16px!important;background:#f4f0e7!important;min-height:54px}
+html:root:root body.ka-science9-readiness-assessment .course-breadcrumb .wrap{grid-column:2;min-width:0}
+html:root:root body.ka-science9-readiness-assessment .readiness-theme-toggle{grid-column:3;min-width:44px}
+html:root:root body.ka-science9-readiness-assessment main{background:#f4f0e7!important;padding:0 0 32px!important}
+html:root:root body.ka-science9-readiness-assessment .readiness-title{padding:0!important;margin:0 0 24px!important;background:#243038!important}
+html:root:root body.ka-science9-readiness-assessment .readiness-title>.unit-shell{width:min(calc(100% - 32px),1200px)!important;padding:32px 16px!important;border:0!important;background:#243038!important}
+html:root:root body.ka-science9-readiness-assessment .readiness-title .academy-eyebrow{font-size:clamp(24px,4vw,33px)!important}
+html:root:root body.ka-science9-readiness-assessment .readiness-title h1{font-size:clamp(34px,6vw,66px)!important;margin:8px auto 14px!important}
+html:root:root body.ka-science9-readiness-assessment .readiness-title .unit-lead{font-size:clamp(18px,3vw,24px)!important}
+html:root:root body.ka-science9-readiness-assessment .readiness-access{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:780px;margin:20px auto 0}
+html:root:root body.ka-science9-readiness-assessment .btn{min-width:0!important;min-height:44px!important;padding:8px 14px!important;border-radius:7px!important;background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;font-size:16px!important;font-weight:400!important}
+html:root:root body.ka-science9-readiness-assessment .btn:disabled{opacity:.55}
+html:root:root body.ka-science9-readiness-assessment :is(.readiness-about,.readiness-feature-grid .card,.readiness-support,.readiness-learner-details){background:#fffdf8!important;color:#202724!important;border:1px solid #cdbf9f;border-radius:7px;padding:20px;text-align:center}
+html:root:root body.ka-science9-readiness-assessment .readiness-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+html:root:root body.ka-science9-readiness-assessment .readiness-features{margin:24px 0;text-align:center}
+html:root:root body.ka-science9-readiness-assessment .readiness-feature-grid summary{cursor:pointer;min-height:44px;font-size:18px}
+html:root:root body.ka-science9-readiness-assessment .readiness-learner-details{margin:20px auto}
+html:root:root body.ka-science9-readiness-assessment .readiness-learner-details summary{cursor:pointer}
+html:root:root body.ka-science9-readiness-assessment .readiness-learner-controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding-top:12px;font-size:16px}
+html:root:root body.ka-science9-readiness-assessment #diagnostic{background:#f4f0e7!important;padding:18px 0!important}
+html:root:root body.ka-science9-readiness-assessment #diagnostic .question-panel{width:100%!important;max-width:960px!important;background:#fffdf8!important;color:#202724!important;padding:clamp(18px,3vw,34px)!important}
+html:root:root body.ka-science9-readiness-assessment #diagnostic .option{background:#f7f1e5!important;color:#202724!important;-webkit-text-fill-color:#202724!important;min-height:44px;font-size:16px!important}
+html:root:root body.ka-science9-readiness-assessment #diagnostic .option:has(input:checked){background:#e9dfcb!important;border:2px solid #426b51!important}
+html:root:root body.ka-science9-readiness-assessment #diagnostic .app-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));max-width:540px;margin:18px auto}
+html:root:root body.ka-science9-readiness-assessment #diagnostic .science-readiness-submit{max-width:540px}
+html:root:root body.ka-science9-readiness-assessment #diagnostic .science-readiness-submit .btn{width:100%}
+html:root:root body.ka-science9-readiness-assessment .readiness-support{margin:24px auto}
+html:root:root body.ka-science9-readiness-assessment .footer-inner :is(span){font-size:14px!important}
+@media(max-width:600px){html:root:root body.ka-science9-readiness-assessment :is(.readiness-access,.readiness-feature-grid){grid-template-columns:1fr}html:root:root body.ka-science9-readiness-assessment .course-breadcrumb{grid-template-columns:minmax(0,1fr) 44px}html:root:root body.ka-science9-readiness-assessment .course-breadcrumb .wrap{grid-column:1}html:root:root body.ka-science9-readiness-assessment .readiness-theme-toggle{grid-column:2}}
+}
+@media print{body.ka-science9-readiness-assessment :is(.readiness-access,.readiness-support,.readiness-learner-details){display:none!important}}
