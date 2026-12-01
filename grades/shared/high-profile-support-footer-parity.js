@@ -26,6 +26,8 @@ function footer(){
  return true;
 }
 function support(){
+ const canonical=document.getElementById("vnv-global-support");
+ if(canonical){canonical.classList.add("grade09-contribute-panel");return true;}
  const headings=[...document.querySelectorAll("h2,h3,h4,div,span,p")]
   .filter(n=>n.children.length===0&&/^support free access$/i.test((n.textContent||"").trim()));
  for(const heading of headings){
@@ -82,5 +84,5 @@ if(!support()){
  observer.observe(document.body,{subtree:true,childList:true});
 }
 window.addEventListener("pageshow",run);
-window.KhaemenesHighSupportFooterParity=Object.freeze({version:"1.0.0",refresh:run});
+window.KhaemenesHighSupportFooterParity=Object.freeze({version:"1.0.1",refresh:run});
 })();
