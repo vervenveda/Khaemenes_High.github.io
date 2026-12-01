@@ -270,10 +270,13 @@
     details.kme-algebra-stage{margin:14px auto;border-radius:7px;overflow:hidden}
     details.kme-algebra-stage>summary{min-height:55px;display:flex;align-items:center;padding:14px 18px;cursor:pointer}
     details.kme-algebra-stage .card{margin:0!important;border-radius:0!important;box-shadow:none!important}
-    .question{display:grid!important;grid-template-columns:33px minmax(0,1fr);column-gap:11px;align-items:start}
-    .question>strong{grid-column:1/-1;display:grid;grid-template-columns:33px minmax(0,1fr);gap:11px}
-    .question>strong::first-letter{font-variant-numeric:tabular-nums}
-    .question .option,.question .feedback{grid-column:2}
+    /* A question stem is one text node (number + prompt), not two grid items. */
+    #main .question{display:grid!important;grid-template-columns:minmax(0,1fr);gap:11px;align-items:start;min-width:0}
+    #main .question>strong{grid-column:1/-1;display:block;width:100%;max-width:100%;min-width:0;white-space:normal;overflow-wrap:break-word}
+    #main .question>strong::first-letter{font-variant-numeric:tabular-nums}
+    #main .question .option,#main .question .feedback{grid-column:1/-1;min-width:0}
+    #main [data-checklist-section="lesson-practice"] fieldset.card{min-width:0;max-width:100%}
+    #main [data-checklist-section="lesson-practice"] fieldset.card>legend{display:block;max-width:100%;white-space:normal;overflow-wrap:break-word}
     .actions{display:flex;flex-wrap:wrap;gap:11px!important;align-items:center}
     .actions .btn,.actions button{margin:0!important}
     textarea{min-height:180px;padding:14px!important}
@@ -310,7 +313,7 @@
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(a,button,input,select,textarea):focus-visible{outline:3px solid #9a773c!important;outline-offset:3px}
     }
     .kme-completion-item{gap:14px!important}
-    @media(max-width:700px){#main .wrap{width:min(calc(100% - 24px),1180px)}.question{grid-template-columns:24px minmax(0,1fr)}}
+    @media(max-width:700px){#main .wrap{width:min(calc(100% - 24px),1180px)}}
    `;
    document.head.append(style);
  }
