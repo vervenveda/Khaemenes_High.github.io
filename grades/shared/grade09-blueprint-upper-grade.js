@@ -197,6 +197,8 @@ function selectLearner(){
   $("learningTodaySummary").textContent="This campus is for Grade "+grade+". Your registered learner's schedules, progress, and saved work remain unchanged.";
   $("learningTodayActions").replaceChildren(link(info?"Go to Grade "+info.grade:"Choose My Learner",redirect.href,"btn gold"));
   list.replaceChildren();if(schedule)schedule.replaceChildren(make("p","Select your registered learner to view your class overview."));
+  const pinnedHost=document.querySelector("[data-upper-grade-pinned-class-grid]");
+  if(pinnedHost)pinnedHost.replaceChildren(make("p","Select your registered learner to view pinned classes."));
   if(tools){
    if(grade==="11"||grade==="12"){
     // Keep the universal eight-button rail visible when visiting another grade.
