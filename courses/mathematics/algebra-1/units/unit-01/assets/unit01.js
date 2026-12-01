@@ -107,6 +107,7 @@ function lesson(n){if(!lessonUnlocked(n)){const weekly=n===4&&!weekMastered(2);r
  ${supplemental("guided-notes")}
  <details class="kme-lesson-accordion kme-algebra-stage" data-checklist-section="lesson-practice" id="rubric-lesson-practice"><summary>Lesson Practice · Graded lesson check</summary><div class="kme-accordion-body">${practiceHtml}</div></details>
  ${supplemental("reflection")}
+ <details class="kme-lesson-accordion kme-algebra-stage" id="optional-three-minute-reset"><summary>3-Minute Reset · Optional</summary><div class="kme-accordion-body"><article class="card"><p>Step away from the screen for three minutes. Rest your eyes, stretch your shoulders and hands, get a sip of water if you need one, then return ready to continue. This pause is part of the lesson—not lost time.</p><p>Optional wellbeing activity. No academic credit or mastery requirement.</p></article></div></details>
  </div></section>`;
  const response=$("#transfer"),key="khaemenes-algebra1-unit01-lesson"+String(n).padStart(2,"0")+"-transfer-v1";
  try{response.value=localStorage.getItem(key)||""}catch{}
