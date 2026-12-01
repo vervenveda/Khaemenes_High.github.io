@@ -1,0 +1,7 @@
+# Bubble 05D.6 — Workplace collaboration and conflict
+
+Baseline 8b2216b0b822dac5634577b2b4dc974e0d107c4d. Week 05 PR #293 merged at 2eca90dc6caef19734889140b4a78fb59abedb01; all three targeted checks passed before and after merge. Week 06 previously repeated core instruction, vocabulary, worked models and guided practice.
+
+Five daily arcs: roles and responsibilities; positions, interests and constraints; fair decisions and psychological safety; team operating agreement and conflict protocol; tabletop tests, revision and defense. Includes distinct goals, contextual vocabulary, models and misconceptions, guided comparisons, specific evidence, evaluation and transfer. Fictional exercises distinguish ordinary disagreement from serious safety or harassment concerns requiring appropriate support; no forced mediation, private disclosure or actual confrontation. Connects Week 03 communication and Week 05 listening to Week 07 project planning. Day 05 links existing weekly mastery check.
+
+Read-back verified five distinct blocks in each of eight rubric sections and weekly assessment route. Edit guards preserved lesson IDs and draft keys. Existing 14-question bank, 10-question form, 80% mastery and engines/styles unchanged. Validator extends through Week 06; cache v13. CI, device and offline acceptance pending. Weeks 07–13 remain for instructional hardening. Exact-text differentiation is not complete academic certification. No transcript authority granted.
