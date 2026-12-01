@@ -175,10 +175,31 @@ h1,h2,h3{margin-top:0;color:var(--ink);font-family:var(--serif);font-weight:400}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
-  </style>
+  /* Science 9 hall: local layout refinements, shared shell retained. */
+@media screen{
+body.science9-assessment-hall > #vnv333NetworkTicker{top:0!important}
+body.science9-assessment-hall > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important}
+body.science9-assessment-hall > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important}
+body.science9-assessment-hall .hero .eyebrow{font-size:33px!important}
+body.science9-assessment-hall .assessment-card{min-height:0;padding:24px}
+body.science9-assessment-hall .assessment-card.final-card{grid-column:auto}
+body.science9-assessment-hall .assessment-card .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+body.science9-assessment-hall .assessment-card .actions .btn{width:100%;min-width:0;min-height:44px;padding:8px 10px;background:#243038;color:#fff8e9;border-color:#243038}
+body.science9-assessment-hall .assessment-card .actions .btn:first-child:nth-last-child(3){grid-column:1/-1}
+body.science9-assessment-hall :is(.eyebrow,.assessment-meta,.record-card span,.record-card small,.record-note,.summary-item span,.footer-inner){font-size:16px}
+body.science9-assessment-hall .record-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.science9-assessment-hall .record-disclosure{border:1px solid var(--line);border-radius:7px;padding:16px}
+body.science9-assessment-hall .record-disclosure>summary{cursor:pointer;text-align:center;font-size:20px;padding:6px}
+body.science9-assessment-hall .record-disclosure .wrap{width:100%;padding-top:16px}
+body.science9-assessment-hall .science-investigations,body.science9-assessment-hall .science-support{padding:24px;text-align:center;margin:0 auto 24px}
+@media(max-width:760px){body.science9-assessment-hall .record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){body.science9-assessment-hall .record-grid,body.science9-assessment-hall .assessment-card .actions{grid-template-columns:1fr}body.science9-assessment-hall .hero .eyebrow{font-size:24px!important}}
+}
+</style>
  <link rel="stylesheet" href="/Khaemenes_High.github.io/assets/high-school-assessment-shell-v1.css" data-high-assessment-shell-style="v1">
 </head>
- <body data-high-assessment-shell="true">
+ <body data-high-assessment-shell="true" class="science9-assessment-hall">
+<div id="science9AssessmentChromeAnchor" hidden aria-hidden="true"></div>
   <a class="skip-link" href="#main">
    Skip to main content
   </a>
@@ -187,13 +208,13 @@ h1,h2,h3{margin-top:0;color:var(--ink);font-family:var(--serif);font-weight:400}
    <section class="hero">
     <div class="wrap">
      <p class="eyebrow">
-      KH-SCI-IIS9 &middot; Assessment Hall
+      Khaemenes Academy
      </p>
      <h1>
       Science 9 Assessments
      </h1>
      <p class="lead">
-      Cumulative benchmarks, transition examinations, final assessment, records, and corrections.
+      Cumulative benchmarks, midterm and final practice, records, and corrections.
      </p>
      <div aria-label="Assessment overview" class="assessment-summary">
       <div class="summary-item">
@@ -231,7 +252,7 @@ h1,h2,h3{margin-top:0;color:var(--ink);font-family:var(--serif);font-weight:400}
      </div>
     </div>
    </section>
-<section class="record-section" aria-labelledby="record-title">
+<section class="record-section" aria-labelledby="record-title"><details class="wrap record-disclosure"><summary>View learner practice records</summary>
     <div class="wrap">
      <div class="record-head">
       <p class="eyebrow">Learner assessment record</p>
@@ -247,7 +268,7 @@ h1,h2,h3{margin-top:0;color:var(--ink);font-family:var(--serif);font-weight:400}
       <div class="record-card" data-record="final"><strong>—</strong><span>Final Practice</span><small>No local attempt yet.</small></div>
      </div>
      <p class="record-note" id="assessmentRecordNote">Select an Academy learner to view learner-scoped assessment history.</p>
-    </div>
+    </div></details>
    </section>
    <section class="assessment-section">
     <div class="wrap assessment-grid">
@@ -256,7 +277,7 @@ h1,h2,h3{margin-top:0;color:var(--ink);font-family:var(--serif);font-weight:400}
        Choose an assessment
       </p>
       <h2>
-       Benchmarks, records, and final examination
+       Benchmarks, records, and examination practice
       </h2>
       <p>
        Open the interactive assessment, print a paper copy, or review the matching student record.
@@ -273,7 +294,7 @@ h1,h2,h3{margin-top:0;color:var(--ink);font-family:var(--serif);font-weight:400}
        Units 01&ndash;04 Cumulative Chapter Test
       </h2>
       <p class="assessment-meta">
-       Benchmark 01 &middot; Units 01&ndash;04 &middot; Inquiry &middot; Cells &middot; Homeostasis &middot; Inheritance
+       Benchmark 01 &middot; 60 questions · 48 required &middot; Units 01&ndash;04 &middot; Inquiry &middot; Cells &middot; Homeostasis &middot; Inheritance
       </p>
       <p>
        Inquiry, cells, homeostasis, and inheritance.
@@ -290,7 +311,7 @@ h1,h2,h3{margin-top:0;color:var(--ink);font-family:var(--serif);font-weight:400}
        </a>
       </div>
      </article>
-     <article class="card assessment-card benchmark-card"><p class="eyebrow">Midterm Practice</p><span class="assessment-mark">00&ndash;06</span><h2>Midterm Practice · Units 00&ndash;06</h2><p class="assessment-meta">70 Objective &middot; Three Practical/Constructed Responses &middot; Formative Practice</p><p>Readiness, inquiry, life science, ecology, and atomic structure at the true course midpoint.</p><div class="actions"><a class="btn primary" href="midterm-practice/">Interactive Practice</a><a class="btn" href="midterm-practice/printable-test.html">Printable Form A</a><a class="btn" href="midterm-practice/student-record.html">Student Record</a></div></article>
+     <article class="card assessment-card benchmark-card"><p class="eyebrow">Midterm Practice</p><span class="assessment-mark">00&ndash;06</span><h2>Midterm Practice · Units 00&ndash;06</h2><p class="assessment-meta">70 objective questions · 56 required &middot; Three Practical/Constructed Responses &middot; Formative Practice</p><p>Readiness, inquiry, life science, ecology, and atomic structure at the true course midpoint.</p><div class="actions"><a class="btn primary" href="midterm-practice/">Interactive Practice</a><a class="btn" href="midterm-practice/printable-test.html">Printable Form A</a><a class="btn" href="midterm-practice/student-record.html">Student Record</a></div></article>
      <article class="card assessment-card benchmark-card">
       <p class="eyebrow">
        Open Transition Benchmark
@@ -302,7 +323,7 @@ h1,h2,h3{margin-top:0;color:var(--ink);font-family:var(--serif);font-weight:400}
        Units 05&ndash;07 Cumulative Chapter Test
       </h2>
       <p class="assessment-meta">
-       Benchmark 02 &middot; Units 05&ndash;07 &middot; Ecology &middot; Atomic Science &middot; Chemistry
+       Benchmark 02 &middot; 60 questions · 48 required &middot; Units 05&ndash;07 &middot; Ecology &middot; Atomic Science &middot; Chemistry
       </p>
       <p>
        Ecosystems, biodiversity, origins evidence, atomic structure, periodic patterns, bonding, reactions, chemical energy, rates, and conservation.
@@ -330,7 +351,7 @@ h1,h2,h3{margin-top:0;color:var(--ink);font-family:var(--serif);font-weight:400}
        Units 08&ndash;09 Cumulative Chapter Test
       </h2>
       <p class="assessment-meta">
-       Benchmark 03 &middot; Units 08&ndash;09 &middot; Physics &middot; Electricity &middot; Waves &middot; Information
+       Benchmark 03 &middot; 60 questions · 48 required &middot; Units 08&ndash;09 &middot; Physics &middot; Electricity &middot; Waves &middot; Information
       </p>
       <p>
        Motion, forces, momentum, energy, circuits, magnetism, waves, light, sound, digital information, and Earth-observation systems.
@@ -347,29 +368,29 @@ h1,h2,h3{margin-top:0;color:var(--ink);font-family:var(--serif);font-weight:400}
        </a>
       </div>
      </article>
-     <article class="card assessment-card benchmark-card"><p class="eyebrow">Open Synthesis Benchmark</p><span class="assessment-mark">10&ndash;12</span><h2>Units 10&ndash;12 Cumulative Chapter Test</h2><p class="assessment-meta">Benchmark 04 &middot; Earth Systems &middot; Astronomy &middot; Sustainable Engineering</p><p>Earth-system evidence, cosmic evidence, and engineering synthesis before the comprehensive final.</p><div class="actions"><a class="btn primary" href="units-10-12/">Interactive Test</a><a class="btn" href="units-10-12/printable-test.html">Printable Test</a><a class="btn" href="units-10-12/student-record.html">Student Record</a></div></article>
+     <article class="card assessment-card benchmark-card"><p class="eyebrow">Open Synthesis Benchmark</p><span class="assessment-mark">10&ndash;12</span><h2>Units 10&ndash;12 Cumulative Chapter Test</h2><p class="assessment-meta">Benchmark 04 &middot; 60 questions · 48 required &middot; Earth Systems &middot; Astronomy &middot; Sustainable Engineering</p><p>Earth-system evidence, cosmic evidence, and engineering synthesis before the comprehensive final.</p><div class="actions"><a class="btn primary" href="units-10-12/">Interactive Test</a><a class="btn" href="units-10-12/printable-test.html">Printable Test</a><a class="btn" href="units-10-12/student-record.html">Student Record</a></div></article>
      <article class="card assessment-card final-card">
       <p class="eyebrow">
-       Open Course Final
+       Comprehensive Final Practice
       </p>
       <span class="assessment-mark">
        FINAL
       </span>
       <h2>
-       Comprehensive Final Examination &mdash; Units 00&ndash;12
+       Comprehensive Final Practice &mdash; Units 00&ndash;12
       </h2>
       <p class="assessment-meta">
-       Course Final &middot; Units 00&ndash;12 &middot; Comprehensive Integrated Science Examination
+       104 objective questions · 84 required &middot; Six constructed responses &middot; Formative practice
       </p>
       <p>
        Scientific habits, inquiry, biology, ecology, chemistry, physics, electricity, waves, Earth systems, astronomy, information, and sustainable engineering.
       </p>
       <div class="actions">
        <a class="btn primary" href="final-exam/">
-        Interactive Exam
+        Interactive Practice
        </a>
        <a class="btn" href="final-exam/printable-exam.html">
-        Printable Exam
+        Printable Practice
        </a>
        <a class="btn" href="final-exam/formula-reference.html">
         Formula Reference
@@ -381,7 +402,7 @@ h1,h2,h3{margin-top:0;color:var(--ink);font-family:var(--serif);font-weight:400}
      </article>
     </div>
    </section>
-  <section class="card"><h2>Quarterly interdisciplinary investigations</h2><p>Four cumulative investigations connect the 36-week course at Weeks 9, 18, 27, and 36. They require cross-unit evidence, quantitative reasoning, uncertainty, source evaluation, and scientific communication.</p><p><a class="btn primary" href="quarterly-investigations/">Open Quarterly Investigations</a></p></section></main>
+  <section class="wrap card science-investigations"><h2>Quarterly interdisciplinary investigations</h2><p>Four cumulative investigations connect the 36-week course at Weeks 9, 18, 27, and 36. They require cross-unit evidence, quantitative reasoning, uncertainty, source evaluation, and scientific communication.</p><p><a class="btn primary" href="quarterly-investigations/">Open Quarterly Investigations</a></p></section><section class="wrap card science-support"><h2>Support Free Education</h2><p>Voluntary contributions help maintain free educational resources. Access never depends on donating.</p><a class="btn primary" href="https://vervenveda.com/#support">Support Free Access</a></section></main>
   <footer class="footer">
    <div class="wrap footer-inner">
     <span>
@@ -432,13 +453,29 @@ h1,h2,h3{margin-top:0;color:var(--ink);font-family:var(--serif);font-weight:400}
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
 <script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
-<script src="https://vervenveda.com/assets/vnv-language.js?v=20261108-cream-buttons" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
 <script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-assessment"></script>
-<script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
-<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script>VNV_TICKER.autoPopulate({label:"Science 9 Assessments",max:14});</script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
-<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"Integrated Science 9 · Assessment Hall","icon":"K","home":"https://vervenveda.com/Khaemenes_Academy.github.io/","actions":[]});</script>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script id="science9-assessment-top-stack">
+document.addEventListener("DOMContentLoaded",function(){
+ const anchor=document.getElementById("science9AssessmentChromeAnchor");
+ if(!anchor||anchor.parentElement!==document.body)return;
+ try{
+  window.VNV333Ticker?.mount();
+  const first=document.getElementById("vnv333NetworkTicker");
+  if(first)document.body.insertBefore(first,anchor);
+  window.VNV_TICKER?.autoPopulate({label:"Science 9 Assessments",max:14,before:"#science9AssessmentChromeAnchor"});
+  const second=document.getElementById("vnvTickerAutoPopulate");
+  if(second)document.body.insertBefore(second,anchor);
+  window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Integrated Science 9 · Assessment Hall",icon:"K",home:"https://vervenveda.com/",actions:[]});
+  const header=document.getElementById("vnvHeaderAutoPopulate");
+  if(header)document.body.insertBefore(header,anchor);
+  document.body.dataset.science9ChromeStatus=first&&second&&header?"ready":"incomplete";
+ }catch(error){document.body.dataset.science9ChromeStatus="incomplete";console.error("Science 9 assessment chrome initialization",error);}
+},{once:true});
+</script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" data-official-vnv-ecosystem-toolbar="true"></script>
 <script src="/Khaemenes_High.github.io/assets/grade09-assessment-mentor-guidance-v1.js" defer data-assessment-subject="science-9" data-grade09-mentors="v1"></script>
 </body>
