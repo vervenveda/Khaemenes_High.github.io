@@ -88,7 +88,9 @@
   }
 
   function unitMastered(unit) {
-    return recordMastered(assessmentData()[unitKey(unit)]);
+    const data = assessmentData();
+    // Both published assessment writer IDs are retained; no record migration or rewrite.
+    return recordMastered(data[unitKey(unit)]) || recordMastered(data[`u${String(unit).padStart(2, "0")}-mastery`]);
   }
 
   function midtermMastered() {
