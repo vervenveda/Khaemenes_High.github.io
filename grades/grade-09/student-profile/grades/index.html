@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Grade 09 · Grades</title><link rel="stylesheet" href="../student-profile.css">
+<html lang="en" data-khae-course-entry-mode="identity-only"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Grade 09 · Grades</title><link rel="stylesheet" href="../student-profile.css">
 <style id="grade09-records-contrast-20261110">
 html:root:root body{font-size:16px!important;color:#243038!important;background:#f4f0e7!important}
 html:root:root body .grade09-local-masthead{background:#243038!important;color:#fff8e9!important}
@@ -66,10 +66,16 @@ html:root:root body[data-records-review] footer.footer,html:root:root body[data-
 </div></section></main><footer class="footer"><strong>Khaemenes High · Grade 09</strong>Grades and report doors</footer>
 <script src="../../../../courses/shared/course-entry-contract.js"></script>
 <script src="../../../../courses/shared/high-school-course-pins.js"></script>
-<script src="../student-course-registry.js"></script>
+<script src="../../../../courses/shared/high-school-eight-class.js"></script>
+<script src="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-learning-continuation.js"></script>
 <script src="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-student-profile-v2.js"></script>
-<script src="../student-profile-preferences.js"></script>
 <script src="../../../shared/high-school-profile-grade-context.js"></script>
+<script src="../student-course-registry.js"></script>
+
+
+
+<script src="../student-profile-preferences.js"></script>
+
 <script>
 (()=>{
 "use strict";
@@ -77,6 +83,7 @@ const registry=window.KhaemenesGrade09Courses,pins=window.KhaemenesHighCoursePin
 const status=document.getElementById('recordsIdentityStatus'),exportButton=document.getElementById('exportGrades'),printButton=document.getElementById('printGrades');
 if(!host||!status||!exportButton||!printButton)return;
 let sequence=0,renderedOwner=null;
+function dependenciesReady(){return typeof registry?.resolveContinueFor==='function'&&typeof registry?.getCourse==='function'&&typeof registry?.mathPathway==='function'&&typeof registry?.shouldRefreshForStorageKey==='function'&&typeof pins?.readLanguageChoices==='function'&&typeof pins?.activeLearner==='function'&&typeof window.KhaemenesHighEightClass?.slots==='function'&&typeof window.KhaemenesLearningContinuation?.readLearner==='function'&&typeof window.KhaemenesStudentProfileV2?.activeLearner==='function'&&typeof window.KhaemenesHighProfileGradeContext?.active==='function'&&typeof window.KhaemenesCourseEntryContract?.readAcademyProfile==='function';}
 function verifiedLearner(){
  try{
   const ctx=window.KhaemenesHighProfileGradeContext?.active?.();
@@ -90,9 +97,9 @@ function clearView(message){
  renderedOwner=null;host.replaceChildren();status.textContent=message;exportButton.disabled=true;printButton.disabled=true;
 }
 function currentOwner(owner){return !!owner&&verifiedLearner()?.learnerId===owner}
-function readyOwner(){return currentOwner(renderedOwner)?renderedOwner:null}
+function readyOwner(){return dependenciesReady()&&currentOwner(renderedOwner)?renderedOwner:null}
 function printRecords(){if(!readyOwner()){void render();return false}window.print();return true}
-if(!registry||!pins){clearView('Course Records unavailable. Reload to reconnect the required course services.');return;}
+
 const subjects=[
   ["Mathematics",()=>registry.mathPathway()||"pre-algebra"],
   ["Language Arts",()=>"english-9"],
@@ -105,7 +112,9 @@ const subjects=[
 ];
 const make=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n};
 async function render(){
- const ticket=++sequence,owner=verifiedLearner()?.learnerId;
+ const ticket=++sequence;
+ if(!dependenciesReady()){clearView('Academic services unavailable. Reconnect and reload this page. No private report can be generated.');return;}
+ const owner=verifiedLearner()?.learnerId;
  clearView(owner?"Loading course records…":"Select a registered Grade 9 learner through Student Home to view private course records.");
  if(!owner)return;
  const fragment=document.createDocumentFragment();
@@ -151,7 +160,7 @@ exportButton.onclick=()=>{
 };
 printButton.onclick=printRecords;
 window.addEventListener('beforeprint',()=>{if(!readyOwner())clearView('Select a registered Grade 9 learner to print private course records.');});
-window.addEventListener('storage',event=>{if(['khaemenes_active_learner_v1','khaemenes_family_registry_v1'].includes(event.key)||registry.shouldRefreshForStorageKey(event.key)||String(event.key||'').includes('khaemenes-high-language-choices-v1'))void render()});
+window.addEventListener('storage',event=>{if(['khaemenes_active_learner_v1','khaemenes_family_registry_v1'].includes(event.key)||registry?.shouldRefreshForStorageKey?.(event.key)||String(event.key||'').includes('khaemenes-high-language-choices-v1'))void render()});
 for(const event of ['khaemenes-family-changed','khaemenes-student-profile-changed','pageshow','focus'])window.addEventListener(event,()=>{if(!readyOwner())void render();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!readyOwner())void render();});
 window.addEventListener('khaemenes-course-pins-changed',()=>void render());
