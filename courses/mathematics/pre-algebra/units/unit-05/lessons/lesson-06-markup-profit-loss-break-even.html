@@ -1,68 +1,324 @@
-<!doctype html><html lang="en" data-theme="dark"><head>
+<!doctype html>
+<html lang="en">
+<head>
 <script src="../../../../../shared/course-entry-contract.js?v=20261012"></script>
 <script src="../../../../../shared/learner-scope-v1.js?v=20261012" data-learner-scope="pre-algebra"></script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Pre-Algebra Unit 5 Lesson 6: Markup, Profit, Loss &amp; Break-Even."><meta name="theme-color" content="#0b1730"><title>Lesson 6 · Markup, Profit, Loss &amp; Break-Even</title><link rel="stylesheet" href="../assets/unit.css"><style>.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}.lesson-main,.lesson-side{padding:1.35rem}.lesson-side{position:static;top:auto}.objective-list{display:grid;gap:.55rem;padding:0;list-style:none}.objective-list li{padding:.75rem;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}.objective-list li::before{content:"✓";margin-inline-end:.55rem;color:var(--green);font-weight:900}.warmup{display:grid;gap:.6rem}.warmup li{color:var(--muted)}.concept-grid{grid-template-columns:repeat(3,1fr)}.concept{padding:1rem}.concept h3{font-size:1.05rem;margin-bottom:.35rem}.concept p{margin:0;color:var(--muted);font-size:.84rem}.example-list{display:grid;gap:.85rem}.example{padding:1.1rem}.example h3{font-size:1.08rem;margin-bottom:.55rem}.example ol{color:var(--muted)}.answer{padding:.65rem;border-radius:9px;background:color-mix(in srgb,var(--green) 10%,var(--bg2));color:var(--green);font-weight:850}.pathway-tabs{display:flex;gap:.45rem;flex-wrap:wrap}.pathway-tabs button{min-height:40px;padding:.55rem .75rem;border:1px solid var(--line);border-radius:99px;background:var(--bg2);color:var(--muted);font-weight:850}.pathway-tabs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#16120a}.pathway-panel{margin-top:.8rem;padding:1rem;border:1px solid var(--line);border-radius:11px;background:var(--bg2);color:var(--muted)}.vocab-table{width:100%;border-collapse:collapse}.vocab-table th,.vocab-table td{padding:.65rem;border-bottom:1px solid var(--line);text-align:start}.vocab-table th{color:var(--gold2);font-size:.75rem;text-transform:uppercase}.vocab-table td{font-size:.84rem}.vocab-controls{display:flex;justify-content:flex-end;margin-bottom:.7rem}.question-list{display:grid;gap:.8rem}.question{padding:1rem;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}.question fieldset{border:0;padding:0;margin:0}.question legend{font-weight:850}.options{display:grid;gap:.45rem;margin-top:.65rem}.option{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem;border:1px solid transparent;border-radius:9px}.option:hover{border-color:var(--blue)}.feedback{margin-top:.6rem;padding:.65rem;border-radius:9px}.feedback.correct{background:color-mix(in srgb,var(--green) 12%,var(--bg2));color:var(--green)}.feedback.incorrect{background:color-mix(in srgb,var(--danger) 9%,var(--bg2));color:var(--danger)}.side-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin-top:1rem}.side-actions .btn{width:100%;min-width:0;text-align:center}.lesson-nav{display:flex;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}@media(max-width:960px){.lesson-layout{grid-template-columns:1fr}.lesson-side{position:static}.concept-grid{grid-template-columns:1fr}}</style><style id="khaemenes-typography-standard">
-/* Khaemenes High presentation typography · 55 / 33 / 24 / 14 px.
-   All public pages receive this local, embedded policy for offline use.
-   Only presentation changes. Existing grids, gates, learner records, assessments and STOS are preserved.
-   Font names are optional installed system fonts; no downloads or third-party font services. */
-html:root:root body {
-  font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 400 !important;
-  line-height: 1.65 !important;
-  -webkit-text-size-adjust: 100%;
-  overflow-wrap: break-word;
-}
-html:root:root body :is(button, input, select, textarea) {
-  font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
-}
-html:root:root body :is(h1, h2, h3, h4, h5, h6, .page-title, .hero-title, .brand-title, .display-title, .site-title) {
-  font-family: Cinzel, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-weight: 400 !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body :is(.eyebrow, .kicker, .dialog-eyebrow, .dialog-kicker, .worksheet-kicker) {
-  font-family: Cinzel, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-size: 55px !important;
-  font-weight: 400 !important;
-  line-height: 1.15 !important;
-  letter-spacing: .02em !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body h1 {
-  font-size: 33px !important;
-  line-height: 1.2 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body h2,
-html:root:root body :is(.subtitle, .hero-subtitle, .hero-sub, .academy-comment),
-html:root:root body .hero .comment {
-  font-size: 24px !important;
-  line-height: 1.35 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-/* Do not replace responsive grids or fixed elements; prevent oversized titles from
-   demanding horizontal scrolling on narrow phone and tablet displays. */
-html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-header) {
-  min-width: 0;
-}
-@media print {
-  html:root:root body { font-size: 14px !important; }
-}
-</style>
-  <script src="https://vervenveda.com/assets/vnv-333-ticker.js" data-vnv-333-ticker="official"></script>
-<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script src="https://vervenveda.com/assets/vnv-language.js" defer data-official-vnv-language="true"></script>
-<style id="unit05-lesson-centered-v1">@media screen and (max-width:960px){.side-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}.side-actions>*:last-child:nth-child(odd){grid-column:1/-1}}@media screen and (max-width:600px){.side-actions{grid-template-columns:1fr!important}.side-actions>*:last-child:nth-child(odd){grid-column:auto}}</style>
-<link rel="stylesheet" href="https://vervenveda.com/assets/khaemenes-math-engine-v2.css?v=2.2.1" data-khaemenes-math-engine-style="v2">
-<script src="../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0" defer data-prealgebra-math-v2="canonical"></script>
-</head><body><a class="skip" href="#main">Skip to main content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="../"><span class="brand-mark">K</span><span class="brand-copy"><strong>UNIT 5</strong><small>Lesson 6 · Financial Mathematics</small></span></a><div class="header-actions"><a class="nav-button secondary" href="../#lessons">All Lessons</a><a class="nav-button" href="../../../">Course Home</a><button class="theme-button" id="themeToggle" type="button">◐</button></div></div></header><main id="main"><section class="hero"><div class="wrap"><p class="eyebrow">Lesson 6 · 55–75 minutes</p><h1>Markup, Profit, Loss &amp; Break-Even</h1><p class="lead">How do cost, price, markup, profit, and break-even connect?</p><div class="actions"><a class="btn primary" href="#learn">Begin Lesson</a><a class="btn" href="../../../../assets/learning-games/small-business-math-lab/index.html?course=prealgebra&amp;unit=5&amp;lesson=6" aria-label="Open Small Business Math Lab learning game">🎮 Learning Game ↗</a><button class="btn" id="printLesson" type="button">Print Lesson</button></div></div></section><section id="learn"><div class="wrap lesson-layout"><article class="card lesson-main"><p class="eyebrow">Learning goals</p><ul class="objective-list" id="objectives"></ul><h2 style="margin-top:1.5rem">Warm-up</h2><ol class="warmup" id="warmup"></ol></article><section class="card lesson-side" aria-label="Your lesson record"><p class="eyebrow">Your lesson record</p><div class="field"><label for="pathwaySelect">Pathway support</label><select id="pathwaySelect"><option>Foundation</option><option selected>Core</option><option>Extended</option></select></div><p class="notice" id="lessonStatus">Complete the practice to save a lesson score.</p><div class="side-actions"><button class="btn primary" id="markComplete" type="button">Save Lesson Review</button><button class="btn" id="exportLesson" type="button">Export Lesson Record</button></div>
-</section></div>
-</section><section><div class="wrap"><div class="section-head"><p class="eyebrow">Concept development</p><h2>Build the idea before memorizing the procedure.</h2></div><div class="grid concept-grid" id="conceptGrid"></div></div></section><section><div class="wrap"><div class="section-head"><p class="eyebrow">Worked examples</p><h2>Follow the reasoning one step at a time.</h2></div><div class="example-list" id="exampleList"></div></div></section><section><div class="wrap"><div class="section-head"><p class="eyebrow">Pathway support</p><h2>Choose support or extension for this skill.</h2></div><article class="card lesson-main"><div class="pathway-tabs" id="pathwayTabs"></div><div class="pathway-panel" id="pathwayPanel"></div></article></div></section><section><div class="wrap"><div class="section-head"><p class="eyebrow">Vocabulary bridge</p><h2>Connect mathematical language across languages.</h2></div><article class="card lesson-main"><div class="vocab-controls field"><label for="vocabLanguage">Bridge language</label><select id="vocabLanguage"></select></div><table class="vocab-table"><thead><tr><th>English</th><th id="languageHeading">Translation</th><th>Meaning</th></tr></thead><tbody id="vocabBody"></tbody></table></article></div></section><section><div class="wrap"><div class="section-head"><p class="eyebrow">Global application</p><h2>Use the mathematics in a real setting.</h2></div><p class="notice" id="application"></p></div></section><section id="practice"><div class="wrap"><div class="section-head"><p class="eyebrow">Lesson practice</p><h2>Check understanding and study the explanations.</h2></div><form class="question-list" id="questionList"></form><div class="actions"><button class="btn primary" id="submitPractice" type="button">Submit Assignment</button><button class="btn" id="resetPractice" type="button">Reset Practice</button></div><p class="notice" id="scoreMessage" aria-live="polite">No practice score yet.</p></div></section><section><div class="wrap"><div class="section-head"><p class="eyebrow">Reflection</p><h2>Explain what changed in your thinking.</h2></div><article class="card lesson-main"><div class="field"><label for="reflection">What idea, strategy, or error will you remember?</label><textarea id="reflection"></textarea></div><div class="actions"><button class="btn primary" id="saveReflection" type="button">Save Reflection</button></div><p id="reflectionMessage" aria-live="polite"></p><nav class="lesson-nav"><a class="btn" id="previousLesson" href="#">← Previous</a><a class="btn primary" id="nextLesson" href="#">Next →</a></nav></article></div></section></main><footer class="footer"><div class="wrap footer-inner"><span>KH-MATH-PA-U05-L6</span><span>Local progress · Multilingual vocabulary · Printable</span></div></footer><script>window.LESSON_DATA={"id":"l06","number":6,"title":"Markup, Profit, Loss & Break-Even","file":"lessons/lesson-06-markup-profit-loss-break-even.html","duration":"55–75 minutes","objectives":["Calculate markup amounts and selling prices.","Calculate profit and loss in dollars and percents.","Distinguish markup on cost from margin on selling price.","Interpret fixed and variable costs in break-even reasoning."],"vocab_ids":["markup","cost","selling-price","profit","loss","break-even","percent-increase","relative-change","fee"],"warmup":["A product costs $40 and sells for $52. Find dollar profit.","Find 25% of $80.","Explain why markup percent and profit margin can differ."],"concepts":[{"heading":"Markup usually references cost","body":"A markup percent commonly compares the amount added with the original cost. Always confirm the stated base."},{"heading":"Profit is a difference","body":"Profit equals revenue or selling price minus cost. Profit percent must identify whether the denominator is cost or revenue."},{"heading":"Break-even balances totals","body":"A break-even point occurs when total revenue equals fixed plus variable costs."},{"heading":"Reasonableness & estimation","body":"Estimate the expected size before or after calculating. A percent answer should make sense relative to 0%, 50%, 100%, and the named reference whole."},{"heading":"Transparent mathematical communication","body":"Name the base, rate, units, order, time period, and assumptions. In financial contexts, distinguish a percent amount from the final total."},{"heading":"Tool check, not tool dependence","body":"A calculator may verify arithmetic after you identify the relationship. Record the model or equation first so the reasoning remains visible."}],"examples":[{"problem":"A store marks up a $48 item by 37.5% of cost.","steps":["Find markup: 0.375×48=18.","Add the markup to cost.","Check using multiplier 1.375."],"answer":"The selling price is $66."},{"problem":"An item costs $75 and sells for $90. Find profit percent on cost.","steps":["Profit is 90−75=15.","Divide profit by cost: 15÷75=0.20.","Convert to percent."],"answer":"Profit is $15, or 20% of cost."},{"problem":"Fixed costs are $300 and profit contribution is $12 per unit.","steps":["Set 12u=300 for break-even.","Divide by 12.","Interpret as whole units."],"answer":"Break-even occurs at 25 units."},{"problem":"Model → estimate → calculate → verify","steps":["Identify the reference whole and percent relationship.","Estimate with a benchmark percent.","Calculate using an equation, proportion, or multiplier.","Check units, magnitude, and context with or without a calculator."],"answer":"A defensible solution shows both the mathematical model and a reasonableness check."}],"pathways":{"Foundation":"Separate cost, amount added, selling price, and profit in a labeled diagram.","Core":"Calculate markup, profit, loss, and simple break-even quantities with clearly stated bases.","Extended":"Compare markup percent with profit margin and analyze mixed fixed-variable cost models."},"application":"Investigate pricing for art, crafts, food, services, or a school enterprise. Include material cost, labor assumptions, fees, price, and break-even quantity.","questions":[{"domain":"Markup","prompt":"A $60 cost with 40% markup gives a selling price of:","options":["$24","$84","$100","$140"],"answer":1,"explanation":"Markup is $24; total is $84."},{"domain":"Profit","prompt":"Cost $32, selling price $45. Profit?","options":["$32","$45","$77","$13"],"answer":3,"explanation":"45−32=13."},{"domain":"Loss","prompt":"Cost $90, selling price $72. Loss percent on cost?","options":["20%","18%","25%","80%"],"answer":0,"explanation":"Loss is 18; 18÷90=20%."},{"domain":"Margin distinction","prompt":"Markup percent is most commonly calculated using:","options":["selling price as the base","tax as the base","cost as the base","profit as the base"],"answer":2,"explanation":"Markup usually references cost."},{"domain":"Break-even","prompt":"$240 fixed cost and $8 contribution per unit requires:","options":["8 units","24 units","30 units","248 units"],"answer":2,"explanation":"240÷8=30 units."},{"domain":"Markup","prompt":"$50.00 cost with 20% markup gives selling price:","options":["$60.00","$10.00","$30.00","$70.00"],"answer":0,"explanation":"Selling price = cost × (1 + markup rate)."},{"domain":"Markup","prompt":"$80.00 cost with 35% markup gives selling price:","options":["$28.00","$45.00","$115.00","$108.00"],"answer":3,"explanation":"Selling price = cost × (1 + markup rate)."},{"domain":"Markup","prompt":"$120.00 cost with 25% markup gives selling price:","options":["$145.00","$150.00","$30.00","$95.00"],"answer":1,"explanation":"Selling price = cost × (1 + markup rate)."},{"domain":"Markup","prompt":"$40.00 cost with 50% markup gives selling price:","options":["$60.00","$-10.00","$90.00","$20.00"],"answer":0,"explanation":"Selling price = cost × (1 + markup rate)."},{"domain":"Profit","prompt":"Cost $70.00, sell $91.00. Profit percent on cost?","options":["23.0769%","70%","30%","21%"],"answer":2,"explanation":"Profit percent on cost = profit ÷ cost."},{"domain":"Profit","prompt":"Cost $120.00, sell $144.00. Profit percent on cost?","options":["24%","20%","16.6667%","80%"],"answer":1,"explanation":"Profit percent on cost = profit ÷ cost."},{"domain":"Profit","prompt":"Cost $200.00, sell $230.00. Profit percent on cost?","options":["30%","13.0435%","85%","15%"],"answer":3,"explanation":"Profit percent on cost = profit ÷ cost."},{"domain":"Loss","prompt":"Cost $100.00, sell $85.00. Loss percent on cost?","options":["10%","17.6471%","85%","15%"],"answer":3,"explanation":"Loss percent on cost = loss ÷ cost."},{"domain":"Loss","prompt":"Cost $160.00, sell $120.00. Loss percent on cost?","options":["40%","25%","33.3333%","80%"],"answer":1,"explanation":"Loss percent on cost = loss ÷ cost."},{"domain":"Loss","prompt":"Cost $250.00, sell $225.00. Loss percent on cost?","options":["11.1111%","90%","10%","25%"],"answer":2,"explanation":"Loss percent on cost = loss ÷ cost."},{"domain":"Break-even","prompt":"Fixed cost $300.00 and contribution $12.00 per unit. Break-even quantity?","options":["25 units","312 units","12 units","35 units"],"answer":0,"explanation":"Break-even units = fixed cost ÷ contribution per unit."},{"domain":"Break-even","prompt":"Fixed cost $450.00 and contribution $15.00 per unit. Break-even quantity?","options":["15 units","30 units","40 units","465 units"],"answer":1,"explanation":"Break-even units = fixed cost ÷ contribution per unit."},{"domain":"Break-even","prompt":"Fixed cost $240.00 and contribution $6.00 per unit. Break-even quantity?","options":["40 units","50 units","246 units","6 units"],"answer":0,"explanation":"Break-even units = fixed cost ÷ contribution per unit."},{"domain":"Margin distinction","prompt":"Profit margin uses which base?","options":["tax","cost","fixed cost only","selling price"],"answer":3,"explanation":"Margin = profit ÷ selling price."},{"domain":"Reasoning","prompt":"If selling price equals total cost, the business is at:","options":["100% profit","100% loss","break-even","maximum markup"],"answer":2,"explanation":"Revenue and cost are equal."}],"mastery_threshold":80,"reflection_prompt":"Explain what you learned about markup, profit, loss, margin, and break-even reasoning. Include one worked example and explain how you checked that your result was reasonable."};window.UNIT_MAP_FALLBACK={"schema_version":"1.0","unit":{"id":"KH-MATH-PA-U05","course":"KH-MATH-PA","number":5,"title":"Percent, Financial Mathematics & Change","duration_weeks":3,"recommended_sessions":15,"status":"open","essential_question":"How can percent and financial mathematics help us measure change, compare choices, and make transparent decisions?","big_ideas":["Percent is a rate per hundred that connects fractions, decimals, and proportional reasoning.","Percent problems depend on identifying the part, rate, and reference whole.","Relative change compares a difference with the original value.","Financial calculations must name the base, order, time period, and fees.","Responsible decisions compare total outcomes and communicate assumptions and limitations."],"mastery_threshold":80,"progress_key":"khaemenes-prealgebra-unit05-progress-v1","architecture":"Open-age integrated Pre-Algebra learning: instruction + reasoning + practice + application + financial literacy + tools + reflection + mastery","tool_integration":"Use calculators and Verve Arithmetic as optional reasoning/checking tools after students establish a mathematical model.","readiness_note":"Unit 05 develops percent and financial reasoning for learners of any age. Progress is based on demonstrated mastery, not grade identity."},"lessons":[{"id":"l01","number":1,"title":"Percent Meaning, Benchmarks & Equivalent Forms","file":"lessons/lesson-01-percent-meaning-benchmarks-equivalent-forms.html","duration":"50–65 minutes","objectives":["Interpret percent as a rate per one hundred.","Convert among fractions, decimals, and percents.","Use benchmark percents to estimate quantities.","Distinguish the part, whole, and percent rate in context."],"vocab_ids":["percent","per-hundred","percent-rate","base","part","whole","benchmark-percent","equivalent-representations"]},{"id":"l02","number":2,"title":"Finding a Percent of a Quantity","file":"lessons/lesson-02-finding-percent-of-quantity.html","duration":"50–70 minutes","objectives":["Find a percent of a quantity using multiplication.","Use benchmark decomposition for mental percent calculations.","Write and evaluate part = rate × whole equations.","Estimate before calculating exact percent amounts."],"vocab_ids":["percent-of","percent-equation","percent-rate","base","part","whole","benchmark-percent","multiplier"]},{"id":"l03","number":3,"title":"Finding the Percent Rate or the Whole","file":"lessons/lesson-03-finding-percent-rate-or-whole.html","duration":"55–75 minutes","objectives":["Find the percent rate when the part and whole are known.","Find the whole when a part and percent are known.","Solve percent problems with equations and proportions.","Identify which quantity represents 100% before calculating."],"vocab_ids":["percent-rate","base","part","whole","percent-equation","proportion","percent","equivalent-representations"]},{"id":"l04","number":4,"title":"Percent Increase, Decrease & Relative Change","file":"lessons/lesson-04-percent-increase-decrease-relative-change.html","duration":"55–75 minutes","objectives":["Calculate absolute and relative change.","Find percent increase and percent decrease.","Use multipliers to calculate new values efficiently.","Explain why percent change uses the original value as the denominator."],"vocab_ids":["original-value","new-value","absolute-change","relative-change","percent-increase","percent-decrease","multiplier","percent-rate"]},{"id":"l05","number":5,"title":"Discounts, Tax, Tips & Commission","file":"lessons/lesson-05-discounts-tax-tips-commission.html","duration":"55–75 minutes","objectives":["Calculate discounts and sale prices.","Calculate tax, tips, and commissions.","Combine sequential charges and reductions accurately.","Distinguish a percent amount from the final total."],"vocab_ids":["discount","sale-price","sales-tax","tip","commission","percent-of","multiplier","original-value","new-value"]},{"id":"l06","number":6,"title":"Markup, Profit, Loss & Break-Even","file":"lessons/lesson-06-markup-profit-loss-break-even.html","duration":"55–75 minutes","objectives":["Calculate markup amounts and selling prices.","Calculate profit and loss in dollars and percents.","Distinguish markup on cost from margin on selling price.","Interpret fixed and variable costs in break-even reasoning."],"vocab_ids":["markup","cost","selling-price","profit","loss","break-even","percent-increase","relative-change","fee"]},{"id":"l07","number":7,"title":"Simple Interest, Fees & Financial Comparisons","file":"lessons/lesson-07-simple-interest-fees-financial-comparisons.html","duration":"60–80 minutes","objectives":["Calculate simple interest using I=Prt.","Find total amount after simple interest.","Compare savings or borrowing options with rates and fees.","Align time units with the stated interest period."],"vocab_ids":["simple-interest","principal","interest-rate","time","annual-rate","fee","financial-option","percent-rate","new-value"]},{"id":"l08","number":8,"title":"Percentage Points, Repeated Change & Financial Decisions","file":"lessons/lesson-08-percentage-points-repeated-change-decisions.html","duration":"60–80 minutes","objectives":["Distinguish percentage-point change from percent change.","Calculate successive percent changes using updated values.","Compare financial options using total cost, benefit, and assumptions.","Communicate limitations and ethical considerations in percent-based claims."],"vocab_ids":["percentage-point","repeated-change","relative-change","percent-increase","percent-decrease","multiplier","financial-option","fee","original-value","new-value"]}],"practice":[{"id":"foundation","title":"Foundation Practice","file":"practice/foundation.html","description":"Scaffolded percent models, benchmark support, and guided financial calculations."},{"id":"core","title":"Core Practice","file":"practice/core.html","description":"Complete unit practice across percent, change, pricing, interest, and decisions."},{"id":"extended","title":"Extended Practice","file":"practice/extended.html","description":"Error analysis, repeated change, financial comparison, and unfamiliar contexts."}],"assessment":{"title":"Unit 5 Mastery Check","file":"assessment/mastery-check.html","questions":24,"threshold":80},"project":{"title":"Consumer Financial Decision Investigation","file":"projects/consumer-financial-decision-investigation.html"},"guides":[{"title":"Teacher Guide","file":"teacher-guide.html"},{"title":"Family Guide","file":"family-guide.html"}],"printables":{"hub":"worksheets/index.html","lesson_worksheets":["worksheets/lesson-01-worksheet.html","worksheets/lesson-02-worksheet.html","worksheets/lesson-03-worksheet.html","worksheets/lesson-04-worksheet.html","worksheets/lesson-05-worksheet.html","worksheets/lesson-06-worksheet.html","worksheets/lesson-07-worksheet.html","worksheets/lesson-08-worksheet.html"],"cumulative_review":"worksheets/unit-05-cumulative-review.html","project_planner":"worksheets/consumer-financial-decision-planner.html","teacher_answer_key":"worksheets/teacher-answer-key.html"},"tools":[{"title":"Verve Arithmetic","file":"Unit_05_Percent_Financial_Mathematics_Change_Verve_Arithmetic_index.html","purpose":"Optional percent and arithmetic exploration/checking tool."}]};window.VOCAB_FALLBACK={"schema_version":"1.0","unit":"KH-MATH-PA-U05","languages":{"en":"English","es":"Español","fr":"Français","ar":"العربية","pt":"Português"},"terms":[{"id":"percent","en":"percent","definition":"A comparison written per one hundred.","es":"porcentaje","fr":"pourcentage","ar":"نسبة مئوية","pt":"porcentagem"},{"id":"per-hundred","en":"per hundred","definition":"For every one hundred units.","es":"por cada cien","fr":"par cent","ar":"لكل مئة","pt":"por cem"},{"id":"percent-rate","en":"percent rate","definition":"The percent used to compare a part with a whole.","es":"tasa porcentual","fr":"taux de pourcentage","ar":"معدل النسبة المئوية","pt":"taxa percentual"},{"id":"base","en":"base","definition":"The whole or original quantity to which a percent is applied.","es":"base","fr":"base","ar":"الأساس","pt":"base"},{"id":"part","en":"part","definition":"The portion of a whole represented by a percent.","es":"parte","fr":"partie","ar":"الجزء","pt":"parte"},{"id":"whole","en":"whole","definition":"The complete quantity that represents 100%.","es":"todo","fr":"tout","ar":"الكل","pt":"todo"},{"id":"benchmark-percent","en":"benchmark percent","definition":"A familiar percent such as 1%, 10%, 25%, 50%, or 100% used for estimation.","es":"porcentaje de referencia","fr":"pourcentage repère","ar":"نسبة مئوية مرجعية","pt":"porcentagem de referência"},{"id":"equivalent-representations","en":"equivalent representations","definition":"Different forms that name the same value, such as 0.35, 35%, and 35/100.","es":"representaciones equivalentes","fr":"représentations équivalentes","ar":"تمثيلات متكافئة","pt":"representações equivalentes"},{"id":"percent-of","en":"percent of","definition":"A multiplication relationship used to find a portion of a quantity.","es":"porcentaje de","fr":"pourcentage de","ar":"نسبة من","pt":"porcentagem de"},{"id":"percent-equation","en":"percent equation","definition":"An equation such as part = rate × whole.","es":"ecuación porcentual","fr":"équation de pourcentage","ar":"معادلة النسبة المئوية","pt":"equação percentual"},{"id":"proportion","en":"proportion","definition":"An equation stating that two ratios are equal.","es":"proporción","fr":"proportion","ar":"تناسب","pt":"proporção"},{"id":"multiplier","en":"multiplier","definition":"A decimal factor used to apply a percent change.","es":"multiplicador","fr":"multiplicateur","ar":"معامل الضرب","pt":"multiplicador"},{"id":"original-value","en":"original value","definition":"The starting quantity before a change.","es":"valor original","fr":"valeur initiale","ar":"القيمة الأصلية","pt":"valor original"},{"id":"new-value","en":"new value","definition":"The quantity after a change has been applied.","es":"valor nuevo","fr":"nouvelle valeur","ar":"القيمة الجديدة","pt":"novo valor"},{"id":"absolute-change","en":"absolute change","definition":"The signed or unsigned difference between a new value and an original value.","es":"cambio absoluto","fr":"variation absolue","ar":"التغير المطلق","pt":"mudança absoluta"},{"id":"relative-change","en":"relative change","definition":"The change compared with the original value.","es":"cambio relativo","fr":"variation relative","ar":"التغير النسبي","pt":"mudança relativa"},{"id":"percent-increase","en":"percent increase","definition":"Relative growth expressed as a percent of the original value.","es":"aumento porcentual","fr":"augmentation en pourcentage","ar":"زيادة مئوية","pt":"aumento percentual"},{"id":"percent-decrease","en":"percent decrease","definition":"Relative reduction expressed as a percent of the original value.","es":"disminución porcentual","fr":"diminution en pourcentage","ar":"انخفاض مئوي","pt":"redução percentual"},{"id":"discount","en":"discount","definition":"A reduction from an original price.","es":"descuento","fr":"remise","ar":"خصم","pt":"desconto"},{"id":"sale-price","en":"sale price","definition":"The price after a discount is subtracted.","es":"precio de venta","fr":"prix soldé","ar":"سعر البيع بعد الخصم","pt":"preço promocional"},{"id":"sales-tax","en":"sales tax","definition":"A percent charge added to a purchase price.","es":"impuesto sobre ventas","fr":"taxe de vente","ar":"ضريبة المبيعات","pt":"imposto sobre vendas"},{"id":"tip","en":"tip","definition":"An optional or customary percent added for service.","es":"propina","fr":"pourboire","ar":"إكرامية","pt":"gorjeta"},{"id":"commission","en":"commission","definition":"Payment calculated as a percent of sales or transactions.","es":"comisión","fr":"commission","ar":"عمولة","pt":"comissão"},{"id":"markup","en":"markup","definition":"The amount or percent added to cost to set a selling price.","es":"margen sobre costo","fr":"majoration","ar":"هامش الزيادة","pt":"acréscimo"},{"id":"cost","en":"cost","definition":"The amount paid to obtain or produce an item.","es":"costo","fr":"coût","ar":"التكلفة","pt":"custo"},{"id":"selling-price","en":"selling price","definition":"The amount charged to a customer.","es":"precio de venta","fr":"prix de vente","ar":"سعر البيع","pt":"preço de venda"},{"id":"profit","en":"profit","definition":"Selling price minus cost when the result is positive.","es":"ganancia","fr":"bénéfice","ar":"ربح","pt":"lucro"},{"id":"loss","en":"loss","definition":"Cost minus selling price when an item is sold below cost.","es":"pérdida","fr":"perte","ar":"خسارة","pt":"prejuízo"},{"id":"break-even","en":"break-even","definition":"The point where revenue equals total cost.","es":"punto de equilibrio","fr":"seuil de rentabilité","ar":"نقطة التعادل","pt":"ponto de equilíbrio"},{"id":"principal","en":"principal","definition":"The initial amount invested or borrowed.","es":"capital","fr":"capital","ar":"رأس المال","pt":"principal"},{"id":"simple-interest","en":"simple interest","definition":"Interest calculated only on the original principal.","es":"interés simple","fr":"intérêt simple","ar":"فائدة بسيطة","pt":"juros simples"},{"id":"interest-rate","en":"interest rate","definition":"The percent charged or earned for a stated time period.","es":"tasa de interés","fr":"taux d’intérêt","ar":"معدل الفائدة","pt":"taxa de juros"},{"id":"time","en":"time","definition":"The number of interest periods in a simple-interest calculation.","es":"tiempo","fr":"temps","ar":"الزمن","pt":"tempo"},{"id":"fee","en":"fee","definition":"A fixed or variable charge for a service or transaction.","es":"tarifa","fr":"frais","ar":"رسم","pt":"taxa"},{"id":"percentage-point","en":"percentage point","definition":"The arithmetic difference between two percentages.","es":"punto porcentual","fr":"point de pourcentage","ar":"نقطة مئوية","pt":"ponto percentual"},{"id":"repeated-change","en":"repeated percent change","definition":"Successive percent changes applied to updated values rather than the original value each time.","es":"cambio porcentual repetido","fr":"variation successive en pourcentage","ar":"تغير مئوي متكرر","pt":"mudança percentual repetida"},{"id":"annual-rate","en":"annual rate","definition":"A rate stated for one year.","es":"tasa anual","fr":"taux annuel","ar":"معدل سنوي","pt":"taxa anual"},{"id":"financial-option","en":"financial option","definition":"A choice involving costs, benefits, fees, rates, timing, and risk.","es":"opción financiera","fr":"option financière","ar":"خيار مالي","pt":"opção financeira"}]};</script><script src="../assets/lesson-engine.js"></script><!-- KHAEMENES_HIGH_FORMATIVE_EVIDENCE_V1 -->
-<script src="../../../../../shared/high-school-learning-context-v1.js"></script>
-<script src="../../../../../shared/high-school-formative-evidence-v1.js"></script>
+<!-- KHAEMENES_HIGH_FORMATIVE_EVIDENCE_V1 -->
+<script src="../../../../../shared/high-school-learning-context-v1.js" defer></script>
+<script src="../../../../../shared/high-school-formative-evidence-v1.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Pre-Algebra Unit 5 Lesson 6: Markup, Profit, Loss &amp; Break-Even.">
+  <meta name="theme-color" content="#202724">
+  <title>Pre Algebra · Lesson 6 · Markup, Profit, Loss &amp; Break-Even</title>
+
+  <link rel="stylesheet" href="https://vervenveda.com/assets/khaemenes-math-engine-v2.css?v=2.2.1" data-khaemenes-math-engine-style="v2.2.1">
+<style id="math-lesson-shell-style">html:root body #vnvClassToolsToggle{box-sizing:border-box!important;width:72px!important;min-height:44px!important;height:44px!important;padding:4px!important;border-radius:7px!important;font-size:16px!important}
+body > footer.kme-footer{text-align:center;background:#243038;color:#fff8e9;font-size:14px;line-height:1.5;padding:24px 16px!important}body > footer.kme-footer p{font-size:14px!important;color:#fff8e9!important;margin:4px 0}</style>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const anchor=document.getElementById("mathLessonChrome");try{window.VNV333Ticker?.mount();const a=document.getElementById("vnv333NetworkTicker");if(a)document.body.insertBefore(a,anchor);window.VNV_TICKER?.autoPopulate({label:"Mathematics Lesson Quick Links",max:14,before:"#mathLessonChrome"});const b=document.getElementById("vnvTickerAutoPopulate");if(b)document.body.insertBefore(b,anchor);window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Mathematics",icon:"K",home:"https://vervenveda.com/",actions:[]});const h=document.getElementById("vnvHeaderAutoPopulate");if(h)document.body.insertBefore(h,anchor)}catch(e){console.warn("Lesson chrome unavailable",e)}},{once:true});</script>
+</head>
+
+<body><div id="mathLessonChrome" hidden></div>
+  <nav class="kme-breadcrumb-bar" aria-label="Lesson breadcrumb">
+    <div class="breadcrumb">
+      <a href="../../../">Pre Algebra</a>
+      <span aria-hidden="true">›</span>
+      <a href="../">Unit 5</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Lesson 6</span>
+    </div>
+  </nav>
+
+  <main id="main" class="khaemenes-math-engine" data-khaemenes-math-engine="2.2.1" data-engine-owner="canonical">
+    <div class="kme-status" role="status">
+      Live lesson · Local progress and lesson evidence may be saved on this device
+    </div>
+
+    <header class="hero kme-hero">
+      <div class="wrap">
+        <p class="academy-eyebrow">Khaemenes Academy</p>
+        <h1>Pre Algebra</h1>
+        <p class="course-subtitle">High School Mathematics</p>
+        <p class="lesson-identity">Unit 05 · Lesson 06 · Markup, Profit, Loss &amp; Break-Even</p>
+        <p class="essential-question">How do cost, price, markup, profit, and break-even connect?</p>
+
+        <nav class="actions kme-hero-actions" aria-label="Lesson shortcuts">
+          <a class="btn" href="#learn">Main Lesson</a>
+          <a class="btn" href="#reading">Reading Room</a>
+          <a class="btn" href="#math-break">Learning Game</a>
+          <button class="btn" id="printLesson" type="button">Print Lesson</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="kme-section" id="learn" data-math-phase="remember" aria-label="Lesson opening">
+      <div class="wrap kme-opening-stack">
+        <details class="kme-lesson-accordion" data-checklist-section="learning-goals-warmup">
+          <summary>Learning Goals &amp; Warm-up</summary>
+          <div class="kme-accordion-body">
+            <section class="lesson-main" aria-labelledby="learningGoalsTitle">
+              <h2 id="learningGoalsTitle" class="card-title">Learning Goals</h2>
+              <ul class="objective-list" id="objectives"></ul>
+
+              <h2 class="card-title">Warm-up</h2>
+              <ol class="warmup" id="warmup"></ol>
+            </section>
+          </div>
+        </details>
+
+        <details class="kme-lesson-accordion" data-checklist-section="lesson-record">
+          <summary>Your Lesson Record</summary>
+          <div class="kme-accordion-body">
+            <section class="lesson-side" aria-label="Your lesson record">
+              <div class="field">
+                <label for="pathwaySelect">Pathway Support</label>
+                <select id="pathwaySelect">
+                  <option>Foundation</option>
+                  <option selected>Core</option>
+                  <option>Extended</option>
+                </select>
+              </div>
+
+              <p class="notice" id="lessonStatus">Complete the practice to save a lesson score.</p>
+
+              <div class="side-actions"><a class="btn" href="#reading">Reading</a><a class="btn" href="#reasoning-lab">Interactive Lab</a><a class="btn" href="#math-break">Math Break</a><a class="btn" href="#practice">Practice</a><button class="btn" id="markComplete" type="button">Save Lesson Review</button><button class="btn" id="exportLesson" type="button">Export Lesson Record</button></div>
+            </section>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="learn" aria-labelledby="conceptTitle"><div class="wrap"><header class="section-head"><h2 id="conceptTitle">Concept Development</h2><p>Build percent and financial reasoning before applying a procedure.</p></header><div class="concept-grid" id="conceptGrid"></div></div></section>
+
+    <section class="kme-section" id="reading" data-math-phase="learn"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="reading-room"><summary>Reading Room</summary><div class="kme-accordion-body"><header class="section-head"><p>Read these ideas before the laboratory.</p></header><div class="reading-stack" id="readingSections"></div></div></details></div></section>
+
+    <section class="kme-section" id="reasoning-lab" data-math-phase="learn"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="interactive-lab"><summary>Interactive Percent &amp; Financial Mathematics Lab</summary><div class="kme-accordion-body"><div class="section-head"><p class="eyebrow">Deeper instruction · Unit 05</p><h2 id="reasoning-lab-title">Model, calculate, and verify</h2><p>State the reference whole, units, and assumptions.</p></div><article class="card lesson-main"><h3>Explore and verify</h3><p>An art-print stall has $60 fixed costs, $4 variable cost per print and $10 selling price. Compare revenue, cost and profit at 5, 10 and 15 sales. Calculate break-even, markup and gross margin before fixed costs.</p><details><summary>Check your reasoning</summary><p>Revenue $50,$100,$150; costs $80,$100,$120; profits −$30,$0,$30. Break-even 10 prints; markup 150%, gross margin 60%.</p></details><p class="notice">This unscored investigation does not change official mastery.</p></article></div></details></div></section>
+
+    <section class="kme-section" data-math-phase="guided"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="quick-check"><summary>Quick Check</summary><div class="kme-accordion-body"><header class="section-head"><p>Try four ideas before the worked examples.</p></header><p class="help-text">This check is for practice and is not graded.</p><div class="quick-check-grid" id="quickCheckList"></div></div></details></div></section>
+
+    <section class="kme-section" aria-labelledby="resetTitle">
+      <div class="wrap">
+        <div class="pause-card">
+          <h2 id="resetTitle" class="card-title">3-Minute Reset</h2>
+          <p>Step away from the screen for three minutes. Rest your eyes, stretch your shoulders and hands, get a sip of water if you need one, then return ready to continue. This pause is part of the lesson—not lost time.</p><p>When you return, explain one reference whole, percent calculation or financial model from this lesson.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kme-section" id="math-break" data-math-phase="practice-break"><div class="wrap"><div class="section-head"><p class="eyebrow">Math break · optional skill game</p><h2>Small Business Math Lab</h2><p>Practice this lesson's skill in a focused optional activity.</p></div><article class="card lesson-main"><p class="notice">This practice game is optional. Its local score is separate from the lesson record and does not change the 80% mastery gate.</p><div class="actions"><a class="btn primary" href="../../../../assets/learning-games/small-business-math-lab/index.html?course=prealgebra&amp;unit=5&amp;lesson=6">Open Small Business Math Lab</a></div></article></div></section>
+
+    <section class="kme-section" data-math-phase="worked-example" aria-labelledby="examplesTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="worked-examples">
+          <summary id="examplesTitle">Worked Examples</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Follow the reasoning step by step.</p></header>
+            <div class="example-list" id="exampleList"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="guided" aria-labelledby="pathwayTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="pathway-support">
+          <summary id="pathwayTitle">Pathway Support</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Choose the amount of support that helps you think.</p></header>
+            <article class="card">
+              <div class="pathway-tabs" id="pathwayTabs"></div>
+              <div class="pathway-panel" id="pathwayPanel"></div>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="reference" aria-labelledby="vocabTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="vocabulary-bridge">
+          <summary id="vocabTitle">Vocabulary Bridge</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Connect mathematical language across languages.</p></header>
+            <article class="card vocab-card">
+              <div class="vocab-toolbar">
+                <div class="field vocab-field">
+                  <label for="vocabLanguage">Bridge Language</label>
+                  <select id="vocabLanguage"></select>
+                </div>
+              </div>
+              <div class="table-scroll" tabindex="0" aria-label="Vocabulary table">
+                <table class="vocab-table">
+                  <thead><tr><th>English</th><th id="languageHeading">Translation</th><th>Meaning</th></tr></thead>
+                  <tbody id="vocabBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="apply" aria-labelledby="applicationTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="global-application">
+          <summary id="applicationTitle">Global Application</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Apply percent and financial reasoning in a real setting.</p></header>
+            <p class="notice" id="application"></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="guided" aria-labelledby="notesTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="guided-notes">
+          <summary id="notesTitle">Guided Notes</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Translate the idea into your own language.</p></header>
+            <article class="card guided-note">
+              <div class="field">
+                <label for="guidedNotes">Explain why 50% markup is not 50% margin. Find break-even for $75 fixed cost, $8 price and $5 variable cost.</label>
+                <textarea id="guidedNotes"></textarea>
+              </div>
+              <div class="actions kme-field-actions">
+                <button class="btn" id="saveNotes" type="button">Save Guided Notes</button>
+              </div>
+              <p id="notesMessage" aria-live="polite"></p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" id="practice" data-math-phase="your-turn" aria-labelledby="practiceTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="lesson-practice">
+          <summary id="practiceTitle">Lesson Practice</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head">
+              <p>Check understanding across 20 questions and study every explanation.</p>
+              <p class="help-text">Reach <strong data-mastery-threshold>80%</strong> to unlock Lesson 7.</p>
+            </header>
+
+            <div class="practice-meter" aria-label="Practice completion">
+              <div class="practice-meter-row">
+                <strong>Practice Progress</strong>
+                <span id="practiceProgressLabel">0 of 20 answered</span>
+              </div>
+              <div class="progress-track" id="practiceProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            </div>
+
+            <form class="question-list" id="questionList"></form>
+
+            <div class="actions kme-practice-actions">
+              <button class="btn" id="submitPractice" type="button">Submit Assignment</button>
+              <button class="btn" id="resetPractice" type="button">Reset Practice</button>
+            </div>
+            <p class="notice" id="scoreMessage" aria-live="polite">No practice score yet.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="exit" aria-labelledby="reflectionTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="reflection">
+          <summary id="reflectionTitle">Reflection</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Explain what changed in your thinking.</p></header>
+            <article class="card">
+              <div class="field">
+                <label for="reflection">Explain what you learned about markup, profit, loss, margin, and break-even reasoning. Include one worked example and explain how you checked that your result was reasonable.</label>
+                <textarea id="reflection"></textarea>
+              </div>
+              <div class="actions kme-field-actions">
+                <button class="btn" id="saveReflection" type="button">Save Reflection</button>
+              </div>
+              <p id="reflectionMessage" aria-live="polite"></p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" id="lessonCompletion" aria-labelledby="lessonCompletionTitle">
+      <div class="wrap">
+        <article class="kme-completion-card">
+          <header class="section-head">
+            <h2 id="lessonCompletionTitle">Lesson Completion Checklist</h2>
+            <p>Complete every required section and reach at least 80% mastery before moving forward.</p>
+          </header>
+          <div id="lessonCompletionChecklist" class="kme-completion-list" aria-live="polite"></div>
+          <div class="kme-completion-status" id="lessonCompletionStatus" role="status"></div>
+          <nav class="lesson-nav" aria-label="Lesson navigation">
+            <a class="btn" id="previousLesson" href="#">Previous Lesson</a>
+            <a class="btn" id="nextLesson" href="#">Next Lesson</a>
+          </nav>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kme-footer">
+    <p>Khaemenes Academy · Pre Algebra · Unit 05 · Lesson 06</p>
+    <p>Local progress · 80% mastery · Multilingual vocabulary · Printable</p>
+  </footer>
+<script>window.LESSON_DATA={"id":"l06","number":6,"title":"Markup, Profit, Loss & Break-Even","file":"lessons/lesson-06-markup-profit-loss-break-even.html","duration":"55–75 minutes","objectives":["Calculate markup amounts and selling prices.","Calculate profit and loss in dollars and percents.","Distinguish markup on cost from margin on selling price.","Interpret fixed and variable costs in break-even reasoning."],"vocab_ids":["markup","cost","selling-price","profit","loss","break-even","percent-increase","relative-change","fee"],"warmup":["A product costs $40 and sells for $52. Find dollar profit.","Find 25% of $80.","Explain why markup percent and profit margin can differ."],"concepts":[{"heading":"Markup usually references cost","body":"A markup percent commonly compares the amount added with the original cost. Always confirm the stated base."},{"heading":"Profit is a difference","body":"Profit equals revenue or selling price minus cost. Profit percent must identify whether the denominator is cost or revenue."},{"heading":"Break-even balances totals","body":"A break-even point occurs when total revenue equals fixed plus variable costs."},{"heading":"Reasonableness & estimation","body":"Estimate the expected size before or after calculating. A percent answer should make sense relative to 0%, 50%, 100%, and the named reference whole."},{"heading":"Transparent mathematical communication","body":"Name the base, rate, units, order, time period, and assumptions. In financial contexts, distinguish a percent amount from the final total."},{"heading":"Tool check, not tool dependence","body":"A calculator may verify arithmetic after you identify the relationship. Record the model or equation first so the reasoning remains visible."}],"examples":[{"problem":"A store marks up a $48 item by 37.5% of cost.","steps":["Find markup: 0.375×48=18.","Add the markup to cost.","Check using multiplier 1.375."],"answer":"The selling price is $66."},{"problem":"An item costs $75 and sells for $90. Find profit percent on cost.","steps":["Profit is 90−75=15.","Divide profit by cost: 15÷75=0.20.","Convert to percent."],"answer":"Profit is $15, or 20% of cost."},{"problem":"Fixed costs are $300 and profit contribution is $12 per unit.","steps":["Set 12u=300 for break-even.","Divide by 12.","Interpret as whole units."],"answer":"Break-even occurs at 25 units."},{"problem":"Model → estimate → calculate → verify","steps":["Identify the reference whole and percent relationship.","Estimate with a benchmark percent.","Calculate using an equation, proportion, or multiplier.","Check units, magnitude, and context with or without a calculator."],"answer":"A defensible solution shows both the mathematical model and a reasonableness check."}],"pathways":{"Foundation":"Separate cost, amount added, selling price, and profit in a labeled diagram.","Core":"Calculate markup, profit, loss, and simple break-even quantities with clearly stated bases.","Extended":"Compare markup percent with profit margin and analyze mixed fixed-variable cost models."},"application":"Investigate pricing for art, crafts, food, services, or a school enterprise. Include material cost, labor assumptions, fees, price, and break-even quantity.","questions":[{"domain":"Markup","prompt":"A $60 cost with 40% markup gives a selling price of:","options":["$24","$84","$100","$140"],"answer":1,"explanation":"Markup is $24; total is $84."},{"domain":"Profit","prompt":"Cost $32, selling price $45. Profit?","options":["$32","$45","$77","$13"],"answer":3,"explanation":"45−32=13."},{"domain":"Loss","prompt":"Cost $90, selling price $72. Loss percent on cost?","options":["20%","18%","25%","80%"],"answer":0,"explanation":"Loss is 18; 18÷90=20%."},{"domain":"Margin distinction","prompt":"Markup percent is most commonly calculated using:","options":["selling price as the base","tax as the base","cost as the base","profit as the base"],"answer":2,"explanation":"Markup usually references cost."},{"domain":"Break-even","prompt":"$240 fixed cost and $8 contribution per unit requires:","options":["8 units","24 units","30 units","248 units"],"answer":2,"explanation":"240÷8=30 units."},{"domain":"Markup","prompt":"$50.00 cost with 20% markup gives selling price:","options":["$60.00","$10.00","$30.00","$70.00"],"answer":0,"explanation":"Selling price = cost × (1 + markup rate)."},{"domain":"Markup","prompt":"$80.00 cost with 35% markup gives selling price:","options":["$28.00","$45.00","$115.00","$108.00"],"answer":3,"explanation":"Selling price = cost × (1 + markup rate)."},{"domain":"Markup","prompt":"$120.00 cost with 25% markup gives selling price:","options":["$145.00","$150.00","$30.00","$95.00"],"answer":1,"explanation":"Selling price = cost × (1 + markup rate)."},{"domain":"Markup","prompt":"$40.00 cost with 50% markup gives selling price:","options":["$60.00","$-10.00","$90.00","$20.00"],"answer":0,"explanation":"Selling price = cost × (1 + markup rate)."},{"domain":"Profit","prompt":"Cost $70.00, sell $91.00. Profit percent on cost?","options":["23.0769%","70%","30%","21%"],"answer":2,"explanation":"Profit percent on cost = profit ÷ cost."},{"domain":"Profit","prompt":"Cost $120.00, sell $144.00. Profit percent on cost?","options":["24%","20%","16.6667%","80%"],"answer":1,"explanation":"Profit percent on cost = profit ÷ cost."},{"domain":"Profit","prompt":"Cost $200.00, sell $230.00. Profit percent on cost?","options":["30%","13.0435%","85%","15%"],"answer":3,"explanation":"Profit percent on cost = profit ÷ cost."},{"domain":"Loss","prompt":"Cost $100.00, sell $85.00. Loss percent on cost?","options":["10%","17.6471%","85%","15%"],"answer":3,"explanation":"Loss percent on cost = loss ÷ cost."},{"domain":"Loss","prompt":"Cost $160.00, sell $120.00. Loss percent on cost?","options":["40%","25%","33.3333%","80%"],"answer":1,"explanation":"Loss percent on cost = loss ÷ cost."},{"domain":"Loss","prompt":"Cost $250.00, sell $225.00. Loss percent on cost?","options":["11.1111%","90%","10%","25%"],"answer":2,"explanation":"Loss percent on cost = loss ÷ cost."},{"domain":"Break-even","prompt":"Fixed cost $300.00 and contribution $12.00 per unit. Break-even quantity?","options":["25 units","312 units","12 units","35 units"],"answer":0,"explanation":"Break-even units = fixed cost ÷ contribution per unit."},{"domain":"Break-even","prompt":"Fixed cost $450.00 and contribution $15.00 per unit. Break-even quantity?","options":["15 units","30 units","40 units","465 units"],"answer":1,"explanation":"Break-even units = fixed cost ÷ contribution per unit."},{"domain":"Break-even","prompt":"Fixed cost $240.00 and contribution $6.00 per unit. Break-even quantity?","options":["40 units","50 units","246 units","6 units"],"answer":0,"explanation":"Break-even units = fixed cost ÷ contribution per unit."},{"domain":"Margin distinction","prompt":"Profit margin uses which base?","options":["tax","cost","fixed cost only","selling price"],"answer":3,"explanation":"Margin = profit ÷ selling price."},{"domain":"Reasoning","prompt":"If selling price equals total cost, the business is at:","options":["100% profit","100% loss","break-even","maximum markup"],"answer":2,"explanation":"Revenue and cost are equal."}],"mastery_threshold":80,"reflection_prompt":"Explain what you learned about markup, profit, loss, margin, and break-even reasoning. Include one worked example and explain how you checked that your result was reasonable."};window.UNIT_MAP_FALLBACK={"schema_version":"1.0","unit":{"id":"KH-MATH-PA-U05","course":"KH-MATH-PA","number":5,"title":"Percent, Financial Mathematics & Change","duration_weeks":3,"recommended_sessions":15,"status":"open","essential_question":"How can percent and financial mathematics help us measure change, compare choices, and make transparent decisions?","big_ideas":["Percent is a rate per hundred that connects fractions, decimals, and proportional reasoning.","Percent problems depend on identifying the part, rate, and reference whole.","Relative change compares a difference with the original value.","Financial calculations must name the base, order, time period, and fees.","Responsible decisions compare total outcomes and communicate assumptions and limitations."],"mastery_threshold":80,"progress_key":"khaemenes-prealgebra-unit05-progress-v1","architecture":"Open-age integrated Pre-Algebra learning: instruction + reasoning + practice + application + financial literacy + tools + reflection + mastery","tool_integration":"Use calculators and Verve Arithmetic as optional reasoning/checking tools after students establish a mathematical model.","readiness_note":"Unit 05 develops percent and financial reasoning for learners of any age. Progress is based on demonstrated mastery, not grade identity."},"lessons":[{"id":"l01","number":1,"title":"Percent Meaning, Benchmarks & Equivalent Forms","file":"lessons/lesson-01-percent-meaning-benchmarks-equivalent-forms.html","duration":"50–65 minutes","objectives":["Interpret percent as a rate per one hundred.","Convert among fractions, decimals, and percents.","Use benchmark percents to estimate quantities.","Distinguish the part, whole, and percent rate in context."],"vocab_ids":["percent","per-hundred","percent-rate","base","part","whole","benchmark-percent","equivalent-representations"]},{"id":"l02","number":2,"title":"Finding a Percent of a Quantity","file":"lessons/lesson-02-finding-percent-of-quantity.html","duration":"50–70 minutes","objectives":["Find a percent of a quantity using multiplication.","Use benchmark decomposition for mental percent calculations.","Write and evaluate part = rate × whole equations.","Estimate before calculating exact percent amounts."],"vocab_ids":["percent-of","percent-equation","percent-rate","base","part","whole","benchmark-percent","multiplier"]},{"id":"l03","number":3,"title":"Finding the Percent Rate or the Whole","file":"lessons/lesson-03-finding-percent-rate-or-whole.html","duration":"55–75 minutes","objectives":["Find the percent rate when the part and whole are known.","Find the whole when a part and percent are known.","Solve percent problems with equations and proportions.","Identify which quantity represents 100% before calculating."],"vocab_ids":["percent-rate","base","part","whole","percent-equation","proportion","percent","equivalent-representations"]},{"id":"l04","number":4,"title":"Percent Increase, Decrease & Relative Change","file":"lessons/lesson-04-percent-increase-decrease-relative-change.html","duration":"55–75 minutes","objectives":["Calculate absolute and relative change.","Find percent increase and percent decrease.","Use multipliers to calculate new values efficiently.","Explain why percent change uses the original value as the denominator."],"vocab_ids":["original-value","new-value","absolute-change","relative-change","percent-increase","percent-decrease","multiplier","percent-rate"]},{"id":"l05","number":5,"title":"Discounts, Tax, Tips & Commission","file":"lessons/lesson-05-discounts-tax-tips-commission.html","duration":"55–75 minutes","objectives":["Calculate discounts and sale prices.","Calculate tax, tips, and commissions.","Combine sequential charges and reductions accurately.","Distinguish a percent amount from the final total."],"vocab_ids":["discount","sale-price","sales-tax","tip","commission","percent-of","multiplier","original-value","new-value"]},{"id":"l06","number":6,"title":"Markup, Profit, Loss & Break-Even","file":"lessons/lesson-06-markup-profit-loss-break-even.html","duration":"55–75 minutes","objectives":["Calculate markup amounts and selling prices.","Calculate profit and loss in dollars and percents.","Distinguish markup on cost from margin on selling price.","Interpret fixed and variable costs in break-even reasoning."],"vocab_ids":["markup","cost","selling-price","profit","loss","break-even","percent-increase","relative-change","fee"]},{"id":"l07","number":7,"title":"Simple Interest, Fees & Financial Comparisons","file":"lessons/lesson-07-simple-interest-fees-financial-comparisons.html","duration":"60–80 minutes","objectives":["Calculate simple interest using I=Prt.","Find total amount after simple interest.","Compare savings or borrowing options with rates and fees.","Align time units with the stated interest period."],"vocab_ids":["simple-interest","principal","interest-rate","time","annual-rate","fee","financial-option","percent-rate","new-value"]},{"id":"l08","number":8,"title":"Percentage Points, Repeated Change & Financial Decisions","file":"lessons/lesson-08-percentage-points-repeated-change-decisions.html","duration":"60–80 minutes","objectives":["Distinguish percentage-point change from percent change.","Calculate successive percent changes using updated values.","Compare financial options using total cost, benefit, and assumptions.","Communicate limitations and ethical considerations in percent-based claims."],"vocab_ids":["percentage-point","repeated-change","relative-change","percent-increase","percent-decrease","multiplier","financial-option","fee","original-value","new-value"]}],"practice":[{"id":"foundation","title":"Foundation Practice","file":"practice/foundation.html","description":"Scaffolded percent models, benchmark support, and guided financial calculations."},{"id":"core","title":"Core Practice","file":"practice/core.html","description":"Complete unit practice across percent, change, pricing, interest, and decisions."},{"id":"extended","title":"Extended Practice","file":"practice/extended.html","description":"Error analysis, repeated change, financial comparison, and unfamiliar contexts."}],"assessment":{"title":"Unit 5 Mastery Check","file":"assessment/mastery-check.html","questions":24,"threshold":80},"project":{"title":"Consumer Financial Decision Investigation","file":"projects/consumer-financial-decision-investigation.html"},"guides":[{"title":"Teacher Guide","file":"teacher-guide.html"},{"title":"Family Guide","file":"family-guide.html"}],"printables":{"hub":"worksheets/index.html","lesson_worksheets":["worksheets/lesson-01-worksheet.html","worksheets/lesson-02-worksheet.html","worksheets/lesson-03-worksheet.html","worksheets/lesson-04-worksheet.html","worksheets/lesson-05-worksheet.html","worksheets/lesson-06-worksheet.html","worksheets/lesson-07-worksheet.html","worksheets/lesson-08-worksheet.html"],"cumulative_review":"worksheets/unit-05-cumulative-review.html","project_planner":"worksheets/consumer-financial-decision-planner.html","teacher_answer_key":"worksheets/teacher-answer-key.html"},"tools":[{"title":"Verve Arithmetic","file":"Unit_05_Percent_Financial_Mathematics_Change_Verve_Arithmetic_index.html","purpose":"Optional percent and arithmetic exploration/checking tool."}]};window.VOCAB_FALLBACK={"schema_version":"1.0","unit":"KH-MATH-PA-U05","languages":{"en":"English","es":"Español","fr":"Français","ar":"العربية","pt":"Português"},"terms":[{"id":"percent","en":"percent","definition":"A comparison written per one hundred.","es":"porcentaje","fr":"pourcentage","ar":"نسبة مئوية","pt":"porcentagem"},{"id":"per-hundred","en":"per hundred","definition":"For every one hundred units.","es":"por cada cien","fr":"par cent","ar":"لكل مئة","pt":"por cem"},{"id":"percent-rate","en":"percent rate","definition":"The percent used to compare a part with a whole.","es":"tasa porcentual","fr":"taux de pourcentage","ar":"معدل النسبة المئوية","pt":"taxa percentual"},{"id":"base","en":"base","definition":"The whole or original quantity to which a percent is applied.","es":"base","fr":"base","ar":"الأساس","pt":"base"},{"id":"part","en":"part","definition":"The portion of a whole represented by a percent.","es":"parte","fr":"partie","ar":"الجزء","pt":"parte"},{"id":"whole","en":"whole","definition":"The complete quantity that represents 100%.","es":"todo","fr":"tout","ar":"الكل","pt":"todo"},{"id":"benchmark-percent","en":"benchmark percent","definition":"A familiar percent such as 1%, 10%, 25%, 50%, or 100% used for estimation.","es":"porcentaje de referencia","fr":"pourcentage repère","ar":"نسبة مئوية مرجعية","pt":"porcentagem de referência"},{"id":"equivalent-representations","en":"equivalent representations","definition":"Different forms that name the same value, such as 0.35, 35%, and 35/100.","es":"representaciones equivalentes","fr":"représentations équivalentes","ar":"تمثيلات متكافئة","pt":"representações equivalentes"},{"id":"percent-of","en":"percent of","definition":"A multiplication relationship used to find a portion of a quantity.","es":"porcentaje de","fr":"pourcentage de","ar":"نسبة من","pt":"porcentagem de"},{"id":"percent-equation","en":"percent equation","definition":"An equation such as part = rate × whole.","es":"ecuación porcentual","fr":"équation de pourcentage","ar":"معادلة النسبة المئوية","pt":"equação percentual"},{"id":"proportion","en":"proportion","definition":"An equation stating that two ratios are equal.","es":"proporción","fr":"proportion","ar":"تناسب","pt":"proporção"},{"id":"multiplier","en":"multiplier","definition":"A decimal factor used to apply a percent change.","es":"multiplicador","fr":"multiplicateur","ar":"معامل الضرب","pt":"multiplicador"},{"id":"original-value","en":"original value","definition":"The starting quantity before a change.","es":"valor original","fr":"valeur initiale","ar":"القيمة الأصلية","pt":"valor original"},{"id":"new-value","en":"new value","definition":"The quantity after a change has been applied.","es":"valor nuevo","fr":"nouvelle valeur","ar":"القيمة الجديدة","pt":"novo valor"},{"id":"absolute-change","en":"absolute change","definition":"The signed or unsigned difference between a new value and an original value.","es":"cambio absoluto","fr":"variation absolue","ar":"التغير المطلق","pt":"mudança absoluta"},{"id":"relative-change","en":"relative change","definition":"The change compared with the original value.","es":"cambio relativo","fr":"variation relative","ar":"التغير النسبي","pt":"mudança relativa"},{"id":"percent-increase","en":"percent increase","definition":"Relative growth expressed as a percent of the original value.","es":"aumento porcentual","fr":"augmentation en pourcentage","ar":"زيادة مئوية","pt":"aumento percentual"},{"id":"percent-decrease","en":"percent decrease","definition":"Relative reduction expressed as a percent of the original value.","es":"disminución porcentual","fr":"diminution en pourcentage","ar":"انخفاض مئوي","pt":"redução percentual"},{"id":"discount","en":"discount","definition":"A reduction from an original price.","es":"descuento","fr":"remise","ar":"خصم","pt":"desconto"},{"id":"sale-price","en":"sale price","definition":"The price after a discount is subtracted.","es":"precio de venta","fr":"prix soldé","ar":"سعر البيع بعد الخصم","pt":"preço promocional"},{"id":"sales-tax","en":"sales tax","definition":"A percent charge added to a purchase price.","es":"impuesto sobre ventas","fr":"taxe de vente","ar":"ضريبة المبيعات","pt":"imposto sobre vendas"},{"id":"tip","en":"tip","definition":"An optional or customary percent added for service.","es":"propina","fr":"pourboire","ar":"إكرامية","pt":"gorjeta"},{"id":"commission","en":"commission","definition":"Payment calculated as a percent of sales or transactions.","es":"comisión","fr":"commission","ar":"عمولة","pt":"comissão"},{"id":"markup","en":"markup","definition":"The amount or percent added to cost to set a selling price.","es":"margen sobre costo","fr":"majoration","ar":"هامش الزيادة","pt":"acréscimo"},{"id":"cost","en":"cost","definition":"The amount paid to obtain or produce an item.","es":"costo","fr":"coût","ar":"التكلفة","pt":"custo"},{"id":"selling-price","en":"selling price","definition":"The amount charged to a customer.","es":"precio de venta","fr":"prix de vente","ar":"سعر البيع","pt":"preço de venda"},{"id":"profit","en":"profit","definition":"Selling price minus cost when the result is positive.","es":"ganancia","fr":"bénéfice","ar":"ربح","pt":"lucro"},{"id":"loss","en":"loss","definition":"Cost minus selling price when an item is sold below cost.","es":"pérdida","fr":"perte","ar":"خسارة","pt":"prejuízo"},{"id":"break-even","en":"break-even","definition":"The point where revenue equals total cost.","es":"punto de equilibrio","fr":"seuil de rentabilité","ar":"نقطة التعادل","pt":"ponto de equilíbrio"},{"id":"principal","en":"principal","definition":"The initial amount invested or borrowed.","es":"capital","fr":"capital","ar":"رأس المال","pt":"principal"},{"id":"simple-interest","en":"simple interest","definition":"Interest calculated only on the original principal.","es":"interés simple","fr":"intérêt simple","ar":"فائدة بسيطة","pt":"juros simples"},{"id":"interest-rate","en":"interest rate","definition":"The percent charged or earned for a stated time period.","es":"tasa de interés","fr":"taux d’intérêt","ar":"معدل الفائدة","pt":"taxa de juros"},{"id":"time","en":"time","definition":"The number of interest periods in a simple-interest calculation.","es":"tiempo","fr":"temps","ar":"الزمن","pt":"tempo"},{"id":"fee","en":"fee","definition":"A fixed or variable charge for a service or transaction.","es":"tarifa","fr":"frais","ar":"رسم","pt":"taxa"},{"id":"percentage-point","en":"percentage point","definition":"The arithmetic difference between two percentages.","es":"punto porcentual","fr":"point de pourcentage","ar":"نقطة مئوية","pt":"ponto percentual"},{"id":"repeated-change","en":"repeated percent change","definition":"Successive percent changes applied to updated values rather than the original value each time.","es":"cambio porcentual repetido","fr":"variation successive en pourcentage","ar":"تغير مئوي متكرر","pt":"mudança percentual repetida"},{"id":"annual-rate","en":"annual rate","definition":"A rate stated for one year.","es":"tasa anual","fr":"taux annuel","ar":"معدل سنوي","pt":"taxa anual"},{"id":"financial-option","en":"financial option","definition":"A choice involving costs, benefits, fees, rates, timing, and risk.","es":"opción financiera","fr":"option financière","ar":"خيار مالي","pt":"opção financeira"}]};
+// Unit 05 formative rubric supplement; original assignment bank preserved.
+window.LESSON_DATA.quick_checks=[{"prompt":"A $20 item sells for $30. Markup?","options":["50%","33⅓%","150%"],"answer":0,"explanation":"10÷20=0.5."},{"prompt":"Using those values, gross margin?","options":["50%","33⅓%","20%"],"answer":1,"explanation":"10÷30=1/3."},{"prompt":"Revenue $120, cost $95: profit","options":["$215","−$25","$25"],"answer":2,"explanation":"120−95=25."},{"prompt":"Fixed $40, price $9, variable $5: break-even units","options":["10","4","8"],"answer":0,"explanation":"40÷(9−5)=10."}];
+window.LESSON_DATA.reading_sections=[{"heading":"Markup and margin","body":"Markup divides the price-cost difference by cost; gross margin divides it by selling price."},{"heading":"Revenue, cost and profit","body":"Revenue is units sold times price. Profit is revenue minus total costs, including fixed and variable costs."},{"heading":"Break-even","body":"Divide fixed costs by positive contribution per unit, price minus variable cost. Round up for indivisible units."}];
+</script>
+
+<!-- =========================
+     23. LESSON ENGINE
+     ========================= -->
+<script src="https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1"></script>
+<script>window.KhaemenesMathEngine?.mount({level:"high-school",courseId:"pre-algebra",unitId:"unit-05",lessonId:"lesson-06",evidenceMode:"procedural",assessmentMode:false,closedBook:false,tools:["calculator","notepad","whiteboard","number-line"],resources:["worksheet","game"],masteryAuthority:"unit-05-core"});</script>
+<script src="../assets/lesson-engine.js"></script>
+<script>
+window.KhaemenesClassToolsConfigV1={
+ id:"math-engine",
+ match:()=>true,
+ toggleLabel:"Tools",
+ ariaLabel:"Mathematics learning tools",
+ tools:[
+  {type:"lesson-games",label:"Games",sub:""},
+  {type:"materials",label:"Materials",sub:""},
+  {type:"notes",label:"Notes",sub:""},
+  {type:"link",label:"Calculator",sub:"",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"},
+  {type:"action",label:"Translate",sub:"",action:"translate"},
+  {type:"link",label:"Parent",sub:"",href:"https://vervenveda.com/Khaemenes_Academy.github.io/family/"},
+  {type:"link",label:"Search",sub:"",href:"https://vervenveda.com/PLERASearch.github.io/"},
+  {type:"help",label:"Help",sub:""}
+ ],
+ materials:{
+  title:"Learning Materials",
+  intro:"Open resources matched to this lesson.",
+  links:[{label:"Scientific Calculator",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"}]
+ },
+ help:{
+  title:"Mathematics Tools",
+  paragraphs:[
+   "Lessons stay primary. Use tools only when they support the mathematics you are doing.",
+   "Assessment rules still apply. Closed-book assessments may restrict tools."
+  ]
+ },
+ actions:{
+  translate:()=>{document.querySelector("[data-vnv-language-slot] select,[data-vnv-language-slot] button")?.focus();
+  }
+ }
+};
+</script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="canonical-math"></script><script src="../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0"></script>
+<script>window.VNV_TICKER?.autoPopulate?.({label:"Pre-Algebra · Unit 05 · Lesson 06",max:14});</script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" defer></script>
 </body></html>
