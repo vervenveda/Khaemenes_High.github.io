@@ -1,0 +1,7 @@
+# SCI9-AV04 continuation + AV05 — cumulative regression
+
+PR #404 verified merged. Replaced one equivalent Aa × Aa probability prompt in three cumulative banks with a homozygous probability item (50%, BB or bb). New ID u04-q-q15-av04-v2 prevents reusing old answer indices. Existing active forms containing retired ID may regenerate; completed historical records untouched. Case-sensitive allele options RR/Rr/rr and AA/Aa/aa are scientifically distinct, not duplicate distractors; case-folding false positives were not changed.
+
+Executed actual repository engine v1.3.1 with all six cumulative banks and source-defined strata quotas using JavaScript and simulated localStorage: 100 forms each, 600 total, 41,400 item selections, 594 consecutive comparisons, zero ID overlap. All count, uniqueness, quota, answer mapping, session resume, response readback, completion persistence and duplicate completion assertions passed. First combined tool call timed out; two smaller batches completed. Added equivalent reproducible Node regression file; Node runner itself not executed.
+
+Limitations: not full scientific certification of legacy items or semantic duplicates; not browser, cross-tab, actual learner scope or cross-key atomicity testing. Unit/weekly/diagnostic and shared consumer regressions remain. Next: complete remaining functional checks and proceed to landing-page proofing. No engine or layout replacement.
