@@ -39,7 +39,7 @@ function guard(){
    const switchButton=document.createElement("button");switchButton.type="button";switchButton.textContent=academy?"Student Profile":"Switch legacy learner";switchButton.style.cssText="margin-left:8px;border-radius:7px;padding:6px 10px";
    if(academy)switchButton.onclick=()=>{location.href="https://vervenveda.com/Khaemenes_High.github.io/grades/grade-09/student-profile/"};else switchButton.onclick=choose;
    const restoreButton=document.createElement("button");restoreButton.type="button";restoreButton.textContent="Recover legacy";restoreButton.style.cssText="margin-left:8px;border-radius:7px;padding:6px 10px";restoreButton.onclick=recoverLegacy;
-   bar.append(name,switchButton,restoreButton);document.body.append(bar);
+   bar.append(name,switchButton,restoreButton);const mount=document.getElementById('scienceLearnerMount');if(mount){bar.removeAttribute('style');bar.className='readiness-learner-controls';mount.append(bar)}else document.body.append(bar);
   }
   return true;
  }
