@@ -1,70 +1,324 @@
-<!doctype html><html lang="en" data-theme="dark"><head>
+<!doctype html>
+<html lang="en">
+<head>
 <script src="../../../../../shared/course-entry-contract.js?v=20261012"></script>
 <script src="../../../../../shared/learner-scope-v1.js?v=20261012" data-learner-scope="pre-algebra"></script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Pre-Algebra Unit 7 Lesson 7: Formulas &amp; Multi-Variable Expressions."><meta name="theme-color" content="#0b1730"><title>Lesson 7 · Formulas &amp; Multi-Variable Expressions</title><link rel="stylesheet" href="../assets/unit.css"><style>
-.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}.lesson-main,.lesson-side{padding:1.35rem}.lesson-side{position:static;top:auto}.objective-list{display:grid;gap:.55rem;padding:0;list-style:none}.objective-list li{padding:.75rem;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}.objective-list li::before{content:"✓";margin-inline-end:.55rem;color:var(--green);font-weight:900}.warmup{display:grid;gap:.6rem}.warmup li{color:var(--muted)}.concept-grid{grid-template-columns:repeat(3,1fr)}.concept{padding:1rem}.concept h3{font-size:1.05rem;margin-bottom:.35rem}.concept p{margin:0;color:var(--muted);font-size:.84rem}.example-list{display:grid;gap:.85rem}.example{padding:1.1rem}.example h3{font-size:1.08rem;margin-bottom:.55rem}.example ol{color:var(--muted)}.answer{padding:.65rem;border-radius:9px;background:color-mix(in srgb,var(--green) 10%,var(--bg2));color:var(--green);font-weight:850}.pathway-tabs{display:flex;gap:.45rem;flex-wrap:wrap}.pathway-tabs button{min-height:40px;padding:.55rem .75rem;border:1px solid var(--line);border-radius:99px;background:var(--bg2);color:var(--muted);font-weight:850}.pathway-tabs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#16120a}.pathway-panel{margin-top:.8rem;padding:1rem;border:1px solid var(--line);border-radius:11px;background:var(--bg2);color:var(--muted)}.vocab-table{width:100%;border-collapse:collapse}.vocab-table th,.vocab-table td{padding:.65rem;border-bottom:1px solid var(--line);text-align:start}.vocab-table th{color:var(--gold2);font-size:.75rem;text-transform:uppercase}.vocab-table td{font-size:.84rem}.vocab-controls{display:flex;justify-content:flex-end;margin-bottom:.7rem}.question-list{display:grid;gap:.8rem}.question{padding:1rem;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}.question fieldset{border:0;padding:0;margin:0}.question legend{font-weight:850}.options{display:grid;gap:.45rem;margin-top:.65rem}.option{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem;border:1px solid transparent;border-radius:9px}.option:hover{border-color:var(--blue)}.feedback{margin-top:.6rem;padding:.65rem;border-radius:9px}.feedback.correct{background:color-mix(in srgb,var(--green) 12%,var(--bg2));color:var(--green)}.feedback.incorrect{background:color-mix(in srgb,var(--danger) 9%,var(--bg2));color:var(--danger)}.side-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin-top:1rem}.side-actions .btn{width:100%;min-width:0;text-align:center}.lesson-nav{display:flex;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}@media(max-width:960px){.lesson-layout{grid-template-columns:1fr}.lesson-side{position:static}.concept-grid{grid-template-columns:1fr}}
-</style><style id="khaemenes-typography-standard">
-/* Khaemenes High presentation typography · 55 / 33 / 24 / 14 px.
-   All public pages receive this local, embedded policy for offline use.
-   Only presentation changes. Existing grids, gates, learner records, assessments and STOS are preserved.
-   Font names are optional installed system fonts; no downloads or third-party font services. */
-html:root:root body {
-  font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 400 !important;
-  line-height: 1.65 !important;
-  -webkit-text-size-adjust: 100%;
-  overflow-wrap: break-word;
-}
-html:root:root body :is(button, input, select, textarea) {
-  font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
-}
-html:root:root body :is(h1, h2, h3, h4, h5, h6, .page-title, .hero-title, .brand-title, .display-title, .site-title) {
-  font-family: Cinzel, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-weight: 400 !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body :is(.eyebrow, .kicker, .dialog-eyebrow, .dialog-kicker, .worksheet-kicker) {
-  font-family: Cinzel, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-size: 55px !important;
-  font-weight: 400 !important;
-  line-height: 1.15 !important;
-  letter-spacing: .02em !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body h1 {
-  font-size: 33px !important;
-  line-height: 1.2 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-html:root:root body h2,
-html:root:root body :is(.subtitle, .hero-subtitle, .hero-sub, .academy-comment),
-html:root:root body .hero .comment {
-  font-size: 24px !important;
-  line-height: 1.35 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-/* Do not replace responsive grids or fixed elements; prevent oversized titles from
-   demanding horizontal scrolling on narrow phone and tablet displays. */
-html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-header) {
-  min-width: 0;
-}
-@media print {
-  html:root:root body { font-size: 14px !important; }
-}
-</style>
-  <script src="https://vervenveda.com/assets/vnv-333-ticker.js" data-vnv-333-ticker="official"></script>
-<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script src="https://vervenveda.com/assets/vnv-language.js" defer data-official-vnv-language="true"></script>
-<style id="unit07-lesson-centered-v1">@media screen and (max-width:960px){.side-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}.side-actions>*:last-child:nth-child(odd){grid-column:1/-1}}@media screen and (max-width:600px){.side-actions{grid-template-columns:1fr!important}.side-actions>*:last-child:nth-child(odd){grid-column:auto}}</style>
-<link rel="stylesheet" href="https://vervenveda.com/assets/khaemenes-math-engine-v2.css?v=2.2.1" data-khaemenes-math-engine-style="v2">
-<script src="../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0" defer data-prealgebra-math-v2="canonical"></script>
-</head><body><a class="skip" href="#main">Skip to main content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="../"><span class="brand-mark">K</span><span class="brand-copy"><strong>UNIT 7</strong><small>Lesson 7 · Algebraic Structure</small></span></a><div class="header-actions"><a class="nav-button secondary" href="../#lessons">All Lessons</a><a class="nav-button" href="../../../">Course Home</a><button class="theme-button" id="themeToggle" type="button">◐</button></div></div></header><main id="main"><section class="hero"><div class="wrap"><p class="eyebrow">Lesson 7 · 55–75 minutes</p><h1>Formulas &amp; Multi-Variable Expressions</h1><p class="lead">Each symbol has a meaning, and the units help verify whether the calculation makes sense.</p><div class="actions"><a class="btn primary" href="#learn">Begin Lesson</a><button class="btn" id="printLesson" type="button">Print Lesson</button></div></div></section><section id="learn"><div class="wrap lesson-layout"><article class="card lesson-main"><p class="eyebrow">Learning goals</p><ul class="objective-list" id="objectives"></ul><h2 style="margin-top:1.5rem">Warm-up</h2><ol class="warmup" id="warmup"></ol></article><section class="card lesson-side" aria-label="Your lesson record"><p class="eyebrow">Your lesson record</p><div class="field"><label for="pathwaySelect">Pathway support</label><select id="pathwaySelect"><option>Foundation</option><option selected>Core</option><option>Extended</option></select></div><p class="notice" id="lessonStatus">Complete the practice to save a lesson score.</p><div class="side-actions"><button class="btn primary" id="markComplete" type="button">Save Lesson Review</button><button class="btn" id="exportLesson" type="button">Export Lesson Record</button></div>
-</section></div>
-</section><section><div class="wrap"><div class="section-head"><p class="eyebrow">Concept development</p><h2>Build the idea before memorizing the procedure.</h2></div><div class="grid concept-grid" id="conceptGrid"></div></div></section><section><div class="wrap"><div class="section-head"><p class="eyebrow">Worked examples</p><h2>Follow the reasoning one step at a time.</h2></div><div class="example-list" id="exampleList"></div></div></section><section><div class="wrap"><div class="section-head"><p class="eyebrow">Pathway support</p><h2>Choose support or extension for this skill.</h2></div><article class="card lesson-main"><div class="pathway-tabs" id="pathwayTabs"></div><div class="pathway-panel" id="pathwayPanel"></div></article></div></section><section><div class="wrap"><div class="section-head"><p class="eyebrow">Vocabulary bridge</p><h2>Connect mathematical language across languages.</h2></div><article class="card lesson-main"><div class="vocab-controls field"><label for="vocabLanguage">Bridge language</label><select id="vocabLanguage"></select></div><table class="vocab-table"><thead><tr><th>English</th><th id="languageHeading">Translation</th><th>Meaning</th></tr></thead><tbody id="vocabBody"></tbody></table></article></div></section><section><div class="wrap"><div class="section-head"><p class="eyebrow">Global application</p><h2>Use the mathematics in a real setting.</h2></div><p class="notice" id="application"></p></div></section><section id="practice"><div class="wrap"><div class="section-head"><p class="eyebrow">Lesson practice</p><h2>Check understanding and study the explanations.</h2></div><form class="question-list" id="questionList"></form><div class="actions"><button class="btn primary" id="submitPractice" type="button">Submit Assignment</button><button class="btn" id="resetPractice" type="button">Reset Practice</button></div><p class="notice" id="scoreMessage" aria-live="polite">No practice score yet.</p></div></section><section><div class="wrap"><div class="section-head"><p class="eyebrow">Reflection</p><h2>Explain what changed in your thinking.</h2></div><article class="card lesson-main"><div class="field"><label for="reflection">What idea, strategy, or error will you remember?</label><textarea id="reflection"></textarea></div><div class="actions"><button class="btn primary" id="saveReflection" type="button">Save Reflection</button></div><p id="reflectionMessage" aria-live="polite"></p><nav class="lesson-nav"><a class="btn" id="previousLesson" href="#">← Previous</a><a class="btn primary" id="nextLesson" href="#">Next →</a></nav></article></div></section></main><footer class="footer"><div class="wrap footer-inner"><span>KH-MATH-PA-U07-L7</span><span>Local progress · Multilingual vocabulary · Printable</span></div></footer><script>window.LESSON_DATA={"id":"l07","number":7,"title":"Formulas & Multi-Variable Expressions","file":"lessons/lesson-07-formulas-multivariable-expressions.html","duration":"55–75 minutes","objectives":["Interpret variables and units in formulas.","Evaluate multi-variable formulas.","Rewrite formulas using equivalent expressions.","Compare how changing one input affects output."],"vocab_ids":["formula","dependent-variable","independent-variable","parameter","input","output","unit-analysis","substitution","sensitivity"],"warmup":["In A=lw, which variable represents output?","Evaluate P=2l+2w for l=8,w=5.","What happens to A=lw if l doubles and w stays fixed?"],"concepts":[{"heading":"A formula defines a relationship","body":"Each symbol has a meaning, and the units help verify whether the calculation makes sense."},{"heading":"Inputs determine an output","body":"Independent variables or parameters are supplied; the dependent variable is calculated."},{"heading":"Equivalent forms can reveal different features","body":"P=2l+2w and P=2(l+w) are equivalent, but the factored form emphasizes doubling a sum."},{"heading":"Structure before procedure","body":"Read the outer operation, grouping, signs, variable parts, and units before manipulating an expression. Algebraic steps must preserve the represented quantity."},{"heading":"Reasonableness & verification","body":"Predict form and magnitude, then verify equivalent forms by substitution, inverse reasoning, an area/context model, or a second method."},{"heading":"Algebra communication","body":"Define variables, name properties, preserve units, and explain why each transformation is valid rather than reporting only a final expression."}],"examples":[{"problem":"Find circumference C=2πr for r=4 cm.","steps":["Substitute 4 for r.","Multiply 2·π·4.","Report exact and approximate forms."],"answer":"C=8π cm≈25.13 cm."},{"problem":"Evaluate d=rt for r=72 km/h, t=1.75 h.","steps":["Substitute the rate and time.","Multiply.","Check units cancel to kilometers."],"answer":"d=126 km."},{"problem":"Compare A=lw when l doubles.","steps":["Original area is lw.","New area is (2l)w.","Factor the 2."],"answer":"The area doubles."},{"problem":"Model → transform → verify → interpret","steps":["Define every variable and unit.","Write the expression or formula from the structure of the situation.","Transform only with a valid property and show the step.","Verify numerically or contextually, then interpret the result."],"answer":"A strong algebraic result preserves both value and meaning."}],"pathways":{"Foundation":"Create a symbol-and-unit table before substituting.","Core":"Evaluate and interpret multi-variable formulas with units.","Extended":"Analyze sensitivity, scaling, and alternate equivalent forms."},"application":"Select a public formula from geometry, science, computing, or economics; define variables, evaluate it, and explain how one input changes the result.","questions":[{"domain":"Formula","prompt":"For P=2l+2w, l=7,w=3, P is:","options":["10","20","28","42"],"answer":1,"explanation":"14+6=20."},{"domain":"Units","prompt":"If v=d/t, distance is km and time is h, units of v are:","options":["km","h/km","km·h","km/h"],"answer":3,"explanation":"Distance divided by time."},{"domain":"Dependency","prompt":"In y=5x+2, y is usually the:","options":["dependent variable","constant","coefficient","parameter only"],"answer":0,"explanation":"y changes in response to x."},{"domain":"Scaling","prompt":"If A=lw and both l and w double, area becomes:","options":["2 times","3 times","4 times","unchanged"],"answer":2,"explanation":"(2l)(2w)=4lw."},{"domain":"Equivalent form","prompt":"Which equals 2l+2w?","options":["2lw","4(l+w)","2(l+w)","l+w+2"],"answer":2,"explanation":"Distribute 2."},{"domain":"Formula","prompt":"Using P=2l+2w, find P for l=7,w=4.","options":["22","56","11","28"],"answer":0,"explanation":"2(7)+2(4)=22."},{"domain":"Formula","prompt":"Using A=bh, find A for b=9,h=6.","options":["15","27","108","54"],"answer":3,"explanation":"Multiply base and height."},{"domain":"Formula","prompt":"Using d=rt, find d for r=45,t=2.5.","options":["47.5","112.5","90","18"],"answer":1,"explanation":"45×2.5=112.5."},{"domain":"Units","prompt":"In d=rt, if d is miles and t is hours, r is:","options":["miles per hour","hours","miles","hours per mile"],"answer":0,"explanation":"Rate units are distance/time."},{"domain":"Inputs","prompt":"In C=5n+12, n is naturally interpreted as:","options":["an equals sign","a constant","an input quantity","the output cost"],"answer":2,"explanation":"Changing n changes C."},{"domain":"Output","prompt":"In C=5n+12, C is naturally:","options":["a fixed coefficient","the dependent output","the input count","a unitless constant"],"answer":1,"explanation":"C depends on n."},{"domain":"Sensitivity","prompt":"For C=8+3n, increasing n by 1 changes C by:","options":["1","8","11","3"],"answer":3,"explanation":"Coefficient 3 is the per-unit change."},{"domain":"Multi-variable","prompt":"Evaluate V=lwh for l=5,w=3,h=2.","options":["15","60","10","30"],"answer":3,"explanation":"5×3×2=30."},{"domain":"Unit analysis","prompt":"If l,w,h are centimeters, lwh has units:","options":["cm","cm³","cm²","cm/h"],"answer":1,"explanation":"Three length factors give cubic units."},{"domain":"Equivalent formula","prompt":"Which factored form is equivalent to 2l+2w?","options":["l+w+2","4lw","2(l+w)","2lw"],"answer":2,"explanation":"Factor out 2."},{"domain":"Context","prompt":"For T=12+0.08s dollars, 0.08 most likely represents:","options":["dollars per unit of s","fixed total","number of units","a variable name"],"answer":0,"explanation":"A coefficient in a linear cost model is a rate."},{"domain":"Reasoning","prompt":"Why include units when evaluating formulas?","options":["units change arithmetic","units help interpret and check the result","units replace variables","units make every answer exact"],"answer":1,"explanation":"Dimensional meaning is a reasonableness check."},{"domain":"Error analysis","prompt":"For A=lw, a student adds l+w. Error?","options":["the formula specifies multiplication","area uses no dimensions","l and w must be equal","all formulas use addition"],"answer":0,"explanation":"Substitution preserves the formula's operations."},{"domain":"Comparison","prompt":"For y=4x+2, if x rises from 3 to 5, y rises by:","options":["4","20","2","8"],"answer":3,"explanation":"x increases 2; output increases 4×2."},{"domain":"Synthesis","prompt":"A formula is most useful when:","options":["units are omitted","only one input is allowed","variables, units, assumptions, and relationships are clear","symbols are undefined"],"answer":2,"explanation":"A model must be interpretable."}],"mastery_threshold":80,"reflection_prompt":"Choose one expression from this lesson. Describe its structure, complete a valid transformation or evaluation, identify a common error, and explain how you verified your result."};window.UNIT_MAP_FALLBACK={"schema_version":"1.0","unit":{"id":"KH-MATH-PA-U07","course":"KH-MATH-PA","number":7,"title":"Variables, Expressions & Algebraic Structure","duration_weeks":3,"recommended_sessions":15,"status":"open","essential_question":"How does algebra preserve relationships, reveal structure, and let one expression represent many possible situations?","big_ideas":["Variables can represent unknown, changing, or generalized quantities.","Terms, coefficients, constants, factors, and operations reveal an expression’s structure.","Substitution assigns values while order of operations preserves meaning.","Properties create equivalent expressions without changing value.","Algebraic models are useful only when variables, units, assumptions, and limitations are explicit."],"mastery_threshold":80,"progress_key":"khaemenes-prealgebra-unit07-progress-v1","architecture":"Open-age integrated Pre-Algebra learning: variables + translation + substitution + properties + distributive structure + like terms + formulas + modelling + reflection + mastery","tool_integration":"Calculator use is optional for checking numerical substitution; students first write the expression, substitution, algebraic steps, units, and reasonableness argument.","readiness_note":"Unit 07 develops Algebra I readiness for learners of any age. Advancement is based on demonstrated algebraic reasoning and mastery, not grade identity."},"lessons":[{"id":"l01","number":1,"title":"Variables, Terms, Coefficients & Constants","file":"lessons/lesson-01-variables-terms-coefficients-constants.html","duration":"50–65 minutes","objectives":["Identify variables, terms, coefficients, constants, factors, and operations.","Distinguish an expression from an equation.","Describe expression structure using precise language.","Interpret implicit multiplication and signs."],"vocab_ids":["variable","constant","coefficient","term","factor","expression","equation","operation","implicit-multiplication"]},{"id":"l02","number":2,"title":"Translating Words & Contexts into Expressions","file":"lessons/lesson-02-translating-words-contexts-expressions.html","duration":"50–70 minutes","objectives":["Translate verbal phrases into algebraic expressions.","Define variables with units and context.","Distinguish additive and multiplicative comparisons.","Use grouping symbols to preserve meaning."],"vocab_ids":["verbal-expression","algebraic-expression","define-a-variable","quantity","sum","difference","product","quotient","grouping-symbols"]},{"id":"l03","number":3,"title":"Evaluating Expressions by Substitution","file":"lessons/lesson-03-evaluating-expressions-substitution.html","duration":"50–70 minutes","objectives":["Substitute numerical values for variables.","Use parentheses when substituting negative values.","Apply order of operations accurately.","Evaluate multi-variable expressions with units."],"vocab_ids":["substitution","evaluate","input","output","order-of-operations","numerical-expression","replacement-value","formula"]},{"id":"l04","number":4,"title":"Properties of Operations & Equivalent Structure","file":"lessons/lesson-04-properties-operations-equivalent-structure.html","duration":"55–75 minutes","objectives":["Use commutative, associative, identity, and inverse properties.","Recognize when a property does not apply.","Rewrite expressions to calculate efficiently.","Justify equivalence using a named property."],"vocab_ids":["commutative-property","associative-property","identity-property","inverse-property","equivalent-expressions","additive-identity","multiplicative-identity","additive-inverse"]},{"id":"l05","number":5,"title":"Distributive Property & Factoring","file":"lessons/lesson-05-distributive-property-factoring.html","duration":"55–75 minutes","objectives":["Expand products using the distributive property.","Factor expressions by removing a common factor.","Handle negative factors and subtraction accurately.","Connect area models with algebraic structure."],"vocab_ids":["distributive-property","expand","factor","greatest-common-factor","factored-form","expanded-form","common-factor","area-model"]},{"id":"l06","number":6,"title":"Combining Like Terms & Simplifying Expressions","file":"lessons/lesson-06-combining-like-terms-simplifying.html","duration":"55–75 minutes","objectives":["Identify like and unlike terms.","Combine coefficients of like terms.","Simplify multi-step expressions using distribution.","Verify equivalence by substitution."],"vocab_ids":["like-terms","unlike-terms","combine-like-terms","simplify","coefficient","equivalent-expressions","standard-form-expression","verify"]},{"id":"l07","number":7,"title":"Formulas & Multi-Variable Expressions","file":"lessons/lesson-07-formulas-multivariable-expressions.html","duration":"55–75 minutes","objectives":["Interpret variables and units in formulas.","Evaluate multi-variable formulas.","Rewrite formulas using equivalent expressions.","Compare how changing one input affects output."],"vocab_ids":["formula","dependent-variable","independent-variable","parameter","input","output","unit-analysis","substitution","sensitivity"]},{"id":"l08","number":8,"title":"Structural Modelling, Patterns & Error Analysis","file":"lessons/lesson-08-structural-modelling-patterns-error-analysis.html","duration":"60–80 minutes","objectives":["Build expressions from repeated patterns and contexts.","Choose an equivalent form suited to a question.","Test algebraic claims with structure and substitution.","Identify assumptions and limitations in models."],"vocab_ids":["algebraic-model","pattern-rule","explicit-expression","equivalent-form","counterexample","assumption","constraint","domain","error-analysis"]}],"practice":[{"id":"foundation","title":"Foundation Practice","file":"practice/foundation.html","question_count":15,"support":"Guided vocabulary, translation, substitution, and like-term practice."},{"id":"core","title":"Core Practice","file":"practice/core.html","question_count":18,"support":"Complete practice across expression structure and modelling."},{"id":"extended","title":"Extended Practice","file":"practice/extended.html","question_count":18,"support":"Proof, counterexamples, parameter reasoning, and model critique."}],"assessment":{"title":"Unit 7 Mastery Check","file":"assessment/mastery-check.html","question_count":24,"threshold":80},"project":{"title":"Algebraic Model & Design Investigation","file":"projects/algebraic-model-design-investigation.html"},"printables":{"hub":"worksheets/index.html","lesson_worksheets":["worksheets/lesson-01-worksheet.html","worksheets/lesson-02-worksheet.html","worksheets/lesson-03-worksheet.html","worksheets/lesson-04-worksheet.html","worksheets/lesson-05-worksheet.html","worksheets/lesson-06-worksheet.html","worksheets/lesson-07-worksheet.html","worksheets/lesson-08-worksheet.html"],"cumulative_review":"worksheets/unit-07-cumulative-review.html","project_planner":"worksheets/algebraic-modelling-investigation-planner.html","teacher_answer_key":"worksheets/teacher-answer-key.html"}};</script><script src="../assets/lesson-engine.js"></script><!-- KHAEMENES_HIGH_FORMATIVE_EVIDENCE_V1 -->
-<script src="../../../../../shared/high-school-learning-context-v1.js"></script>
-<script src="../../../../../shared/high-school-formative-evidence-v1.js"></script>
+<!-- KHAEMENES_HIGH_FORMATIVE_EVIDENCE_V1 -->
+<script src="../../../../../shared/high-school-learning-context-v1.js" defer></script>
+<script src="../../../../../shared/high-school-formative-evidence-v1.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Pre-Algebra Unit 7 Lesson 7: Formulas &amp; Multi-Variable Expressions.">
+  <meta name="theme-color" content="#202724">
+  <title>Pre Algebra · Lesson 7 · Formulas &amp; Multi-Variable Expressions</title>
+
+  <link rel="stylesheet" href="https://vervenveda.com/assets/khaemenes-math-engine-v2.css?v=2.2.1" data-khaemenes-math-engine-style="v2.2.1">
+<style id="math-lesson-shell-style">html:root body #vnvClassToolsToggle{box-sizing:border-box!important;width:72px!important;min-height:44px!important;height:44px!important;padding:4px!important;border-radius:7px!important;font-size:16px!important}
+body > footer.kme-footer{text-align:center;background:#243038;color:#fff8e9;font-size:14px;line-height:1.5;padding:24px 16px!important}body > footer.kme-footer p{font-size:14px!important;color:#fff8e9!important;margin:4px 0}</style>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const anchor=document.getElementById("mathLessonChrome");try{window.VNV333Ticker?.mount();const a=document.getElementById("vnv333NetworkTicker");if(a)document.body.insertBefore(a,anchor);window.VNV_TICKER?.autoPopulate({label:"Mathematics Lesson Quick Links",max:14,before:"#mathLessonChrome"});const b=document.getElementById("vnvTickerAutoPopulate");if(b)document.body.insertBefore(b,anchor);window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Mathematics",icon:"K",home:"https://vervenveda.com/",actions:[]});const h=document.getElementById("vnvHeaderAutoPopulate");if(h)document.body.insertBefore(h,anchor)}catch(e){console.warn("Lesson chrome unavailable",e)}},{once:true});</script>
+</head>
+
+<body><div id="mathLessonChrome" hidden></div>
+  <nav class="kme-breadcrumb-bar" aria-label="Lesson breadcrumb">
+    <div class="breadcrumb">
+      <a href="../../../">Pre Algebra</a>
+      <span aria-hidden="true">›</span>
+      <a href="../">Unit 7</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Lesson 7</span>
+    </div>
+  </nav>
+
+  <main id="main" class="khaemenes-math-engine" data-khaemenes-math-engine="2.2.1" data-engine-owner="canonical">
+    <div class="kme-status" role="status">
+      Live lesson · Local progress and lesson evidence may be saved on this device
+    </div>
+
+    <header class="hero kme-hero">
+      <div class="wrap">
+        <p class="academy-eyebrow">Khaemenes Academy</p>
+        <h1>Pre Algebra</h1>
+        <p class="course-subtitle">High School Mathematics</p>
+        <p class="lesson-identity">Unit 07 · Lesson 07 · Formulas &amp; Multi-Variable Expressions</p>
+        <p class="essential-question">Each symbol has a meaning, and the units help verify whether the calculation makes sense.</p>
+
+        <nav class="actions kme-hero-actions" aria-label="Lesson shortcuts">
+          <a class="btn" href="#learn">Main Lesson</a>
+          <a class="btn" href="#reading">Reading Room</a>
+          <a class="btn" href="#math-break">Learning Game</a>
+          <button class="btn" id="printLesson" type="button">Print Lesson</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="kme-section" id="learn" data-math-phase="remember" aria-label="Lesson opening">
+      <div class="wrap kme-opening-stack">
+        <details class="kme-lesson-accordion" data-checklist-section="learning-goals-warmup">
+          <summary>Learning Goals &amp; Warm-up</summary>
+          <div class="kme-accordion-body">
+            <section class="lesson-main" aria-labelledby="learningGoalsTitle">
+              <h2 id="learningGoalsTitle" class="card-title">Learning Goals</h2>
+              <ul class="objective-list" id="objectives"></ul>
+
+              <h2 class="card-title">Warm-up</h2>
+              <ol class="warmup" id="warmup"></ol>
+            </section>
+          </div>
+        </details>
+
+        <details class="kme-lesson-accordion" data-checklist-section="lesson-record">
+          <summary>Your Lesson Record</summary>
+          <div class="kme-accordion-body">
+            <section class="lesson-side" aria-label="Your lesson record">
+              <div class="field">
+                <label for="pathwaySelect">Pathway Support</label>
+                <select id="pathwaySelect">
+                  <option>Foundation</option>
+                  <option selected>Core</option>
+                  <option>Extended</option>
+                </select>
+              </div>
+
+              <p class="notice" id="lessonStatus">Complete the practice to save a lesson score.</p>
+
+              <div class="side-actions"><a class="btn" href="#reading">Reading</a><a class="btn" href="#reasoning-lab">Interactive Lab</a><a class="btn" href="#math-break">Math Break</a><a class="btn" href="#practice">Practice</a><button class="btn" id="markComplete" type="button">Save Lesson Review</button><button class="btn" id="exportLesson" type="button">Export Lesson Record</button></div>
+            </section>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="learn" aria-labelledby="conceptTitle"><div class="wrap"><header class="section-head"><h2 id="conceptTitle">Concept Development</h2><p>Build algebraic structure and reasoning before applying a procedure.</p></header><div class="concept-grid" id="conceptGrid"></div></div></section>
+
+    <section class="kme-section" id="reading" data-math-phase="learn"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="reading-room"><summary>Reading Room</summary><div class="kme-accordion-body"><header class="section-head"><p>Read these ideas before the laboratory.</p></header><div class="reading-stack" id="readingSections"></div></div></details></div></section>
+
+    <section class="kme-section" id="reasoning-lab" data-math-phase="learn"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="interactive-lab"><summary>Interactive Formulas &amp; Inputs Lab</summary><div class="kme-accordion-body"><div class="section-head"><p class="eyebrow">Deeper instruction · Unit 07</p><h2 id="reasoning-lab-title">Model, calculate, and verify</h2><p>Record the mathematical model and justify each operation.</p></div><article class="card lesson-main"><h3>Explore and verify</h3><p>For a rectangle use P=2l+2w and A=lw. Set l=6 m and w=4 m, then double l only. Compare how perimeter and area change.</p><details><summary>Check your reasoning</summary><p>P goes from 20 m to 32 m; A goes from 24 m² to 48 m². Area doubles but perimeter does not.</p></details><p class="notice">This unscored investigation does not change official mastery.</p></article></div></details></div></section>
+
+    <section class="kme-section" data-math-phase="guided"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="quick-check"><summary>Quick Check</summary><div class="kme-accordion-body"><header class="section-head"><p>Try four ideas before the worked examples.</p></header><p class="help-text">This check is for practice and is not graded.</p><div class="quick-check-grid" id="quickCheckList"></div></div></details></div></section>
+
+    <section class="kme-section" aria-labelledby="resetTitle">
+      <div class="wrap">
+        <div class="pause-card">
+          <h2 id="resetTitle" class="card-title">3-Minute Reset</h2>
+          <p>Step away from the screen for three minutes. Rest your eyes, stretch your shoulders and hands, get a sip of water if you need one, then return ready to continue. This pause is part of the lesson—not lost time.</p><p>When you return, explain one formulas & inputs idea from this lesson.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kme-section" id="math-break" data-math-phase="practice-break"><div class="wrap"><div class="section-head"><p class="eyebrow">Math break · optional skill game</p><h2>Equation Balance Lab</h2><p>Practice this lesson's skill in a focused optional activity.</p></div><article class="card lesson-main"><p class="notice">This practice game is optional. Its local score is separate from the lesson record and does not change the 80% mastery gate.</p><div class="actions"><a class="btn primary" href="../../../../assets/learning-games/equation-balance-lab/index.html?course=prealgebra&amp;unit=07&amp;lesson=07&amp;mode=literal-formulas">Open Equation Balance Lab</a></div></article></div></section>
+
+    <section class="kme-section" data-math-phase="worked-example" aria-labelledby="examplesTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="worked-examples">
+          <summary id="examplesTitle">Worked Examples</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Follow the reasoning step by step.</p></header>
+            <div class="example-list" id="exampleList"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="guided" aria-labelledby="pathwayTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="pathway-support">
+          <summary id="pathwayTitle">Pathway Support</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Choose the amount of support that helps you think.</p></header>
+            <article class="card">
+              <div class="pathway-tabs" id="pathwayTabs"></div>
+              <div class="pathway-panel" id="pathwayPanel"></div>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="reference" aria-labelledby="vocabTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="vocabulary-bridge">
+          <summary id="vocabTitle">Vocabulary Bridge</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Connect mathematical language across languages.</p></header>
+            <article class="card vocab-card">
+              <div class="vocab-toolbar">
+                <div class="field vocab-field">
+                  <label for="vocabLanguage">Bridge Language</label>
+                  <select id="vocabLanguage"></select>
+                </div>
+              </div>
+              <div class="table-scroll" tabindex="0" aria-label="Vocabulary table">
+                <table class="vocab-table">
+                  <thead><tr><th>English</th><th id="languageHeading">Translation</th><th>Meaning</th></tr></thead>
+                  <tbody id="vocabBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="apply" aria-labelledby="applicationTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="global-application">
+          <summary id="applicationTitle">Global Application</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Apply algebraic structure in a real setting.</p></header>
+            <p class="notice" id="application"></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="guided" aria-labelledby="notesTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="guided-notes">
+          <summary id="notesTitle">Guided Notes</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Translate the idea into your own language.</p></header>
+            <article class="card guided-note">
+              <div class="field">
+                <label for="guidedNotes">Compare P and A for a 5 m by 3 m rectangle before and after doubling both dimensions.</label>
+                <textarea id="guidedNotes"></textarea>
+              </div>
+              <div class="actions kme-field-actions">
+                <button class="btn" id="saveNotes" type="button">Save Guided Notes</button>
+              </div>
+              <p id="notesMessage" aria-live="polite"></p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" id="practice" data-math-phase="your-turn" aria-labelledby="practiceTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="lesson-practice">
+          <summary id="practiceTitle">Lesson Practice</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head">
+              <p>Check understanding across 20 questions and study every explanation.</p>
+              <p class="help-text">Reach <strong data-mastery-threshold>80%</strong> to unlock Lesson 8.</p>
+            </header>
+
+            <div class="practice-meter" aria-label="Practice completion">
+              <div class="practice-meter-row">
+                <strong>Practice Progress</strong>
+                <span id="practiceProgressLabel">0 of 20 answered</span>
+              </div>
+              <div class="progress-track" id="practiceProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            </div>
+
+            <form class="question-list" id="questionList"></form>
+
+            <div class="actions kme-practice-actions">
+              <button class="btn" id="submitPractice" type="button">Submit Assignment</button>
+              <button class="btn" id="resetPractice" type="button">Reset Practice</button>
+            </div>
+            <p class="notice" id="scoreMessage" aria-live="polite">No practice score yet.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="exit" aria-labelledby="reflectionTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="reflection">
+          <summary id="reflectionTitle">Reflection</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Explain what changed in your thinking.</p></header>
+            <article class="card">
+              <div class="field">
+                <label for="reflection">Choose one expression from this lesson. Describe its structure, complete a valid transformation or evaluation, identify a common error, and explain how you verified your result.</label>
+                <textarea id="reflection"></textarea>
+              </div>
+              <div class="actions kme-field-actions">
+                <button class="btn" id="saveReflection" type="button">Save Reflection</button>
+              </div>
+              <p id="reflectionMessage" aria-live="polite"></p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" id="lessonCompletion" aria-labelledby="lessonCompletionTitle">
+      <div class="wrap">
+        <article class="kme-completion-card">
+          <header class="section-head">
+            <h2 id="lessonCompletionTitle">Lesson Completion Checklist</h2>
+            <p>Complete every required section and reach at least 80% mastery before moving forward.</p>
+          </header>
+          <div id="lessonCompletionChecklist" class="kme-completion-list" aria-live="polite"></div>
+          <div class="kme-completion-status" id="lessonCompletionStatus" role="status"></div>
+          <nav class="lesson-nav" aria-label="Lesson navigation">
+            <a class="btn" id="previousLesson" href="#">Previous Lesson</a>
+            <a class="btn" id="nextLesson" href="#">Next Lesson</a>
+          </nav>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kme-footer">
+    <p>Khaemenes Academy · Pre Algebra · Unit 07 · Lesson 07</p>
+    <p>Local progress · 80% mastery · Multilingual vocabulary · Printable</p>
+  </footer>
+<script>window.LESSON_DATA={"id":"l07","number":7,"title":"Formulas & Multi-Variable Expressions","file":"lessons/lesson-07-formulas-multivariable-expressions.html","duration":"55–75 minutes","objectives":["Interpret variables and units in formulas.","Evaluate multi-variable formulas.","Rewrite formulas using equivalent expressions.","Compare how changing one input affects output."],"vocab_ids":["formula","dependent-variable","independent-variable","parameter","input","output","unit-analysis","substitution","sensitivity"],"warmup":["In A=lw, which variable represents output?","Evaluate P=2l+2w for l=8,w=5.","What happens to A=lw if l doubles and w stays fixed?"],"concepts":[{"heading":"A formula defines a relationship","body":"Each symbol has a meaning, and the units help verify whether the calculation makes sense."},{"heading":"Inputs determine an output","body":"Independent variables or parameters are supplied; the dependent variable is calculated."},{"heading":"Equivalent forms can reveal different features","body":"P=2l+2w and P=2(l+w) are equivalent, but the factored form emphasizes doubling a sum."},{"heading":"Structure before procedure","body":"Read the outer operation, grouping, signs, variable parts, and units before manipulating an expression. Algebraic steps must preserve the represented quantity."},{"heading":"Reasonableness & verification","body":"Predict form and magnitude, then verify equivalent forms by substitution, inverse reasoning, an area/context model, or a second method."},{"heading":"Algebra communication","body":"Define variables, name properties, preserve units, and explain why each transformation is valid rather than reporting only a final expression."}],"examples":[{"problem":"Find circumference C=2πr for r=4 cm.","steps":["Substitute 4 for r.","Multiply 2·π·4.","Report exact and approximate forms."],"answer":"C=8π cm≈25.13 cm."},{"problem":"Evaluate d=rt for r=72 km/h, t=1.75 h.","steps":["Substitute the rate and time.","Multiply.","Check units cancel to kilometers."],"answer":"d=126 km."},{"problem":"Compare A=lw when l doubles.","steps":["Original area is lw.","New area is (2l)w.","Factor the 2."],"answer":"The area doubles."},{"problem":"Model → transform → verify → interpret","steps":["Define every variable and unit.","Write the expression or formula from the structure of the situation.","Transform only with a valid property and show the step.","Verify numerically or contextually, then interpret the result."],"answer":"A strong algebraic result preserves both value and meaning."}],"pathways":{"Foundation":"Create a symbol-and-unit table before substituting.","Core":"Evaluate and interpret multi-variable formulas with units.","Extended":"Analyze sensitivity, scaling, and alternate equivalent forms."},"application":"Select a public formula from geometry, science, computing, or economics; define variables, evaluate it, and explain how one input changes the result.","questions":[{"domain":"Formula","prompt":"For P=2l+2w, l=7,w=3, P is:","options":["10","20","28","42"],"answer":1,"explanation":"14+6=20."},{"domain":"Units","prompt":"If v=d/t, distance is km and time is h, units of v are:","options":["km","h/km","km·h","km/h"],"answer":3,"explanation":"Distance divided by time."},{"domain":"Dependency","prompt":"In y=5x+2, y is usually the:","options":["dependent variable","constant","coefficient","parameter only"],"answer":0,"explanation":"y changes in response to x."},{"domain":"Scaling","prompt":"If A=lw and both l and w double, area becomes:","options":["2 times","3 times","4 times","unchanged"],"answer":2,"explanation":"(2l)(2w)=4lw."},{"domain":"Equivalent form","prompt":"Which equals 2l+2w?","options":["2lw","4(l+w)","2(l+w)","l+w+2"],"answer":2,"explanation":"Distribute 2."},{"domain":"Formula","prompt":"Using P=2l+2w, find P for l=7,w=4.","options":["22","56","11","28"],"answer":0,"explanation":"2(7)+2(4)=22."},{"domain":"Formula","prompt":"Using A=bh, find A for b=9,h=6.","options":["15","27","108","54"],"answer":3,"explanation":"Multiply base and height."},{"domain":"Formula","prompt":"Using d=rt, find d for r=45,t=2.5.","options":["47.5","112.5","90","18"],"answer":1,"explanation":"45×2.5=112.5."},{"domain":"Units","prompt":"In d=rt, if d is miles and t is hours, r is:","options":["miles per hour","hours","miles","hours per mile"],"answer":0,"explanation":"Rate units are distance/time."},{"domain":"Inputs","prompt":"In C=5n+12, n is naturally interpreted as:","options":["an equals sign","a constant","an input quantity","the output cost"],"answer":2,"explanation":"Changing n changes C."},{"domain":"Output","prompt":"In C=5n+12, C is naturally:","options":["a fixed coefficient","the dependent output","the input count","a unitless constant"],"answer":1,"explanation":"C depends on n."},{"domain":"Sensitivity","prompt":"For C=8+3n, increasing n by 1 changes C by:","options":["1","8","11","3"],"answer":3,"explanation":"Coefficient 3 is the per-unit change."},{"domain":"Multi-variable","prompt":"Evaluate V=lwh for l=5,w=3,h=2.","options":["15","60","10","30"],"answer":3,"explanation":"5×3×2=30."},{"domain":"Unit analysis","prompt":"If l,w,h are centimeters, lwh has units:","options":["cm","cm³","cm²","cm/h"],"answer":1,"explanation":"Three length factors give cubic units."},{"domain":"Equivalent formula","prompt":"Which factored form is equivalent to 2l+2w?","options":["l+w+2","4lw","2(l+w)","2lw"],"answer":2,"explanation":"Factor out 2."},{"domain":"Context","prompt":"For T=12+0.08s dollars, 0.08 most likely represents:","options":["dollars per unit of s","fixed total","number of units","a variable name"],"answer":0,"explanation":"A coefficient in a linear cost model is a rate."},{"domain":"Reasoning","prompt":"Why include units when evaluating formulas?","options":["units change arithmetic","units help interpret and check the result","units replace variables","units make every answer exact"],"answer":1,"explanation":"Dimensional meaning is a reasonableness check."},{"domain":"Error analysis","prompt":"For A=lw, a student adds l+w. Error?","options":["the formula specifies multiplication","area uses no dimensions","l and w must be equal","all formulas use addition"],"answer":0,"explanation":"Substitution preserves the formula's operations."},{"domain":"Comparison","prompt":"For y=4x+2, if x rises from 3 to 5, y rises by:","options":["4","20","2","8"],"answer":3,"explanation":"x increases 2; output increases 4×2."},{"domain":"Synthesis","prompt":"A formula is most useful when:","options":["units are omitted","only one input is allowed","variables, units, assumptions, and relationships are clear","symbols are undefined"],"answer":2,"explanation":"A model must be interpretable."}],"mastery_threshold":80,"reflection_prompt":"Choose one expression from this lesson. Describe its structure, complete a valid transformation or evaluation, identify a common error, and explain how you verified your result."};window.UNIT_MAP_FALLBACK={"schema_version":"1.0","unit":{"id":"KH-MATH-PA-U07","course":"KH-MATH-PA","number":7,"title":"Variables, Expressions & Algebraic Structure","duration_weeks":3,"recommended_sessions":15,"status":"open","essential_question":"How does algebra preserve relationships, reveal structure, and let one expression represent many possible situations?","big_ideas":["Variables can represent unknown, changing, or generalized quantities.","Terms, coefficients, constants, factors, and operations reveal an expression’s structure.","Substitution assigns values while order of operations preserves meaning.","Properties create equivalent expressions without changing value.","Algebraic models are useful only when variables, units, assumptions, and limitations are explicit."],"mastery_threshold":80,"progress_key":"khaemenes-prealgebra-unit07-progress-v1","architecture":"Open-age integrated Pre-Algebra learning: variables + translation + substitution + properties + distributive structure + like terms + formulas + modelling + reflection + mastery","tool_integration":"Calculator use is optional for checking numerical substitution; students first write the expression, substitution, algebraic steps, units, and reasonableness argument.","readiness_note":"Unit 07 develops Algebra I readiness for learners of any age. Advancement is based on demonstrated algebraic reasoning and mastery, not grade identity."},"lessons":[{"id":"l01","number":1,"title":"Variables, Terms, Coefficients & Constants","file":"lessons/lesson-01-variables-terms-coefficients-constants.html","duration":"50–65 minutes","objectives":["Identify variables, terms, coefficients, constants, factors, and operations.","Distinguish an expression from an equation.","Describe expression structure using precise language.","Interpret implicit multiplication and signs."],"vocab_ids":["variable","constant","coefficient","term","factor","expression","equation","operation","implicit-multiplication"]},{"id":"l02","number":2,"title":"Translating Words & Contexts into Expressions","file":"lessons/lesson-02-translating-words-contexts-expressions.html","duration":"50–70 minutes","objectives":["Translate verbal phrases into algebraic expressions.","Define variables with units and context.","Distinguish additive and multiplicative comparisons.","Use grouping symbols to preserve meaning."],"vocab_ids":["verbal-expression","algebraic-expression","define-a-variable","quantity","sum","difference","product","quotient","grouping-symbols"]},{"id":"l03","number":3,"title":"Evaluating Expressions by Substitution","file":"lessons/lesson-03-evaluating-expressions-substitution.html","duration":"50–70 minutes","objectives":["Substitute numerical values for variables.","Use parentheses when substituting negative values.","Apply order of operations accurately.","Evaluate multi-variable expressions with units."],"vocab_ids":["substitution","evaluate","input","output","order-of-operations","numerical-expression","replacement-value","formula"]},{"id":"l04","number":4,"title":"Properties of Operations & Equivalent Structure","file":"lessons/lesson-04-properties-operations-equivalent-structure.html","duration":"55–75 minutes","objectives":["Use commutative, associative, identity, and inverse properties.","Recognize when a property does not apply.","Rewrite expressions to calculate efficiently.","Justify equivalence using a named property."],"vocab_ids":["commutative-property","associative-property","identity-property","inverse-property","equivalent-expressions","additive-identity","multiplicative-identity","additive-inverse"]},{"id":"l05","number":5,"title":"Distributive Property & Factoring","file":"lessons/lesson-05-distributive-property-factoring.html","duration":"55–75 minutes","objectives":["Expand products using the distributive property.","Factor expressions by removing a common factor.","Handle negative factors and subtraction accurately.","Connect area models with algebraic structure."],"vocab_ids":["distributive-property","expand","factor","greatest-common-factor","factored-form","expanded-form","common-factor","area-model"]},{"id":"l06","number":6,"title":"Combining Like Terms & Simplifying Expressions","file":"lessons/lesson-06-combining-like-terms-simplifying.html","duration":"55–75 minutes","objectives":["Identify like and unlike terms.","Combine coefficients of like terms.","Simplify multi-step expressions using distribution.","Verify equivalence by substitution."],"vocab_ids":["like-terms","unlike-terms","combine-like-terms","simplify","coefficient","equivalent-expressions","standard-form-expression","verify"]},{"id":"l07","number":7,"title":"Formulas & Multi-Variable Expressions","file":"lessons/lesson-07-formulas-multivariable-expressions.html","duration":"55–75 minutes","objectives":["Interpret variables and units in formulas.","Evaluate multi-variable formulas.","Rewrite formulas using equivalent expressions.","Compare how changing one input affects output."],"vocab_ids":["formula","dependent-variable","independent-variable","parameter","input","output","unit-analysis","substitution","sensitivity"]},{"id":"l08","number":8,"title":"Structural Modelling, Patterns & Error Analysis","file":"lessons/lesson-08-structural-modelling-patterns-error-analysis.html","duration":"60–80 minutes","objectives":["Build expressions from repeated patterns and contexts.","Choose an equivalent form suited to a question.","Test algebraic claims with structure and substitution.","Identify assumptions and limitations in models."],"vocab_ids":["algebraic-model","pattern-rule","explicit-expression","equivalent-form","counterexample","assumption","constraint","domain","error-analysis"]}],"practice":[{"id":"foundation","title":"Foundation Practice","file":"practice/foundation.html","question_count":15,"support":"Guided vocabulary, translation, substitution, and like-term practice."},{"id":"core","title":"Core Practice","file":"practice/core.html","question_count":18,"support":"Complete practice across expression structure and modelling."},{"id":"extended","title":"Extended Practice","file":"practice/extended.html","question_count":18,"support":"Proof, counterexamples, parameter reasoning, and model critique."}],"assessment":{"title":"Unit 7 Mastery Check","file":"assessment/mastery-check.html","question_count":24,"threshold":80},"project":{"title":"Algebraic Model & Design Investigation","file":"projects/algebraic-model-design-investigation.html"},"printables":{"hub":"worksheets/index.html","lesson_worksheets":["worksheets/lesson-01-worksheet.html","worksheets/lesson-02-worksheet.html","worksheets/lesson-03-worksheet.html","worksheets/lesson-04-worksheet.html","worksheets/lesson-05-worksheet.html","worksheets/lesson-06-worksheet.html","worksheets/lesson-07-worksheet.html","worksheets/lesson-08-worksheet.html"],"cumulative_review":"worksheets/unit-07-cumulative-review.html","project_planner":"worksheets/algebraic-modelling-investigation-planner.html","teacher_answer_key":"worksheets/teacher-answer-key.html"}};window.VOCAB_FALLBACK={"schema_version":"1.0","languages":{"en":"English","es":"Español","fr":"Français","ar":"العربية","pt":"Português"},"terms":[{"id":"variable","en":"Variable","es":"variable","fr":"variable","ar":"متغير","pt":"variável","definition":"A symbol representing an unknown, changing, or generalized quantity."},{"id":"constant","en":"Constant","es":"constante","fr":"constante","ar":"ثابت","pt":"constante","definition":"A value that does not change within an expression or model."},{"id":"coefficient","en":"Coefficient","es":"coeficiente","fr":"coefficient","ar":"معامل","pt":"coeficiente","definition":"A numerical factor multiplying a variable term."},{"id":"term","en":"Term","es":"término","fr":"terme","ar":"حد","pt":"termo","definition":"One additive part of an expression."},{"id":"factor","en":"Factor","es":"factor","fr":"facteur","ar":"عامل","pt":"fator","definition":"A quantity multiplied by another quantity."},{"id":"expression","en":"Expression","es":"expresión","fr":"expression","ar":"تعبير","pt":"expressão","definition":"A mathematical phrase made of numbers, variables, and operations."},{"id":"equation","en":"Equation","es":"ecuación","fr":"équation","ar":"معادلة","pt":"equação","definition":"A statement that two expressions are equal."},{"id":"operation","en":"Operation","es":"operación","fr":"opération","ar":"عملية","pt":"operação","definition":"A mathematical action such as addition or multiplication."},{"id":"implicit-multiplication","en":"Implicit multiplication","es":"multiplicación implícita","fr":"multiplication implicite","ar":"ضرب ضمني","pt":"multiplicação implícita","definition":"Multiplication shown without a multiplication symbol."},{"id":"verbal-expression","en":"Verbal expression","es":"expresión verbal","fr":"expression verbale","ar":"تعبير لفظي","pt":"expressão verbal","definition":"A quantity described with words."},{"id":"algebraic-expression","en":"Algebraic expression","es":"expresión algebraica","fr":"expression algébrique","ar":"تعبير جبري","pt":"expressão algébrica","definition":"A quantity represented with symbols and operations."},{"id":"define-a-variable","en":"Define a variable","es":"definir una variable","fr":"définir une variable","ar":"تعريف متغير","pt":"definir uma variável","definition":"State what a variable represents, including units when needed."},{"id":"quantity","en":"Quantity","es":"cantidad","fr":"quantité","ar":"كمية","pt":"quantidade","definition":"An amount that can be measured or counted."},{"id":"sum","en":"Sum","es":"suma","fr":"somme","ar":"مجموع","pt":"soma","definition":"The result of addition."},{"id":"difference","en":"Difference","es":"diferencia","fr":"différence","ar":"فرق","pt":"diferença","definition":"The result of subtraction."},{"id":"product","en":"Product","es":"producto","fr":"produit","ar":"حاصل الضرب","pt":"produto","definition":"The result of multiplication."},{"id":"quotient","en":"Quotient","es":"cociente","fr":"quotient","ar":"ناتج القسمة","pt":"quociente","definition":"The result of division."},{"id":"grouping-symbols","en":"Grouping symbols","es":"símbolos de agrupación","fr":"symboles de groupement","ar":"رموز التجميع","pt":"símbolos de agrupamento","definition":"Symbols such as parentheses that preserve operation structure."},{"id":"substitution","en":"Substitution","es":"sustitución","fr":"substitution","ar":"تعويض","pt":"substituição","definition":"Replacing a variable with a specified value."},{"id":"evaluate","en":"Evaluate","es":"evaluar","fr":"évaluer","ar":"تقييم","pt":"avaliar","definition":"Find the numerical value of an expression."},{"id":"input","en":"Input","es":"entrada","fr":"entrée","ar":"مدخل","pt":"entrada","definition":"A value supplied to a rule or formula."},{"id":"output","en":"Output","es":"salida","fr":"sortie","ar":"مخرج","pt":"saída","definition":"A value produced by a rule or formula."},{"id":"order-of-operations","en":"Order of operations","es":"orden de operaciones","fr":"ordre des opérations","ar":"ترتيب العمليات","pt":"ordem das operações","definition":"The agreed sequence for evaluating operations."},{"id":"numerical-expression","en":"Numerical expression","es":"expresión numérica","fr":"expression numérique","ar":"تعبير عددي","pt":"expressão numérica","definition":"An expression containing numbers and operations but no variables."},{"id":"replacement-value","en":"Replacement value","es":"valor de reemplazo","fr":"valeur de remplacement","ar":"قيمة التعويض","pt":"valor de substituição","definition":"The value substituted for a variable."},{"id":"formula","en":"Formula","es":"fórmula","fr":"formule","ar":"صيغة","pt":"fórmula","definition":"An equation that describes a relationship among quantities."},{"id":"commutative-property","en":"Commutative property","es":"propiedad conmutativa","fr":"propriété commutative","ar":"خاصية الإبدال","pt":"propriedade comutativa","definition":"A property allowing addition or multiplication order to change."},{"id":"associative-property","en":"Associative property","es":"propiedad asociativa","fr":"propriété associative","ar":"خاصية التجميع","pt":"propriedade associativa","definition":"A property allowing addition or multiplication grouping to change."},{"id":"identity-property","en":"Identity property","es":"propiedad de identidad","fr":"propriété d’identité","ar":"خاصية المحايد","pt":"propriedade de identidade","definition":"A property involving 0 for addition or 1 for multiplication."},{"id":"inverse-property","en":"Inverse property","es":"propiedad inversa","fr":"propriété inverse","ar":"خاصية المعكوس","pt":"propriedade inversa","definition":"A property pairing a value with an opposite or reciprocal."},{"id":"equivalent-expressions","en":"Equivalent expressions","es":"expresiones equivalentes","fr":"expressions équivalentes","ar":"تعبيرات متكافئة","pt":"expressões equivalentes","definition":"Expressions with the same value for every allowed input."},{"id":"additive-identity","en":"Additive identity","es":"identidad aditiva","fr":"identité additive","ar":"المحايد الجمعي","pt":"identidade aditiva","definition":"Zero, because adding it preserves value."},{"id":"multiplicative-identity","en":"Multiplicative identity","es":"identidad multiplicativa","fr":"identité multiplicative","ar":"المحايد الضربي","pt":"identidade multiplicativa","definition":"One, because multiplying by it preserves value."},{"id":"additive-inverse","en":"Additive inverse","es":"inverso aditivo","fr":"inverse additif","ar":"المعكوس الجمعي","pt":"inverso aditivo","definition":"A number that sums with another number to make zero."},{"id":"distributive-property","en":"Distributive property","es":"propiedad distributiva","fr":"propriété distributive","ar":"خاصية التوزيع","pt":"propriedade distributiva","definition":"A property multiplying a factor by every term in a group."},{"id":"expand","en":"Expand","es":"expandir","fr":"développer","ar":"نشر","pt":"expandir","definition":"Rewrite a product as a sum or difference."},{"id":"greatest-common-factor","en":"Greatest common factor","es":"máximo factor común","fr":"plus grand facteur commun","ar":"العامل المشترك الأكبر","pt":"máximo fator comum","definition":"The greatest factor shared by all terms."},{"id":"factored-form","en":"Factored form","es":"forma factorizada","fr":"forme factorisée","ar":"الصيغة المحللة","pt":"forma fatorada","definition":"An expression written as a product of factors."},{"id":"expanded-form","en":"Expanded form","es":"forma desarrollada","fr":"forme développée","ar":"الصيغة المنشورة","pt":"forma expandida","definition":"An expression written without distributive grouping."},{"id":"common-factor","en":"Common factor","es":"factor común","fr":"facteur commun","ar":"عامل مشترك","pt":"fator comum","definition":"A factor shared by two or more terms."},{"id":"area-model","en":"Area model","es":"modelo de área","fr":"modèle d’aire","ar":"نموذج المساحة","pt":"modelo de área","definition":"A rectangle model connecting multiplication and distribution."},{"id":"like-terms","en":"Like terms","es":"términos semejantes","fr":"termes semblables","ar":"حدود متشابهة","pt":"termos semelhantes","definition":"Terms with exactly the same variable part."},{"id":"unlike-terms","en":"Unlike terms","es":"términos no semejantes","fr":"termes non semblables","ar":"حدود غير متشابهة","pt":"termos não semelhantes","definition":"Terms with different variable parts."},{"id":"combine-like-terms","en":"Combine like terms","es":"combinar términos semejantes","fr":"réduire les termes semblables","ar":"جمع الحدود المتشابهة","pt":"combinar termos semelhantes","definition":"Add or subtract coefficients of like terms."},{"id":"simplify","en":"Simplify","es":"simplificar","fr":"simplifier","ar":"تبسيط","pt":"simplificar","definition":"Rewrite an expression in a more useful equivalent form."},{"id":"standard-form-expression","en":"Standard form of an expression","es":"forma estándar de una expresión","fr":"forme standard d’une expression","ar":"الصيغة القياسية للتعبير","pt":"forma padrão de uma expressão","definition":"An agreed organized form for an expression."},{"id":"verify","en":"Verify","es":"verificar","fr":"vérifier","ar":"تحقق","pt":"verificar","definition":"Check that a result or claim is correct."},{"id":"dependent-variable","en":"Dependent variable","es":"variable dependiente","fr":"variable dépendante","ar":"متغير تابع","pt":"variável dependente","definition":"An output variable whose value depends on input."},{"id":"independent-variable","en":"Independent variable","es":"variable independiente","fr":"variable indépendante","ar":"متغير مستقل","pt":"variável independente","definition":"An input variable chosen or controlled."},{"id":"parameter","en":"Parameter","es":"parámetro","fr":"paramètre","ar":"معلمة","pt":"parâmetro","definition":"A value treated as fixed within one model but able to vary across models."},{"id":"unit-analysis","en":"Unit analysis","es":"análisis de unidades","fr":"analyse des unités","ar":"تحليل الوحدات","pt":"análise de unidades","definition":"Using units to interpret and check calculations."},{"id":"sensitivity","en":"Sensitivity","es":"sensibilidad","fr":"sensibilité","ar":"حساسية","pt":"sensibilidade","definition":"How strongly an output changes when an input changes."},{"id":"algebraic-model","en":"Algebraic model","es":"modelo algebraico","fr":"modèle algébrique","ar":"نموذج جبري","pt":"modelo algébrico","definition":"An expression or equation representing a situation."},{"id":"pattern-rule","en":"Pattern rule","es":"regla de patrón","fr":"règle de motif","ar":"قاعدة نمط","pt":"regra de padrão","definition":"A rule describing how a pattern changes."},{"id":"explicit-expression","en":"Explicit expression","es":"expresión explícita","fr":"expression explicite","ar":"تعبير صريح","pt":"expressão explícita","definition":"A formula giving a term directly from its position."},{"id":"equivalent-form","en":"Equivalent form","es":"forma equivalente","fr":"forme équivalente","ar":"صيغة مكافئة","pt":"forma equivalente","definition":"One of several representations with the same value."},{"id":"counterexample","en":"Counterexample","es":"contraejemplo","fr":"contre-exemple","ar":"مثال مضاد","pt":"contraexemplo","definition":"One example proving a universal claim false."},{"id":"assumption","en":"Assumption","es":"supuesto","fr":"hypothèse","ar":"افتراض","pt":"suposição","definition":"A condition accepted when building a model."},{"id":"constraint","en":"Constraint","es":"restricción","fr":"contrainte","ar":"قيد","pt":"restrição","definition":"A limit or requirement on allowed values."},{"id":"domain","en":"Domain","es":"dominio","fr":"domaine","ar":"مجال","pt":"domínio","definition":"The set of allowed input values."},{"id":"error-analysis","en":"Error analysis","es":"análisis de errores","fr":"analyse d’erreur","ar":"تحليل الخطأ","pt":"análise de erro","definition":"Studying why a mathematical mistake occurred and how to correct it."}]};
+// Unit 07 formative rubric supplement; original assignment bank preserved.
+window.LESSON_DATA.quick_checks=[{"prompt":"d=rt, r=5 km/h,t=3 h?","options":["15 km","8 km","15 km/h"],"answer":0,"explanation":"5 km/h×3 h=15 km; the hours cancel."},{"prompt":"A=lw, l=9,w=2?","options":["22","18","11"],"answer":1,"explanation":"9×2=18 square units."},{"prompt":"Double both rectangle dimensions: area factor?","options":["2","8","4"],"answer":2,"explanation":"(2l)(2w)=4lw, four times the original area."},{"prompt":"Equivalent to 2l+2w?","options":["2(l+w)","2lw","l+w"],"answer":0,"explanation":"Distributing 2 across l+w gives 2l+2w."}];
+window.LESSON_DATA.reading_sections=[{"heading":"Define symbols and units","body":"In d=rt, rate in km/h times time in h gives distance in km. Units help detect incompatible inputs."},{"heading":"Change one input","body":"Holding w fixed, doubling l doubles lw. Changing both inputs may produce a different scaling effect."},{"heading":"Equivalent forms","body":"2l+2w and 2(l+w) communicate the same perimeter; one shows separate sides, the other twice a sum."}];
+</script>
+
+<!-- =========================
+     23. LESSON ENGINE
+     ========================= -->
+<script src="https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1"></script>
+<script>window.KhaemenesMathEngine?.mount({level:"high-school",courseId:"pre-algebra",unitId:"unit-07",lessonId:"lesson-07",evidenceMode:"procedural",assessmentMode:false,closedBook:false,tools:["calculator","notepad","whiteboard","number-line"],resources:["worksheet","game"],masteryAuthority:"unit-07-core"});</script>
+<script src="../assets/lesson-engine.js"></script>
+<script>
+window.KhaemenesClassToolsConfigV1={
+ id:"math-engine",
+ match:()=>true,
+ toggleLabel:"Tools",
+ ariaLabel:"Mathematics learning tools",
+ tools:[
+  {type:"lesson-games",label:"Games",sub:""},
+  {type:"materials",label:"Materials",sub:""},
+  {type:"notes",label:"Notes",sub:""},
+  {type:"link",label:"Calculator",sub:"",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"},
+  {type:"action",label:"Translate",sub:"",action:"translate"},
+  {type:"link",label:"Parent",sub:"",href:"https://vervenveda.com/Khaemenes_Academy.github.io/family/"},
+  {type:"link",label:"Search",sub:"",href:"https://vervenveda.com/PLERASearch.github.io/"},
+  {type:"help",label:"Help",sub:""}
+ ],
+ materials:{
+  title:"Learning Materials",
+  intro:"Open resources matched to this lesson.",
+  links:[{label:"Scientific Calculator",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"}]
+ },
+ help:{
+  title:"Mathematics Tools",
+  paragraphs:[
+   "Lessons stay primary. Use tools only when they support the mathematics you are doing.",
+   "Assessment rules still apply. Closed-book assessments may restrict tools."
+  ]
+ },
+ actions:{
+  translate:()=>{document.querySelector("[data-vnv-language-slot] select,[data-vnv-language-slot] button")?.focus();
+  }
+ }
+};
+</script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="canonical-math"></script><script src="../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0"></script>
+<script>window.VNV_TICKER?.autoPopulate?.({label:"Pre-Algebra · Unit 07 · Lesson 07",max:14});</script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" defer></script>
 </body></html>
