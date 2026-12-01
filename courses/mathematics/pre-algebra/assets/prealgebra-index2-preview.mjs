@@ -8,13 +8,14 @@ function read(key,profile){return profile?contract()?.readJSON(key,null,profile)
 function show(){
  const profile=contract()?.readAcademyProfile?.()||null;
  const p=read("khaemenes-naib-readiness-profile-v1",profile),exit=read("khaemenes-prealgebra-unit00-exit-v1",profile);
- const route=admission(profile,p,exit),ready=route==="ready";
+ const weeks=Array.from({length:6},(_,i)=>read("khaemenes-prealgebra-unit00-week"+String(i+1).padStart(2,"0")+"-v1",profile));
+ const route=admission(profile,p,exit,weeks),ready=route==="ready";
  const states=unitStates(map,maps,k=>read(k,profile),ready);
  const signature=JSON.stringify([profile?.learnerId,profile?.name,route,states]);
  if(signature===lastSignature)return;
  lastSignature=signature;
  $("learnerStatus").textContent=profile?"Selected Academy learner: "+profile.name:"No Academy learner selected.";
- const routes={learner:["Select your Academy learner","https://vervenveda.com/Khaemenes_Academy.github.io/student/","Learner Profile"],diagnostic:["Complete the readiness gateway.","diagnostic/","Begin Readiness Assessment"],corrections:["Complete the required diagnostic reasoning corrections.","diagnostic/","Open Readiness Corrections"],unit0:["Your six-week preparatory pathway is assigned.","units/unit-00/","Continue Unit 0"],"exit-review":["Existing Unit 0 exit evidence is preserved. Preview admission awaits validation of the exit-scoring contract.","units/unit-00/assessment/exit-mastery.html","Review Unit 0 Exit Evidence"],ready:["Readiness verified. Continue your official course.","#units","Open Official Course"]};
+ const routes={learner:["Select your Academy learner","https://vervenveda.com/Khaemenes_Academy.github.io/student/","Learner Profile"],diagnostic:["Complete the readiness gateway.","diagnostic/","Begin Readiness Assessment"],corrections:["Complete the required diagnostic reasoning corrections.","diagnostic/","Open Readiness Corrections"],unit0:["Your six-week preparatory pathway is assigned.","units/unit-00/","Continue Unit 0"],"exit-review":["Existing Unit 0 exit evidence is preserved. Verify all six weeks of practice and quiz mastery and a qualifying exit attempt.","units/unit-00/assessment/exit-mastery.html","Review Unit 0 Exit Evidence"],ready:["Readiness verified. Continue your official course.","#units","Open Official Course"]};
  const [message,href,label]=routes[route];$("routeStatus").textContent=message;$("routeAction").replaceChildren(action(label,href));
  $("unitList").replaceChildren();
  for(const u of states){const d=make("details",null,"unit");const summary=make("summary","Unit "+String(u.number).padStart(2,"0")+" · "+u.title+" · "+u.weeks+" week"+(u.weeks===1?"":"s"));d.append(summary);const body=make("div",null,"unit-body");body.append(make("p",u.mastered?"Recorded mastery":u.open?"Available / reviewable":"Locked — prerequisite evidence required","notice"));if(u.open)body.append(action("Unit Overview","units/unit-"+String(u.number).padStart(2,"0")+"/"));
