@@ -1,0 +1,7 @@
+# Bubble 05D.10 — Marketing, persuasion and ethics
+
+Baseline b7efdbfa776f82d1fe22a35fcaba428431124846. Week 09 PR #304 merged at 274b32f7e6bd43332e695421454bf9cd4670b49f; all three targeted checks passed on PR and main during prior verification. Week 10 previously repeated core content, vocabulary, model and guided practice.
+
+Five daily arcs: audience and value communication; claim substantiation and testimonial disclosure; misleading omissions and dark-pattern prevention; ethical campaign critique and redesign; comprehension testing, revision and defense. Includes distinct objectives, contextual vocabulary, worked models, guided comparisons, measurable artifacts, evaluation and transfer. Fictional examples and trusted consenting review only, no public advertising, payment flows, real data collection or paid promotion required. Connects Week 09 micro-venture to Week 11 professional responsibility. Day 05 links the existing mastery check.
+
+Read-back verified five distinct blocks in each of eight rubric sections and existing weekly assessment route. Edit guards preserved lesson IDs and draft keys. Existing 14-question bank/10-question form, 80% mastery, assessment and lesson engines, styles and record authority unchanged. Validator through Week 10; cache v17. CI, live device and offline acceptance pending; Weeks 11–13 remain. Exact text differentiation does not certify full academic quality. No transcript authority granted.
