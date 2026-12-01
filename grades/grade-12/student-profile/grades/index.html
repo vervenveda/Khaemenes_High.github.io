@@ -116,7 +116,7 @@ let profile=window.KhaemenesStudentProfileV2,catalog=window.KhaemenesHighEightCl
 const cardsHost=document.getElementById("g12GradeCards"),exportControl=document.getElementById("g12ExportReport"),printControl=document.getElementById("recordsPrint"),reportStatus=document.getElementById("g12ReportStatus");
 let renderedOwner=null,renderedRows=null;
 const printHost=document.getElementById('recordsPrintReport');
-function dependenciesReady(){return typeof catalog?.learnerSlots==="function"&&typeof catalog?.recordDestination==="function"&&typeof catalog?.continuationDestination==="function"&&typeof catalog?.academicEvidence==="function"&&typeof catalog?.evidenceLines==="function"&&typeof catalog?.reportRows==="function"&&typeof catalog?.reportFingerprint==="function"&&typeof catalog?.printReport==="function"&&typeof profile?.activeLearner==="function"&&typeof window.KhaemenesHighCoursePins?.activeLearner==="function"&&typeof window.KhaemenesHighProfileGradeContext?.active==="function"&&typeof window.KhaemenesCourseEntryContract?.readAcademyProfile==="function"&&typeof window.KhaemenesLearningContinuation?.readLearner==="function";}
+function dependenciesReady(){return typeof catalog?.learnerSlots==="function"&&typeof catalog?.recordDestination==="function"&&typeof catalog?.continuationDestination==="function"&&typeof catalog?.academicEvidence==="function"&&typeof catalog?.scheduleEvidence==="function"&&typeof catalog?.evidenceLines==="function"&&typeof catalog?.reportRows==="function"&&typeof catalog?.reportFingerprint==="function"&&typeof catalog?.printReport==="function"&&typeof profile?.activeLearner==="function"&&typeof window.KhaemenesHighCoursePins?.activeLearner==="function"&&typeof window.KhaemenesHighProfileGradeContext?.active==="function"&&typeof window.KhaemenesCourseEntryContract?.readAcademyProfile==="function"&&typeof window.KhaemenesLearningContinuation?.readLearner==="function";}
 function verifiedOwner(){
  try{const ctx=window.KhaemenesHighProfileGradeContext?.active?.();
  return ctx?.grade==="12"&&ctx.learnerId&&profile?.activeLearner?.()?.learnerId===ctx.learnerId&&window.KhaemenesHighCoursePins?.activeLearner?.()===ctx.learnerId&&window.KhaemenesCourseEntryContract?.readAcademyProfile?.()?.learnerId===ctx.learnerId?ctx.learnerId:null;
@@ -139,9 +139,8 @@ const cards=document.getElementById("g12GradeCards"),continuation=window.Khaemen
 const raw=valid?(window.KhaemenesLearningContinuation?.readLearner?.(learnerId)||[]).filter(x=>x?.learnerId===learnerId):[];
 const slots=valid?catalog.learnerSlots("12",learnerId,raw):[];
 if(valid&&slots.length!==8)throw Error("Unverified course selections");
-const byCourse=new Map(raw.map(item=>[item.courseId,item]));
 for(const slot of slots){
- const entry=byCourse.get(slot.id);
+ const entry=catalog.scheduleEvidence(slot,learnerId,raw).record;
  const card=make("article");card.className="g12-card";
  card.append(make("h3",slot.label),make("p",slot.title));
  const evidence=catalog.academicEvidence(slot,learnerId,raw);
