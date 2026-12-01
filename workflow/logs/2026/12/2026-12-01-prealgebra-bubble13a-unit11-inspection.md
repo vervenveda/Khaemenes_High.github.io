@@ -15,4 +15,4 @@ Eight sibling inspection pages built from approved Unit 10 shell. All three orig
 | 7 Surface Area, Nets & Volume | 12 | 20 | 4 | 3 | surface-volume-studio |
 | 8 Coordinate Geometry, Design Constraints & Measurement Error | 12 | 20 | 4 | 3 | coordinated-mission-control |
 
-Static generation checks passed. Independent remote readback, live browser and functional acceptance, and permanent cutover remain outstanding. Existing learner gates remain in force. Permanent migration 82/103; projected 90/103 after cutover.
+Static generation checks passed. Independent remote readback passed: 24/24 original embedded objects match by value; 96 rubric markers, 160 scored questions, 32 formative checks with valid answer selections, 24 reading cards, eight correct footer identities and eight registered game links. No residual Unit 10 identifiers detected. Live browser and functional acceptance and permanent cutover remain outstanding. Existing learner gates remain in force. Permanent migration 82/103; projected 90/103 after cutover.
