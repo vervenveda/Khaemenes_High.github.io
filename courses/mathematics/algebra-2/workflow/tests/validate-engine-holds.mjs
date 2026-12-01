@@ -135,6 +135,26 @@ test("direct localStorage denial fails closed",()=>{
   assert.equal(P.writeJSON(L,{x:1}),false);
 });
 
+test("published unit writer alias preserves passing evidence",()=>{
+  const s=fullUnit(1);delete s.assessments["unit-01-mastery"];s.assessments["u01-mastery"]=pass();
+  const {P,storage}=boot(s);const before=storage.getItem(scoped(A));
+  assert.equal(P.unitMastered(1),true);assert.equal(P.unitUnlocked(2),true);
+  assert.equal(storage.getItem(scoped(A)),before);
+  s.assessments["u01-mastery"]=pass(79);assert.equal(boot(s).P.unitMastered(1),false);
+});
+test("optional readiness does not block complete Unit 01 assessment prerequisites",()=>{
+  const s=fullUnit(1);delete s.assessments["unit-01-mastery"];
+  assert.equal(boot(s).P.missingFor({recordKey:"u01-mastery"}).length,0);
+  delete s.weekly.weeks[3];assert.ok(boot(s).P.missingFor({recordKey:"u01-mastery"}).length>0);
+});
+test("direct Unit 02 assessment cannot bypass prior weekly evidence",()=>{
+  const s=mergeState([fullUnit(1),fullUnit(2)]);delete s.weekly.weeks[3];
+  assert.ok(boot(s).P.missingFor({recordKey:"u02-mastery"}).some(x=>/prior unit progression/.test(x)));
+});
+test("complete first half permits midterm without readiness",()=>{
+  const s=mergeState(Array.from({length:6},(_,i)=>fullUnit(i+1)));
+  assert.equal(boot(s).P.missingFor({recordKey:"midterm"}).length,0);
+});
 const failures=results.filter(r=>!r.pass);
 for(const r of results)console.log((r.pass?"PASS":"FAIL")+" · "+r.name+(r.error?" · "+r.error:""));
 if(failures.length){console.error("ALGEBRA2_HOLD_VALIDATION=FAIL ("+failures.length+"/"+results.length+")");process.exit(1)}
