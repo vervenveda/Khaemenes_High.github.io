@@ -1,0 +1,3 @@
+# Grade 9 Course Records final visual refinements — 2026-12-01
+
+PR #372 verified merged. Founder requested charcoal background behind cream hero navigation buttons and missing lower-left toolbar. Gateway index.html explicitly loads /assets/vnv-class-tools-toolbar.js?v=1.6.1 with canonical ecosystem directory filters. Reuse that engine, page-specific route match, six gateway tools plus language, profile, schedule, portfolio, print and export actions connected to existing page controls. No new toolbar implementation or changes to original record engine. Screen-scoped navigation background override preserves light buttons. Static checks passed; actual toolbar rendering, sizing and actions require browser verification. Other grades untouched.
