@@ -47,3 +47,23 @@ for(const g of grades)test('Grade '+g+' cumulative records regression',async()=>
  const ids=[...h.html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
  for(const m of h.html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
 });
+
+for(const g of grades)test('Grade '+g+' single owner and A-B-A learner switch',async()=>{
+ const h=await harness(g),e=h.exportControl,p=h.printControl;
+ assert.doesNotMatch(h.html,/high-profile-room-boundary\.js/);
+ assert.equal(h.cards.children.length,8);
+ h.owner('B');h.fire('khaemenes-family-changed');
+ assert.equal(h.cards.children.length,0);assert.equal(e.disabled,true);assert.equal(p.disabled,true);
+ await h.settle();assert.equal(h.cards.children.length,8);assert.equal(e.disabled,false);
+ assert.equal(e.onclick(),true);
+ let report=h.downloads.at(-1),rows=report.classes||report.courses;
+ assert.equal(report.learner.learnerId,'B');
+ assert.equal(rows.find(x=>x.courseId==='english-'+Number(g)).record.assessmentAverage,null);
+ assert.equal(p.onclick(),true);h.fire('afterprint');
+ h.owner('A');h.fire('khaemenes-student-profile-changed');
+ assert.equal(h.cards.children.length,0);assert.equal(e.disabled,true);
+ await h.settle();assert.equal(h.cards.children.length,8);assert.equal(e.onclick(),true);
+ report=h.downloads.at(-1);rows=report.classes||report.courses;
+ assert.equal(report.learner.learnerId,'A');
+ assert.equal(rows.find(x=>x.courseId==='english-'+Number(g)).record.assessmentAverage,80);
+});
