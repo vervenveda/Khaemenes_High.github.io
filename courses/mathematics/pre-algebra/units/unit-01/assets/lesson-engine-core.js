@@ -651,6 +651,7 @@
     if (select && [...select.options].some(option => option.value === pathway)) select.value = pathway;
 
     const tabs = $("#pathwayTabs");
+    if(canonicalChecklistOwner()){window.KhaemenesPreAlgebraLessonV2?.renderPathwayCards?.(pathway);return;}
     if (tabs) {
       tabs.innerHTML = Object.keys(lesson.pathways || {}).map(name => `
         <button type="button" class="pathway-tab" data-pathway="${escapeHTML(name)}" aria-pressed="${name === pathway}">

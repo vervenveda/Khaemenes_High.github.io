@@ -216,6 +216,41 @@
    d.scrollIntoView({behavior:"smooth",block:"start"});
    setTimeout(()=>d.querySelector(":scope > summary")?.focus({preventScroll:true}),350);
  }
+ // One course-owned presentation for authored pathways; selection remains with the instructional core.
+ function renderPathwayCards(selected){
+   const tabs=$("#pathwayTabs"),panel=$("#pathwayPanel"),select=$("#pathwaySelect"),data=window.LESSON_DATA?.pathways;
+   if(!tabs||!tabs.closest('[data-checklist-section="pathway-support"]')||!data)return false;
+   const names=["Foundation","Core","Extended"];
+   if(!names.every(name=>typeof data[name]==="string"&&data[name].trim()))return false;
+   const current=names.includes(selected)?selected:names.includes(select?.value)?select.value:"Core";
+   const definitions=[
+     ["Foundation",data.Foundation,[["reading-room","Reading Room"],["worked-examples","Worked Examples"]]],
+     ["Core",data.Core,[["lesson-practice","Lesson Practice"]]],
+     ["Extended",data.Extended,[["global-application","Global Application"],["guided-notes","Guided Notes"]]],
+     ["Mastery Preparation","Review the quick check, revisit practice and explain what you learned. Complete every required lesson section and reach the existing mastery threshold before advancing.",[["quick-check","Quick Check"],["lesson-practice","Review Practice"],["reflection","Reflection"]]]
+   ];
+   const prior=document.activeElement?.dataset?.pathway;
+   tabs.classList.add("kme-active-pathways");
+   const cards=definitions.map(([name,description,actions])=>{
+     const article=document.createElement("article");article.className="card kme-pathway-card";
+     const heading=document.createElement("h3");heading.textContent=name;
+     const text=document.createElement("p");text.textContent=description;
+     const controls=document.createElement("div");controls.className="kme-pathway-actions";
+     if(names.includes(name)){
+       const choose=document.createElement("button");choose.type="button";choose.className="btn pathway-tab";choose.dataset.pathway=name;choose.setAttribute("aria-pressed",String(current===name));choose.textContent=current===name?"Selected pathway":"Select "+name;controls.append(choose);
+     }
+     for(const [key,label] of actions){
+       const target=document.querySelector('[data-checklist-section="'+key+'"]');
+       if(!target)continue;
+       const button=document.createElement("button");button.type="button";button.className="btn";button.dataset.pathwayJump=key;button.textContent=label;controls.append(button);
+     }
+     article.append(heading,text,controls);return article;
+   });
+   tabs.replaceChildren(...cards);
+   if(panel)panel.hidden=true;
+   if(prior)tabs.querySelector('[data-pathway="'+CSS.escape(prior)+'"]')?.focus({preventScroll:true});
+   return true;
+ }
  function renderChecklist(){
    const target=$("#lessonCompletionChecklist");if(!target)return;
    const items=checklistItems();
@@ -272,7 +307,7 @@
  function bind(){
    if(bound)return; bound=true;
    document.addEventListener("change",e=>{const i=e.target.closest("#lessonCompletionChecklist [data-checklist-key]");if(i)setManual(i.dataset.checklistKey,i.checked)});
-   document.addEventListener("click",e=>{const b=e.target.closest("#lessonCompletionChecklist [data-nav-section]");if(b)jump(b.dataset.navSection)});
+   document.addEventListener("click",e=>{const b=e.target.closest("#lessonCompletionChecklist [data-nav-section]");if(b)jump(b.dataset.navSection);const pathway=e.target.closest("#pathwayTabs [data-pathway-jump]");if(pathway)jump(pathway.dataset.pathwayJump)});
    document.addEventListener("click",e=>{
      if(e.target.closest("#saveNotes,#saveReflection,#markComplete,#submitPractice"))setTimeout(()=>{renderChecklist();gateNext()},20);
      const next=e.target.closest("#nextLesson");
@@ -299,6 +334,14 @@
     #main #khaeAppliedConnection .actions{justify-content:center}
     .actions,.side-actions,.kme-field-actions,.kme-practice-actions{display:flex;flex-wrap:wrap;gap:11px!important;align-items:center}
     .actions .btn,.side-actions .btn,.kme-field-actions .btn,.kme-practice-actions .btn{margin:0!important}
+    /* Pathway Support: one responsive grid, existing selection and navigation. */
+    #pathwayTabs.kme-active-pathways{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px;align-items:stretch}
+    #pathwayTabs.kme-active-pathways>.kme-pathway-card{display:flex;flex-direction:column;min-width:0;text-align:center}
+    #pathwayTabs .kme-pathway-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:auto;padding-top:12px}
+    #pathwayTabs .kme-pathway-actions .btn{width:100%;min-width:0;white-space:normal;box-sizing:border-box;margin:0!important}
+    #pathwayTabs .kme-pathway-actions [aria-pressed="true"]{outline:2px solid currentColor;outline-offset:-4px}
+    #pathwayPanel[hidden]{display:none!important}
+    @media(max-width:640px){#pathwayTabs.kme-active-pathways{grid-template-columns:minmax(0,1fr)!important}}
     /* Checklist-only layout: keep the checkbox separate from flexible text. */
     #lessonCompletion .kme-completion-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch;gap:14px}
     #lessonCompletion .kme-completion-item{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;min-width:0;gap:11px}
@@ -404,11 +447,12 @@
    });
    normalizeReset();
    ensureCompletionCard();
+   renderPathwayCards();
    renderChecklist();gateNext();bind();
    document.documentElement.dataset.khaemenesMathEngineActive=VERSION;
    registerRubric();
  }
- const api={version:VERSION,normalize,renderChecklist,gateNext,inspectInstruction};
+ const api={version:VERSION,normalize,renderChecklist,renderPathwayCards,gateNext,inspectInstruction};
  window.KhaemenesPreAlgebraLessonV2=Object.freeze(api);
  const boot=()=>{syncCanonicalShell();normalize()};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
