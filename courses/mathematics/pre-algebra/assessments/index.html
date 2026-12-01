@@ -1163,18 +1163,6 @@ html:root:root body #main .checklist-head .card-subtitle,html:root:root body #ma
   </script>
 
 <!-- Canonical VNV/KA chrome; one owner for each shared component. -->
-<!-- Read-only forensic inspection. Script loads only with ?chrome_audit=1. -->
-<script id="ka-prealgebra-assessments-audit-optin">
-(function(){"use strict";
- if(new URLSearchParams(location.search).get("chrome_audit")!=="1")return;
- if(document.querySelector('script[data-ka-prealgebra-forensic]'))return;
- const probe=document.createElement("script");
- probe.src="assets/vnv-assessment-forensic-audit.js?v=1.0.1";
- probe.defer=true;
- probe.dataset.kaPrealgebraForensic="1";
- document.body.append(probe);
-})();
-</script>
 
 <script src="/Khaemenes_High.github.io/assets/high-school-assessment-class-tools-v1.js" defer data-high-assessment-tools="v1"></script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>

@@ -3,7 +3,7 @@ import re, subprocess
 from pathlib import Path
 root=Path(__file__).resolve().parent.parent
 paths=[p for p in subprocess.check_output(["git","ls-files","-z"],cwd=root).decode().split("\0") if p]
-pattern=re.compile(r"forensic-probe[^/]*\.js|high-vnv-chrome-audit-optin\.js|high-profile-chrome-audit\.js|grade09-profile-opt-in-chrome-probe\.test\.mjs",re.I)
+pattern=re.compile(r"forensic-probe[^/]*\.js|high-vnv-chrome-audit-optin\.js|high-profile-chrome-audit\.js|vnv-assessment-forensic-audit\.js|grade09-profile-opt-in-chrome-probe\.test\.mjs",re.I)
 errors=[]
 for p in paths:
     if pattern.search(Path(p).name): errors.append("Retired file: "+p)

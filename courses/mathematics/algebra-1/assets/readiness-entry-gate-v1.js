@@ -50,7 +50,7 @@ function routeLabel(){const s=status();if(s.returning_learner)return "Returning 
 // Admission is decided at the course entrance. A directly opened, ineligible
 // Unit 01 URL returns to that entrance once; never render a diagnostic panel
 // into the lesson workspace or run a second post-render placement check.
-const ENTRANCE_URL=new URL("../index2.html",script?.src||location.href).href;
+const ENTRANCE_URL=new URL("../index.html",script?.src||location.href).href;
 function blockUnitOnePage(){
  const path=location.pathname.toLowerCase();
  if(!/\/algebra-1\/units\/unit-01\//.test(path))return false;
