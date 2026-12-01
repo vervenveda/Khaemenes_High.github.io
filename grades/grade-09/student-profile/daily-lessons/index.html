@@ -261,6 +261,22 @@ html:root:root body[data-grade="09"] main :is(.card p,.card label,.card button,.
 @media(max-width:600px){
  html:root:root body[data-grade="09"] .daily-lessons-breadcrumbs{padding:12px 8px!important}
 }
+
+/* Founder visual review 2026-12-01: centered sections and readable actions. */
+html:root:root body[data-daily-visual-review]:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEcosystemMenuButton,#vnvEnrichedMenuButton,#khaeLocalEcosystemToggle){display:none!important}
+html:root:root body[data-daily-visual-review] main :is(h2,h3){text-align:center!important;margin-inline:auto!important}
+html:root:root body[data-daily-visual-review] main .card>p{max-width:900px!important;margin-inline:auto!important;text-align:center!important}
+html:root:root body[data-daily-visual-review] .grade09-help-full{margin-inline:auto!important;text-align:center!important}
+html:root:root body[data-daily-visual-review] :is(.grade09-help-full,#todaysNote,.hero) .actions{justify-content:center!important;align-items:stretch!important}
+html:root:root body[data-daily-visual-review] :is(.grade09-help-full,#todaysNote,.hero) .actions>.btn{flex:0 1 180px;min-height:40px!important;padding:7px 14px!important;border:1px solid #243038!important;border-radius:7px!important;background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;font:400 16px/1.4 "Brandon Grotesque",Nunito,Arial,sans-serif!important;text-transform:none!important}
+html:root:root body[data-daily-visual-review] .hero .actions>.btn{border-color:#fff8e9!important}
+html:root:root body[data-daily-visual-review] #dailyScheduleTitle{scroll-margin-top:150px}
+html:root:root body[data-daily-visual-review] #vnv-global-support{box-sizing:border-box;width:min(1100px,calc(100% - 24px))!important;margin-inline:auto!important;border:1px solid #c5b492!important;border-radius:7px!important;background:#fffdf8!important;color:#243038!important;text-align:center!important}
+html:root:root body[data-daily-visual-review] #vnv-global-support :is(h2,h3,p,small,span):not(a *){color:#243038!important;-webkit-text-fill-color:#243038!important;text-align:center!important}
+html:root:root body[data-daily-visual-review] :is(#vnv-global-support a.vnv-support-button,[data-grade09-support-contrast="true"]){background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;border:1px solid #243038!important;border-radius:7px!important;padding:7px 16px!important;min-height:40px;font-size:16px!important}
+html:root:root body[data-daily-visual-review] footer.footer nav{background:#243038!important;color:#fff8e9!important;border-radius:7px}
+html:root:root body[data-daily-visual-review] footer.footer nav a{background:transparent!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;font-size:14px!important}
+html:root:root body[data-daily-visual-review] footer.footer,html:root:root body[data-daily-visual-review] footer.footer :is(p,strong,small,span){font-size:14px!important}
 </style>
   <style id="grade09-ten-check-daily-flow">
 .grade09-today-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -270,12 +286,12 @@ html:root:root body[data-grade="09"] main :is(.card p,.card label,.card button,.
 @media(max-width:620px){.grade09-today-checks{grid-template-columns:1fr}}
 </style>
 </head>
-<body data-grade="09">
+<body data-grade="09" data-daily-visual-review="true">
 <!-- Official VNV chrome replaces the retired Academy-specific header and menu.
      Mount before content; never create local copies of the shared components. -->
-<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
 <script id="grade09-daily-lessons-canonical-chrome-20261106">
 (function(){
  "use strict";
@@ -296,15 +312,9 @@ html:root:root body[data-grade="09"] main :is(.card p,.card label,.card button,.
  window.VNV333Ticker?.mount?.();
  window.VNV_HEADER?.mount?.({
   replaceLegacy:true,title:"Grade 09 Daily Lessons",
-  subtitle:"Khaemenes Academy · High School",icon:"9",
+  subtitle:"Khaemenes Academy · High School",icon:"K",
   home:"https://vervenveda.com/Khaemenes_Academy.github.io/",
-  actions:[
-   {label:"PROFILE",href:"../"},
-   {label:"LESSONS",href:"#pinnedDailyTitle"},
-   {label:"PORTFOLIO",href:"../../../../portfolio/index.html"},
-   {label:"GAMES",href:"https://vervenveda.com/arcade.github.io/"},
-   {label:"HOME",href:"../../../../"}
-  ]
+  actions:[]
  });
  if(document.readyState==="loading")
   document.addEventListener("DOMContentLoaded",ensureTicker,{once:true});
@@ -320,7 +330,7 @@ html:root:root body[data-grade="09"] main :is(.card p,.card label,.card button,.
     <h1>Daily Lessons</h1>
     <p>Open one pinned class, finish one lesson block, then return here for the next subject. You should not need to search through the school site during the day.</p>
     <div class="actions center">
-      <a class="btn gold" id="dailyPrimaryStart" href="#classDoorsTitle">Choose First Class</a>
+      <a class="btn gold" id="dailyPrimaryStart" href="#dailyScheduleTitle">Classes</a>
       <a class="btn secondary" href="../">Student Home</a>
     </div>
   </div>
@@ -487,8 +497,8 @@ html:root:root body[data-grade="09"] main :is(.card p,.card label,.card button,.
     const primary=document.getElementById('dailyPrimaryStart');
     if(!pinned.length){
       host.innerHTML='<div class="notice" style="grid-column:1/-1"><strong>No classes pinned yet.</strong> Use Class Doors below and press ☆ Pin Class. Once pinned, your regular classes will appear here every day.</div>';
-      primary.href='#classDoorsTitle';
-      primary.textContent='Choose First Class';
+      primary.href='#dailyScheduleTitle';
+      primary.textContent='Classes';
       delete primary.dataset.launchCourse;
       return;
     }
@@ -502,13 +512,10 @@ html:root:root body[data-grade="09"] main :is(.card p,.card label,.card button,.
           <a class="btn secondary" href="${escapeHTML(registry.mentorFor(course.id))}">Ask Mentor</a>
         </div>
       </article>`).join('');
-    const preferred=registry.resumePriorityCourse?.()||pinned[0];
-    const first=resolved.find(item=>item.course.id===preferred?.id)||resolved[0];
-    primary.href=first.current?.url||first.course.home;
-    primary.dataset.launchCourse=first.course.id;
-    primary.textContent=first.current?.actionLabel||`Open ${first.course.short}`;
+    primary.href='#dailyScheduleTitle';
+    primary.textContent='Classes';
+    delete primary.dataset.launchCourse;
     bindLaunches(host);
-    bindLaunches(document.querySelector('.hero'));
   }
 
   async function renderClassDoors(){
@@ -579,7 +586,10 @@ html:root:root body[data-grade="09"] main :is(.card p,.card label,.card button,.
 
 </script>
 <script src="../eight-class-schedule.js?v=20261119-science-social-student-v1"></script>
-<script src="../../../../assets/vnv-language.js" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
 
 
