@@ -22,32 +22,11 @@ function slots(){
  const id=student();
  return id?catalog?.learnerSlots?.(grade,id,records(id))||[]:[];
 }
-const alias=id=>/^english-(10|11|12)$/.test(id||"")?[id,"ela"+id.slice(-2)]:id?[id]:[];
 function records(id){try{return (continuation?.readLearner?.(id)||[]).filter(r=>r?.learnerId===id&&r?.courseId)}catch{return []}}
-function latestFor(data,courseId){
- const matches=data.filter(r=>alias(courseId).includes(r.courseId));
- return matches.find(r=>!r.stale)||null;
-}
-function average(record){
- let earned=0,possible=0,count=0;const used=new Set();
- for(const a of Array.isArray(record?.assessments)?record.assessments:[]){
-  if(!a||!["quiz","test"].includes(a.kind)||typeof a.id!=="string"||used.has(a.id))continue;
-  if(!Number.isFinite(a.earned)||!Number.isFinite(a.possible)||a.earned<0||a.possible<=0||a.earned>a.possible)continue;
-  used.add(a.id);earned+=a.earned;possible+=a.possible;count++;
- }
- return {percent:possible?Math.round(earned/possible*1000)/10:null,count};
-}
 function safeDestination(url,item){
  if(typeof url!=="string"||!url)return null;
- try{
-  const dest=new URL(url,location.href);
-  if(dest.protocol!=="https:"||dest.hostname!=="vervenveda.com")return null;
-  if(item.id&&/^(pre-algebra|algebra-1|geometry|algebra-2|english-\d+|integrated-science-9|biology-10|chemistry-11|physics-engineering-12|global-studies-9|social-studies-\d+)$/.test(item.id)){
-   const home=pins.COURSE_META[item.id]?.href;
-   if(home){const base=new URL(home);if(dest.origin!==base.origin||!dest.pathname.startsWith(base.pathname))return null;}
-  }
-  return dest.href;
- }catch{return null}
+ if(url===item.href||url===item.firstStepHref)return url;
+ return catalog.continuationDestination(item,url);
 }
 function instructionalRoute(item,record){
  // Upper-grade world-language enrollment remains a selection doorway. A
@@ -233,11 +212,11 @@ async function render(){
  $("countPinned").textContent=String(rows.filter(r=>r.id&&pinned.has(r.id)).length);
  const gathered=[];
  for(const [i,item] of rows.entries()){
-  const record=latestFor(all,item.id),pct=valid(record?.progress?.percent)?record.progress.percent:null,avg=average(record);
+  const view=catalog.scheduleEvidence(item,id,all),record=view.record,pct=view.e.percent,avg={percent:view.e.assessmentAverage,count:view.e.assessmentCount};
   let result;try{result=await instructionalRoute(item,record);}catch{result=null;}
   if(current!==sequence||student()!==id){if(current===sequence)void render();return;}
   gathered.push({pct,average:avg.percent});
-  if(reviewed)dialogRows.push({slot:item.subject,id:item.id,title:item.title||item.label,pct,avg:avg.percent,pinned:pinned.has(item.id),detail:result?.detail,url:result?.url,label:result?.label,completed:record?.progress?.completed,total:record?.progress?.total,status:record?.status,masteryBest:record?.mastery?.best,mastered:typeof record?.mastery?.mastered==="boolean"&&valid(record?.mastery?.best)?record.mastery.mastered:null,portfolio:record?.evidence?.portfolioRecorded,transition:record?.evidence?.transitionRecorded,updatedAt:record?.updatedAt,assessmentCount:avg.count,assessments:(Array.isArray(record?.assessments)?record.assessments:[]).filter(a=>a&&["quiz","test"].includes(a.kind)&&Number.isFinite(a.earned)&&Number.isFinite(a.possible)&&a.earned>=0&&a.possible>0&&a.earned<=a.possible).map(a=>({title:a.title||a.id,earned:a.earned,possible:a.possible}))});
+  if(reviewed)dialogRows.push({slot:item.subject,id:item.id,title:item.title||item.label,pct,avg:avg.percent,pinned:pinned.has(item.id),detail:result?.detail,url:result?.url,label:result?.label,completed:view.e.completed,total:view.e.total,status:record?.status,masteryBest:view.e.best,mastered:view.mastered,portfolio:view.e.portfolio,transition:view.e.transition,updatedAt:view.e.updatedAt,assessmentCount:avg.count,assessments:view.items});
   const card=element("article","schedule-card");
   // Course title leads every card. A subject label is only shown when it adds
   // genuinely different information; never repeat the title or an ordinal.
@@ -256,7 +235,7 @@ async function render(){
    card.append(element("p","detail",detail));
   else if(!result?.url)card.append(element("p","detail",fallback));
   const metrics=element("div","metrics");
-  metric(metrics,"Course completion",pct,"",record?.stale?"Saved record is stale; refresh course evidence.":null);
+  metric(metrics,"Course completion",pct,"",view.e.freshness==="needs refresh"?"Saved record is stale; refresh course evidence.":view.e.freshness==="unknown"?"Publication date unavailable.":null);
   metric(metrics,"Quiz and test average",avg.percent,"grade",avg.count?avg.count+" graded assessment"+(avg.count===1?"":"s"):"No published quiz/test points");
   card.append(metrics);
   const actions=element("div","card-actions");
