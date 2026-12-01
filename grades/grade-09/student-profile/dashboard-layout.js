@@ -19,10 +19,8 @@ for(const card of [identity,firstStep])if(card)top.append(card);
 main.prepend(top);
 align(top);
 
-// Schedule owns its independent HTML page at schedule/index.html.
- // Keep the legacy schedule bar only as an inert data mount for existing
- // course scripts; never create/reparent a native Schedule popup.
-if(schedule){schedule.hidden=true;schedule.setAttribute("aria-hidden","true");}
+// Keep the standalone Schedule page authoritative; expose its existing profile overview.
+if(schedule){schedule.hidden=false;schedule.removeAttribute("aria-hidden");}
 
 // Profile photo and personal information must lead; the Profile Tools toolbar follows the identity card.
 // It reuses existing Grade 09 features; no course records or learner storage are changed.
@@ -185,6 +183,9 @@ if(!document.getElementById("khaeProfileToolRail")){
    unpin.type="button";
    unpin.className="grade09-pinned-class-unpin";
    unpin.textContent="Unpin";
+   unpin.style.setProperty("color","#243038","important");
+   unpin.style.setProperty("-webkit-text-fill-color","#243038","important");
+   unpin.style.setProperty("background","#fffaf0","important");
    unpin.setAttribute("aria-label","Unpin "+course.title+" from My Profile");
    unpin.addEventListener("click",()=>{
     if(registry.setPinned(course.id,false)){
@@ -321,8 +322,8 @@ if(managerCard&&!document.getElementById("grade09ManageClassesDialog")){
 }
 if(shortcuts)top.insertAdjacentElement("afterend",shortcuts);
 
-// The Schedule page is independent. Do not resurface the old schedule bar.
-if(schedule){schedule.hidden=true;schedule.setAttribute("aria-hidden","true");}
+// The independent Schedule page remains available from this overview.
+if(schedule){schedule.hidden=false;schedule.removeAttribute("aria-hidden");}
 if(progress)(shortcuts||top).insertAdjacentElement("afterend",progress);
 [shortcuts,progress,portfolio].forEach(align);
 const region=document.createElement("section");region.id="grade09Explore";region.className="grade09-explore";
@@ -487,6 +488,8 @@ function khaeCanonicalProfileShell(){
  const wrap=node=>{
    if(!node||!node.isConnected||node===identity||node===rail||node.closest("dialog")||node.closest("details.khae-profile-accordion"))return;
    if(node.closest("#khaeProfileToolRail"))return;
+   // Retain any course-specific data mount but do not expose a redundant Pre-Algebra disclosure.
+   if(/^Pre[- ]Algebra$/i.test(titleFor(node))){node.hidden=true;node.setAttribute("aria-hidden","true");return;}
    const details=document.createElement("details");
    details.className="khae-profile-accordion";
    details.open=false;
