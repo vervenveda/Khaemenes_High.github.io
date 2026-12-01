@@ -53,6 +53,8 @@ html:root:root body[data-records-review] footer.footer,html:root:root body[data-
 
 /* Keep the navigation bar continuous with the charcoal title hero. */
 @media screen{html:root:root body[data-records-review] .grade09-records-nav,html:root:root body[data-records-review] .grade09-records-nav .navlinks{background:#243038!important;background-image:none!important;border:0!important;box-shadow:none!important}html:root:root body[data-records-review] .grade09-records-nav .navlinks a{background:#fff8e9!important;color:#243038!important;-webkit-text-fill-color:#243038!important;border:1px solid #fff8e9!important;border-radius:7px!important}}
+@media screen{#recordsPrintReport{display:none!important}}
+@media print{html:root:root body>*:not(#recordsPrintReport){display:none!important}html:root:root body #recordsPrintReport{display:block!important;color:#111!important;background:#fff!important;font:11pt/1.4 Arial,sans-serif!important}#recordsPrintReport h1{font-size:18pt}#recordsPrintReport h2{font-size:13pt}#recordsPrintReport section{break-inside:avoid;border-top:1px solid #777;padding:8pt 0}#recordsPrintReport p{margin:2pt 0;color:#111!important}}
 </style>  </head>
 <body data-records-review="true">
 <header data-vnv-header-legacy hidden aria-hidden="true"></header>
@@ -76,6 +78,7 @@ html:root:root body[data-records-review] footer.footer,html:root:root body[data-
 
 <script src="../student-profile-preferences.js"></script>
 
+<article id="recordsPrintReport" aria-label="Printable academic summary"></article>
 <script>
 (()=>{
 "use strict";
@@ -83,7 +86,7 @@ const registry=window.KhaemenesGrade09Courses,pins=window.KhaemenesHighCoursePin
 const status=document.getElementById('recordsIdentityStatus'),exportButton=document.getElementById('exportGrades'),printButton=document.getElementById('printGrades');
 if(!host||!status||!exportButton||!printButton)return;
 let sequence=0,renderedOwner=null;
-function dependenciesReady(){return typeof registry?.resolveContinueFor==='function'&&typeof registry?.getCourse==='function'&&typeof registry?.mathPathway==='function'&&typeof registry?.shouldRefreshForStorageKey==='function'&&typeof pins?.readLanguageChoices==='function'&&typeof pins?.activeLearner==='function'&&typeof window.KhaemenesHighEightClass?.learnerSlots==='function'&&typeof window.KhaemenesHighEightClass?.recordDestination==='function'&&typeof window.KhaemenesHighEightClass?.continuationDestination==='function'&&typeof window.KhaemenesHighEightClass?.academicEvidence==='function'&&typeof window.KhaemenesHighEightClass?.evidenceLines==='function'&&typeof window.KhaemenesLearningContinuation?.readLearner==='function'&&typeof window.KhaemenesStudentProfileV2?.activeLearner==='function'&&typeof window.KhaemenesHighProfileGradeContext?.active==='function'&&typeof window.KhaemenesCourseEntryContract?.readAcademyProfile==='function';}
+function dependenciesReady(){return typeof registry?.resolveContinueFor==='function'&&typeof registry?.getCourse==='function'&&typeof registry?.mathPathway==='function'&&typeof registry?.shouldRefreshForStorageKey==='function'&&typeof pins?.readLanguageChoices==='function'&&typeof pins?.activeLearner==='function'&&typeof window.KhaemenesHighEightClass?.learnerSlots==='function'&&typeof window.KhaemenesHighEightClass?.recordDestination==='function'&&typeof window.KhaemenesHighEightClass?.continuationDestination==='function'&&typeof window.KhaemenesHighEightClass?.academicEvidence==='function'&&typeof window.KhaemenesHighEightClass?.evidenceLines==='function'&&typeof window.KhaemenesHighEightClass?.reportRows==='function'&&typeof window.KhaemenesHighEightClass?.printReport==='function'&&typeof window.KhaemenesHighEightClass?.reportFingerprint==='function'&&typeof window.KhaemenesLearningContinuation?.readLearner==='function'&&typeof window.KhaemenesStudentProfileV2?.activeLearner==='function'&&typeof window.KhaemenesHighProfileGradeContext?.active==='function'&&typeof window.KhaemenesCourseEntryContract?.readAcademyProfile==='function';}
 function verifiedLearner(){
  try{
   const ctx=window.KhaemenesHighProfileGradeContext?.active?.();
@@ -94,14 +97,15 @@ function verifiedLearner(){
  }catch{return null}
 }
 function clearView(message){
- renderedOwner=null;renderedSlots=[];host.replaceChildren();status.textContent=message;exportButton.disabled=true;printButton.disabled=true;
+ renderedOwner=null;renderedSlots=[];renderedRows=null;printHost.replaceChildren();host.replaceChildren();status.textContent=message;exportButton.disabled=true;printButton.disabled=true;
 }
 function currentOwner(owner){return !!owner&&verifiedLearner()?.learnerId===owner}
 function readyOwner(){return dependenciesReady()&&currentOwner(renderedOwner)?renderedOwner:null}
-function printRecords(){if(!readyOwner()){void render();return false}window.print();return true}
+function printRecords(){if(!checkedReport()){void render();return false}window.print();return true}
 
 const catalog=window.KhaemenesHighEightClass;
-let renderedSlots=[];
+let renderedSlots=[],renderedRows=null;
+const printHost=document.getElementById('recordsPrintReport');
 
 function sourceCourse(slot){
  const known=slot.id?registry.getCourse(slot.id):null;
@@ -146,21 +150,21 @@ async function render(){
  }
  if(ticket!==sequence)return;
  if(!currentOwner(owner)){void render();return;}
- host.replaceChildren(fragment);renderedSlots=slots;renderedOwner=owner;status.textContent='Registered Grade 9 learner verified.';exportButton.disabled=false;printButton.disabled=false;
+ host.replaceChildren(fragment);renderedSlots=slots;renderedRows=catalog.reportRows(slots,owner,records);renderedOwner=owner;status.textContent='Registered Grade 9 learner verified.';exportButton.disabled=false;printButton.disabled=false;
  }catch{if(ticket===sequence)clearView('Course Records could not be loaded. Return to Student Home or reload to try again.');}
 }
-function summary(){
+function checkedReport(){
  const learner=verifiedLearner();
- if(!learner||learner.learnerId!==readyOwner())return null;
- const published=(window.KhaemenesLearningContinuation?.readLearner?.(learner.learnerId)||[]).filter(item=>item?.learnerId===learner.learnerId);
- const recordFor=id=>id?published.find(item=>item?.courseId===id)||null:null;
- return {
-  kind:'khaemenes-grade09-eight-class-summary',
-  createdAt:new Date().toISOString(),
-  learner:learner?{learnerId:learner.learnerId,nickname:learner.nickname||learner.displayName||'Learner',grade:learner.grade}:null,
-  note:'Not an official transcript. Source course pages remain authoritative for grades, scores, mastery, unlocks, assessments, and certificates. This export includes only currently published continuation evidence.',
-  classes:renderedSlots.map(slot=>{const id=slot.id,course=sourceCourse(slot);return {subject:slot.label,courseId:id||null,title:course?.title||slot.title,home:course?.home||null,record:recordFor(id)}})
- };
+ if(!learner||learner.learnerId!==readyOwner()||!renderedRows)return null;
+ const published=window.KhaemenesLearningContinuation.readLearner(learner.learnerId);
+ const slots=catalog.learnerSlots('09',learner.learnerId,published);
+ const rows=catalog.reportRows(slots,learner.learnerId,published);
+ if(!rows||catalog.reportFingerprint(rows)!==catalog.reportFingerprint(renderedRows)||!currentOwner(learner.learnerId))return null;
+ return {learner,rows,createdAt:new Date().toISOString()};
+}
+function summary(){
+ const checked=checkedReport();if(!checked)return null;
+ return {kind:'khaemenes-grade09-eight-class-summary',reportVersion:2,createdAt:checked.createdAt,learner:checked.learner,note:catalog.REPORT_NOTICE,classes:checked.rows};
 }
 exportButton.onclick=()=>{
  const data=summary();if(!data||!currentOwner(data.learner.learnerId)){void render();return false;}
@@ -168,7 +172,8 @@ exportButton.onclick=()=>{
  a.href=u;a.download='khaemenes-grade09-eight-class-summary.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),800);return true;
 };
 printButton.onclick=printRecords;
-window.addEventListener('beforeprint',()=>{if(!readyOwner())clearView('Select a registered Grade 9 learner to print private course records.');});
+window.addEventListener('beforeprint',()=>{const checked=checkedReport();catalog?.printReport?.(printHost,'09',checked?.learner,checked?.rows,checked?.createdAt);});
+window.addEventListener('afterprint',()=>printHost.replaceChildren());
 window.addEventListener('storage',event=>{if(['khaemenes_active_learner_v1','khaemenes_family_registry_v1','khaemenes.learning.continuation.v1'].includes(event.key)||registry?.shouldRefreshForStorageKey?.(event.key)||/khaemenes-high-(language|elective)-choices-v1/.test(String(event.key||'')))void render()});
 for(const event of ['khaemenes-family-changed','khaemenes-student-profile-changed','pageshow','focus'])window.addEventListener(event,()=>{void render();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void render();});
