@@ -137,6 +137,13 @@ function continuationDestination(slot,raw){
   const base=new URL(slot.href),target=new URL(raw,base.origin);
   if(target.protocol!=="https:"||target.origin!==base.origin||target.username||target.password)return null;
   if(!base.pathname.startsWith("/Khaemenes_High.github.io/"))return null;
+  if(/^physical-education-(9|10|11|12)$/.test(slot.id)){
+   const g=slot.id.slice(-2).padStart(2,"0"),root="/Khaemenes_High.github.io/courses/physical-education/";
+   if(target.pathname===root&&target.searchParams.get("start")?.match(new RegExp("^grade"+g+"-week(?:0[1-9]|[1-3][0-9]|4[0-2])$"))&&target.searchParams.size===1&&!target.hash)return target.href;
+   if(target.pathname===root+"grade-"+g+".html"&&!target.search&&!target.hash)return target.href;
+   return null;
+  }
+  if(/^elective-(9|10|11|12)$/.test(slot.id)||slot.resourceOnly)return null;
   if(!base.pathname.endsWith("/")||!target.pathname.startsWith(base.pathname))return null;
   if(/(?:^|\/)(?:teacher|answer[_-]?keys?|records|portfolio|progress)(?:\/|$)/i.test(target.pathname))return null;
   if(target.pathname===base.pathname&&!target.search&&!target.hash)return null;
@@ -146,13 +153,17 @@ function continuationDestination(slot,raw){
 // Read-only interpretation of published evidence. Legacy normalization can turn
 // missing numeric inputs into zero; zero mastery and unsupported zero progress
 // are therefore ambiguous until the publisher can distinguish missing values.
-function academicEvidence(slot,learnerId,records){
+function selectedSnapshot(slot,learnerId,records){
  const ids=slot?.id?[/^english-(10|11|12)$/.test(slot.id)?"ela"+slot.id.slice(-2):null,slot.id].filter(Boolean):[];
  const matches=learnerId&&Array.isArray(records)?records.filter(r=>r?.learnerId===learnerId&&ids.includes(r.courseId)):[];
  const validDate=r=>typeof r?.updatedAt==="string"&&Number.isFinite(Date.parse(r.updatedAt))&&Date.parse(r.updatedAt)<=Date.now()+300000;
  const fresh=r=>validDate(r)&&r.stale!==true&&r.freshness!=="stale"&&r.freshness!=="unknown";
  const sorted=matches.slice().sort((a,b)=>(validDate(b)?Date.parse(b.updatedAt):-Infinity)-(validDate(a)?Date.parse(a.updatedAt):-Infinity));
- const record=sorted.find(fresh)||sorted.find(validDate)||sorted[0]||null;
+ return sorted.find(fresh)||sorted.find(validDate)||sorted[0]||null;
+}
+function academicEvidence(slot,learnerId,records){
+ const record=selectedSnapshot(slot,learnerId,records);
+ const validDate=r=>typeof r?.updatedAt==="string"&&Number.isFinite(Date.parse(r.updatedAt))&&Date.parse(r.updatedAt)<=Date.now()+300000;
  const number=(v,min,max)=>typeof v==="number"&&Number.isFinite(v)&&v>=min&&v<=max?v:null;
  const timestamp=validDate(record)?record.updatedAt:null;
  const freshness=!record?"not reported":!timestamp||record.freshness==="unknown"?"unknown":record.stale===true||record.freshness==="stale"?"needs refresh":"current";
@@ -175,6 +186,17 @@ function academicEvidence(slot,learnerId,records){
  const threshold=current?number(record.mastery?.threshold,Number.MIN_VALUE,100):null;
  const flag=v=>current&&typeof v==="boolean"?v:null;
  return Object.freeze({freshness,updatedAt:timestamp,percent,completed:counts?completed:null,total:counts?total:null,assessmentAverage:count?Math.round(earned/possible*1000)/10:null,assessmentCount:count,best,threshold,portfolio:flag(record?.evidence?.portfolioRecorded),transition:flag(record?.evidence?.transitionRecorded)});
+
+}
+function scheduleEvidence(slot,learnerId,records){
+ const e=academicEvidence(slot,learnerId,records),snapshot=selectedSnapshot(slot,learnerId,records);
+ const record=e.freshness==="current"?snapshot:null;
+ const items=[],used=new Set();let earned=0,possible=0;
+ for(const x of Array.isArray(record?.assessments)?record.assessments:[]){
+  if(!x||!["quiz","test"].includes(x.kind)||typeof x.id!=="string"||!x.id.trim()||used.has(x.id)||!Number.isFinite(x.earned)||!Number.isFinite(x.possible)||x.earned<0||x.possible<=0||x.earned>x.possible||!Number.isFinite(earned+x.earned)||!Number.isFinite(possible+x.possible))continue;
+  used.add(x.id);earned+=x.earned;possible+=x.possible;items.push({title:typeof x.title==="string"?x.title:x.id,earned:x.earned,possible:x.possible});
+ }
+ return {e,record,items,mastered:e.best!==null&&typeof record?.mastery?.mastered==="boolean"?record.mastery.mastered:null};
 }
 function evidenceLines(e){
  const pct=v=>v===null?"Not reported":v+"%";
@@ -223,6 +245,6 @@ function summary(grade,pinned=[],options={}){
  });
 }
 window.KhaemenesHighEightClass=Object.freeze({
- version:2,subjects:SUBJECTS,FIRST_STEPS,gradeOf,slots,learnerSlots,recordDestination,continuationDestination,academicEvidence,evidenceLines,reportRows,reportFingerprint,printReport,REPORT_NOTICE,summary
+ version:2,subjects:SUBJECTS,FIRST_STEPS,gradeOf,slots,learnerSlots,recordDestination,continuationDestination,selectedSnapshot,academicEvidence,scheduleEvidence,evidenceLines,reportRows,reportFingerprint,printReport,REPORT_NOTICE,summary
 });
 })();
