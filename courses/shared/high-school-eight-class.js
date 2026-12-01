@@ -149,16 +149,20 @@ function continuationDestination(slot,raw){
 function academicEvidence(slot,learnerId,records){
  const ids=slot?.id?[/^english-(10|11|12)$/.test(slot.id)?"ela"+slot.id.slice(-2):null,slot.id].filter(Boolean):[];
  const matches=learnerId&&Array.isArray(records)?records.filter(r=>r?.learnerId===learnerId&&ids.includes(r.courseId)):[];
- const record=matches.find(r=>r.courseId===slot.id&&!r.stale)||matches.find(r=>!r.stale)||matches[0]||null;
+ const validDate=r=>typeof r?.updatedAt==="string"&&Number.isFinite(Date.parse(r.updatedAt))&&Date.parse(r.updatedAt)<=Date.now()+300000;
+ const fresh=r=>validDate(r)&&r.stale!==true&&r.freshness!=="stale"&&r.freshness!=="unknown";
+ const sorted=matches.slice().sort((a,b)=>(validDate(b)?Date.parse(b.updatedAt):-Infinity)-(validDate(a)?Date.parse(a.updatedAt):-Infinity));
+ const record=sorted.find(fresh)||sorted.find(validDate)||sorted[0]||null;
  const number=(v,min,max)=>typeof v==="number"&&Number.isFinite(v)&&v>=min&&v<=max?v:null;
- const timestamp=record&&typeof record.updatedAt==="string"&&Number.isFinite(Date.parse(record.updatedAt))?record.updatedAt:null;
- const freshness=!record?"not reported":record.stale===true||record.freshness==="stale"?"needs refresh":timestamp?"current":"unknown";
+ const timestamp=validDate(record)?record.updatedAt:null;
+ const freshness=!record?"not reported":!timestamp||record.freshness==="unknown"?"unknown":record.stale===true||record.freshness==="stale"?"needs refresh":"current";
  const current=freshness==="current";
  const completed=number(record?.progress?.completed,0,100000),total=number(record?.progress?.total,1,100000);
- const counts=current&&Number.isInteger(completed)&&Number.isInteger(total)&&completed<=total;
+ const explicit=record?.numericProvenance==="explicit-finite-v1";
+ const counts=current&&Number.isInteger(completed)&&Number.isInteger(total)&&completed<=total&&(completed!==0||explicit);
  let percent=current?number(record?.progress?.percent,0,100):null;
  // Do not infer zero from an absent/zero denominator or inconsistent counts.
- if(percent===0&&(!counts||completed!==0))percent=null;
+ if(percent===0&&(!explicit||(counts&&completed!==0)))percent=null;
  if(counts&&percent!==null&&Math.abs(percent-completed/total*100)>1)percent=null;
  let earned=0,possible=0,count=0;const used=new Set();
  if(current)for(const x of Array.isArray(record.assessments)?record.assessments:[]){
@@ -167,7 +171,7 @@ function academicEvidence(slot,learnerId,records){
   if(!Number.isFinite(earned+x.earned)||!Number.isFinite(possible+x.possible))continue;
   used.add(x.id);earned+=x.earned;possible+=x.possible;count++;
  }
- const best=current?number(record.mastery?.best,Number.MIN_VALUE,100):null;
+ const best=current?number(record.mastery?.best,explicit?0:Number.MIN_VALUE,100):null;
  const threshold=current?number(record.mastery?.threshold,Number.MIN_VALUE,100):null;
  const flag=v=>current&&typeof v==="boolean"?v:null;
  return Object.freeze({freshness,updatedAt:timestamp,percent,completed:counts?completed:null,total:counts?total:null,assessmentAverage:count?Math.round(earned/possible*1000)/10:null,assessmentCount:count,best,threshold,portfolio:flag(record?.evidence?.portfolioRecorded),transition:flag(record?.evidence?.transitionRecorded)});
