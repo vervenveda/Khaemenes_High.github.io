@@ -344,6 +344,7 @@ footer{
 <script src="../../../../assets/math-storage-adapter-v1.js" defer data-math-storage-adapter="v1"></script>
 <script src="/Khaemenes_High.github.io/courses/mathematics/assets/math-assessment-directive-config-v1.js"></script>
 <script src="/Khaemenes_High.github.io/courses/mathematics/assets/math-assessment-directive-v1.js"></script>
+<script src="/Khaemenes_High.github.io/courses/mathematics/algebra-2/assets/algebra2-progression.js?v=20261130-assessment-authority"></script>
 </head>
 <body data-math-assessment-blueprint="v1" data-assessment-runtime="single-owner-mastery">
 <a class="skip" href="#assessment">Skip to assessment</a>
@@ -478,16 +479,10 @@ function recordMastered(record){
   return recordedScore(record.bestScore)>=80||recordedScore(record.score)>=80;
 }
 function missingPrereqs(){
-  const p=activeProfile();if(!p)return["Select an active Academy learner"];
-  const assessments=readJSON(CONFIG.result_key,{});
-  const lessons=readJSON(CONFIG.lesson_key,{});
-  const missing=[];
-  if(!recordMastered(assessments["readiness-diagnostic"]))missing.push("Algebra II readiness diagnostic at 80%");
-  for(let lesson=1;lesson<=6;lesson++){
-    const id="u01-l"+String(lesson).padStart(2,"0");
-    if(!recordMastered(lessons[id]))missing.push("Unit 01 Lesson "+String(lesson).padStart(2,"0")+" mastery at 80%");
-  }
-  return missing;
+  const authority=window.KhaemenesAlgebra2Progression;
+  if(!activeProfile())return ["Select an active Academy learner"];
+  if(typeof authority?.missingFor!=="function")return ["Progression authority unavailable; reload before continuing"];
+  return authority.missingFor({recordKey:"u01-mastery"});
 }
 function priorQuestionIds(){
   const attempts=readJSON(CONFIG.result_key,{})?.[CONFIG.record_key]?.attempts||[];
@@ -623,7 +618,7 @@ function exportResult(){
 function goSection(n){if(n<0||n>2)return;section=n;render();$("#assessment").scrollIntoView({behavior:"smooth",block:"start"})}
 const info={
  evidence:{title:"Mastery Evidence",body:"Unit 01 is a formal Algebra II mastery gate. The form contains 25 questions: five in each reasoning dimension. Exactly 20/25 is required for 80% mastery."},
- standard:{title:"Prerequisite Gate",body:"Before Unit 01 mastery opens, the Algebra II readiness diagnostic and all six Unit 01 lessons must each reach the 80% progression standard."},
+ standard:{title:"Prerequisite Gate",body:"Before Unit 01 mastery opens, all six Unit 01 lessons and required Unit 01 weekly checks must reach the 80% progression standard. Readiness is optional."},
  results:{title:"Retakes & Evidence",body:"Retakes preserve every prior attempt and reopen the same 25-question form with the same option order. A later failed retry never erases an earlier passing score."}
 };
 $("#questionList").addEventListener("change",e=>{const input=e.target.closest('input[type="radio"]');if(!input||draft.submitted)return;const m=input.name.match(/^q(\d+)$/);if(!m)return;draft.answers[m[1]]=Number(input.value);saveDraft(false);updateProgress()});
