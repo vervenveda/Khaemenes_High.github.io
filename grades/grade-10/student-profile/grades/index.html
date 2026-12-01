@@ -112,7 +112,7 @@ html:root:root body[data-records-review] .g10-footer,html:root:root body[data-re
 const profile=window.KhaemenesStudentProfileV2,catalog=window.KhaemenesHighEightClass;
 const cardsHost=document.getElementById("g10GradeCards"),exportControl=document.getElementById("g10ExportReport"),printControl=document.getElementById("recordsPrint"),reportStatus=document.getElementById("g10ReportStatus");
 let renderedOwner=null;
-function dependenciesReady(){return typeof catalog?.learnerSlots==="function"&&typeof catalog?.recordDestination==="function"&&typeof catalog?.continuationDestination==="function"&&typeof profile?.activeLearner==="function"&&typeof window.KhaemenesHighCoursePins?.activeLearner==="function"&&typeof window.KhaemenesHighProfileGradeContext?.active==="function"&&typeof window.KhaemenesCourseEntryContract?.readAcademyProfile==="function"&&typeof window.KhaemenesLearningContinuation?.readLearner==="function";}
+function dependenciesReady(){return typeof catalog?.learnerSlots==="function"&&typeof catalog?.recordDestination==="function"&&typeof catalog?.continuationDestination==="function"&&typeof catalog?.academicEvidence==="function"&&typeof catalog?.evidenceLines==="function"&&typeof profile?.activeLearner==="function"&&typeof window.KhaemenesHighCoursePins?.activeLearner==="function"&&typeof window.KhaemenesHighProfileGradeContext?.active==="function"&&typeof window.KhaemenesCourseEntryContract?.readAcademyProfile==="function"&&typeof window.KhaemenesLearningContinuation?.readLearner==="function";}
 function verifiedOwner(){
  try{const ctx=window.KhaemenesHighProfileGradeContext?.active?.();
  return ctx?.grade==="10"&&ctx.learnerId&&profile?.activeLearner?.()?.learnerId===ctx.learnerId&&window.KhaemenesHighCoursePins?.activeLearner?.()===ctx.learnerId&&window.KhaemenesCourseEntryContract?.readAcademyProfile?.()?.learnerId===ctx.learnerId?ctx.learnerId:null;
@@ -142,12 +142,13 @@ for(const slot of slots){
  const entry=recordFor(slot);
  const card=make("article");card.className="g10-card";
  card.append(make("h3",slot.label),make("p",slot.title));
- const pct=entry?.progress?.percent;
- const fresh=!entry?.stale&&typeof pct==="number"&&Number.isFinite(pct)&&pct>=0&&pct<=100;
- card.append(make("p",entry?.stale?"Course report needs refresh":fresh?"Published completion: "+Math.round(pct)+"%":"Completion not reported"));
- if(fresh){const track=make("span");track.className="g10-track";track.setAttribute("role","progressbar");track.setAttribute("aria-label",slot.label+" completion");track.setAttribute("aria-valuenow",String(Math.round(pct)));track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");const fill=make("span");fill.style.width=Math.round(pct)+"%";track.append(fill);card.append(track)}
- const best=entry?.mastery?.best;
- if(best!==null&&best!==undefined)card.append(make("p","Best published mastery: "+best+"%"));
+ const evidence=catalog.academicEvidence(slot,learnerId,raw);
+ const evidenceBlock=make("div");evidenceBlock.className="course-evidence";
+ evidenceBlock.append(make("h3","Published Academic Evidence"));
+ for(const [label,value] of catalog.evidenceLines(evidence))evidenceBlock.append(make("p",label+": "+value));
+ const pct=evidence.percent;
+ if(pct!==null){const track=make("span");track.className="g10-track";track.setAttribute("role","progressbar");track.setAttribute("aria-label",slot.label+" published completion");track.setAttribute("aria-valuenow",String(pct));track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");const fill=make("span");fill.style.width=pct+"%";track.append(fill);evidenceBlock.append(track)}
+ card.append(evidenceBlock);
  const isLanguage=slot.subject==="foreignLanguage";
  const record=catalog.recordDestination(slot.id);
  const actions=make("div");actions.className="g10-actions";
@@ -176,7 +177,7 @@ exportButton.onclick=()=>{
 printControl.onclick=()=>{if(!ready()){render();return false;}window.print();return true;};
 window.addEventListener("beforeprint",()=>{if(!ready())clear();});
 window.addEventListener("storage",()=>render());
-for(const event of ["khaemenes-family-changed","khaemenes-student-profile-changed","khaemenes-course-pins-changed","pageshow","focus"])window.addEventListener(event,render);
+for(const event of ["khaemenes-family-changed","khaemenes-student-profile-changed","khaemenes-course-pins-changed","khaemenes-learning-continuation-changed","pageshow","focus"])window.addEventListener(event,render);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)render();});
 cardsHost.addEventListener("click",event=>{if(event.target.closest("a")&&!ready()){event.preventDefault();render();}});
 render();
