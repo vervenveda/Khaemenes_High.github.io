@@ -1,0 +1,39 @@
+name: Grade Landing Visual Equivalence
+on:
+  pull_request:
+    paths:
+      - 'tools/grade-landing-visual-equivalence.py'
+      - '.github/workflows/grade-landing-visual-equivalence.yml'
+      - 'grades/grade-*/index.html'
+      - 'grades/shared/high-grade-landing-benchmark-v2.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshot-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 Pillow==11.1.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Prepare immutable before snapshot
+        run: git worktree add --detach "$RUNNER_TEMP/grade-before" 08ccdcf17f3854bdb365589a493b0f584a087481
+      - name: Render and compare sixteen viewport pairs
+        run: python tools/grade-landing-visual-equivalence.py --before "$RUNNER_TEMP/grade-before" --after "$GITHUB_WORKSPACE" --out visual-proof
+      - name: Publish comparison summary
+        if: always()
+        run: |
+          if test -f visual-proof/report.md; then cat visual-proof/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Upload original and difference screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade-landing-visual-proof
+          path: visual-proof/
+          if-no-files-found: error
