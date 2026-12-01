@@ -1,0 +1,1914 @@
+{
+  "schema": 1,
+  "status": "candidate-only",
+  "lessons": {
+    "l01": {
+      "practice": [
+        {
+          "id": "pa-u01-l01-p-new-1",
+          "skill": "natural",
+          "prompt": "Under the course convention, what is the smallest number set containing 31?",
+          "options": [
+            "Whole",
+            "Integer",
+            "Rational",
+            "Natural"
+          ],
+          "answer": 3,
+          "explanation": "31 is a positive counting number."
+        },
+        {
+          "id": "pa-u01-l01-p-new-2",
+          "skill": "integer",
+          "prompt": "Classify −32 in the smallest number set.",
+          "options": [
+            "Whole",
+            "Irrational",
+            "Integer",
+            "Natural"
+          ],
+          "answer": 2,
+          "explanation": "−32 is a negative integer."
+        },
+        {
+          "id": "pa-u01-l01-p-new-3",
+          "skill": "rational",
+          "prompt": "Classify 67/2 in the smallest number set.",
+          "options": [
+            "Irrational",
+            "Rational",
+            "Natural",
+            "Integer"
+          ],
+          "answer": 1,
+          "explanation": "The numerator is odd; the fraction is rational but not an integer."
+        },
+        {
+          "id": "pa-u01-l01-p-new-4",
+          "skill": "irrational",
+          "prompt": "Classify √1157 in the smallest number set.",
+          "options": [
+            "Irrational",
+            "Natural",
+            "Integer",
+            "Rational"
+          ],
+          "answer": 0,
+          "explanation": "The radicand lies strictly between consecutive perfect squares."
+        },
+        {
+          "id": "pa-u01-l01-p-new-5",
+          "skill": "comparison",
+          "prompt": "Which number is strictly between √1225 and √1296?",
+          "options": [
+            "34.5",
+            "35",
+            "36",
+            "35.5"
+          ],
+          "answer": 3,
+          "explanation": "The endpoints are 35 and 36."
+        },
+        {
+          "id": "pa-u01-l01-p-new-6",
+          "skill": "natural",
+          "prompt": "Under the course convention, what is the smallest number set containing 36?",
+          "options": [
+            "Integer",
+            "Rational",
+            "Natural",
+            "Whole"
+          ],
+          "answer": 2,
+          "explanation": "36 is a positive counting number."
+        },
+        {
+          "id": "pa-u01-l01-p-new-7",
+          "skill": "integer",
+          "prompt": "Classify −37 in the smallest number set.",
+          "options": [
+            "Irrational",
+            "Integer",
+            "Natural",
+            "Whole"
+          ],
+          "answer": 1,
+          "explanation": "−37 is a negative integer."
+        },
+        {
+          "id": "pa-u01-l01-p-new-8",
+          "skill": "rational",
+          "prompt": "Classify 77/2 in the smallest number set.",
+          "options": [
+            "Rational",
+            "Natural",
+            "Integer",
+            "Irrational"
+          ],
+          "answer": 0,
+          "explanation": "The numerator is odd; the fraction is rational but not an integer."
+        },
+        {
+          "id": "pa-u01-l01-p-new-9",
+          "skill": "irrational",
+          "prompt": "Classify √1522 in the smallest number set.",
+          "options": [
+            "Natural",
+            "Integer",
+            "Rational",
+            "Irrational"
+          ],
+          "answer": 3,
+          "explanation": "The radicand lies strictly between consecutive perfect squares."
+        },
+        {
+          "id": "pa-u01-l01-p-new-10",
+          "skill": "comparison",
+          "prompt": "Which number is strictly between √1600 and √1681?",
+          "options": [
+            "40",
+            "41",
+            "40.5",
+            "39.5"
+          ],
+          "answer": 2,
+          "explanation": "The endpoints are 40 and 41."
+        },
+        {
+          "id": "pa-u01-l01-p-new-11",
+          "skill": "natural",
+          "prompt": "Under the course convention, what is the smallest number set containing 41?",
+          "options": [
+            "Rational",
+            "Natural",
+            "Whole",
+            "Integer"
+          ],
+          "answer": 1,
+          "explanation": "41 is a positive counting number."
+        },
+        {
+          "id": "pa-u01-l01-p-new-12",
+          "skill": "integer",
+          "prompt": "Classify −42 in the smallest number set.",
+          "options": [
+            "Integer",
+            "Natural",
+            "Whole",
+            "Irrational"
+          ],
+          "answer": 0,
+          "explanation": "−42 is a negative integer."
+        },
+        {
+          "id": "pa-u01-l01-p-new-13",
+          "skill": "rational",
+          "prompt": "Classify 87/2 in the smallest number set.",
+          "options": [
+            "Natural",
+            "Integer",
+            "Irrational",
+            "Rational"
+          ],
+          "answer": 3,
+          "explanation": "The numerator is odd; the fraction is rational but not an integer."
+        },
+        {
+          "id": "pa-u01-l01-p-new-14",
+          "skill": "irrational",
+          "prompt": "Classify √1937 in the smallest number set.",
+          "options": [
+            "Integer",
+            "Rational",
+            "Irrational",
+            "Natural"
+          ],
+          "answer": 2,
+          "explanation": "The radicand lies strictly between consecutive perfect squares."
+        },
+        {
+          "id": "pa-u01-l01-p-new-15",
+          "skill": "comparison",
+          "prompt": "Which number is strictly between √2025 and √2116?",
+          "options": [
+            "46",
+            "45.5",
+            "44.5",
+            "45"
+          ],
+          "answer": 1,
+          "explanation": "The endpoints are 45 and 46."
+        },
+        {
+          "id": "pa-u01-l01-p-new-16",
+          "skill": "natural",
+          "prompt": "Under the course convention, what is the smallest number set containing 46?",
+          "options": [
+            "Natural",
+            "Whole",
+            "Integer",
+            "Rational"
+          ],
+          "answer": 0,
+          "explanation": "46 is a positive counting number."
+        },
+        {
+          "id": "pa-u01-l01-p-new-17",
+          "skill": "integer",
+          "prompt": "Classify −47 in the smallest number set.",
+          "options": [
+            "Natural",
+            "Whole",
+            "Irrational",
+            "Integer"
+          ],
+          "answer": 3,
+          "explanation": "−47 is a negative integer."
+        },
+        {
+          "id": "pa-u01-l01-p-new-18",
+          "skill": "rational",
+          "prompt": "Classify 97/2 in the smallest number set.",
+          "options": [
+            "Integer",
+            "Irrational",
+            "Rational",
+            "Natural"
+          ],
+          "answer": 2,
+          "explanation": "The numerator is odd; the fraction is rational but not an integer."
+        },
+        {
+          "id": "pa-u01-l01-p-new-19",
+          "skill": "irrational",
+          "prompt": "Classify √2402 in the smallest number set.",
+          "options": [
+            "Rational",
+            "Irrational",
+            "Natural",
+            "Integer"
+          ],
+          "answer": 1,
+          "explanation": "The radicand lies strictly between consecutive perfect squares."
+        },
+        {
+          "id": "pa-u01-l01-p-new-20",
+          "skill": "comparison",
+          "prompt": "Which number is strictly between √2500 and √2601?",
+          "options": [
+            "50.5",
+            "49.5",
+            "50",
+            "51"
+          ],
+          "answer": 0,
+          "explanation": "The endpoints are 50 and 51."
+        }
+      ],
+      "quick": [
+        {
+          "id": "pa-u01-l01-q-new-1",
+          "skill": "natural",
+          "prompt": "Under the course convention, what is the smallest number set containing 61?",
+          "options": [
+            "Rational",
+            "Natural",
+            "Whole",
+            "Integer"
+          ],
+          "answer": 1,
+          "explanation": "61 is a positive counting number."
+        },
+        {
+          "id": "pa-u01-l01-q-new-2",
+          "skill": "integer",
+          "prompt": "Classify −62 in the smallest number set.",
+          "options": [
+            "Integer",
+            "Natural",
+            "Whole",
+            "Irrational"
+          ],
+          "answer": 0,
+          "explanation": "−62 is a negative integer."
+        },
+        {
+          "id": "pa-u01-l01-q-new-3",
+          "skill": "rational",
+          "prompt": "Classify 127/2 in the smallest number set.",
+          "options": [
+            "Natural",
+            "Integer",
+            "Irrational",
+            "Rational"
+          ],
+          "answer": 3,
+          "explanation": "The numerator is odd; the fraction is rational but not an integer."
+        },
+        {
+          "id": "pa-u01-l01-q-new-4",
+          "skill": "irrational",
+          "prompt": "Classify √4097 in the smallest number set.",
+          "options": [
+            "Integer",
+            "Rational",
+            "Irrational",
+            "Natural"
+          ],
+          "answer": 2,
+          "explanation": "The radicand lies strictly between consecutive perfect squares."
+        }
+      ]
+    },
+    "l02": {
+      "practice": [
+        {
+          "id": "pa-u01-l02-p-new-1",
+          "skill": "factor-pair",
+          "prompt": "Find the missing factor: 31 × □ = 217.",
+          "options": [
+            "9",
+            "10",
+            "7",
+            "8"
+          ],
+          "answer": 2,
+          "explanation": "217 ÷ 31 = 7."
+        },
+        {
+          "id": "pa-u01-l02-p-new-2",
+          "skill": "multiples",
+          "prompt": "Find the seventh positive multiple of 32.",
+          "options": [
+            "227",
+            "224",
+            "225",
+            "226"
+          ],
+          "answer": 1,
+          "explanation": "32 × 7 = 224."
+        },
+        {
+          "id": "pa-u01-l02-p-new-3",
+          "skill": "factors",
+          "prompt": "Which is NOT a positive factor of 198?",
+          "options": [
+            "199",
+            "1",
+            "6",
+            "33"
+          ],
+          "answer": 0,
+          "explanation": "The number exceeds the product; the others divide it."
+        },
+        {
+          "id": "pa-u01-l02-p-new-4",
+          "skill": "factor-count",
+          "prompt": "How many positive factors does 2 raised to the power 7 have?",
+          "options": [
+            "9",
+            "10",
+            "11",
+            "8"
+          ],
+          "answer": 3,
+          "explanation": "The exponents range from 0 through 7."
+        },
+        {
+          "id": "pa-u01-l02-p-new-5",
+          "skill": "common-multiple",
+          "prompt": "Which is a positive common multiple of 35 and 36?",
+          "options": [
+            "36",
+            "1261",
+            "1260",
+            "35"
+          ],
+          "answer": 2,
+          "explanation": "The product is divisible by both consecutive integers."
+        },
+        {
+          "id": "pa-u01-l02-p-new-6",
+          "skill": "factor-pair",
+          "prompt": "Find the missing factor: 36 × □ = 252.",
+          "options": [
+            "10",
+            "7",
+            "8",
+            "9"
+          ],
+          "answer": 1,
+          "explanation": "252 ÷ 36 = 7."
+        },
+        {
+          "id": "pa-u01-l02-p-new-7",
+          "skill": "multiples",
+          "prompt": "Find the seventh positive multiple of 37.",
+          "options": [
+            "259",
+            "260",
+            "261",
+            "262"
+          ],
+          "answer": 0,
+          "explanation": "37 × 7 = 259."
+        },
+        {
+          "id": "pa-u01-l02-p-new-8",
+          "skill": "factors",
+          "prompt": "Which is NOT a positive factor of 228?",
+          "options": [
+            "1",
+            "6",
+            "38",
+            "229"
+          ],
+          "answer": 3,
+          "explanation": "The number exceeds the product; the others divide it."
+        },
+        {
+          "id": "pa-u01-l02-p-new-9",
+          "skill": "factor-count",
+          "prompt": "How many positive factors does 2 raised to the power 12 have?",
+          "options": [
+            "15",
+            "16",
+            "13",
+            "14"
+          ],
+          "answer": 2,
+          "explanation": "The exponents range from 0 through 12."
+        },
+        {
+          "id": "pa-u01-l02-p-new-10",
+          "skill": "common-multiple",
+          "prompt": "Which is a positive common multiple of 40 and 41?",
+          "options": [
+            "1641",
+            "1640",
+            "40",
+            "41"
+          ],
+          "answer": 1,
+          "explanation": "The product is divisible by both consecutive integers."
+        },
+        {
+          "id": "pa-u01-l02-p-new-11",
+          "skill": "factor-pair",
+          "prompt": "Find the missing factor: 41 × □ = 287.",
+          "options": [
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "answer": 0,
+          "explanation": "287 ÷ 41 = 7."
+        },
+        {
+          "id": "pa-u01-l02-p-new-12",
+          "skill": "multiples",
+          "prompt": "Find the seventh positive multiple of 42.",
+          "options": [
+            "295",
+            "296",
+            "297",
+            "294"
+          ],
+          "answer": 3,
+          "explanation": "42 × 7 = 294."
+        },
+        {
+          "id": "pa-u01-l02-p-new-13",
+          "skill": "factors",
+          "prompt": "Which is NOT a positive factor of 258?",
+          "options": [
+            "6",
+            "43",
+            "259",
+            "1"
+          ],
+          "answer": 2,
+          "explanation": "The number exceeds the product; the others divide it."
+        },
+        {
+          "id": "pa-u01-l02-p-new-14",
+          "skill": "factor-count",
+          "prompt": "How many positive factors does 2 raised to the power 17 have?",
+          "options": [
+            "21",
+            "18",
+            "19",
+            "20"
+          ],
+          "answer": 1,
+          "explanation": "The exponents range from 0 through 17."
+        },
+        {
+          "id": "pa-u01-l02-p-new-15",
+          "skill": "common-multiple",
+          "prompt": "Which is a positive common multiple of 45 and 46?",
+          "options": [
+            "2070",
+            "45",
+            "46",
+            "2071"
+          ],
+          "answer": 0,
+          "explanation": "The product is divisible by both consecutive integers."
+        },
+        {
+          "id": "pa-u01-l02-p-new-16",
+          "skill": "factor-pair",
+          "prompt": "Find the missing factor: 46 × □ = 322.",
+          "options": [
+            "8",
+            "9",
+            "10",
+            "7"
+          ],
+          "answer": 3,
+          "explanation": "322 ÷ 46 = 7."
+        },
+        {
+          "id": "pa-u01-l02-p-new-17",
+          "skill": "multiples",
+          "prompt": "Find the seventh positive multiple of 47.",
+          "options": [
+            "331",
+            "332",
+            "329",
+            "330"
+          ],
+          "answer": 2,
+          "explanation": "47 × 7 = 329."
+        },
+        {
+          "id": "pa-u01-l02-p-new-18",
+          "skill": "factors",
+          "prompt": "Which is NOT a positive factor of 288?",
+          "options": [
+            "48",
+            "289",
+            "1",
+            "6"
+          ],
+          "answer": 1,
+          "explanation": "The number exceeds the product; the others divide it."
+        },
+        {
+          "id": "pa-u01-l02-p-new-19",
+          "skill": "factor-count",
+          "prompt": "How many positive factors does 2 raised to the power 22 have?",
+          "options": [
+            "23",
+            "24",
+            "25",
+            "26"
+          ],
+          "answer": 0,
+          "explanation": "The exponents range from 0 through 22."
+        },
+        {
+          "id": "pa-u01-l02-p-new-20",
+          "skill": "common-multiple",
+          "prompt": "Which is a positive common multiple of 50 and 51?",
+          "options": [
+            "50",
+            "51",
+            "2551",
+            "2550"
+          ],
+          "answer": 3,
+          "explanation": "The product is divisible by both consecutive integers."
+        }
+      ],
+      "quick": [
+        {
+          "id": "pa-u01-l02-q-new-1",
+          "skill": "factor-pair",
+          "prompt": "Find the missing factor: 61 × □ = 427.",
+          "options": [
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "answer": 0,
+          "explanation": "427 ÷ 61 = 7."
+        },
+        {
+          "id": "pa-u01-l02-q-new-2",
+          "skill": "multiples",
+          "prompt": "Find the seventh positive multiple of 62.",
+          "options": [
+            "435",
+            "436",
+            "437",
+            "434"
+          ],
+          "answer": 3,
+          "explanation": "62 × 7 = 434."
+        },
+        {
+          "id": "pa-u01-l02-q-new-3",
+          "skill": "factors",
+          "prompt": "Which is NOT a positive factor of 378?",
+          "options": [
+            "6",
+            "63",
+            "379",
+            "1"
+          ],
+          "answer": 2,
+          "explanation": "The number exceeds the product; the others divide it."
+        },
+        {
+          "id": "pa-u01-l02-q-new-4",
+          "skill": "factor-count",
+          "prompt": "How many positive factors does 2 raised to the power 37 have?",
+          "options": [
+            "41",
+            "38",
+            "39",
+            "40"
+          ],
+          "answer": 1,
+          "explanation": "The exponents range from 0 through 37."
+        }
+      ]
+    },
+    "l03": {
+      "practice": [
+        {
+          "id": "pa-u01-l03-p-new-1",
+          "skill": "prime",
+          "prompt": "Which of 101, 102, 303, 505 is prime?",
+          "options": [
+            "505",
+            "101",
+            "102",
+            "303"
+          ],
+          "answer": 1,
+          "explanation": "101 has exactly two positive divisors."
+        },
+        {
+          "id": "pa-u01-l03-p-new-2",
+          "skill": "divisibility",
+          "prompt": "Which number near 288 is divisible by 9?",
+          "options": [
+            "288",
+            "289",
+            "290",
+            "291"
+          ],
+          "answer": 0,
+          "explanation": "288 = 9 × 32."
+        },
+        {
+          "id": "pa-u01-l03-p-new-3",
+          "skill": "factorization",
+          "prompt": "Which product is the prime factorization of 198?",
+          "options": [
+            "6 × 33",
+            "2 × 99",
+            "1 × 198",
+            "2 × 3 × 3 × 11"
+          ],
+          "answer": 3,
+          "explanation": "Repeated prime division gives 2 × 3 × 3 × 11."
+        },
+        {
+          "id": "pa-u01-l03-p-new-4",
+          "skill": "divisibility-4",
+          "prompt": "Which of the listed integers near 136 is divisible by 4?",
+          "options": [
+            "138",
+            "139",
+            "136",
+            "137"
+          ],
+          "answer": 2,
+          "explanation": "136 = 4 × 34."
+        },
+        {
+          "id": "pa-u01-l03-p-new-5",
+          "skill": "composite",
+          "prompt": "Which identity proves 70 is composite?",
+          "options": [
+            "70 = 70 + 0",
+            "70 = 2 × 35",
+            "70 = 1 × 70",
+            "70 = 35 + 35"
+          ],
+          "answer": 1,
+          "explanation": "The two factors are both greater than 1."
+        },
+        {
+          "id": "pa-u01-l03-p-new-6",
+          "skill": "prime",
+          "prompt": "Which of 137, 138, 411, 685 is prime?",
+          "options": [
+            "137",
+            "138",
+            "411",
+            "685"
+          ],
+          "answer": 0,
+          "explanation": "137 has exactly two positive divisors."
+        },
+        {
+          "id": "pa-u01-l03-p-new-7",
+          "skill": "divisibility",
+          "prompt": "Which number near 333 is divisible by 9?",
+          "options": [
+            "334",
+            "335",
+            "336",
+            "333"
+          ],
+          "answer": 3,
+          "explanation": "333 = 9 × 37."
+        },
+        {
+          "id": "pa-u01-l03-p-new-8",
+          "skill": "factorization",
+          "prompt": "Which product is the prime factorization of 228?",
+          "options": [
+            "2 × 114",
+            "1 × 228",
+            "2 × 2 × 3 × 19",
+            "6 × 38"
+          ],
+          "answer": 2,
+          "explanation": "Repeated prime division gives 2 × 2 × 3 × 19."
+        },
+        {
+          "id": "pa-u01-l03-p-new-9",
+          "skill": "divisibility-4",
+          "prompt": "Which of the listed integers near 156 is divisible by 4?",
+          "options": [
+            "159",
+            "156",
+            "157",
+            "158"
+          ],
+          "answer": 1,
+          "explanation": "156 = 4 × 39."
+        },
+        {
+          "id": "pa-u01-l03-p-new-10",
+          "skill": "composite",
+          "prompt": "Which identity proves 80 is composite?",
+          "options": [
+            "80 = 2 × 40",
+            "80 = 1 × 80",
+            "80 = 40 + 40",
+            "80 = 80 + 0"
+          ],
+          "answer": 0,
+          "explanation": "The two factors are both greater than 1."
+        },
+        {
+          "id": "pa-u01-l03-p-new-11",
+          "skill": "prime",
+          "prompt": "Which of 173, 174, 519, 865 is prime?",
+          "options": [
+            "174",
+            "519",
+            "865",
+            "173"
+          ],
+          "answer": 3,
+          "explanation": "173 has exactly two positive divisors."
+        },
+        {
+          "id": "pa-u01-l03-p-new-12",
+          "skill": "divisibility",
+          "prompt": "Which number near 378 is divisible by 9?",
+          "options": [
+            "380",
+            "381",
+            "378",
+            "379"
+          ],
+          "answer": 2,
+          "explanation": "378 = 9 × 42."
+        },
+        {
+          "id": "pa-u01-l03-p-new-13",
+          "skill": "factorization",
+          "prompt": "Which product is the prime factorization of 258?",
+          "options": [
+            "1 × 258",
+            "2 × 3 × 43",
+            "6 × 43",
+            "2 × 129"
+          ],
+          "answer": 1,
+          "explanation": "Repeated prime division gives 2 × 3 × 43."
+        },
+        {
+          "id": "pa-u01-l03-p-new-14",
+          "skill": "divisibility-4",
+          "prompt": "Which of the listed integers near 176 is divisible by 4?",
+          "options": [
+            "176",
+            "177",
+            "178",
+            "179"
+          ],
+          "answer": 0,
+          "explanation": "176 = 4 × 44."
+        },
+        {
+          "id": "pa-u01-l03-p-new-15",
+          "skill": "composite",
+          "prompt": "Which identity proves 90 is composite?",
+          "options": [
+            "90 = 1 × 90",
+            "90 = 45 + 45",
+            "90 = 90 + 0",
+            "90 = 2 × 45"
+          ],
+          "answer": 3,
+          "explanation": "The two factors are both greater than 1."
+        },
+        {
+          "id": "pa-u01-l03-p-new-16",
+          "skill": "prime",
+          "prompt": "Which of 211, 212, 633, 1055 is prime?",
+          "options": [
+            "633",
+            "1055",
+            "211",
+            "212"
+          ],
+          "answer": 2,
+          "explanation": "211 has exactly two positive divisors."
+        },
+        {
+          "id": "pa-u01-l03-p-new-17",
+          "skill": "divisibility",
+          "prompt": "Which number near 423 is divisible by 9?",
+          "options": [
+            "426",
+            "423",
+            "424",
+            "425"
+          ],
+          "answer": 1,
+          "explanation": "423 = 9 × 47."
+        },
+        {
+          "id": "pa-u01-l03-p-new-18",
+          "skill": "factorization",
+          "prompt": "Which product is the prime factorization of 288?",
+          "options": [
+            "2 × 2 × 2 × 2 × 2 × 3 × 3",
+            "6 × 48",
+            "2 × 144",
+            "1 × 288"
+          ],
+          "answer": 0,
+          "explanation": "Repeated prime division gives 2 × 2 × 2 × 2 × 2 × 3 × 3."
+        },
+        {
+          "id": "pa-u01-l03-p-new-19",
+          "skill": "divisibility-4",
+          "prompt": "Which of the listed integers near 196 is divisible by 4?",
+          "options": [
+            "197",
+            "198",
+            "199",
+            "196"
+          ],
+          "answer": 3,
+          "explanation": "196 = 4 × 49."
+        },
+        {
+          "id": "pa-u01-l03-p-new-20",
+          "skill": "composite",
+          "prompt": "Which identity proves 100 is composite?",
+          "options": [
+            "100 = 50 + 50",
+            "100 = 100 + 0",
+            "100 = 2 × 50",
+            "100 = 1 × 100"
+          ],
+          "answer": 2,
+          "explanation": "The two factors are both greater than 1."
+        }
+      ],
+      "quick": [
+        {
+          "id": "pa-u01-l03-q-new-1",
+          "skill": "prime",
+          "prompt": "Which of 311, 312, 933, 1555 is prime?",
+          "options": [
+            "312",
+            "933",
+            "1555",
+            "311"
+          ],
+          "answer": 3,
+          "explanation": "311 has exactly two positive divisors."
+        },
+        {
+          "id": "pa-u01-l03-q-new-2",
+          "skill": "divisibility",
+          "prompt": "Which number near 558 is divisible by 9?",
+          "options": [
+            "560",
+            "561",
+            "558",
+            "559"
+          ],
+          "answer": 2,
+          "explanation": "558 = 9 × 62."
+        },
+        {
+          "id": "pa-u01-l03-q-new-3",
+          "skill": "factorization",
+          "prompt": "Which product is the prime factorization of 378?",
+          "options": [
+            "1 × 378",
+            "2 × 3 × 3 × 3 × 7",
+            "6 × 63",
+            "2 × 189"
+          ],
+          "answer": 1,
+          "explanation": "Repeated prime division gives 2 × 3 × 3 × 3 × 7."
+        },
+        {
+          "id": "pa-u01-l03-q-new-4",
+          "skill": "divisibility-4",
+          "prompt": "Which of the listed integers near 256 is divisible by 4?",
+          "options": [
+            "256",
+            "257",
+            "258",
+            "259"
+          ],
+          "answer": 0,
+          "explanation": "256 = 4 × 64."
+        }
+      ]
+    },
+    "l04": {
+      "practice": [
+        {
+          "id": "pa-u01-l04-p-new-1",
+          "skill": "gcf",
+          "prompt": "Find GCF(31, 12).",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 0,
+          "explanation": "The common divisors are 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-2",
+          "skill": "lcm",
+          "prompt": "Find LCM(32, 13).",
+          "options": [
+            "417",
+            "418",
+            "419",
+            "416"
+          ],
+          "answer": 3,
+          "explanation": "Divide the product 416 by the GCF 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-3",
+          "skill": "common-factors",
+          "prompt": "How many positive common factors do 33 and 14 share?",
+          "options": [
+            "3",
+            "4",
+            "1",
+            "2"
+          ],
+          "answer": 2,
+          "explanation": "They are the positive divisors of 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-4",
+          "skill": "grouping",
+          "prompt": "Ropes of 34 m and 15 m are cut into longest equal pieces without waste. Find the piece length in metres.",
+          "options": [
+            "4",
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": 1,
+          "explanation": "The GCF is 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-5",
+          "skill": "synchronization",
+          "prompt": "Signals repeat every 35 and 16 seconds and start together. When do they next coincide, in seconds?",
+          "options": [
+            "560",
+            "561",
+            "562",
+            "563"
+          ],
+          "answer": 0,
+          "explanation": "The LCM is 560."
+        },
+        {
+          "id": "pa-u01-l04-p-new-6",
+          "skill": "gcf",
+          "prompt": "Find GCF(36, 17).",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "answer": 3,
+          "explanation": "The common divisors are 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-7",
+          "skill": "lcm",
+          "prompt": "Find LCM(37, 18).",
+          "options": [
+            "668",
+            "669",
+            "666",
+            "667"
+          ],
+          "answer": 2,
+          "explanation": "Divide the product 666 by the GCF 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-8",
+          "skill": "common-factors",
+          "prompt": "How many positive common factors do 38 and 19 share?",
+          "options": [
+            "5",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 1,
+          "explanation": "They are the positive divisors of 19."
+        },
+        {
+          "id": "pa-u01-l04-p-new-9",
+          "skill": "grouping",
+          "prompt": "Ropes of 39 m and 20 m are cut into longest equal pieces without waste. Find the piece length in metres.",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 0,
+          "explanation": "The GCF is 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-10",
+          "skill": "synchronization",
+          "prompt": "Signals repeat every 40 and 21 seconds and start together. When do they next coincide, in seconds?",
+          "options": [
+            "841",
+            "842",
+            "843",
+            "840"
+          ],
+          "answer": 3,
+          "explanation": "The LCM is 840."
+        },
+        {
+          "id": "pa-u01-l04-p-new-11",
+          "skill": "gcf",
+          "prompt": "Find GCF(41, 22).",
+          "options": [
+            "3",
+            "4",
+            "1",
+            "2"
+          ],
+          "answer": 2,
+          "explanation": "The common divisors are 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-12",
+          "skill": "lcm",
+          "prompt": "Find LCM(42, 23).",
+          "options": [
+            "969",
+            "966",
+            "967",
+            "968"
+          ],
+          "answer": 1,
+          "explanation": "Divide the product 966 by the GCF 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-13",
+          "skill": "common-factors",
+          "prompt": "How many positive common factors do 43 and 24 share?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 0,
+          "explanation": "They are the positive divisors of 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-14",
+          "skill": "grouping",
+          "prompt": "Ropes of 44 m and 25 m are cut into longest equal pieces without waste. Find the piece length in metres.",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "answer": 3,
+          "explanation": "The GCF is 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-15",
+          "skill": "synchronization",
+          "prompt": "Signals repeat every 45 and 26 seconds and start together. When do they next coincide, in seconds?",
+          "options": [
+            "1172",
+            "1173",
+            "1170",
+            "1171"
+          ],
+          "answer": 2,
+          "explanation": "The LCM is 1170."
+        },
+        {
+          "id": "pa-u01-l04-p-new-16",
+          "skill": "gcf",
+          "prompt": "Find GCF(46, 27).",
+          "options": [
+            "4",
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": 1,
+          "explanation": "The common divisors are 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-17",
+          "skill": "lcm",
+          "prompt": "Find LCM(47, 28).",
+          "options": [
+            "1316",
+            "1317",
+            "1318",
+            "1319"
+          ],
+          "answer": 0,
+          "explanation": "Divide the product 1316 by the GCF 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-18",
+          "skill": "common-factors",
+          "prompt": "How many positive common factors do 48 and 29 share?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "answer": 3,
+          "explanation": "They are the positive divisors of 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-19",
+          "skill": "grouping",
+          "prompt": "Ropes of 49 m and 30 m are cut into longest equal pieces without waste. Find the piece length in metres.",
+          "options": [
+            "3",
+            "4",
+            "1",
+            "2"
+          ],
+          "answer": 2,
+          "explanation": "The GCF is 1."
+        },
+        {
+          "id": "pa-u01-l04-p-new-20",
+          "skill": "synchronization",
+          "prompt": "Signals repeat every 50 and 31 seconds and start together. When do they next coincide, in seconds?",
+          "options": [
+            "1553",
+            "1550",
+            "1551",
+            "1552"
+          ],
+          "answer": 1,
+          "explanation": "The LCM is 1550."
+        }
+      ],
+      "quick": [
+        {
+          "id": "pa-u01-l04-q-new-1",
+          "skill": "gcf",
+          "prompt": "Find GCF(61, 42).",
+          "options": [
+            "3",
+            "4",
+            "1",
+            "2"
+          ],
+          "answer": 2,
+          "explanation": "The common divisors are 1."
+        },
+        {
+          "id": "pa-u01-l04-q-new-2",
+          "skill": "lcm",
+          "prompt": "Find LCM(62, 43).",
+          "options": [
+            "2669",
+            "2666",
+            "2667",
+            "2668"
+          ],
+          "answer": 1,
+          "explanation": "Divide the product 2666 by the GCF 1."
+        },
+        {
+          "id": "pa-u01-l04-q-new-3",
+          "skill": "common-factors",
+          "prompt": "How many positive common factors do 63 and 44 share?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 0,
+          "explanation": "They are the positive divisors of 1."
+        },
+        {
+          "id": "pa-u01-l04-q-new-4",
+          "skill": "grouping",
+          "prompt": "Ropes of 64 m and 45 m are cut into longest equal pieces without waste. Find the piece length in metres.",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "answer": 3,
+          "explanation": "The GCF is 1."
+        }
+      ]
+    },
+    "l05": {
+      "practice": [
+        {
+          "id": "pa-u01-l05-p-new-1",
+          "skill": "priority",
+          "prompt": "Evaluate 31 + 12 × 3.",
+          "options": [
+            "68",
+            "69",
+            "70",
+            "67"
+          ],
+          "answer": 3,
+          "explanation": "Multiply first to get 36, then add 31."
+        },
+        {
+          "id": "pa-u01-l05-p-new-2",
+          "skill": "grouping",
+          "prompt": "Evaluate (32 + 13) × 4.",
+          "options": [
+            "182",
+            "183",
+            "180",
+            "181"
+          ],
+          "answer": 2,
+          "explanation": "Add first to get 45, then multiply."
+        },
+        {
+          "id": "pa-u01-l05-p-new-3",
+          "skill": "exponents",
+          "prompt": "Evaluate 33 × 5².",
+          "options": [
+            "828",
+            "825",
+            "826",
+            "827"
+          ],
+          "answer": 1,
+          "explanation": "Square 5 before multiplying."
+        },
+        {
+          "id": "pa-u01-l05-p-new-4",
+          "skill": "left-to-right",
+          "prompt": "Evaluate 510 ÷ 15 × 3.",
+          "options": [
+            "102",
+            "103",
+            "104",
+            "105"
+          ],
+          "answer": 0,
+          "explanation": "Divide first, then multiply from left to right."
+        },
+        {
+          "id": "pa-u01-l05-p-new-5",
+          "skill": "substitution",
+          "prompt": "If t = 35, evaluate 4t − 16.",
+          "options": [
+            "125",
+            "126",
+            "127",
+            "124"
+          ],
+          "answer": 3,
+          "explanation": "Substitute 35, multiply, then subtract."
+        },
+        {
+          "id": "pa-u01-l05-p-new-6",
+          "skill": "priority",
+          "prompt": "Evaluate 36 + 17 × 5.",
+          "options": [
+            "123",
+            "124",
+            "121",
+            "122"
+          ],
+          "answer": 2,
+          "explanation": "Multiply first to get 85, then add 36."
+        },
+        {
+          "id": "pa-u01-l05-p-new-7",
+          "skill": "grouping",
+          "prompt": "Evaluate (37 + 18) × 3.",
+          "options": [
+            "168",
+            "165",
+            "166",
+            "167"
+          ],
+          "answer": 1,
+          "explanation": "Add first to get 55, then multiply."
+        },
+        {
+          "id": "pa-u01-l05-p-new-8",
+          "skill": "exponents",
+          "prompt": "Evaluate 38 × 4².",
+          "options": [
+            "608",
+            "609",
+            "610",
+            "611"
+          ],
+          "answer": 0,
+          "explanation": "Square 4 before multiplying."
+        },
+        {
+          "id": "pa-u01-l05-p-new-9",
+          "skill": "left-to-right",
+          "prompt": "Evaluate 780 ÷ 20 × 5.",
+          "options": [
+            "196",
+            "197",
+            "198",
+            "195"
+          ],
+          "answer": 3,
+          "explanation": "Divide first, then multiply from left to right."
+        },
+        {
+          "id": "pa-u01-l05-p-new-10",
+          "skill": "substitution",
+          "prompt": "If t = 40, evaluate 3t − 21.",
+          "options": [
+            "101",
+            "102",
+            "99",
+            "100"
+          ],
+          "answer": 2,
+          "explanation": "Substitute 40, multiply, then subtract."
+        },
+        {
+          "id": "pa-u01-l05-p-new-11",
+          "skill": "priority",
+          "prompt": "Evaluate 41 + 22 × 4.",
+          "options": [
+            "132",
+            "129",
+            "130",
+            "131"
+          ],
+          "answer": 1,
+          "explanation": "Multiply first to get 88, then add 41."
+        },
+        {
+          "id": "pa-u01-l05-p-new-12",
+          "skill": "grouping",
+          "prompt": "Evaluate (42 + 23) × 5.",
+          "options": [
+            "325",
+            "326",
+            "327",
+            "328"
+          ],
+          "answer": 0,
+          "explanation": "Add first to get 65, then multiply."
+        },
+        {
+          "id": "pa-u01-l05-p-new-13",
+          "skill": "exponents",
+          "prompt": "Evaluate 43 × 3².",
+          "options": [
+            "388",
+            "389",
+            "390",
+            "387"
+          ],
+          "answer": 3,
+          "explanation": "Square 3 before multiplying."
+        },
+        {
+          "id": "pa-u01-l05-p-new-14",
+          "skill": "left-to-right",
+          "prompt": "Evaluate 1100 ÷ 25 × 4.",
+          "options": [
+            "178",
+            "179",
+            "176",
+            "177"
+          ],
+          "answer": 2,
+          "explanation": "Divide first, then multiply from left to right."
+        },
+        {
+          "id": "pa-u01-l05-p-new-15",
+          "skill": "substitution",
+          "prompt": "If t = 45, evaluate 5t − 26.",
+          "options": [
+            "202",
+            "199",
+            "200",
+            "201"
+          ],
+          "answer": 1,
+          "explanation": "Substitute 45, multiply, then subtract."
+        },
+        {
+          "id": "pa-u01-l05-p-new-16",
+          "skill": "priority",
+          "prompt": "Evaluate 46 + 27 × 3.",
+          "options": [
+            "127",
+            "128",
+            "129",
+            "130"
+          ],
+          "answer": 0,
+          "explanation": "Multiply first to get 81, then add 46."
+        },
+        {
+          "id": "pa-u01-l05-p-new-17",
+          "skill": "grouping",
+          "prompt": "Evaluate (47 + 28) × 4.",
+          "options": [
+            "301",
+            "302",
+            "303",
+            "300"
+          ],
+          "answer": 3,
+          "explanation": "Add first to get 75, then multiply."
+        },
+        {
+          "id": "pa-u01-l05-p-new-18",
+          "skill": "exponents",
+          "prompt": "Evaluate 48 × 5².",
+          "options": [
+            "1202",
+            "1203",
+            "1200",
+            "1201"
+          ],
+          "answer": 2,
+          "explanation": "Square 5 before multiplying."
+        },
+        {
+          "id": "pa-u01-l05-p-new-19",
+          "skill": "left-to-right",
+          "prompt": "Evaluate 1470 ÷ 30 × 3.",
+          "options": [
+            "150",
+            "147",
+            "148",
+            "149"
+          ],
+          "answer": 1,
+          "explanation": "Divide first, then multiply from left to right."
+        },
+        {
+          "id": "pa-u01-l05-p-new-20",
+          "skill": "substitution",
+          "prompt": "If t = 50, evaluate 4t − 31.",
+          "options": [
+            "169",
+            "170",
+            "171",
+            "172"
+          ],
+          "answer": 0,
+          "explanation": "Substitute 50, multiply, then subtract."
+        }
+      ],
+      "quick": [
+        {
+          "id": "pa-u01-l05-q-new-1",
+          "skill": "priority",
+          "prompt": "Evaluate 61 + 42 × 3.",
+          "options": [
+            "190",
+            "187",
+            "188",
+            "189"
+          ],
+          "answer": 1,
+          "explanation": "Multiply first to get 126, then add 61."
+        },
+        {
+          "id": "pa-u01-l05-q-new-2",
+          "skill": "grouping",
+          "prompt": "Evaluate (62 + 43) × 4.",
+          "options": [
+            "420",
+            "421",
+            "422",
+            "423"
+          ],
+          "answer": 0,
+          "explanation": "Add first to get 105, then multiply."
+        },
+        {
+          "id": "pa-u01-l05-q-new-3",
+          "skill": "exponents",
+          "prompt": "Evaluate 63 × 5².",
+          "options": [
+            "1576",
+            "1577",
+            "1578",
+            "1575"
+          ],
+          "answer": 3,
+          "explanation": "Square 5 before multiplying."
+        },
+        {
+          "id": "pa-u01-l05-q-new-4",
+          "skill": "left-to-right",
+          "prompt": "Evaluate 2880 ÷ 45 × 3.",
+          "options": [
+            "194",
+            "195",
+            "192",
+            "193"
+          ],
+          "answer": 2,
+          "explanation": "Divide first, then multiply from left to right."
+        }
+      ]
+    },
+    "l06": {
+      "practice": [
+        {
+          "id": "pa-u01-l06-p-new-1",
+          "skill": "rounding",
+          "prompt": "Estimate 123 + 254 by rounding both addends to the nearest hundred.",
+          "options": [
+            "500",
+            "600",
+            "400",
+            "300"
+          ],
+          "answer": 2,
+          "explanation": "Add 100 and 300."
+        },
+        {
+          "id": "pa-u01-l06-p-new-2",
+          "skill": "front-end",
+          "prompt": "Keep only hundreds and higher places for unadjusted front-end estimation of 140 + 267.",
+          "options": [
+            "600",
+            "300",
+            "400",
+            "500"
+          ],
+          "answer": 1,
+          "explanation": "Add 100 and 200."
+        },
+        {
+          "id": "pa-u01-l06-p-new-3",
+          "skill": "compatible",
+          "prompt": "Estimate 659 ÷ 21 using compatible numbers 660 and 20.",
+          "options": [
+            "33",
+            "34",
+            "35",
+            "36"
+          ],
+          "answer": 0,
+          "explanation": "660 ÷ 20 = 33."
+        },
+        {
+          "id": "pa-u01-l06-p-new-4",
+          "skill": "product-estimate",
+          "prompt": "Estimate 339 × 32 by rounding both factors to nearest tens.",
+          "options": [
+            "1020",
+            "102000",
+            "10300",
+            "10200"
+          ],
+          "answer": 3,
+          "explanation": "Multiply 340 by 30."
+        },
+        {
+          "id": "pa-u01-l06-p-new-5",
+          "skill": "magnitude",
+          "prompt": "Round 1947 to the nearest hundred.",
+          "options": [
+            "2000",
+            "2100",
+            "1900",
+            "1800"
+          ],
+          "answer": 2,
+          "explanation": "The nearest hundred is 1900."
+        },
+        {
+          "id": "pa-u01-l06-p-new-6",
+          "skill": "rounding",
+          "prompt": "Estimate 208 + 319 by rounding both addends to the nearest hundred.",
+          "options": [
+            "700",
+            "500",
+            "400",
+            "600"
+          ],
+          "answer": 1,
+          "explanation": "Add 200 and 300."
+        },
+        {
+          "id": "pa-u01-l06-p-new-7",
+          "skill": "front-end",
+          "prompt": "Keep only hundreds and higher places for unadjusted front-end estimation of 225 + 332.",
+          "options": [
+            "500",
+            "600",
+            "700",
+            "800"
+          ],
+          "answer": 0,
+          "explanation": "Add 200 and 300."
+        },
+        {
+          "id": "pa-u01-l06-p-new-8",
+          "skill": "compatible",
+          "prompt": "Estimate 759 ÷ 21 using compatible numbers 760 and 20.",
+          "options": [
+            "39",
+            "40",
+            "41",
+            "38"
+          ],
+          "answer": 3,
+          "explanation": "760 ÷ 20 = 38."
+        },
+        {
+          "id": "pa-u01-l06-p-new-9",
+          "skill": "product-estimate",
+          "prompt": "Estimate 389 × 32 by rounding both factors to nearest tens.",
+          "options": [
+            "117000",
+            "11800",
+            "11700",
+            "1170"
+          ],
+          "answer": 2,
+          "explanation": "Multiply 390 by 30."
+        },
+        {
+          "id": "pa-u01-l06-p-new-10",
+          "skill": "magnitude",
+          "prompt": "Round 2797 to the nearest hundred.",
+          "options": [
+            "3000",
+            "2800",
+            "2700",
+            "2900"
+          ],
+          "answer": 1,
+          "explanation": "The nearest hundred is 2800."
+        },
+        {
+          "id": "pa-u01-l06-p-new-11",
+          "skill": "rounding",
+          "prompt": "Estimate 293 + 384 by rounding both addends to the nearest hundred.",
+          "options": [
+            "700",
+            "600",
+            "800",
+            "900"
+          ],
+          "answer": 0,
+          "explanation": "Add 300 and 400."
+        },
+        {
+          "id": "pa-u01-l06-p-new-12",
+          "skill": "front-end",
+          "prompt": "Keep only hundreds and higher places for unadjusted front-end estimation of 310 + 397.",
+          "options": [
+            "700",
+            "800",
+            "900",
+            "600"
+          ],
+          "answer": 3,
+          "explanation": "Add 300 and 300."
+        },
+        {
+          "id": "pa-u01-l06-p-new-13",
+          "skill": "compatible",
+          "prompt": "Estimate 859 ÷ 21 using compatible numbers 860 and 20.",
+          "options": [
+            "45",
+            "46",
+            "43",
+            "44"
+          ],
+          "answer": 2,
+          "explanation": "860 ÷ 20 = 43."
+        },
+        {
+          "id": "pa-u01-l06-p-new-14",
+          "skill": "product-estimate",
+          "prompt": "Estimate 439 × 32 by rounding both factors to nearest tens.",
+          "options": [
+            "13300",
+            "13200",
+            "1320",
+            "132000"
+          ],
+          "answer": 1,
+          "explanation": "Multiply 440 by 30."
+        },
+        {
+          "id": "pa-u01-l06-p-new-15",
+          "skill": "magnitude",
+          "prompt": "Round 3647 to the nearest hundred.",
+          "options": [
+            "3600",
+            "3500",
+            "3700",
+            "3800"
+          ],
+          "answer": 0,
+          "explanation": "The nearest hundred is 3600."
+        },
+        {
+          "id": "pa-u01-l06-p-new-16",
+          "skill": "rounding",
+          "prompt": "Estimate 378 + 449 by rounding both addends to the nearest hundred.",
+          "options": [
+            "700",
+            "900",
+            "1000",
+            "800"
+          ],
+          "answer": 3,
+          "explanation": "Add 400 and 400."
+        },
+        {
+          "id": "pa-u01-l06-p-new-17",
+          "skill": "front-end",
+          "prompt": "Keep only hundreds and higher places for unadjusted front-end estimation of 395 + 462.",
+          "options": [
+            "900",
+            "1000",
+            "700",
+            "800"
+          ],
+          "answer": 2,
+          "explanation": "Add 300 and 400."
+        },
+        {
+          "id": "pa-u01-l06-p-new-18",
+          "skill": "compatible",
+          "prompt": "Estimate 959 ÷ 21 using compatible numbers 960 and 20.",
+          "options": [
+            "51",
+            "48",
+            "49",
+            "50"
+          ],
+          "answer": 1,
+          "explanation": "960 ÷ 20 = 48."
+        },
+        {
+          "id": "pa-u01-l06-p-new-19",
+          "skill": "product-estimate",
+          "prompt": "Estimate 489 × 32 by rounding both factors to nearest tens.",
+          "options": [
+            "14700",
+            "1470",
+            "147000",
+            "14800"
+          ],
+          "answer": 0,
+          "explanation": "Multiply 490 by 30."
+        },
+        {
+          "id": "pa-u01-l06-p-new-20",
+          "skill": "magnitude",
+          "prompt": "Round 4497 to the nearest hundred.",
+          "options": [
+            "4400",
+            "4600",
+            "4700",
+            "4500"
+          ],
+          "answer": 3,
+          "explanation": "The nearest hundred is 4500."
+        }
+      ],
+      "quick": [
+        {
+          "id": "pa-u01-l06-q-new-1",
+          "skill": "rounding",
+          "prompt": "Estimate 633 + 644 by rounding both addends to the nearest hundred.",
+          "options": [
+            "1200",
+            "1100",
+            "1300",
+            "1400"
+          ],
+          "answer": 0,
+          "explanation": "Add 600 and 600."
+        },
+        {
+          "id": "pa-u01-l06-q-new-2",
+          "skill": "front-end",
+          "prompt": "Keep only hundreds and higher places for unadjusted front-end estimation of 650 + 657.",
+          "options": [
+            "1300",
+            "1400",
+            "1500",
+            "1200"
+          ],
+          "answer": 3,
+          "explanation": "Add 600 and 600."
+        },
+        {
+          "id": "pa-u01-l06-q-new-3",
+          "skill": "compatible",
+          "prompt": "Estimate 1259 ÷ 21 using compatible numbers 1260 and 20.",
+          "options": [
+            "65",
+            "66",
+            "63",
+            "64"
+          ],
+          "answer": 2,
+          "explanation": "1260 ÷ 20 = 63."
+        },
+        {
+          "id": "pa-u01-l06-q-new-4",
+          "skill": "product-estimate",
+          "prompt": "Estimate 639 × 32 by rounding both factors to nearest tens.",
+          "options": [
+            "19300",
+            "19200",
+            "1920",
+            "192000"
+          ],
+          "answer": 1,
+          "explanation": "Multiply 640 by 30."
+        }
+      ]
+    }
+  }
+}
