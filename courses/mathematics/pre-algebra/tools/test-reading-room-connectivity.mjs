@@ -27,4 +27,30 @@ const later={...base,id:"l01",warmup:["First","Second"],concepts:[{heading:"Rati
 let assertions=0,scenarios=0;
 for(const lesson of [base,later,{...base,reading_sections:[]}])for(const mode of ["empty","static","separate","absent"]){assertions+=check(source,lesson,mode);scenarios++}
 
+
+// Re-run the renderer against each actual Unit 02 lesson payload, not just fixtures.
+const courseRoot="courses/mathematics/pre-algebra/";
+const courseMap=JSON.parse(fs.readFileSync(courseRoot+"course-map-v2.json","utf8"));
+function extractLesson(html){
+ const marker=/window\.LESSON_DATA\s*=\s*/.exec(html);
+ if(!marker)throw Error("missing lesson data");
+ const start=marker.index+marker[0].length;
+ let depth=0,quoted=false,escaped=false;
+ for(let i=start;i<html.length;i++){
+  const c=html[i];
+  if(quoted){if(escaped)escaped=false;else if(c==="\\")escaped=true;else if(c==='"')quoted=false;continue;}
+  if(c==='"')quoted=true;
+  else if(c==="{")depth++;
+  else if(c==="}"&&--depth===0)return JSON.parse(html.slice(start,i+1));
+ }
+ throw Error("malformed lesson data");
+}
+const unit=courseMap.units.find(x=>x.number===2);
+if(!unit||unit.lessons.length!==8)throw Error("Unit 02 inventory mismatch");
+for(const item of unit.lessons){
+ const html=fs.readFileSync(courseRoot+item.source_path,"utf8"),lesson=extractLesson(html);
+ if(lesson.questions.length!==20||lesson.mastery_threshold!==80)throw Error("Unexpected assessment contract: "+item.id);
+ assertions+=check(source,lesson,"separate");scenarios++;
+}
+
 console.log("PREALGEBRA_READING_ROOM="+assertions+" assertions / "+scenarios+" scenarios PASS");
