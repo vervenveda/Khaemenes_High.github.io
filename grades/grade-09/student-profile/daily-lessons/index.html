@@ -412,6 +412,7 @@ html:root:root body[data-daily-visual-review] footer.footer,html:root:root body[
 <footer class="footer"><strong>Khaemenes Academy · Grade 09 · Daily Lessons</strong><p>Pinned classes · daily lesson doors · checklist · local focus note</p><nav aria-label="Footer navigation"><a href="../">Student Dashboard</a><a href="../../">Grade 09</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Family Portal</a></nav></footer>
 <script src="../../../../courses/shared/course-entry-contract.js"></script>
 <script src="../../../../courses/shared/high-school-course-pins.js"></script>
+<script src="../../../../courses/shared/high-school-eight-class.js"></script>
 <script src="../student-course-registry.js?v=20261119-science-social-student-v2"></script>
 <script src="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-student-quick-pins-v1.js"></script>
 <script src="../student-quick-pins.js"></script>
@@ -424,6 +425,9 @@ html:root:root body[data-daily-visual-review] footer.footer,html:root:root body[
   const registry=window.KhaemenesGrade09Courses;
   if(!registry)return;
   const academyProfile=window.KhaemenesCourseEntryContract?.readAcademyProfile?.()||null;
+  const catalog=window.KhaemenesHighEightClass;
+  const owner=academyProfile?.learnerId;
+  const currentOwner=()=>!!owner&&window.KhaemenesCourseEntryContract?.readAcademyProfile?.()?.learnerId===owner&&window.KhaemenesHighCoursePins?.activeLearner?.()===owner;
   const scoped=base=>academyProfile&&window.KhaemenesCourseEntryContract?.scopedKey
     ? window.KhaemenesCourseEntryContract.scopedKey(base,academyProfile)
     : base;
@@ -434,8 +438,8 @@ html:root:root body[data-daily-visual-review] footer.footer,html:root:root body[
   const today=new Date().toISOString().slice(0,10);
   const readJSON=(key,fallback)=>{try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch{return fallback}};
   const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const readChecks=()=>readJSON(checkKey,{});
-  const writeChecks=value=>{try{localStorage.setItem(checkKey,JSON.stringify(value));return true}catch{return false}};
+  const readChecks=()=>currentOwner()?readJSON(checkKey,{}):{};
+  const writeChecks=value=>{if(!currentOwner())return false;try{localStorage.setItem(checkKey,JSON.stringify(value));return true}catch{return false}};
   const checks=readChecks();
   if(checks.date!==today){checks.date=today;checks.items={};writeChecks(checks)}
   const todayTasks=[
@@ -472,11 +476,12 @@ html:root:root body[data-daily-visual-review] footer.footer,html:root:root body[
       });
     });
   }
-  try{n.value=localStorage.getItem(noteKey)||''}catch{n.value='';}
+  try{n.value=currentOwner()?localStorage.getItem(noteKey)||'':''}catch{n.value='';}
 
   function bindLaunches(root=document){
     root.querySelectorAll('[data-launch-course]').forEach(link=>{
-      link.addEventListener('click',()=>{
+      link.addEventListener('click',event=>{
+        if(!currentOwner()){event.preventDefault();return;}
         const course=registry.getCourse(link.dataset.launchCourse);
         if(course){
           registry.recordLaunch(course.id,link.href.replace(location.origin,''),course.title);
@@ -491,9 +496,13 @@ html:root:root body[data-daily-visual-review] footer.footer,html:root:root body[
     });
   }
 
-  async function renderPinned(){
+  let generation=0;
+  async function resolveCourse(course){
+    try{const current=await registry.resolveContinueFor(course.id);const slot={id:course.id,href:course.home};const href=catalog?.continuationDestination?.(slot,current?.url);return href?{...current,url:href}:null;}catch{return null;}
+  }
+  async function renderPinned(ticket){
     const host=document.getElementById('pinnedDailyGrid');
-    const pinned=registry.pinnedCourses();
+    const pinned=currentOwner()?registry.pinnedCourses():[];
     const primary=document.getElementById('dailyPrimaryStart');
     if(!pinned.length){
       host.innerHTML='<div class="notice" style="grid-column:1/-1"><strong>No classes pinned yet.</strong> Use Class Doors below and press ☆ Pin Class. Once pinned, your regular classes will appear here every day.</div>';
@@ -502,7 +511,8 @@ html:root:root body[data-daily-visual-review] footer.footer,html:root:root body[
       delete primary.dataset.launchCourse;
       return;
     }
-    const resolved=await Promise.all(pinned.map(async course=>({course,current:await registry.resolveContinueFor(course.id)})));
+    const resolved=await Promise.all(pinned.map(async course=>({course,current:await resolveCourse(course)})));
+    if(ticket!==generation||!currentOwner())return;
     host.innerHTML=resolved.map(({course,current})=>`<article class="lesson-card ${course.className}">
         <div class="chip-row"><span class="chip">★ Pinned</span><span class="chip">${escapeHTML(course.subject)}</span>${registry.isMathCourse(course.id)?'<span class="chip">Current math path</span>':''}</div>
         <h3>${escapeHTML(course.title)}</h3>
@@ -518,10 +528,11 @@ html:root:root body[data-daily-visual-review] footer.footer,html:root:root body[
     bindLaunches(host);
   }
 
-  async function renderClassDoors(){
+  async function renderClassDoors(ticket){
     const host=document.getElementById('dailyClassGrid');
-    const activeMath=registry.mathPathway();
-    const resolved=await Promise.all(registry.courses.map(async course=>({course,current:await registry.resolveContinueFor(course.id)})));
+    const activeMath=currentOwner()?registry.mathPathway():null;
+    const resolved=await Promise.all((currentOwner()?registry.courses:[]).map(async course=>({course,current:await resolveCourse(course)})));
+    if(ticket!==generation||!currentOwner())return;
     host.innerHTML=resolved.map(({course,current})=>{
       const pinned=registry.isPinned(course.id);
       const mathChip=registry.isMathCourse(course.id)?`<span class="chip">${activeMath===course.id?'Current math path':'Math option'}</span>`:'';
@@ -539,6 +550,7 @@ html:root:root body[data-daily-visual-review] footer.footer,html:root:root body[
       </article>`;
     }).join('');
     host.querySelectorAll('[data-toggle-course]').forEach(button=>button.addEventListener('click',()=>{
+      if(!currentOwner())return;
       registry.togglePinned(button.dataset.toggleCourse);
       void renderCourses();
     }));
@@ -548,7 +560,9 @@ html:root:root body[data-daily-visual-review] footer.footer,html:root:root body[
   async function renderCourses(){
     const primary=document.getElementById('dailyPrimaryStart');
     delete primary.dataset.launchCourse;
-    await Promise.all([renderPinned(),renderClassDoors()]);
+    const ticket=++generation;
+    if(!currentOwner()){for(const id of ["pinnedDailyGrid","dailyClassGrid"])document.getElementById(id)?.replaceChildren();n.value="";document.querySelectorAll("#grade09TodayChecks input,[data-check]").forEach(x=>{x.checked=false;x.disabled=true});return;}
+    await Promise.all([renderPinned(ticket),renderClassDoors(ticket)]);
   }
 
   document.querySelectorAll('[data-check]').forEach(box=>{
@@ -561,7 +575,7 @@ html:root:root body[data-daily-visual-review] footer.footer,html:root:root body[
     });
   });
   document.getElementById('saveNote').onclick=()=>{
-    if(!academyProfile?.learnerId){s.hidden=false;s.textContent='Select a registered learner before saving.';return;}
+    if(!currentOwner()){s.hidden=false;s.textContent='Select a registered learner before saving.';return;}
     try{localStorage.setItem(noteKey,n.value)}catch{s.hidden=false;s.textContent='Could not save this note. Your text remains on the page.';return;}
     const c=readChecks();
     if(c.date!==today){c.date=today;c.items={}}
@@ -571,7 +585,7 @@ html:root:root body[data-daily-visual-review] footer.footer,html:root:root body[
     s.hidden=false;s.textContent=checked?'Daily note saved for the active learner on this device.':'Note saved, but checklist status could not be updated.';
   };
   document.getElementById('clearNote').onclick=()=>{
-    if(!academyProfile?.learnerId){s.hidden=false;s.textContent='Select a registered learner before clearing.';return;}
+    if(!currentOwner()){s.hidden=false;s.textContent='Select a registered learner before clearing.';return;}
     try{localStorage.removeItem(noteKey);n.value='';s.hidden=false;s.textContent='Daily note cleared.'}
     catch{s.hidden=false;s.textContent='Could not clear the saved note.'}
   };
@@ -581,6 +595,7 @@ html:root:root body[data-daily-visual-review] footer.footer,html:root:root body[
   // Course Choices updates are same-tab changes; storage events only fire in other tabs.
   window.addEventListener('khaemenes-course-pins-changed',()=>void renderCourses());
   window.addEventListener('khaemenes-grade09-language-changed',()=>void renderCourses());
+  for(const event of ['khaemenes-family-changed','khaemenes-student-profile-changed','pageshow','focus'])window.addEventListener(event,()=>void renderCourses());
   void renderCourses();
 })();
 
