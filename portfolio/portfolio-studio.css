@@ -139,3 +139,39 @@ body[data-portfolio-shell]:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :
  body[data-portfolio-shell="canonical"]{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
  body[data-portfolio-shell="canonical"]>.portfolio-footer{margin-top:auto;flex-shrink:0;width:100%}
 }
+
+/* Founder-approved portfolio alignment. Screen presentation only; canonical
+   ecosystem controls and printable academic records retain their own owners. */
+@media screen{
+ body[data-portfolio-shell] .portfolio-hero,
+ body[data-portfolio-shell] .portfolio-main,
+ body[data-portfolio-shell] #vnv-global-support{width:min(1250px,calc(100% - 32px))!important;max-width:1250px!important;margin-inline:auto!important;box-sizing:border-box}
+ body[data-portfolio-shell] .portfolio-main{grid-template-columns:minmax(0,1fr);align-items:stretch}
+ body[data-portfolio-shell] .portfolio-main :is(.panel,.portfolio-disclosure,.portfolio-grid,.portfolio-features){min-width:0;width:100%;margin-inline:auto}
+ body[data-portfolio-shell] .portfolio-main .panel{text-align:center}
+ body[data-portfolio-shell] .portfolio-main :is(h2,h3,h4,.portfolio-section-heading){text-align:center;margin-inline:auto}
+ body[data-portfolio-shell] .portfolio-main :is(.portfolio-note,.panel>p){max-width:900px;margin-inline:auto}
+ body[data-portfolio-shell] .portfolio-disclosure>summary{position:relative;justify-content:center;text-align:center;padding:12px 44px;min-height:48px}
+ body[data-portfolio-shell] .portfolio-disclosure>summary::after{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+ body[data-portfolio-shell] .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ body[data-portfolio-shell] .portfolio-features,body[data-portfolio-shell] .portfolio-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ body[data-portfolio-shell] .portfolio-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(660px,100%);margin-inline:auto}
+ body[data-portfolio-shell] .portfolio-action-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:9px}
+ body[data-portfolio-shell] .portfolio-action-row>:is(button,a){flex:1 1 220px;max-width:320px;min-width:0}
+ body[data-portfolio-shell] :is(.portfolio-hero,.portfolio-main,#portfolioFeatureDialog,#vnv-global-support) :is(button,.portfolio-nav a,.portfolio-action-row a,.vnv-support-button){
+  background:var(--ink)!important;color:var(--cream)!important;-webkit-text-fill-color:var(--cream)!important;border:1px solid var(--ink)!important;border-radius:7px!important;
+  box-sizing:border-box;font-weight:400;min-height:40px;text-align:center;justify-content:center;align-items:center;white-space:normal;overflow-wrap:anywhere
+ }
+ body[data-portfolio-shell] :is(.portfolio-hero,.portfolio-main,#portfolioFeatureDialog,#vnv-global-support) :is(button,.portfolio-nav a,.portfolio-action-row a,.vnv-support-button) :is(span,small,strong){color:var(--cream)!important;-webkit-text-fill-color:var(--cream)!important}
+ body[data-portfolio-shell] .portfolio-hero .portfolio-nav a{border-color:var(--cream)!important;min-width:0;max-width:none;width:100%}
+ body[data-portfolio-shell] .portfolio-features button{min-height:110px}
+ body[data-portfolio-shell] .portfolio-quick-grid button{min-height:89px}
+ body[data-portfolio-shell] :is(.portfolio-hero,.portfolio-main,#portfolioFeatureDialog,#vnv-global-support) :is(button,a.vnv-support-button,.portfolio-nav a,.portfolio-action-row a):is(:hover,:focus-visible){background:#38454d!important;outline:2px solid var(--gold);outline-offset:2px}
+ body[data-portfolio-shell] .portfolio-main :is(form,.portfolio-filter){text-align:left}
+ body[data-portfolio-shell] .portfolio-main .entry p{text-align:left}
+ body[data-portfolio-shell] .portfolio-report-definitions dt{text-align:left}
+ body[data-portfolio-shell] .portfolio-report-scores{text-align:left}
+ body[data-portfolio-shell] #vnv-global-support .vnv-support-button{display:inline-flex;min-width:180px;padding:7px 14px;border-color:var(--cream)!important}
+ @media(max-width:820px){body[data-portfolio-shell] .portfolio-grid{grid-template-columns:1fr}}
+ @media(max-width:560px){body[data-portfolio-shell] :is(.portfolio-features,.portfolio-quick-grid,.portfolio-nav){grid-template-columns:1fr}body[data-portfolio-shell] .portfolio-action-row>:is(button,a){flex-basis:100%;max-width:100%}}
+}
