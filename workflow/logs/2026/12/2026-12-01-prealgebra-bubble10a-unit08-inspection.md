@@ -15,4 +15,4 @@ Eight sibling inspection pages built from approved Unit 07 shell. Original LESSO
 | 7 Rearranging Formulas & Literal Equations | 12 | 20 | 4 | 3 | equation-balance-lab |
 | 8 Writing Equations from Contexts, Verification & Error Analysis | 12 | 20 | 4 | 3 | algebra-structure-balance-challenge |
 
-Static generation checks passed. Independent remote readback, browser and functional acceptance, and permanent cutover remain outstanding. Inspection paths preserve depth; existing learner gates remain in force. Permanent migration: 59/103; projected after Unit 08 cutover: 67/103.
+Static generation checks passed. Independent remote readback passed: 8/8 original lesson payloads exactly matched main; 96 rubric markers, 160 scored questions, 32 formative checks with verified answer values, 24 reading cards, 8 correct footer identities and 8 registry game links. No residual Unit 07 references. Browser and functional acceptance and permanent cutover remain outstanding. Inspection paths preserve depth; existing learner gates remain in force. Permanent migration: 59/103; projected after Unit 08 cutover: 67/103.
