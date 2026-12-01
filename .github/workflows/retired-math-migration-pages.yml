@@ -1,0 +1,13 @@
+name: Retired Mathematics Migration Pages
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retirement:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/validate-retired-math-migration-pages.py
+      - run: node tools/validate-public-entry-routes.mjs
