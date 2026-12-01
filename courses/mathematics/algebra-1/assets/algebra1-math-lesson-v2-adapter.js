@@ -316,6 +316,18 @@
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(a,button,input,select,textarea):focus-visible{outline:3px solid #9a773c!important;outline-offset:3px}
     }
     .kme-completion-item{gap:14px!important}
+/* Unit 01 canonical pathway and checklist layout. */
+body[data-mode="lesson"][data-algebra-presentation="prealgebra-pilot"] #main [data-checklist-section="pathway-support"] .a1-pathway-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px;align-items:stretch}
+body[data-mode="lesson"][data-algebra-presentation="prealgebra-pilot"] #main .a1-pathway-grid>.a1-pathway-card{display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid #bfb5a2;border-radius:7px!important;text-align:center}
+body[data-mode="lesson"][data-algebra-presentation="prealgebra-pilot"] #main .a1-pathway-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:auto;padding-top:12px}
+body[data-mode="lesson"][data-algebra-presentation="prealgebra-pilot"] #main .a1-pathway-actions .btn{display:block;width:100%;min-width:0;box-sizing:border-box;white-space:normal;text-align:center;font-size:16px!important;text-decoration:none}
+body[data-mode="lesson"][data-algebra-presentation="prealgebra-pilot"] #main #lessonCompletion .kme-completion-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch;gap:14px}
+body[data-mode="lesson"][data-algebra-presentation="prealgebra-pilot"] #main #lessonCompletion .kme-completion-item{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;min-width:0;gap:11px!important}
+body[data-mode="lesson"][data-algebra-presentation="prealgebra-pilot"] #main #lessonCompletion .kme-completion-item>input[type="checkbox"]{width:18px!important;height:18px!important;margin:0!important}
+body[data-mode="lesson"][data-algebra-presentation="prealgebra-pilot"] #main #lessonCompletion .kme-completion-jump{display:block!important;min-width:0!important;width:100%;height:100%;box-sizing:border-box;white-space:normal!important;text-align:left}
+body[data-mode="lesson"][data-algebra-presentation="prealgebra-pilot"] #main #lessonCompletion :is(.kme-completion-copy,.kme-completion-label,.kme-completion-note){display:block!important;min-width:0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important}
+@media(max-width:640px){body[data-mode="lesson"][data-algebra-presentation="prealgebra-pilot"] #main [data-checklist-section="pathway-support"] .a1-pathway-grid,body[data-mode="lesson"][data-algebra-presentation="prealgebra-pilot"] #main #lessonCompletion .kme-completion-list{grid-template-columns:minmax(0,1fr)!important}}
+
     @media(max-width:700px){#main .wrap{width:min(calc(100% - 24px),1180px)}}
    `;
    document.head.append(style);
@@ -491,7 +503,7 @@
      $("#unit01ReviewRecord")?.addEventListener("click",()=>{const current=ensureProgress();if(!Array.isArray(current.reviewedLessons))current.reviewedLessons=[];if(!current.reviewedLessons.includes(id))current.reviewedLessons.push(id);writeProgress(current);renderChecklist();gateNext()});
    }
    document.addEventListener("change",e=>{const i=e.target.closest("#lessonCompletionChecklist [data-checklist-key]");if(i)setManual(i.dataset.checklistKey,i.checked)});
-   document.addEventListener("click",e=>{const b=e.target.closest("#lessonCompletionChecklist [data-nav-section]");if(b)jump(b.dataset.navSection)});
+   document.addEventListener("click",e=>{const b=e.target.closest("#lessonCompletionChecklist [data-nav-section]");if(b)jump(b.dataset.navSection);const pathway=e.target.closest("#main [data-a1-pathway-jump]");if(pathway&&unit01Rubric())jump(pathway.dataset.a1PathwayJump)});
    document.addEventListener("click",e=>{
      if(e.target.closest("#saveNotes,#saveReflection,#markComplete,#submitPractice,#score"))setTimeout(()=>{renderChecklist();gateNext()},20);
      const next=e.target.closest("#nextLesson");

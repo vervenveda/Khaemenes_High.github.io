@@ -83,6 +83,8 @@ function lesson(n){if(!lessonUnlocked(n)){const weekly=n===4&&!weekMastered(2);r
  const r=l.rubric;if(!r)throw new Error("Unit 01 rubric data unavailable");
  const stage=(key,title,body)=>`<details class="kme-lesson-accordion kme-algebra-stage" data-checklist-section="${key}" id="rubric-${key}"><summary>${title}</summary><div class="kme-accordion-body"><article class="card">${body}</article></div></details>`;
  const supplemental=key=>stage(key,r[key].title,r[key].body);
+ const pathwayBody=()=>{const source=r["pathway-support"].body;const rows=[...source.matchAll(/<p>(Foundation|Core|Extended): ([\\s\\S]*?)<\\/p>/g)];if(rows.length!==3||rows.map(x=>x[0]).join("")!==source||rows.map(x=>x[1]).join(",")!=="Foundation,Core,Extended")return source;const definitions=[["Foundation",[["learn","Review Concepts"],["worked-examples","Worked Examples"]]],["Core",[["interactive-lab","Experiment"],["lesson-practice","Lesson Practice"]]],["Extended",[["challenge","Challenge"],["defend","Defend"]]],["Mastery Preparation",[["quick-check","Quick Check"],["lesson-practice","Review Practice"]]]],descriptions=rows.map(x=>x[2]);descriptions.push("Review your mathematical reasoning, correct misunderstandings and prepare to demonstrate mastery. All existing academic requirements remain in effect.");return '<div class="a1-pathway-grid">'+definitions.map(([name,actions],i)=>'<article class="card a1-pathway-card"><h3>'+name+'</h3><p>'+descriptions[i]+'</p><div class="a1-pathway-actions">'+actions.map(([key,label])=>'<button type="button" class="btn" data-a1-pathway-jump="'+key+'">'+label+'</button>').join("")+'</div></article>').join("")+'</div>'};
+
  const writing=(key,id,label)=>stage(key,r[key].title,r[key].body.replace('id="'+id+'"','id="'+id+'" aria-label="'+label+'"'));
  const readings=l.reading_sections.map(x=>`<h3>${esc(x.heading)}</h3><p>${esc(x.body)}</p>`).join("");
  const examples=l.examples.map((x,i)=>`<h3>Worked example ${i+1}</h3><p>${esc(x.problem)}</p><ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p>Conclusion: ${esc(x.answer)}</p>`).join("");
@@ -101,7 +103,7 @@ function lesson(n){if(!lessonUnlocked(n)){const weekly=n===4&&!weekMastered(2);r
  ${writing("defend","defence","Mathematical defense")}
  ${supplemental("quick-check")}
  ${stage("worked-examples","Worked Examples",examples+guided)}
- ${supplemental("pathway-support")}
+ ${stage("pathway-support",r["pathway-support"].title,pathwayBody())}
  ${supplemental("vocabulary-bridge")}
  ${stage("global-application","Global Application · Independent transfer",transfer)}
  ${supplemental("guided-notes")}
