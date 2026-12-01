@@ -187,6 +187,28 @@ function evidenceLines(e){
   ["Published at",e.updatedAt||"Not reported"]
  ];
 }
+// Report projection uses the same evidence interpreter as the screen, never raw
+// continuation snapshots (which may contain stale values and unrelated metadata).
+function reportRows(slots,learnerId,records){
+ if(!learnerId||!Array.isArray(slots)||slots.length!==8)return null;
+ return slots.map(slot=>Object.freeze({subject:slot.label,courseId:slot.id||null,title:slot.title,home:slot.href||null,record:academicEvidence(slot,learnerId,records)}));
+}
+function reportFingerprint(rows){return JSON.stringify(rows)}
+const REPORT_NOTICE="Private local academic summary. Not an official transcript or independently authenticated grade. Missing or stale evidence is not a zero grade. Keep this report in a private location.";
+function printReport(host,grade,learner,rows,createdAt){
+ host.replaceChildren();
+ const add=(parent,tag,value)=>{const n=document.createElement(tag);n.textContent=value;parent.append(n);return n};
+ if(!learner||!rows){add(host,"p","No verified learner report is available.");return;}
+ add(host,"h1","Khaemenes Academy — Course Records");
+ add(host,"p","Grade "+grade+" · "+(learner.nickname||"Learner"));
+ add(host,"p","Report generated: "+createdAt);
+ add(host,"p",REPORT_NOTICE);
+ for(const row of rows){
+  const section=document.createElement("section");host.append(section);
+  add(section,"h2",row.subject+" — "+row.title);
+  for(const [label,value] of evidenceLines(row.record))add(section,"p",label+": "+value);
+ }
+}
 function summary(grade,pinned=[],options={}){
  const list=slots(grade,options);
  const pins=new Set(Array.isArray(pinned)?pinned:[]);
@@ -197,6 +219,6 @@ function summary(grade,pinned=[],options={}){
  });
 }
 window.KhaemenesHighEightClass=Object.freeze({
- version:2,subjects:SUBJECTS,FIRST_STEPS,gradeOf,slots,learnerSlots,recordDestination,continuationDestination,academicEvidence,evidenceLines,summary
+ version:2,subjects:SUBJECTS,FIRST_STEPS,gradeOf,slots,learnerSlots,recordDestination,continuationDestination,academicEvidence,evidenceLines,reportRows,reportFingerprint,printReport,REPORT_NOTICE,summary
 });
 })();
