@@ -15,4 +15,6 @@ Eight side-by-side inspection copies; permanent lessons unchanged. Canonical Uni
 | 7 Formulas & Multi-Variable Expressions | 12 | 20 | 4 | 3 | equation-balance-lab |
 | 8 Structural Modelling, Patterns & Error Analysis | 12 | 20 | 4 | 3 | model-forge |
 
-Static generation checks: original lesson data exact equality, 12 checklist markers per page, matching unit/lesson identity, vocabulary ID coverage and registry game path. Browser and functional acceptance, independent remote readback, and permanent promotion remain outstanding. Inspection paths are siblings of lessons at equal depth. Do not bypass learner gates or write learner records during review. No changes to assessments, shared engines or mastery thresholds.
+Static generation checks: original lesson data exact equality, 12 checklist markers per page, matching unit/lesson identity, vocabulary ID coverage and registry game path. Browser and functional acceptance, and permanent promotion remain outstanding. Inspection paths are siblings of lessons at equal depth. Do not bypass learner gates or write learner records during review. No changes to assessments, shared engines or mastery thresholds.
+
+Independent branch readback confirmed 8/8 exact original lesson payloads, 96 checklist markers, 160 scored questions, 32 formative checks, 24 reading cards, eight correct footer identities and no residual Unit 06 identifiers in the staged pages. Follow-up refined all 32 formative explanations to address their individual prompts; scored questions remain untouched. Browser acceptance is still outstanding.
