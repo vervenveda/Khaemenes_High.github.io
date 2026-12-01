@@ -211,21 +211,37 @@ body:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEnrichedMenuBut
 @media(max-width:700px){.directory-local-links{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:clamp(33px,9vw,66px)}.hero .eyebrow{font-size:24px}}
 @media(max-width:430px){.directory-local-links{grid-template-columns:1fr}}
 @media print{#highNavigationBreadcrumbs{display:none}}
+body > #vnv333NetworkTicker{top:0!important}
+body > #vnvTickerAutoPopulate{top:var(--vnv-333-ticker-height,33px)!important}
+body > #vnvHeaderAutoPopulate{top:var(--vnv-header-top,calc(var(--vnv-333-ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px)))!important}
 </style>
 </head><body id="top" data-directory-vnv-shell="true" data-khae-hall-landing="true" data-high-subject-shell="true" data-high-universal-shell="true">
 <a class="skip" href="#main">Skip to main content</a>
 <section class="hero"><nav id="highNavigationBreadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">High School</a></li><li><span aria-current="page">Courses</span></li></ol><div class="high-nav-shortcuts"><a href="../index.html#student-portal">Select Learner</a><a href="https://vervenveda.com/Khaemenes_Academy.github.io/family/enroll/">My Student Profile</a></div></nav><div class="shell hero-inner"><p class="eyebrow">Khaemenes Academy</p><h1 class="directory-hero-title">Course Directory</h1><p class="grade-title">High School · Grades 9–12</p><p class="hero-lead">Core departments, placement-based mathematics, live electives, and public-safe assessment policy. Grade-year portals organize the student experience without renaming mathematics courses.</p><nav class="hero-actions"><a class="btn" href="../#student-portal">Learner Profile</a><a class="btn" href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Parent Profile</a><a class="btn" href="https://vervenveda.com/Khaemenes_Academy.github.io/family/enroll/">Enrollment</a></nav></div></section><nav class="directory-local-links" aria-label="Grade entrances"><a class="btn" href="../grades/grade-09/">Grade 9</a><a class="btn" href="../grades/grade-10/">Grade 10</a><a class="btn" href="../grades/grade-11/">Grade 11</a><a class="btn" href="../grades/grade-12/">Grade 12</a></nav><main id="main"><section class="section paper"><div class="shell"><div class="heading"><h2>Departments &amp; Resources</h2></div><div class="course-grid"><article class="course-card accent-plum"><h3>Language Arts</h3><p>English 9–12: literature, composition, rhetoric, research, media literacy, revision, and portfolio work.</p><div class="actions"><a class="btn" href="language-arts/">Language Arts</a></div></article><article class="course-card accent-blue"><h3>Mathematics</h3><p>Placement-based Pre-Algebra through Calculus I with readiness, mastery, labs, projects, and records.</p><div class="actions"><a class="btn" href="mathematics/">Mathematics</a></div></article><article class="course-card accent-teal"><h3>Science</h3><p>Integrated Science 9, Biology 10, Chemistry 11, Physics & Engineering 12 with 36-week laboratory pathways.</p><div class="actions"><a class="btn" href="science/">Science</a></div></article><article class="course-card accent-terra"><h3>Social Studies</h3><p>Global Studies, U.S. History, Government/Law/Economics, Global Politics and Senior Research.</p><div class="actions"><a class="btn" href="social-studies/">Social Studies</a></div></article><article class="course-card accent-gold"><h3>Electives</h3><p>Live Psychology 101 and Personal Finance, with future course slots clearly separated from current offerings.</p><div class="actions"><a class="btn" href="electives/">Electives</a></div></article><article class="course-card accent-sage"><h3>Assessment Policy</h3><p>Public self-check versus supervised-secure evidence, response handoff, administrator review, and signed-record verification boundary.</p><div class="actions"><a class="btn" href="shared/shared/assessment-authority/">Assessment Policy</a></div></article><article class="course-card accent-teal"><h3>Physical Education</h3><p>Fitness, movement, exercise safety and healthy routines across Grades 9–12.</p><div class="actions"><a class="btn" href="physical-education/">Physical Education</a></div></article><article class="course-card accent-sage"><h3>Student Portfolio</h3><p>Collect classwork, research, creative projects and learning evidence, with print and export options.</p><div class="actions"><a class="btn" href="../portfolio/">Student Portfolio</a></div></article></div></div></section><section class="section" id="support-free-education" aria-labelledby="support-free-title"><div class="shell"><article class="support-card accent-gold"><h2 id="support-free-title">Support Free Education</h2><p>Voluntary contributions help sustain free learning resources, curriculum, accessibility and maintenance. Access never depends on donating.</p><div class="actions"><a class="btn" href="https://vervenveda.com/#support">Support Free Access</a></div></article></div></section></main><footer class="directory-unified-footer"><div>Verve N Veda · Khaemenes Academy</div><small>© 2026 · Jennifer Kay Pearl · High School Course Directory</small></footer><script src="../assets/high-navigation-v1.js" defer></script>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script>VNV_TICKER.autoPopulate({label:"High School Course Directory",max:14});</script>
+<script>window.VNV_TICKER?.autoPopulate?.({label:"High School Course Directory",max:14,before:"section.hero"});</script>
 <script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
-<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"High School Course Directory","icon":"K","home":"https://vervenveda.com/Khaemenes_Academy.github.io/","actions":[]});</script>
+<script>window.VNV_HEADER?.mount?.({"title":"Khaemenes Academy","subtitle":"High School Course Directory","icon":"K","home":"https://vervenveda.com/","actions":[]});</script>
+<script id="high-directory-chrome-order">
+(()=>{"use strict";
+ const ids=["vnv333NetworkTicker","vnvTickerAutoPopulate","vnvHeaderAutoPopulate"];
+ function align(){
+  window.VNV333Ticker?.mount?.();
+  const boundary=document.querySelector("body > section.hero");
+  if(!boundary)return;
+  for(const id of ids){const node=document.getElementById(id);if(node)document.body.insertBefore(node,boundary);}
+ }
+ align();
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",align,{once:true});
+})();
+</script>
 <script src="../assets/high-school-subject-landing-class-tools-v1.js?v=20261129-header-owner" defer data-high-subject-tools="v1"></script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
 <script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
 <script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
-<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-subject-landing"></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.2" defer data-vnv-class-tools="high-subject-landing"></script>
 
-<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js?v=1.0.11"></script>
 </body></html>
