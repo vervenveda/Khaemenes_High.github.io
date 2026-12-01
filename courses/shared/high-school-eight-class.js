@@ -95,6 +95,23 @@ function slots(grade,options={}){
   });
  });
 }
+// Shared read-only selection policy for verified student schedule and records views.
+// Upper-grade defaults remain catalogue pathways, not proof of enrollment or mastery.
+function learnerSlots(grade,learnerId,records=[]){
+ const key=gradeOf(grade),pin=window.KhaemenesHighCoursePins;
+ if(!key||!learnerId||pin?.activeLearner?.()!==learnerId)return [];
+ const language=pin.readLanguageChoices?.()?.[key]||null;
+ const electiveId=pin.readElectiveChoices?.()?.[key]||null;
+ const data=Array.isArray(records)?records.filter(r=>r?.learnerId===learnerId):[];
+ let mathId=null;
+ if(key==="9")mathId=window.KhaemenesGrade09Courses?.mathPathway?.()||null;
+ if(key==="10")mathId=data.some(r=>r.courseId==="geometry")?"geometry":data.some(r=>r.courseId==="algebra-1")?"algebra-1":null;
+ // Preserve the approved Academic Schedule policy for Grades 11 and 12.
+ const items=slots(key,{mathId,language,electiveId});
+ if(pin.activeLearner()!==learnerId)return [];
+ return items.map(item=>key!=="9"&&item.subject==="foreignLanguage"&&LANGS.includes(language)
+   ?Object.freeze({...item,title:language.charAt(0).toUpperCase()+language.slice(1)+" · Language Pathway"}):item);
+}
 function summary(grade,pinned=[],options={}){
  const list=slots(grade,options);
  const pins=new Set(Array.isArray(pinned)?pinned:[]);
@@ -105,6 +122,6 @@ function summary(grade,pinned=[],options={}){
  });
 }
 window.KhaemenesHighEightClass=Object.freeze({
- version:2,subjects:SUBJECTS,FIRST_STEPS,gradeOf,slots,summary
+ version:2,subjects:SUBJECTS,FIRST_STEPS,gradeOf,slots,learnerSlots,summary
 });
 })();
