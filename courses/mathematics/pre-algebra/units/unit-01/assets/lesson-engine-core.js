@@ -105,7 +105,7 @@
 
   function saveProgress() {
     normalizeProgress();
-    if(window.KhaemenesPreAlgebraLessonV2){try{const stored=JSON.parse(localStorage.getItem(PROGRESS_KEY)||"null");if(stored?.sectionChecks)progress.sectionChecks=stored.sectionChecks;if(stored?.lessonNotes&&typeof stored.lessonNotes==="object")progress.lessonNotes=stored.lessonNotes;}catch{}}
+    if(window.KhaemenesPreAlgebraLessonV2){try{const stored=JSON.parse(localStorage.getItem(PROGRESS_KEY)||"null");if(stored?.sectionChecks)progress.sectionChecks=stored.sectionChecks;if(stored?.lessonNotes&&typeof stored.lessonNotes==="object")progress.lessonNotes=stored.lessonNotes;if(stored?.quickChecks&&typeof stored.quickChecks==="object")progress.quickChecks=stored.quickChecks;}catch{}}
     persistenceHealthy=saveJSON(PROGRESS_KEY, progress);
     return persistenceHealthy;
   }
@@ -587,24 +587,30 @@
 
   function checkQuick(index) {
     const check = lesson.quick_checks?.[index];
-    if (!check) return;
-    const selected = document.querySelector(`input[name="quick${index}"]:checked`);
     const feedback = $(`#quick-feedback-${index}`);
-    if (!feedback) return;
+    if (!Number.isInteger(index) || !check || !feedback) return;
+    const selected = document.querySelector(`input[name="quick${index}"]:checked`);
     feedback.hidden = false;
-    if (!selected) {
+    const valid = selected && /^\d+$/.test(selected.value) && Array.isArray(check.options) && Number(selected.value)<check.options.length;
+    if (!valid) {
       feedback.className = "feedback incorrect";
       feedback.textContent = "Choose an answer first.";
       return;
     }
-    const correct = Number(selected.value) === Number(check.answer);
+    const correct = Number(selected.value) === check.answer;
+    try {
+      const raw = localStorage.getItem(PROGRESS_KEY);
+      const current = raw === null ? clone(progress) : JSON.parse(raw);
+      if (!current || typeof current !== "object" || Array.isArray(current)) throw Error("invalid-progress-record");
+      const prior = current.quickChecks && typeof current.quickChecks === "object" && !Array.isArray(current.quickChecks) ? current.quickChecks : {};
+      current.quickChecks = {...prior, [lesson.id]: {...prior[lesson.id], [index]: correct}};
+      const verified = saveJSON(PROGRESS_KEY,current);
+      const stored = JSON.parse(localStorage.getItem(PROGRESS_KEY)||"null");
+      persistenceHealthy = verified && stored?.quickChecks?.[lesson.id]?.[index] === correct;
+      if(persistenceHealthy){progress=stored;normalizeProgress();}
+    } catch(error){persistenceHealthy=false;console.warn("[Lesson Engine] Quick Check evidence not verified.",error);}
     feedback.className = `feedback ${correct ? "correct" : "incorrect"}`;
-    feedback.textContent = `${correct ? "Correct." : "Try again."} ${check.explanation || ""}`;
-    if(!progress.quickChecks[lesson.id] || typeof progress.quickChecks[lesson.id]!=="object"){
-      progress.quickChecks[lesson.id]={};
-    }
-    progress.quickChecks[lesson.id][index]=correct;
-    saveProgress();
+    feedback.textContent = `${correct ? "Correct." : "Try again."} ${check.explanation || ""}${persistenceHealthy ? "" : " Evidence could not be verified as saved. Retry before continuing."}`;
     renderCompletionChecklist();
     renderNavigation();
   }
