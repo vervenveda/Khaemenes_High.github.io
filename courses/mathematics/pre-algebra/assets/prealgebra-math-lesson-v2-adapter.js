@@ -299,6 +299,13 @@
     #main #khaeAppliedConnection .actions{justify-content:center}
     .actions,.side-actions,.kme-field-actions,.kme-practice-actions{display:flex;flex-wrap:wrap;gap:11px!important;align-items:center}
     .actions .btn,.side-actions .btn,.kme-field-actions .btn,.kme-practice-actions .btn{margin:0!important}
+    /* Checklist-only layout: keep the checkbox separate from flexible text. */
+    #lessonCompletion .kme-completion-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch;gap:14px}
+    #lessonCompletion .kme-completion-item{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;min-width:0;gap:11px}
+    #lessonCompletion .kme-completion-item>input[type="checkbox"]{width:18px!important;height:18px!important;margin:0!important}
+    #lessonCompletion .kme-completion-jump{display:block!important;min-width:0!important;width:100%;height:100%;box-sizing:border-box;text-align:left;white-space:normal!important}
+    #lessonCompletion :is(.kme-completion-copy,.kme-completion-label,.kme-completion-note){display:block!important;min-width:0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important}
+    @media(max-width:640px){#lessonCompletion .kme-completion-list{grid-template-columns:minmax(0,1fr)!important}}
     textarea{min-height:180px;padding:14px!important}
     html:root body #vnvClassToolsToolbar[data-vnv-class-tools-config="prealgebra-canonical-lesson"] #vnvClassToolsToggle{box-sizing:border-box!important;width:72px!important;height:44px!important;min-height:44px!important;padding:4px!important;border-radius:7px!important;font-size:16px!important}
     html:root body #vnvClassToolsToolbar[data-vnv-class-tools-config="prealgebra-canonical-lesson"] .vct-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
