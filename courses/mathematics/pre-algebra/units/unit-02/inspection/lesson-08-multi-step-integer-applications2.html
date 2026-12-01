@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../../../../../shared/course-entry-contract.js?v=20261012"></script>
+<script src="../../../../../shared/learner-scope-v1.js?v=20261012" data-learner-scope="pre-algebra"></script>
+<!-- KHAEMENES_HIGH_FORMATIVE_EVIDENCE_V1 -->
+<script src="../../../../../shared/high-school-learning-context-v1.js" defer></script>
+<script src="../../../../../shared/high-school-formative-evidence-v1.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Pre-Algebra Unit 2 Lesson 8: Coordinate Plane &amp; Multi-Step Integer Applications.">
+  <meta name="theme-color" content="#202724">
+  <title>Pre Algebra · Lesson 8 · Coordinate Plane &amp; Multi-Step Integer Applications</title>
+
+  <link rel="stylesheet" href="https://vervenveda.com/assets/khaemenes-math-engine-v2.css?v=2.2.1" data-khaemenes-math-engine-style="v2.2.1">
+<style id="math-lesson-shell-style">html:root body #vnvClassToolsToggle{box-sizing:border-box!important;width:72px!important;min-height:44px!important;height:44px!important;padding:4px!important;border-radius:7px!important;font-size:16px!important}
+body > footer.kme-footer{text-align:center;background:#243038;color:#fff8e9;font-size:14px;line-height:1.5;padding:24px 16px!important}body > footer.kme-footer p{font-size:14px!important;color:#fff8e9!important;margin:4px 0}</style>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const anchor=document.getElementById("mathLessonChrome");try{window.VNV333Ticker?.mount();const a=document.getElementById("vnv333NetworkTicker");if(a)document.body.insertBefore(a,anchor);window.VNV_TICKER?.autoPopulate({label:"Mathematics Lesson Quick Links",max:14,before:"#mathLessonChrome"});const b=document.getElementById("vnvTickerAutoPopulate");if(b)document.body.insertBefore(b,anchor);window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Mathematics",icon:"K",home:"https://vervenveda.com/",actions:[]});const h=document.getElementById("vnvHeaderAutoPopulate");if(h)document.body.insertBefore(h,anchor)}catch(e){console.warn("Lesson chrome unavailable",e)}},{once:true});</script>
+<style id="existing-coordinate-illustration">.coordinate-board {
+      position: relative;
+      min-height: 340px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px),
+        color-mix(in srgb, var(--bg2) 80%, #000);
+      background-size: 34px 34px;
+      overflow: hidden;
+    }
+.coordinate-board::before,
+    .coordinate-board::after {
+      content: "";
+      position: absolute;
+      background: color-mix(in srgb, var(--gold) 65%, #ffffff);
+      opacity: .7;
+    }
+.coordinate-board::before {
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+    }
+.coordinate-board::after {
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+    }
+.mission-dot {
+      position: absolute;
+      left: calc(50% + 68px);
+      top: calc(50% - 102px);
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold2);
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--gold) 18%, var(--bg2));
+      color: var(--gold2);
+      font-family: var(--serif, Georgia, serif);
+      font-weight: 900;
+      box-shadow: 0 12px 28px rgba(0,0,0,.25);
+      z-index: 2;
+    }
+.coordinate-note {
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      padding: .7rem;
+      border-radius: 11px;
+      background: rgba(0,0,0,.35);
+      color: var(--muted);
+      font-size: .88rem;
+      z-index: 3;
+    }
+.coordinate-board {
+        min-height: 300px;
+      }</style>
+</head>
+
+<body><div id="mathLessonChrome" hidden></div>
+  <nav class="kme-breadcrumb-bar" aria-label="Lesson breadcrumb">
+    <div class="breadcrumb">
+      <a href="../../../">Pre Algebra</a>
+      <span aria-hidden="true">›</span>
+      <a href="../">Unit 2</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Lesson 8</span>
+    </div>
+  </nav>
+
+  <main id="main" class="khaemenes-math-engine" data-khaemenes-math-engine="2.2.1" data-engine-owner="canonical">
+    <div class="kme-status" role="status">
+      Live lesson · Local progress and lesson evidence may be saved on this device
+    </div>
+
+    <header class="hero kme-hero">
+      <div class="wrap">
+        <p class="academy-eyebrow">Khaemenes Academy</p>
+        <h1>Pre Algebra</h1>
+        <p class="course-subtitle">High School Mathematics</p>
+        <p class="lesson-identity">Unit 02 · Lesson 08 · Coordinate Plane &amp; Multi-Step Integer Applications</p>
+        <p class="essential-question">How can structure and estimation prevent sign errors in multi-step problems?</p>
+
+        <nav class="actions kme-hero-actions" aria-label="Lesson shortcuts">
+          <a class="btn" href="#learn">Main Lesson</a>
+          <a class="btn" href="#reading">Reading Room</a>
+          <a class="btn" href="#math-break">Learning Game</a>
+          <button class="btn" id="printLesson" type="button">Print Lesson</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="kme-section" id="learn" data-math-phase="remember" aria-label="Lesson opening">
+      <div class="wrap kme-opening-stack">
+        <details class="kme-lesson-accordion" data-checklist-section="learning-goals-warmup">
+          <summary>Learning Goals &amp; Warm-up</summary>
+          <div class="kme-accordion-body">
+            <section class="lesson-main" aria-labelledby="learningGoalsTitle">
+              <h2 id="learningGoalsTitle" class="card-title">Learning Goals</h2>
+              <ul class="objective-list" id="objectives"></ul>
+
+              <h2 class="card-title">Warm-up</h2>
+              <ol class="warmup" id="warmup"></ol>
+            </section>
+          </div>
+        </details>
+
+        <details class="kme-lesson-accordion" data-checklist-section="lesson-record">
+          <summary>Your Lesson Record</summary>
+          <div class="kme-accordion-body">
+            <section class="lesson-side" aria-label="Your lesson record">
+              <div class="field">
+                <label for="pathwaySelect">Pathway Support</label>
+                <select id="pathwaySelect">
+                  <option>Foundation</option>
+                  <option selected>Core</option>
+                  <option>Extended</option>
+                </select>
+              </div>
+
+              <p class="notice" id="lessonStatus">Complete the practice to save a lesson score.</p>
+
+              <div class="side-actions"><a class="btn" href="#reading">Reading</a><a class="btn" href="#integer-lab">Interactive Lab</a><a class="btn" href="#math-break">Math Break</a><a class="btn" href="#practice">Practice</a><button class="btn" id="markComplete" type="button">Save Lesson Review</button><button class="btn" id="exportLesson" type="button">Export Lesson Record</button></div>
+            </section>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="learn" aria-labelledby="conceptTitle"><div class="wrap"><header class="section-head"><h2 id="conceptTitle">Concept Development</h2><p>Build the reasoning before applying a rule.</p></header><div class="concept-grid" id="conceptGrid"></div><div id="concept-guide">
+        <div class="section-head">
+          <p class="eyebrow">Deep concept study guide</p>
+          <h2>Think like a mission controller.</h2>
+          <p class="help-text">
+            In this lesson, every number has a job: locate, move, compare, repeat, split,
+            or verify. Do not calculate until you know which job the number is doing.
+          </p>
+        </div>
+
+        <div class="study-grid">
+          <article class="study-card">
+            <h3>1 · Locate the starting point</h3>
+            <p>
+              The ordered pair gives the beginning of the mission. The first value is x:
+              left/right. The second value is y: up/down. A sign mistake in either
+              coordinate moves the entire point to a different region of the plane.
+            </p>
+          </article>
+
+          <article class="study-card">
+            <h3>2 · Translate every movement</h3>
+            <p>
+              Right and up are positive changes. Left and down are negative changes.
+              A movement changes only one coordinate unless the problem says both
+              horizontal and vertical position change.
+            </p>
+          </article>
+
+          <article class="study-card">
+            <h3>3 · Prove the final answer</h3>
+            <p>
+              Use final minus initial to check the total signed change. A route can
+              be complex, but its final coordinate must agree with the total x-change
+              and total y-change.
+            </p>
+          </article>
+        </div>
+      </div></div></section>
+
+    <section class="kme-section" id="reading" data-math-phase="learn"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="reading-room"><summary>Reading Room</summary><div class="kme-accordion-body">
+        <div class="section-head">
+          <p class="eyebrow">Reading room</p>
+          <h2>Coordinates are signed stories.</h2>
+          <p class="help-text">
+            A coordinate plane is not just a picture. It is a two-direction number
+            system that lets you model location, route, rate, and change.
+          </p>
+        </div>
+
+        <div class="reading-grid">
+          <article class="reading-card">
+            <h3>The origin is the reference point</h3>
+            <p>
+              The origin, (0, 0), is where horizontal and vertical reference lines meet.
+              Every coordinate is measured from that center. A point at (−4, 3) is not
+              “negative overall.” It is 4 units left and 3 units up.
+            </p>
+            <ul>
+              <li>x &gt; 0 means right of the origin.</li>
+              <li>x &lt; 0 means left of the origin.</li>
+              <li>y &gt; 0 means above the origin.</li>
+              <li>y &lt; 0 means below the origin.</li>
+            </ul>
+          </article>
+
+          <article class="reading-card">
+            <h3>Movement is signed change</h3>
+            <p>
+              When a point moves, the coordinate changes by addition. From (−1, 4),
+              a change of (+5, −7) means add 5 to x and add −7 to y. The result is
+              (4, −3).
+            </p>
+            <table class="mini-table">
+              <thead>
+                <tr><th>Move</th><th>Signed change</th><th>Coordinate affected</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Right</td><td>positive</td><td>x</td></tr>
+                <tr><td>Left</td><td>negative</td><td>x</td></tr>
+                <tr><td>Up</td><td>positive</td><td>y</td></tr>
+                <tr><td>Down</td><td>negative</td><td>y</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="reading-card">
+            <h3>Multi-step problems need operation labels</h3>
+            <p>
+              Before calculating, label each operation. Addition combines changes.
+              Subtraction compares final and initial values. Multiplication represents
+              repeated equal changes. Division finds a rate or equal share.
+            </p>
+          </article>
+
+          <article class="reading-card">
+            <h3>Reasonableness means sign and size</h3>
+            <p>
+              In signed-number problems, a correct magnitude with the wrong sign is
+              still wrong. A final answer of 7 and a final answer of −7 may be the same
+              distance from zero, but they point in opposite directions.
+            </p>
+          </article>
+        </div>
+      <article class="reading-card lesson-reading"><h3>Read the mathematics</h3><p>Coordinates describe two signed positions relative to the origin. Apply changes to x and y separately. Final minus initial verifies net displacement; use operation order when evaluating a multi-step expression.</p><p>Use the concept guide and explain one example in your own words.</p></article></div></details></div></section>
+
+    <section class="kme-section" id="integer-lab" data-math-phase="learn"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="interactive-lab"><summary>Interactive Integer Lab</summary><div class="kme-accordion-body">
+        <div class="section-head">
+          <p class="eyebrow">Coordinate reasoning lab</p>
+          <h2>Track the mission before solving the practice.</h2>
+          <p class="help-text">
+            Use this model to connect coordinates, signed movement, repeated change,
+            and final-minus-initial verification.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <article class="lab-card">
+            <h3>Mission model</h3>
+            <div class="coordinate-board" aria-label="Coordinate grid illustration">
+              <div class="mission-dot">P</div>
+              <p class="coordinate-note">
+                Example point P begins right of the y-axis and above the x-axis.
+                Its signs are (+, +). A left move changes x. A down move changes y.
+              </p>
+            </div>
+          </article>
+
+          <article class="lab-card">
+            <h3>Audit trail for a route</h3>
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Mathematics</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Start</td>
+                  <td>(−1, 4)</td>
+                  <td>1 left, 4 up</td>
+                </tr>
+                <tr>
+                  <td>Change</td>
+                  <td>(+5, −7)</td>
+                  <td>5 right, 7 down</td>
+                </tr>
+                <tr>
+                  <td>New point</td>
+                  <td>(−1 + 5, 4 − 7)</td>
+                  <td>Add signed changes coordinate by coordinate</td>
+                </tr>
+                <tr>
+                  <td>Result</td>
+                  <td>(4, −3)</td>
+                  <td>4 right, 3 down</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="check-grid" style="margin-top:1rem">
+              <article class="check-card">
+                <h3>Reasonableness checklist</h3>
+                <ul>
+                  <li>Did only the coordinate that moved change?</li>
+                  <li>Does the sign match the direction?</li>
+                  <li>Does the magnitude match the distance moved?</li>
+                  <li>Can final minus initial prove the total change?</li>
+                </ul>
+              </article>
+            </div>
+          </article>
+        </div>
+      <article class="card"><h3>Explore and verify</h3><p>Plot (−3,2). Move 5 right, 6 down and 2 left. Record each position and calculate total signed change.</p><details><summary>Check your reasoning</summary><p>(−3,2) → (2,2) → (2,−4) → (0,−4); change (+3,−6); final point lies on the negative y-axis.</p></details></article></div></details></div></section>
+
+    <section class="kme-section" data-math-phase="guided"><div class="wrap kme-disclosure-wrap"><details class="kme-lesson-accordion" data-checklist-section="quick-check"><summary>Quick Check</summary><div class="kme-accordion-body"><header class="section-head"><p>Try four ideas before the worked examples.</p></header><p class="help-text">This check is for practice and is not graded.</p><div class="quick-check-grid" id="quickCheckList"></div></div></details></div></section>
+
+    <section class="kme-section" aria-labelledby="resetTitle">
+      <div class="wrap">
+        <div class="pause-card">
+          <h2 id="resetTitle" class="card-title">3-Minute Reset</h2>
+          <p>Step away from the screen for three minutes. Rest your eyes, stretch your shoulders and hands, get a sip of water if you need one, then return ready to continue. This pause is part of the lesson—not lost time.</p><p>When you return, explain one signed-number model from this lesson.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kme-section" id="math-break" data-math-phase="practice-break"><div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Math Break · Skill Game</p>
+          <h2>Coordinate Mission Control</h2>
+          <p class="help-text">
+            Practice plotting, movement, signed change, and multi-step integer
+            reasoning inside the coordinated mission game.
+          </p>
+        </div>
+
+        <article class="game-card">
+          <div class="actions" style="margin-bottom:1rem">
+            <a class="btn primary" href="../../../../assets/learning-games/coordinated-mission-control/index.html?course=prealgebra">Open game full screen</a>
+          </div>
+
+          <div class="game-frame-wrap">
+            <iframe
+              class="game-frame"
+              src="../../../../assets/learning-games/coordinated-mission-control/index.html?course=prealgebra"
+              title="Coordinate Mission Control game"
+              loading="lazy"
+              sandbox="allow-scripts allow-same-origin allow-forms"
+            ></iframe>
+          </div>
+        </article>
+      </div></section>
+
+    <section class="kme-section" data-math-phase="worked-example" aria-labelledby="examplesTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="worked-examples">
+          <summary id="examplesTitle">Worked Examples</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Follow the reasoning step by step.</p></header>
+            <div class="example-list" id="exampleList"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="guided" aria-labelledby="pathwayTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="pathway-support">
+          <summary id="pathwayTitle">Pathway Support</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Choose the amount of support that helps you think.</p></header>
+            <article class="card">
+              <div class="pathway-tabs" id="pathwayTabs"></div>
+              <div class="pathway-panel" id="pathwayPanel"></div>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="reference" aria-labelledby="vocabTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="vocabulary-bridge">
+          <summary id="vocabTitle">Vocabulary Bridge</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Connect mathematical language across languages.</p></header>
+            <article class="card vocab-card">
+              <div class="vocab-toolbar">
+                <div class="field vocab-field">
+                  <label for="vocabLanguage">Bridge Language</label>
+                  <select id="vocabLanguage"></select>
+                </div>
+              </div>
+              <div class="table-scroll" tabindex="0" aria-label="Vocabulary table">
+                <table class="vocab-table">
+                  <thead><tr><th>English</th><th id="languageHeading">Translation</th><th>Meaning</th></tr></thead>
+                  <tbody id="vocabBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="apply" aria-labelledby="applicationTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="global-application">
+          <summary id="applicationTitle">Global Application</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Apply signed-number reasoning in a real setting.</p></header>
+            <p class="notice" id="application"></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="guided" aria-labelledby="notesTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="guided-notes">
+          <summary id="notesTitle">Guided Notes</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Translate the idea into your own language.</p></header>
+            <article class="card guided-note">
+              <div class="field">
+                <label for="lessonNotes">Describe signed coordinate changes and verify a route crossing an axis by final minus initial.</label>
+                <textarea id="lessonNotes"></textarea>
+              </div>
+              <div class="actions kme-field-actions">
+                <button class="btn" id="saveNotes" type="button">Save Guided Notes</button>
+              </div>
+              <p id="notesMessage" aria-live="polite"></p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" id="practice" data-math-phase="your-turn" aria-labelledby="practiceTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="lesson-practice">
+          <summary id="practiceTitle">Lesson Practice</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head">
+              <p>Check understanding across 20 questions and study every explanation.</p>
+              <p class="help-text">Reach <strong data-mastery-threshold>80%</strong> to complete the Unit 02 lesson sequence.</p>
+            </header>
+
+            <div class="practice-meter" aria-label="Practice completion">
+              <div class="practice-meter-row">
+                <strong>Practice Progress</strong>
+                <span id="practiceProgressLabel">0 of 20 answered</span>
+              </div>
+              <div class="progress-track" id="practiceProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            </div>
+
+            <form class="question-list" id="questionList"></form>
+
+            <div class="actions kme-practice-actions">
+              <button class="btn" id="submitPractice" type="button">Submit Assignment</button>
+              <button class="btn" id="resetPractice" type="button">Reset Practice</button>
+            </div>
+            <p class="notice" id="scoreMessage" aria-live="polite">No practice score yet.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" data-math-phase="exit" aria-labelledby="reflectionTitle">
+      <div class="wrap kme-disclosure-wrap">
+        <details class="kme-lesson-accordion" data-checklist-section="reflection">
+          <summary id="reflectionTitle">Reflection</summary>
+          <div class="kme-accordion-body">
+            <header class="section-head"><p>Explain what changed in your thinking.</p></header>
+            <article class="card">
+              <div class="field">
+                <label for="reflection">Which integer strategy or error will you remember, and why?</label>
+                <textarea id="reflection"></textarea>
+              </div>
+              <div class="actions kme-field-actions">
+                <button class="btn" id="saveReflection" type="button">Save Reflection</button>
+              </div>
+              <p id="reflectionMessage" aria-live="polite"></p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kme-section" id="lessonCompletion" aria-labelledby="lessonCompletionTitle">
+      <div class="wrap">
+        <article class="kme-completion-card">
+          <header class="section-head">
+            <h2 id="lessonCompletionTitle">Lesson Completion Checklist</h2>
+            <p>Complete every required section and reach at least 80% mastery before moving forward.</p>
+          </header>
+          <div id="lessonCompletionChecklist" class="kme-completion-list" aria-live="polite"></div>
+          <div class="kme-completion-status" id="lessonCompletionStatus" role="status"></div>
+          <nav class="lesson-nav" aria-label="Lesson navigation">
+            <a class="btn" id="previousLesson" href="#">Previous Lesson</a>
+            <a class="btn" id="nextLesson" href="#">Next Lesson</a>
+          </nav>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kme-footer">
+    <p>Khaemenes Academy · Pre Algebra · Unit 02 · Lesson 08</p>
+    <p>Local progress · 80% mastery · Multilingual vocabulary · Printable</p>
+  </footer>
+<script>
+    window.LESSON_DATA = {
+  "id":"l08",
+  "number":8,
+  "title":"Coordinate Plane & Multi-Step Integer Applications",
+  "objectives":[
+    "Identify and interpret ordered pairs with positive, negative, and zero coordinates.",
+    "Describe horizontal and vertical signed movement using integer change.",
+    "Choose the correct integer operation for a situation: addition, subtraction, multiplication, or division.",
+    "Evaluate multi-step integer expressions using the correct order of operations.",
+    "Check answers for sign, magnitude, units, and contextual reasonableness.",
+    "Explain a coordinate mission or signed-change model using complete mathematical sentences."
+  ],
+  "vocab_ids":[
+    "integer",
+    "ordered-pair",
+    "coordinate-plane",
+    "x-coordinate",
+    "y-coordinate",
+    "origin",
+    "quadrant",
+    "difference",
+    "product",
+    "quotient"
+  ],
+  "warmup":{
+    "prompt":"A point starts at (−2, 3) and moves 5 units right. What is its new coordinate?",
+    "answer":"(3, 3)",
+    "explanation":"Moving right adds 5 to the x-coordinate: −2 + 5 = 3. The y-coordinate does not change."
+  },
+  "concepts":[
+    {
+      "title":"Signed coordinates",
+      "body":"An ordered pair (x, y) gives two signed positions at the same time. The x-coordinate tells horizontal position: positive is right of the origin and negative is left. The y-coordinate tells vertical position: positive is above the origin and negative is below. The signs do not simply decorate the numbers; they tell the direction from the reference point."
+    },
+    {
+      "title":"Movement as integer change",
+      "body":"Coordinate movement is integer arithmetic. Moving right adds a positive change to x; moving left adds a negative change to x. Moving up adds a positive change to y; moving down adds a negative change to y. The coordinate that is not moving should stay unchanged, which is one of the best ways to catch mistakes."
+    },
+    {
+      "title":"Choose the operation",
+      "body":"Use addition when changes combine, subtraction when you need final minus initial, multiplication when a change repeats equally, and division when a total signed change is split into equal intervals or rates. Naming the operation before calculating prevents sign errors."
+    },
+    {
+      "title":"Multi-step reasoning",
+      "body":"A multi-step problem is solved in layers: translate the situation, identify the operation order, compute carefully, and then check the answer. A correct answer must make sense in sign, size, unit, and context. The sign tells direction; the magnitude tells how far, how much, or how many."
+    }
+  ],
+  "examples":[
+    {
+      "title":"Coordinate movement",
+      "problem":"Point A is at (4, −3). It moves 7 units left and 5 units up.",
+      "steps":[
+        "Left means the x-coordinate changes by −7: 4 + (−7) = −3.",
+        "Up means the y-coordinate changes by +5: −3 + 5 = 2.",
+        "Write the new ordered pair using the new x-value and new y-value."
+      ],
+      "answer":"(−3, 2)"
+    },
+    {
+      "title":"Final minus initial",
+      "problem":"A point moves from (−2, −4) to (5, −4). What is the signed horizontal change?",
+      "steps":[
+        "Horizontal change uses final x minus initial x.",
+        "Compute 5 − (−2).",
+        "Subtracting a negative means adding the opposite: 5 + 2 = 7."
+      ],
+      "answer":"+7 units"
+    },
+    {
+      "title":"Repeated signed change",
+      "problem":"A diver begins at −6 m and descends 4 m per minute for 3 minutes.",
+      "steps":[
+        "A descent of 4 m is a signed change of −4.",
+        "Three repeated descents are represented by 3(−4) = −12.",
+        "Combine the starting position with the total change: −6 + (−12) = −18."
+      ],
+      "answer":"−18 m"
+    },
+    {
+      "title":"Rate and recovery",
+      "problem":"An account changes −$72 over 6 equal days, then receives a +$20 credit. What is the daily change and resulting net change after the credit?",
+      "steps":[
+        "Divide the total signed change by the number of days: −72 ÷ 6 = −12.",
+        "The six-day total is still −72.",
+        "Add the credit: −72 + 20 = −52."
+      ],
+      "answer":"−$12 per day; net change −$52"
+    },
+    {
+      "title":"Expression audit",
+      "problem":"Evaluate 5(−4) + 7 and explain why the answer is negative.",
+      "steps":[
+        "Use multiplication before addition.",
+        "Compute 5(−4) = −20 because five decreases of 4 create a total change of −20.",
+        "Then add 7: −20 + 7 = −13.",
+        "The answer remains negative because the negative magnitude 20 is larger than the positive magnitude 7."
+      ],
+      "answer":"−13"
+    }
+  ],
+  "pathways":{
+    "Foundation":"Use a running-value table. For coordinates, write Start → Change → New Point. For expressions, underline the operation that must happen first.",
+    "Core":"Translate each situation into a signed expression, solve it, and write one sentence explaining why the sign is reasonable.",
+    "Extended":"Build a multi-stage coordinate route with repeated moves, rate changes, and a final-minus-initial proof. Compare the final coordinate with the total signed horizontal and vertical change."
+  },
+  "application":{
+    "title":"Coordinate mission",
+    "body":"Design a route beginning at an integer-coordinate point. Include at least eight signed horizontal or vertical moves, at least one repeated move represented by multiplication, and at least one final-minus-initial comparison represented by subtraction. Record each coordinate, calculate total horizontal and vertical change, and explain how integer operations verify the final location."
+  },
+  "questions":[
+    {
+      "domain":"Coordinates",
+      "prompt":"Which ordered pair represents x=−4 and y=3?",
+      "options":[
+        "(3,−4)",
+        "(−4,3)",
+        "(4,−3)",
+        "(−3,4)"
+      ],
+      "answer":1,
+      "explanation":"Ordered pairs are written (x,y), so the point is (−4,3)."
+    },
+    {
+      "domain":"Coordinates",
+      "prompt":"A point lies on the y-axis. What must be true?",
+      "options":[
+        "y=0",
+        "x=y",
+        "Both coordinates are positive",
+        "x=0"
+      ],
+      "answer":3,
+      "explanation":"Every point on the y-axis has x-coordinate 0."
+    },
+    {
+      "domain":"Coordinates",
+      "prompt":"Which point is at the origin?",
+      "options":[
+        "(0,0)",
+        "(1,0)",
+        "(0,1)",
+        "(−1,−1)"
+      ],
+      "answer":0,
+      "explanation":"The origin is (0,0)."
+    },
+    {
+      "domain":"Coordinates",
+      "prompt":"Point (−5,−2) lies in which quadrant?",
+      "options":[
+        "I",
+        "II",
+        "III",
+        "IV"
+      ],
+      "answer":2,
+      "explanation":"Both coordinates are negative, which places the point in Quadrant III."
+    },
+    {
+      "domain":"Movement",
+      "prompt":"From (−3,2), move 6 units right. Where do you land?",
+      "options":[
+        "(−9,2)",
+        "(−3,8)",
+        "(3,2)",
+        "(−3,−4)"
+      ],
+      "answer":2,
+      "explanation":"Add 6 to x: −3+6=3."
+    },
+    {
+      "domain":"Movement",
+      "prompt":"From (4,1), move 7 units down. What is the new point?",
+      "options":[
+        "(4,−6)",
+        "(−3,1)",
+        "(11,1)",
+        "(4,8)"
+      ],
+      "answer":0,
+      "explanation":"Down changes y by −7: 1−7=−6."
+    },
+    {
+      "domain":"Movement",
+      "prompt":"A point moves from (−2,−4) to (5,−4). What is the signed horizontal change?",
+      "options":[
+        "−7",
+        "−3",
+        "+3",
+        "+7"
+      ],
+      "answer":3,
+      "explanation":"Final x minus initial x is 5−(−2)=7."
+    },
+    {
+      "domain":"Movement",
+      "prompt":"A point moves from (3,6) to (3,−2). What is the signed vertical change?",
+      "options":[
+        "−4",
+        "−8",
+        "+4",
+        "+8"
+      ],
+      "answer":1,
+      "explanation":"Final y minus initial y is −2−6=−8."
+    },
+    {
+      "domain":"Operations",
+      "prompt":"Evaluate −8 + 13 − 6.",
+      "options":[
+        "−1",
+        "−27",
+        "1",
+        "11"
+      ],
+      "answer":0,
+      "explanation":"−8+13=5, and 5−6=−1."
+    },
+    {
+      "domain":"Operations",
+      "prompt":"Evaluate 5(−4) + 7.",
+      "options":[
+        "−27",
+        "13",
+        "−13",
+        "27"
+      ],
+      "answer":2,
+      "explanation":"5(−4)=−20; −20+7=−13."
+    },
+    {
+      "domain":"Operations",
+      "prompt":"Evaluate −36 ÷ 6 + 10.",
+      "options":[
+        "−16",
+        "4",
+        "6",
+        "16"
+      ],
+      "answer":1,
+      "explanation":"−36÷6=−6; −6+10=4."
+    },
+    {
+      "domain":"Operations",
+      "prompt":"Evaluate 18 − (−7) + (−5).",
+      "options":[
+        "6",
+        "16",
+        "30",
+        "20"
+      ],
+      "answer":3,
+      "explanation":"18−(−7)=25; 25−5=20."
+    },
+    {
+      "domain":"Context",
+      "prompt":"A temperature starts at −4°C, rises 9°C, then falls 6°C. What is the final temperature?",
+      "options":[
+        "−19°C",
+        "+1°C",
+        "+11°C",
+        "−1°C"
+      ],
+      "answer":3,
+      "explanation":"−4+9−6=−1."
+    },
+    {
+      "domain":"Context",
+      "prompt":"An account starts with a signed balance of −$25, receives $40, then pays $18. What is the final balance?",
+      "options":[
+        "−$83",
+        "−$3",
+        "+$3",
+        "+$33"
+      ],
+      "answer":1,
+      "explanation":"−25+40−18=−3."
+    },
+    {
+      "domain":"Context",
+      "prompt":"A diver starts at −10 m and descends 3 m per minute for 4 minutes. What is the final position?",
+      "options":[
+        "−12 m",
+        "+2 m",
+        "−22 m",
+        "+22 m"
+      ],
+      "answer":2,
+      "explanation":"4(−3)=−12; −10+(−12)=−22."
+    },
+    {
+      "domain":"Context",
+      "prompt":"An elevation changes by −48 m over 6 equal intervals, then rises 5 m. What is the net change after one interval's average change followed by the rise?",
+      "options":[
+        "−3 m",
+        "−13 m",
+        "+3 m",
+        "+13 m"
+      ],
+      "answer":0,
+      "explanation":"−48÷6=−8; −8+5=−3."
+    },
+    {
+      "domain":"Reasoning",
+      "prompt":"A student moves from x=−6 to x=2 and says the change is −8. What is the correction?",
+      "options":[
+        "The change is −4.",
+        "The change is +8 because 2−(−6)=8.",
+        "The change is +4.",
+        "The student is correct."
+      ],
+      "answer":1,
+      "explanation":"Final minus initial gives 2−(−6)=+8."
+    },
+    {
+      "domain":"Reasoning",
+      "prompt":"Which check best supports a final answer of −24 for 6 repeated decreases of 4?",
+      "options":[
+        "6(−4)=−24",
+        "6+4=10",
+        "−24÷(−4)=−6",
+        "|−24|=−24"
+      ],
+      "answer":0,
+      "explanation":"Six decreases of 4 are six groups of −4."
+    },
+    {
+      "domain":"Transfer",
+      "prompt":"Point P=(−1,4). Apply the change (+5,−7). What is the new point?",
+      "options":[
+        "(−6,11)",
+        "(6,3)",
+        "(−4,7)",
+        "(4,−3)"
+      ],
+      "answer":3,
+      "explanation":"x: −1+5=4; y: 4−7=−3."
+    },
+    {
+      "domain":"Transfer",
+      "prompt":"A robot begins at (0,0), moves left 3 units four times, then right 5 units. What is its final x-coordinate?",
+      "options":[
+        "−17",
+        "+7",
+        "−7",
+        "+17"
+      ],
+      "answer":2,
+      "explanation":"Four left moves give 4(−3)=−12; then −12+5=−7."
+    }
+  ],
+  "subtitle":"Apply all four integer operations to signed change, coordinates, movement, and multi-step real-world problems.",
+  "mastery_threshold":80,
+  "reflection_prompt":"Describe one situation in which the sign of an answer matters as much as its magnitude. Explain how you would check the coordinate, operation, and real-world meaning."
+};
+
+    /* ============================================================
+       19. UNIT_MAP_FALLBACK
+       ============================================================ */
+    window.UNIT_MAP_FALLBACK = {
+  "schema_version":"1.0",
+  "unit":{
+    "id":"KH-MATH-PA-U02",
+    "course":"KH-MATH-PA",
+    "number":2,
+    "title":"Integers & Absolute Value",
+    "duration_weeks":3,
+    "recommended_sessions":15,
+    "status":"open",
+    "essential_question":"How do signed numbers describe position, direction, change, and distance—and how do their operation rules preserve meaning?",
+    "big_ideas":[
+      "An integer's sign communicates direction or position relative to a reference point.",
+      "Opposites have equal absolute value because they are equally distant from zero.",
+      "Integer operations can be justified with number lines, zero pairs, patterns, and context.",
+      "Subtraction can be understood as adding the opposite.",
+      "Coordinates and signed change connect integer reasoning to graphs, finance, science, weather, and movement."
+    ],
+    "mastery_threshold":80,
+    "progress_key":"khaemenes-prealgebra-unit02-progress-v1",
+    "integration_model":"Learn → Explore → Work → Practice → Apply → Reflect → Demonstrate Mastery"
+  },
+  "lessons":[
+    {
+      "id":"l01",
+      "number":1,
+      "title":"Integers in Context & on the Number Line",
+      "duration":"50–65 minutes",
+      "objectives":[
+        "Interpret positive and negative integers in real contexts.",
+        "Place integers accurately on a number line.",
+        "Identify zero as a reference point rather than a positive or negative value.",
+        "Translate words such as rise, fall, credit, debt, above, and below into signed numbers."
+      ],
+      "vocab_ids":[
+        "integer",
+        "positive-integer",
+        "negative-integer",
+        "zero",
+        "number-line",
+        "origin",
+        "signed-change"
+      ],
+      "file":"lessons/lesson-01-integers-in-context.html"
+    },
+    {
+      "id":"l02",
+      "number":2,
+      "title":"Opposites, Absolute Value & Distance",
+      "duration":"50–65 minutes",
+      "objectives":[
+        "Identify opposites and additive inverses.",
+        "Interpret absolute value as distance from zero.",
+        "Find distance between two integer positions.",
+        "Distinguish a signed value from its magnitude."
+      ],
+      "vocab_ids":[
+        "opposites",
+        "absolute-value",
+        "distance",
+        "additive-inverse",
+        "magnitude",
+        "origin"
+      ],
+      "file":"lessons/lesson-02-opposites-absolute-value.html"
+    },
+    {
+      "id":"l03",
+      "number":3,
+      "title":"Comparing & Ordering Integers",
+      "duration":"50–65 minutes",
+      "objectives":[
+        "Compare integers using <, >, and =.",
+        "Order sets of positive and negative integers.",
+        "Use number-line position to justify comparisons.",
+        "Interpret comparisons correctly in context."
+      ],
+      "vocab_ids":[
+        "greater-than",
+        "less-than",
+        "number-line",
+        "absolute-value",
+        "magnitude",
+        "elevation",
+        "balance"
+      ],
+      "file":"lessons/lesson-03-compare-order-integers.html"
+    },
+    {
+      "id":"l04",
+      "number":4,
+      "title":"Adding Integers with Models & Meaning",
+      "duration":"55–70 minutes",
+      "objectives":[
+        "Add integers using number-line movement.",
+        "Use zero pairs to model sums with unlike signs.",
+        "Select and justify an efficient addition strategy.",
+        "Interpret integer sums as combined changes or positions."
+      ],
+      "vocab_ids":[
+        "sum",
+        "zero-pair",
+        "signed-change",
+        "additive-inverse",
+        "net-change"
+      ],
+      "file":"lessons/lesson-04-adding-integers.html"
+    },
+    {
+      "id":"l05",
+      "number":5,
+      "title":"Subtracting Integers: Add the Opposite",
+      "duration":"55–70 minutes",
+      "objectives":[
+        "Rewrite subtraction as addition of the opposite.",
+        "Subtract integers accurately using models and rules.",
+        "Interpret subtraction as change or distance.",
+        "Identify and correct common sign errors."
+      ],
+      "vocab_ids":[
+        "difference",
+        "additive-inverse",
+        "opposites",
+        "signed-change",
+        "distance"
+      ],
+      "file":"lessons/lesson-05-subtracting-integers.html"
+    },
+    {
+      "id":"l06",
+      "number":6,
+      "title":"Multiplying Integers",
+      "duration":"55–70 minutes",
+      "objectives":[
+        "Multiply integers accurately using sign rules.",
+        "Explain multiplication sign rules using patterns and repeated signed change.",
+        "Use zero, one, and negative one structurally.",
+        "Solve contextual problems involving repeated gains, losses, and rates."
+      ],
+      "vocab_ids":[
+        "product",
+        "quotient",
+        "magnitude",
+        "signed-change",
+        "net-change"
+      ],
+      "file":"lessons/lesson-06-multiply-divide-integers.html"
+    },
+    {
+      "id":"l07",
+      "number":7,
+      "title":"Dividing Integers",
+      "duration":"55–70 minutes",
+      "objectives":[
+        "Divide integers accurately using sign rules.",
+        "Use multiplication as an inverse check for integer division.",
+        "Explain why division by zero is undefined.",
+        "Solve contextual problems involving signed rates and equal sharing."
+      ],
+      "vocab_ids":[
+        "coordinate-plane",
+        "x-axis",
+        "y-axis",
+        "quadrant",
+        "ordered-pair",
+        "origin",
+        "signed-change",
+        "distance"
+      ],
+      "file":"lessons/lesson-07-coordinate-plane-signed-change.html"
+    },
+    {
+      "id":"l08",
+      "number":8,
+      "title":"Coordinate Plane & Multi-Step Integer Applications",
+      "duration":"60–75 minutes",
+      "objectives":[
+        "Plot and interpret ordered pairs in all four quadrants.",
+        "Describe horizontal and vertical signed change.",
+        "Evaluate multi-step expressions using all four integer operations.",
+        "Model and solve multi-stage contextual and coordinate problems."
+      ],
+      "vocab_ids":[
+        "net-change",
+        "balance",
+        "elevation",
+        "signed-change",
+        "sum",
+        "difference",
+        "product",
+        "quotient",
+        "magnitude"
+      ],
+      "file":"lessons/lesson-08-multi-step-integer-applications.html"
+    }
+  ],
+  "practice":[
+    {
+      "id":"foundation",
+      "title":"Foundation Practice",
+      "file":"practice/foundation.html",
+      "description":"Scaffolded integer models, number lines, hints, and smaller steps."
+    },
+    {
+      "id":"core",
+      "title":"Core Practice",
+      "file":"practice/core.html",
+      "description":"Complete unit-level practice across all integer skills."
+    },
+    {
+      "id":"extended",
+      "title":"Extended Practice",
+      "file":"practice/extended.html",
+      "description":"Unfamiliar contexts, counterexamples, coordinate reasoning, and multi-step challenges."
+    }
+  ],
+  "assessment":{
+    "title":"Unit 2 Mastery Check",
+    "file":"assessment/mastery-check.html",
+    "threshold":80,
+    "questions":24,
+    "version":"2.0",
+    "evidence_model":"domain + skill + item outcome; learner-facing result stays local",
+    "program_signal":"privacy-safe curriculum-quality summary generated locally; no transmission is implemented in this unit"
+  },
+  "project":{
+    "title":"Signed Data Investigation",
+    "file":"projects/signed-data-investigation.html"
+  },
+  "guides":[
+    {
+      "title":"Teacher Guide",
+      "file":"teacher-guide.html"
+    },
+    {
+      "title":"Family Guide",
+      "file":"family-guide.html"
+    }
+  ],
+  "integrated_learning":{
+    "status":"introduced",
+    "project":"projects/signed-data-investigation.html",
+    "principles":[
+      "Academic tools are contextual supports, not substitutes for mathematical reasoning.",
+      "Differentiated pathways support learning without labeling students.",
+      "Project evidence combines signed data, operations, coordinates, reasoning, and communication.",
+      "Student project records remain local unless deliberately exported."
+    ],
+    "tools":[
+      {
+        "id":"scholar-workbench",
+        "role":"show-your-work",
+        "status":"shared-protool-planned"
+      },
+      {
+        "id":"khaemenes-scientific-calculator",
+        "role":"calculation-verification",
+        "status":"resource-hub"
+      },
+      {
+        "id":"prose",
+        "role":"formal-writing",
+        "status":"resource-hub"
+      },
+      {
+        "id":"evidence-citation-studio",
+        "role":"source-and-evidence-record",
+        "status":"resource-hub"
+      }
+    ]
+  },
+  "entry_gateway":{
+    "file":"gateway/index.html",
+    "title":"NAIB Mathematics Gateway",
+    "position":"beginning-of-unit-02",
+    "authority":"NAIB advises; parent/guardian decides placement",
+    "diagnostic_questions":12,
+    "routes":[
+      "Targeted Preparatory Mathematics Bridge",
+      "Pre-Algebra · Unit 02",
+      "Accelerated Pre-Algebra",
+      "Higher-Level Mathematics Readiness Check"
+    ],
+    "privacy":"Gateway record is local unless deliberately exported. Program signal excludes parent choice and family note.",
+    "routing_status":"advisory-v1; shared preparatory/acceleration destinations to be connected at course level"
+  }
+};
+
+    /* ============================================================
+       20. VOCAB_FALLBACK
+       ============================================================ */
+    window.VOCAB_FALLBACK = {
+  "schema_version":"1.0",
+  "unit":"KH-MATH-PA-U02",
+  "languages":{
+    "en":"English",
+    "es":"Español",
+    "fr":"Français",
+    "ar":"العربية",
+    "pt":"Português"
+  },
+  "terms":[
+    {
+      "id":"integer",
+      "en":"integer",
+      "definition":"A whole number, its opposite, or zero.",
+      "es":"entero",
+      "fr":"entier relatif",
+      "ar":"عدد صحيح",
+      "pt":"número inteiro"
+    },
+    {
+      "id":"positive-integer",
+      "en":"positive integer",
+      "definition":"An integer greater than zero.",
+      "es":"entero positivo",
+      "fr":"entier positif",
+      "ar":"عدد صحيح موجب",
+      "pt":"número inteiro positivo"
+    },
+    {
+      "id":"negative-integer",
+      "en":"negative integer",
+      "definition":"An integer less than zero.",
+      "es":"entero negativo",
+      "fr":"entier négatif",
+      "ar":"عدد صحيح سالب",
+      "pt":"número inteiro negativo"
+    },
+    {
+      "id":"zero",
+      "en":"zero",
+      "definition":"The integer that is neither positive nor negative and marks the origin on a number line.",
+      "es":"cero",
+      "fr":"zéro",
+      "ar":"صفر",
+      "pt":"zero"
+    },
+    {
+      "id":"opposites",
+      "en":"opposites",
+      "definition":"Two numbers the same distance from zero on opposite sides.",
+      "es":"opuestos",
+      "fr":"opposés",
+      "ar":"عددان متعاكسان",
+      "pt":"opostos"
+    },
+    {
+      "id":"absolute-value",
+      "en":"absolute value",
+      "definition":"A number's nonnegative distance from zero.",
+      "es":"valor absoluto",
+      "fr":"valeur absolue",
+      "ar":"القيمة المطلقة",
+      "pt":"valor absoluto"
+    },
+    {
+      "id":"number-line",
+      "en":"number line",
+      "definition":"A line on which numbers are placed in order at equal intervals.",
+      "es":"recta numérica",
+      "fr":"droite numérique",
+      "ar":"خط الأعداد",
+      "pt":"reta numérica"
+    },
+    {
+      "id":"origin",
+      "en":"origin",
+      "definition":"The zero point on a number line or the point (0,0) on a coordinate plane.",
+      "es":"origen",
+      "fr":"origine",
+      "ar":"نقطة الأصل",
+      "pt":"origem"
+    },
+    {
+      "id":"greater-than",
+      "en":"greater than",
+      "definition":"A comparison showing one value lies to the right of another on a number line.",
+      "es":"mayor que",
+      "fr":"supérieur à",
+      "ar":"أكبر من",
+      "pt":"maior que"
+    },
+    {
+      "id":"less-than",
+      "en":"less than",
+      "definition":"A comparison showing one value lies to the left of another on a number line.",
+      "es":"menor que",
+      "fr":"inférieur à",
+      "ar":"أقل من",
+      "pt":"menor que"
+    },
+    {
+      "id":"distance",
+      "en":"distance",
+      "definition":"The nonnegative amount of separation between two positions.",
+      "es":"distancia",
+      "fr":"distance",
+      "ar":"مسافة",
+      "pt":"distância"
+    },
+    {
+      "id":"additive-inverse",
+      "en":"additive inverse",
+      "definition":"A number that combines with another number to make zero.",
+      "es":"inverso aditivo",
+      "fr":"inverse additif",
+      "ar":"المعكوس الجمعي",
+      "pt":"inverso aditivo"
+    },
+    {
+      "id":"zero-pair",
+      "en":"zero pair",
+      "definition":"One positive and one negative unit that combine to make zero.",
+      "es":"par cero",
+      "fr":"paire nulle",
+      "ar":"زوج صفري",
+      "pt":"par zero"
+    },
+    {
+      "id":"sum",
+      "en":"sum",
+      "definition":"The result of addition.",
+      "es":"suma",
+      "fr":"somme",
+      "ar":"مجموع",
+      "pt":"soma"
+    },
+    {
+      "id":"difference",
+      "en":"difference",
+      "definition":"The result of subtraction.",
+      "es":"diferencia",
+      "fr":"différence",
+      "ar":"فرق",
+      "pt":"diferença"
+    },
+    {
+      "id":"product",
+      "en":"product",
+      "definition":"The result of multiplication.",
+      "es":"producto",
+      "fr":"produit",
+      "ar":"حاصل ضرب",
+      "pt":"produto"
+    },
+    {
+      "id":"quotient",
+      "en":"quotient",
+      "definition":"The result of division.",
+      "es":"cociente",
+      "fr":"quotient",
+      "ar":"ناتج القسمة",
+      "pt":"quociente"
+    },
+    {
+      "id":"signed-change",
+      "en":"signed change",
+      "definition":"A change written with a positive or negative sign to show direction.",
+      "es":"cambio con signo",
+      "fr":"variation signée",
+      "ar":"تغير بإشارة",
+      "pt":"variação com sinal"
+    },
+    {
+      "id":"coordinate-plane",
+      "en":"coordinate plane",
+      "definition":"A plane formed by a horizontal x-axis and vertical y-axis.",
+      "es":"plano cartesiano",
+      "fr":"plan repéré",
+      "ar":"المستوى الإحداثي",
+      "pt":"plano cartesiano"
+    },
+    {
+      "id":"x-axis",
+      "en":"x-axis",
+      "definition":"The horizontal axis on a coordinate plane.",
+      "es":"eje x",
+      "fr":"axe des x",
+      "ar":"المحور السيني",
+      "pt":"eixo x"
+    },
+    {
+      "id":"y-axis",
+      "en":"y-axis",
+      "definition":"The vertical axis on a coordinate plane.",
+      "es":"eje y",
+      "fr":"axe des y",
+      "ar":"المحور الصادي",
+      "pt":"eixo y"
+    },
+    {
+      "id":"quadrant",
+      "en":"quadrant",
+      "definition":"One of four regions formed by the coordinate axes.",
+      "es":"cuadrante",
+      "fr":"quadrant",
+      "ar":"ربع",
+      "pt":"quadrante"
+    },
+    {
+      "id":"ordered-pair",
+      "en":"ordered pair",
+      "definition":"Two coordinates written (x,y) that locate a point.",
+      "es":"par ordenado",
+      "fr":"couple ordonné",
+      "ar":"زوج مرتب",
+      "pt":"par ordenado"
+    },
+    {
+      "id":"elevation",
+      "en":"elevation",
+      "definition":"Height relative to a chosen reference level, often sea level.",
+      "es":"elevación",
+      "fr":"altitude",
+      "ar":"ارتفاع",
+      "pt":"elevação"
+    },
+    {
+      "id":"balance",
+      "en":"balance",
+      "definition":"An amount relative to zero, such as money available or owed.",
+      "es":"saldo",
+      "fr":"solde",
+      "ar":"رصيد",
+      "pt":"saldo"
+    },
+    {
+      "id":"net-change",
+      "en":"net change",
+      "definition":"Final value minus initial value; the overall signed change.",
+      "es":"cambio neto",
+      "fr":"variation nette",
+      "ar":"التغير الصافي",
+      "pt":"variação líquida"
+    },
+    {
+      "id":"magnitude",
+      "en":"magnitude",
+      "definition":"The size of a quantity without regard to direction; for an integer, its absolute value.",
+      "es":"magnitud",
+      "fr":"grandeur",
+      "ar":"مقدار",
+      "pt":"magnitude"
+    },
+    {
+      "id":"opposite",
+      "en":"opposite",
+      "definition":"A number the same distance from zero as another number but on the other side of zero.",
+      "es":"opuesto",
+      "fr":"opposé",
+      "ar":"المعاكس",
+      "pt":"oposto"
+    },
+    {
+      "id":"inequality",
+      "en":"inequality",
+      "definition":"A mathematical statement that compares quantities using symbols such as < or >.",
+      "es":"desigualdad",
+      "fr":"inégalité",
+      "ar":"متباينة",
+      "pt":"desigualdade"
+    },
+    {
+      "id":"subtraction",
+      "en":"subtraction",
+      "definition":"An operation that finds a difference; with integers, subtracting a number is equivalent to adding its opposite.",
+      "es":"resta",
+      "fr":"soustraction",
+      "ar":"الطرح",
+      "pt":"subtração"
+    },
+    {
+      "id":"factor",
+      "en":"factor",
+      "definition":"A number or quantity being multiplied by another number or quantity.",
+      "es":"factor",
+      "fr":"facteur",
+      "ar":"عامل",
+      "pt":"fator"
+    },
+    {
+      "id":"multiplication",
+      "en":"multiplication",
+      "definition":"An operation that combines equal groups or scales one quantity by another; with integers, the signs of the factors determine the sign of the product.",
+      "es":"multiplicación",
+      "fr":"multiplication",
+      "ar":"الضرب",
+      "pt":"multiplicação"
+    },
+    {
+      "id":"dividend",
+      "en":"dividend",
+      "definition":"The quantity being divided in a division expression.",
+      "es":"dividendo",
+      "fr":"dividende",
+      "ar":"المقسوم",
+      "pt":"dividendo"
+    },
+    {
+      "id":"divisor",
+      "en":"divisor",
+      "definition":"The nonzero quantity by which another quantity is divided.",
+      "es":"divisor",
+      "fr":"diviseur",
+      "ar":"المقسوم عليه",
+      "pt":"divisor"
+    },
+    {
+      "id":"division",
+      "en":"division",
+      "definition":"An operation that separates a quantity into equal groups or determines a rate; division is the inverse of multiplication.",
+      "es":"división",
+      "fr":"division",
+      "ar":"القسمة",
+      "pt":"divisão"
+    },
+    {
+      "id":"x-coordinate",
+      "en":"x-coordinate",
+      "definition":"The first value in an ordered pair; it gives horizontal position.",
+      "es":"coordenada x",
+      "fr":"coordonnée x",
+      "ar":"الإحداثي السيني",
+      "pt":"coordenada x"
+    },
+    {
+      "id":"y-coordinate",
+      "en":"y-coordinate",
+      "definition":"The second value in an ordered pair; it gives vertical position.",
+      "es":"coordenada y",
+      "fr":"coordonnée y",
+      "ar":"الإحداثي الصادي",
+      "pt":"coordenada y"
+    }
+  ]
+};
+  
+// Unit 02 formative rubric supplement; original assignment bank preserved.
+window.LESSON_DATA.quick_checks=[{"prompt":"Quadrant of (−3,4)","options":["I","II","III"],"answer":1,"explanation":"Negative x, positive y."},{"prompt":"(2,−3), move 5 left","options":["(7,−3)","(2,2)","(−3,−3)"],"answer":2,"explanation":"Subtract 5 from x."},{"prompt":"−4+3×(−2)","options":["−14","2","−10"],"answer":2,"explanation":"Multiply first, then add."},{"prompt":"Change (−2,1) to (4,−3)","options":["(2,−2)","(−6,4)","(6,−4)"],"answer":2,"explanation":"Subtract initial coordinates."}];
+</script>
+
+<!-- =========================
+     23. LESSON ENGINE
+     ========================= -->
+<script src="https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1"></script>
+<script>window.KhaemenesMathEngine?.mount({level:"high-school",courseId:"pre-algebra",unitId:"unit-02",lessonId:"lesson-08",evidenceMode:"procedural",assessmentMode:false,closedBook:false,tools:["calculator","notepad","whiteboard","number-line"],resources:["worksheet","game"],masteryAuthority:"unit-02-core"});</script>
+<script src="../assets/lesson-engine.js"></script>
+<script>
+window.KhaemenesClassToolsConfigV1={
+ id:"math-engine",
+ match:()=>true,
+ toggleLabel:"Tools",
+ ariaLabel:"Mathematics learning tools",
+ tools:[
+  {type:"lesson-games",label:"Games",sub:""},
+  {type:"materials",label:"Materials",sub:""},
+  {type:"notes",label:"Notes",sub:""},
+  {type:"link",label:"Calculator",sub:"",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"},
+  {type:"action",label:"Translate",sub:"",action:"translate"},
+  {type:"link",label:"Parent",sub:"",href:"https://vervenveda.com/Khaemenes_Academy.github.io/family/"},
+  {type:"link",label:"Search",sub:"",href:"https://vervenveda.com/PLERASearch.github.io/"},
+  {type:"help",label:"Help",sub:""}
+ ],
+ materials:{
+  title:"Learning Materials",
+  intro:"Open resources matched to this lesson.",
+  links:[{label:"Scientific Calculator",href:"https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/"}]
+ },
+ help:{
+  title:"Mathematics Tools",
+  paragraphs:[
+   "Lessons stay primary. Use tools only when they support the mathematics you are doing.",
+   "Assessment rules still apply. Closed-book assessments may restrict tools."
+  ]
+ },
+ actions:{
+  translate:()=>{document.querySelector("[data-vnv-language-slot] select,[data-vnv-language-slot] button")?.focus();
+  }
+ }
+};
+</script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="canonical-math"></script><script src="../../../assets/prealgebra-math-lesson-v2-adapter.js?v=2.3.0"></script>
+<script>window.VNV_TICKER?.autoPopulate?.({label:"Pre-Algebra · Unit 02 · Lesson 08",max:14});</script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" defer></script>
+</body></html>
