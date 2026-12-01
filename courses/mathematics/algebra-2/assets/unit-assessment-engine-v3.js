@@ -222,6 +222,15 @@
     }
 
     let set = [], submitted = false;
+    function formalUnitFormValid(form, unit) {
+      const dimensions = ["procedural-fluency","multi-step-application","representation-interpretation","error-analysis","transfer-reasoning"];
+      return Number.isInteger(unit) && unit >= 1 && unit <= 13 &&
+        Array.isArray(form) && form.length === 25 &&
+        form.every(q => q && typeof q.id === "string" && q.id.trim() && Number(q.unit) === unit && Number.isInteger(Number(q.lesson)) && Number(q.lesson) >= 1) &&
+        new Set(form.map(q => q.id)).size === 25 &&
+        dimensions.every(d => form.filter(q => q.dimension === d).length === 5);
+    }
+
     function start() {
       submitted = false;
       const missing = missingPrerequisites();
@@ -230,8 +239,15 @@
         return;
       }
       const available = pool();
-      const requested = Math.min(Number(cfg.count) || 10, available.length);
+      const formalUnit = /^u\d{2}-mastery$/.test(String(cfg.recordKey || ""));
+      const requested = formalUnit ? 25 : Math.min(Number(cfg.count) || 10, available.length);
       set = selectSet(available, requested);
+      // Formal mastery must never shrink or lose a reasoning dimension when a bank is unavailable.
+      if (formalUnit && !formalUnitFormValid(set, Number(cfg.units?.[0]))) {
+        set = [];
+        host.innerHTML = '<article class="card"><p class="eyebrow">Assessment bank unavailable</p><h2>Mastery assessment paused</h2><p>The complete balanced 25-question form could not be verified. Reload when the course resources are available. No attempt or mastery credit has been recorded.</p></article>';
+        return;
+      }
       const token = `a2-${Date.now()}`;
       const fixedPathway = cfg.pathway ? `<p><strong>Pathway:</strong> ${esc(cfg.pathway)}</p>` : "";
       const unitFixed=/^u\\d{2}-mastery$/.test(String(cfg.recordKey||"")); const blueprintNote = cfg.depthBlueprint ? `<p class="notice"><strong>Balanced evidence:</strong> this form samples procedural fluency, multi-step application, representation/interpretation, error analysis, and transfer reasoning. ${unitFixed?"Formal unit retries preserve the same 25-question form and option order.":"Retakes prioritize questions not used on the immediately prior form."}</p>` : "";
