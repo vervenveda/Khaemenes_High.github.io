@@ -1,0 +1,13 @@
+# CR-05 — Cumulative functional regression — 2026-12-01
+
+Audit baseline main f5b4d1c1943e8f2f6f93a963ef6ce743a59847ab; PR #384 verified merged. Added repeatable Node test suite tests/course-records-cr05-cumulative.test.mjs. Executed its four actual inline-engine synthetic cases using equivalent assertion/DOM harness in tool isolate: 96/96 explicit assertions passed; syntax checks also passed. Node CLI suite itself not executed in this environment. Read-only repository topology checked 30 local course entrances and ten records destinations, four Schedule paths, four Daily Lessons inline scripts and shared Schedule selector. Existing two Schedule/Portfolio test suites inspected, not executed. No production runtime or CSS changes in this bubble.
+
+## Certification HOLD findings
+- HIGH: grades 11/12 still load high-profile-room-boundary.js, whose learner switch handler replaces entire RoomContent, destroying controls referenced by the newer Course Records engine. Mock harness does not run this extra script. Reconcile ownership specifically on records surfaces and exercise A→B→A browser switch before certification.
+- HIGH: upstream continuation publisher normalizes null to zero; even zero with positive denominator may arise from missing completed/percent values. Provenance cannot be recovered from normalized snapshots. Correct publisher separately and avoid assuming legacy zeros are verified.
+- MEDIUM: evidence selector prefers canonical non-stale record even with invalid timestamp over valid English alias; future timestamp treated as current. Confirmed synthetic cases. Need selection/freshness policy.
+- MEDIUM: Schedule still separately interprets evidence; Daily Lessons uses independent course selection and Promise.all registry resolution; full browser integration not tested. Shared registry retry change must be checked in real consumers.
+- MEDIUM: continuation scope uses course-home directory prefix; shared PE directory and generic elective home are not unique course boundaries, Grade 12 PE file home blocks continuation. Native URL and destination checks required.
+- OPEN: browser print CSS/pagination and toolbar behavior, cold offline load, authenticated learner switching, report v2 downstream compatibility, external Linguistics and missing departmental records coverage.
+
+CR-05 test and audit log only. Certification must remain HOLD pending remediation and real browser checks; do not claim production certification from synthetic tests.
