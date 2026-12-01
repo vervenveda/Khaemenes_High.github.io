@@ -14,4 +14,4 @@ Seven sibling inspection pages built from approved Unit 08 shell. All three orig
 | 6 Compound Inequalities: “And,” “Or” & Intersections | 12 | 20 | 4 | 3 | inequality-number-line |
 | 7 Contextual Constraints, Discrete Solutions & Verification | 12 | 20 | 4 | 3 | inequality-number-line |
 
-Static generation checks passed. Independent remote readback, browser and functional acceptance, and permanent cutover remain outstanding. Inspection paths preserve depth; existing learner gates remain in force. Permanent migration: 67/103; projected after Unit 09 cutover: 74/103.
+Static generation checks passed. Independent remote readback passed: 7/7 original lesson, unit map and vocabulary objects match by value; 84 rubric markers, 140 original scored questions, 28 formative checks with verified answer values, 21 reading cards, seven correct footer identities and seven registered game links. No residual Unit 08 template identifiers detected. Browser and functional acceptance and permanent cutover remain outstanding. Inspection paths preserve depth; existing learner gates remain in force. Permanent migration: 67/103; projected after Unit 09 cutover: 74/103.
