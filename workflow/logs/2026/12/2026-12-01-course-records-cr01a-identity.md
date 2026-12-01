@@ -1,0 +1,7 @@
+# CR-01A — Course Records identity and privacy — 2026-12-01
+
+Founder requested functional hardening and explicitly expanded each bubble to all four grades. Preserve approved visuals and source course authority.
+
+Grade 9: use existing grade context, student profile, course entry contract and pins identity agreement; render into detached fragment, reject outdated asynchronous rendering; verify identity before export, print and course navigation. Grades 10–12: verify grade context, student profile and pins identity, filter snapshots to current learner, rebuild existing grade-specific cards on identity changes; clear export status and disable private actions on mismatch. All grades: fail closed, initialize print/export disabled, route toolbar actions through guarded existing controls, clear private cards before printing if identity no longer matches. No academic storage writes or gate changes.
+
+Executed actual inline engines with synthetic browser/identity mocks: 6 checks per grade (valid render/export/print, wrong-grade action block, cleared controls, focus recovery, mismatched profile rejection); 24/24 passed. Inline JavaScript syntax checked. Real browser event wiring, print output, authenticated behavior and race coverage beyond synthetic test still pending. This is client-side learner isolation, not server authentication. Existing course selection fallback, evidence freshness and initialization weaknesses remain for subsequent bubbles.
