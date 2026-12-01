@@ -112,6 +112,37 @@ function learnerSlots(grade,learnerId,records=[]){
  return items.map(item=>key!=="9"&&item.subject==="foreignLanguage"&&LANGS.includes(language)
    ?Object.freeze({...item,title:language.charAt(0).toUpperCase()+language.slice(1)+" · Language Pathway"}):item);
 }
+// Records routes are explicit, source-inspected destinations, not inferred from course homes.
+const RECORDS=Object.freeze({
+ "pre-algebra":["courses/mathematics/pre-algebra/records/","Open Course Record"],
+ "algebra-1":["courses/mathematics/algebra-1/records/","Open Course Record"],
+ "geometry":["courses/mathematics/geometry/records/","Open Course Record"],
+ "algebra-2":["courses/mathematics/algebra-2/records/","Open Course Record"],
+ "english-9":["courses/language-arts/english-9/records/","Open Course Record"],
+ "english-10":["courses/language-arts/english-10/records/","Open Course Record"],
+ "english-11":["courses/language-arts/english-11/records/","Open Course Record"],
+ "english-12":["courses/language-arts/english-12/records/","Open Course Record"],
+ "integrated-science-9":["courses/science/integrated-science-9/science-evidence-portfolio.html","Open Evidence Portfolio"],
+ "psychology-101":["electives/grades/grade-09/psych-101/progress/","Open Progress Center"]
+});
+function recordDestination(id){
+ const entry=Object.prototype.hasOwnProperty.call(RECORDS,id)?RECORDS[id]:null;
+ return entry?Object.freeze({href:"https://vervenveda.com/Khaemenes_High.github.io/"+entry[0],label:entry[1]}):null;
+}
+// Only course-owned HTTPS destinations, not arbitrary URLs from local snapshots.
+// Cross-repository language choices use the catalogue/registry handoff instead.
+function continuationDestination(slot,raw){
+ if(!slot?.id||!slot.href||typeof raw!=="string"||!raw)return null;
+ try{
+  const base=new URL(slot.href),target=new URL(raw,base.origin);
+  if(target.protocol!=="https:"||target.origin!==base.origin||target.username||target.password)return null;
+  if(!base.pathname.startsWith("/Khaemenes_High.github.io/"))return null;
+  if(!base.pathname.endsWith("/")||!target.pathname.startsWith(base.pathname))return null;
+  if(/(?:^|\/)(?:teacher|answer[_-]?keys?|records|portfolio|progress)(?:\/|$)/i.test(target.pathname))return null;
+  if(target.pathname===base.pathname&&!target.search&&!target.hash)return null;
+  return target.href;
+ }catch{return null}
+}
 function summary(grade,pinned=[],options={}){
  const list=slots(grade,options);
  const pins=new Set(Array.isArray(pinned)?pinned:[]);
@@ -122,6 +153,6 @@ function summary(grade,pinned=[],options={}){
  });
 }
 window.KhaemenesHighEightClass=Object.freeze({
- version:2,subjects:SUBJECTS,FIRST_STEPS,gradeOf,slots,learnerSlots,summary
+ version:2,subjects:SUBJECTS,FIRST_STEPS,gradeOf,slots,learnerSlots,recordDestination,continuationDestination,summary
 });
 })();
