@@ -1,0 +1,21 @@
+name: Residual Architecture Inventory
+on:
+  pull_request:
+    paths:
+      - 'tools/audit-residual-architecture.py'
+      - '.github/workflows/residual-architecture-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/audit-residual-architecture.py
+      - run: cat residual-proof/inventory.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: residual-architecture-inventory
+          path: residual-proof/
+          if-no-files-found: error
