@@ -1,0 +1,3 @@
+# SCI9-LP03B — Chrome ownership
+
+PR #409 merged. Screenshot shows a centered stray control and pale breadcrumb button. Confirmed breadcrumb button is local themeToggle; removed it from readiness only and fixed readiness palette to light without overwriting global theme preference. Confirmed assessment class tools adapter moved translator into its panel except Algebra I; now recognizes readiness header slot. Suppress known legacy menu IDs only when canonical hamburger exists, following mathematics blueprint. Center breadcrumb independently. Remove inherited dark intro/features background bands. Centered icon exact DOM identity remains unverified; live inspection required. Academic scoring, records, assessment and routing untouched.
