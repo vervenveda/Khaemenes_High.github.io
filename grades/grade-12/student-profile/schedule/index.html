@@ -2,10 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Private Grade 12 class schedule, lesson continuation, pin preferences, completion graphs and assessment evidence.">
 <title>My Schedule · Grade 12 · Khaemenes Academy</title>
-<link rel="stylesheet" href="../../../shared/high-school-schedule-page.css">
-</head><body data-grade="12">
+<link rel="stylesheet" href="../../../shared/high-school-schedule-page.css?v=20261201-cross-grade-dashboard">
+</head><body data-grade="12" data-grade09-schedule-review="true" data-academic-dashboard="true">
+<header data-vnv-header-legacy hidden aria-hidden="true"></header>
 <main class="schedule-main" id="scheduleApp">
- <header class="schedule-hero">
+ <section class="schedule-hero">
   <p class="eyebrow">Khaemenes Academy</p>
   <h1>My Schedule</h1>
   <p>Grade 12 · My classes, current lessons and learning progress</p>
@@ -18,24 +19,29 @@
    <a class="schedule-btn" href="https://vervenveda.com/Khaemenes_Academy.github.io/family/">Parent Profile</a>
    <a class="schedule-btn" href="https://vervenveda.com/Khaemenes_Academy.github.io/family/enroll/">Enrollment</a>
   </nav>
- </header>
+ </section>
  <section class="schedule-section" aria-labelledby="aboutScheduleHeading">
   <h2 id="aboutScheduleHeading">About My Schedule</h2>
-  <p class="schedule-subtitle">Your Grade 12 learning headquarters: see today's classes, continue the right lesson, and understand progress without changing assessments or official grades.</p>
+  <p class="schedule-subtitle">Your Grade 12 academic dashboard: review the school year, individual class progress, next responsibilities and learning evidence without changing assessments or official grades.</p>
  </section>
- <section class="schedule-features" aria-label="Schedule features">
-  <article class="schedule-feature"><h3>Class Schedule</h3><p>Eight subjects organized in a balanced, scrollable page.</p></article>
-  <article class="schedule-feature"><h3>Continue Learning</h3><p>Open your current lesson or the next required step.</p></article>
-  <article class="schedule-feature"><h3>Course Progress</h3><p>Track reported completion and quiz or test averages.</p></article>
-  <article class="schedule-feature"><h3>My Class Pins</h3><p>Organize your favorite subjects on your student profile.</p></article>
+ <section class="schedule-section academic-year" aria-labelledby="academicYearTitle">
+  <h2 id="academicYearTitle">My Academic Year</h2>
+  <p class="schedule-subtitle">36-week core curriculum · up to 42 weeks for flexible completion · course-specific elective lengths.</p>
+  <p id="academicWeekStatus" role="status">Academic week not yet reported. A verified school-year start date is required.</p>
+  <div class="academic-year-track" aria-label="Curriculum structure, not learner progress"><span>36 curriculum weeks</span><span>6 flexible weeks</span></div>
+  <p class="academic-year-note">Course completion is not elapsed school-year time. The Academy requires six classes and permits up to eight.</p>
+  <div class="academic-summary" aria-live="polite">
+   <span><strong id="countClasses">8</strong> Subject slots</span><span><strong id="countPinned">—</strong> Pinned classes</span>
+   <span><strong id="averageCompletion">—</strong> Mean reported completion</span><span><strong id="averageGrades">—</strong> Mean reported quiz/test average</span>
+  </div>
  </section>
- <section class="schedule-stat-grid" aria-label="Schedule overview">
-  <div class="schedule-stat"><strong id="countClasses">8</strong><span>Subject slots</span></div>
-  <div class="schedule-stat"><strong id="countPinned">—</strong><span>Pinned classes</span></div>
-  <div class="schedule-stat"><strong id="averageCompletion">—</strong><span>Average reported completion</span></div>
-  <div class="schedule-stat"><strong id="averageGrades">—</strong><span>Average reported class grade</span></div>
+ <section class="schedule-features" aria-label="Academic dashboard features">
+  <button type="button" class="schedule-feature" data-schedule-dialog="timeline" aria-haspopup="dialog"><span class="feature-title">Academic Timeline</span><span>Curriculum pacing, course completion and current learning locations.</span></button>
+  <button type="button" class="schedule-feature" data-schedule-dialog="performance" aria-haspopup="dialog"><span class="feature-title">Academic Performance</span><span>Reported grades, mastery and assessment evidence.</span></button>
+  <button type="button" class="schedule-feature" data-schedule-dialog="responsibilities" aria-haspopup="dialog"><span class="feature-title">Academic Responsibilities</span><span>Next learning steps, required assessments and corrections.</span></button>
+  <button type="button" class="schedule-feature" data-schedule-dialog="records" aria-haspopup="dialog"><span class="feature-title">Academic Records</span><span>Portfolio evidence, completed courses and progress reports.</span></button>
  </section>
- <section class="schedule-section" aria-labelledby="scheduleHeading">
+  <section class="schedule-section" aria-labelledby="scheduleHeading">
   <h2 id="scheduleHeading">My Eight Classes</h2>
   <p class="schedule-subtitle" id="scheduleSummary">Loading your registered learner's course schedule…</p>
   <div id="scheduleNotice" class="schedule-notice" role="status" hidden></div>
@@ -46,6 +52,7 @@
   <p class="schedule-subtitle" id="evidenceCaption">Course completion and assessment grades are separate measures. Missing or stale records are never treated as zero grades. The course owns mastery, final grades and formal credit.</p>
  </section>
 </main>
+<dialog id="scheduleInformationDialog" aria-labelledby="scheduleDialogTitle"><h2 id="scheduleDialogTitle"></h2><div id="scheduleDialogBody"></div><div class="schedule-actions"><button type="button" class="schedule-btn" id="scheduleDialogClose">Close</button></div></dialog>
 <footer class="schedule-footer">Verve N Veda · Khaemenes Academy · Grade 12</footer>
 <script src="../../../../courses/shared/course-entry-contract.js"></script>
 <script src="../../../../courses/shared/high-school-course-pins.js"></script>
@@ -53,31 +60,19 @@
 <script src="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-learning-continuation.js"></script>
 <script src="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-student-profile-v2.js"></script>
 <script src="../../../shared/high-school-profile-grade-context.js"></script>
-
-<script src="../../../shared/high-school-schedule-page.js"></script>
+<script src="../../../shared/high-school-schedule-page.js?v=20261201-cross-grade-dashboard"></script>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
 <script>window.VNV_TICKER?.autoPopulate?.({label:"Grade 12 Schedule",max:14});</script>
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
 <script>window.VNV_HEADER?.mount?.({replaceLegacy:true,title:"Khaemenes Academy",subtitle:"Grade 12 · My Schedule",icon:"K",home:"https://vervenveda.com/Khaemenes_Academy.github.io/",actions:[]});</script>
-<script src="https://vervenveda.com/assets/vnv-language.js?v=20261108-cream-buttons" defer data-official-vnv-language="true"></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
 <script id="vnv-schedule-tools-config">
 /* The VNV gateway class-tools engine owns this rail. Page config only. */
 (()=>{"use strict";
-const ensureLanguage=()=>{
- const root=document.getElementById("vnvClassToolsToolbar");
- if(!root)return null;
- let panel=root.querySelector("[data-vct-language-panel]");
- if(!panel){
-  panel=document.createElement("div");panel.className="vct-pop";panel.dataset.vctLanguagePanel="1";panel.hidden=true;
-  const h=document.createElement("h2");h.textContent="Language";
-  const p=document.createElement("p");p.textContent="Choose your Verve N Veda interface language.";
-  panel.append(h,p);root.querySelector("#vnvClassToolsPanel")?.append(panel);
- }
- const switcher=document.getElementById("vnv-language-switch");
- if(switcher&&!panel.contains(switcher))panel.append(switcher);
- return panel;
-};
 window.KhaemenesClassToolsConfigV1=Object.freeze({
  id:"vnv-high-schedule",match:()=>/\/grades\/grade-(09|10|11|12)\/student-profile\/schedule\/(?:index\.html)?$/i.test(location.pathname),
  toggleLabel:"Tools",ariaLabel:"Verve N Veda schedule tools",
@@ -91,16 +86,9 @@ window.KhaemenesClassToolsConfigV1=Object.freeze({
   {type:"link",label:"Profile",sub:"Student profile",href:"../"},
   {type:"help",label:"Instructions",sub:"Tool guidance"}
  ],
- actions:{language:()=>{
-  const panel=ensureLanguage();if(!panel)return false;
-  const open=panel.hidden;panel.parentElement?.querySelectorAll(".vct-pop").forEach(p=>p.hidden=true);
-  panel.hidden=!open;if(open)panel.querySelector("select,button")?.focus();return true;
- }},
+ actions:{language:()=>{const control=document.querySelector("#vnvHeaderAutoPopulate [data-vnv-language-slot] select,#vnvHeaderAutoPopulate [data-vnv-language-slot] button");if(!control)return false;control.focus();return true;}},
  help:{title:"Verve N Veda Schedule Tools",paragraphs:["The official gateway tools provide navigation and translation. Grades and progress come only from the Academy's course records."]}
 });
-const observer=new MutationObserver(()=>{if(ensureLanguage()?.contains(document.getElementById("vnv-language-switch")))observer.disconnect()});
-observer.observe(document.documentElement,{childList:true,subtree:true});
-window.addEventListener("pageshow",ensureLanguage);
 })();
 </script>
 <script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools-toolbar="schedule"></script>
