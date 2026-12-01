@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Private Grade 9 class schedule, lesson continuation, pin preferences, completion graphs and assessment evidence.">
 <title>My Schedule · Grade 9 · Khaemenes Academy</title>
-<link rel="stylesheet" href="../../../shared/high-school-schedule-page.css?v=20261201-grade09-review">
-</head><body data-grade="09" data-grade09-schedule-review="true">
+<link rel="stylesheet" href="../../../shared/high-school-schedule-page.css?v=20261201-academic-dashboard">
+</head><body data-grade="09" data-grade09-schedule-review="true" data-academic-dashboard="true">
 <header data-vnv-header-legacy hidden aria-hidden="true"></header>
 <main class="schedule-main" id="scheduleApp">
  <section class="schedule-hero">
@@ -22,19 +22,24 @@
  </section>
  <section class="schedule-section" aria-labelledby="aboutScheduleHeading">
   <h2 id="aboutScheduleHeading">About My Schedule</h2>
-  <p class="schedule-subtitle">Your Grade 9 learning headquarters: see today's classes, continue the right lesson, and understand progress without changing assessments or official grades.</p>
+  <p class="schedule-subtitle">Your Grade 9 academic dashboard: review the school year, individual class progress, next responsibilities and learning evidence without changing assessments or official grades.</p>
  </section>
- <section class="schedule-features" aria-label="Schedule features">
-  <button type="button" class="schedule-feature" data-schedule-dialog="classes" aria-haspopup="dialog"><span class="feature-title">Class Schedule</span><span>Eight subjects organized in a balanced, scrollable page.</span></button>
-  <button type="button" class="schedule-feature" data-schedule-dialog="continue" aria-haspopup="dialog"><span class="feature-title">Continue Learning</span><span>Open your current lesson or the next required step.</span></button>
-  <button type="button" class="schedule-feature" data-schedule-dialog="progress" aria-haspopup="dialog"><span class="feature-title">Course Progress</span><span>Track reported completion and quiz or test averages.</span></button>
-  <button type="button" class="schedule-feature" data-schedule-dialog="pins" aria-haspopup="dialog"><span class="feature-title">My Class Pins</span><span>Organize your favorite subjects on your student profile.</span></button>
+ <section class="schedule-section academic-year" aria-labelledby="academicYearTitle">
+  <h2 id="academicYearTitle">My Academic Year</h2>
+  <p class="schedule-subtitle">36-week core curriculum · up to 42 weeks for flexible completion · course-specific elective lengths.</p>
+  <p id="academicWeekStatus" role="status">Academic week not yet reported. A verified school-year start date is required.</p>
+  <div class="academic-year-track" aria-label="Curriculum structure, not learner progress"><span>36 curriculum weeks</span><span>6 flexible weeks</span></div>
+  <p class="academic-year-note">Course completion is not elapsed school-year time. The Academy requires six classes and permits up to eight.</p>
+  <div class="academic-summary" aria-live="polite">
+   <span><strong id="countClasses">8</strong> Subject slots</span><span><strong id="countPinned">—</strong> Pinned classes</span>
+   <span><strong id="averageCompletion">—</strong> Mean reported completion</span><span><strong id="averageGrades">—</strong> Mean reported quiz/test average</span>
+  </div>
  </section>
- <section class="schedule-stat-grid" aria-label="Schedule overview">
-  <button type="button" class="schedule-stat" data-schedule-dialog="slots" aria-haspopup="dialog"><strong id="countClasses">8</strong><span>Subject slots</span></button>
-  <button type="button" class="schedule-stat" data-schedule-dialog="pinned" aria-haspopup="dialog"><strong id="countPinned">—</strong><span>Pinned classes</span></button>
-  <button type="button" class="schedule-stat" data-schedule-dialog="completion" aria-haspopup="dialog"><strong id="averageCompletion">—</strong><span>Average reported completion</span></button>
-  <button type="button" class="schedule-stat" data-schedule-dialog="grades" aria-haspopup="dialog"><strong id="averageGrades">—</strong><span>Average reported class grade</span></button>
+ <section class="schedule-features" aria-label="Academic dashboard features">
+  <button type="button" class="schedule-feature" data-schedule-dialog="timeline" aria-haspopup="dialog"><span class="feature-title">Academic Timeline</span><span>Curriculum pacing, course completion and current learning locations.</span></button>
+  <button type="button" class="schedule-feature" data-schedule-dialog="performance" aria-haspopup="dialog"><span class="feature-title">Academic Performance</span><span>Reported grades, mastery and assessment evidence.</span></button>
+  <button type="button" class="schedule-feature" data-schedule-dialog="responsibilities" aria-haspopup="dialog"><span class="feature-title">Academic Responsibilities</span><span>Next learning steps, required assessments and corrections.</span></button>
+  <button type="button" class="schedule-feature" data-schedule-dialog="records" aria-haspopup="dialog"><span class="feature-title">Academic Records</span><span>Portfolio evidence, completed courses and progress reports.</span></button>
  </section>
  <section class="schedule-section" aria-labelledby="scheduleReadinessHeading" id="grade09ReadinessReview" hidden>
   <h2 id="scheduleReadinessHeading">Algebra I Readiness · Portfolio Evidence</h2>
@@ -62,7 +67,7 @@
 <script src="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-student-profile-v2.js"></script>
 <script src="../../../shared/high-school-profile-grade-context.js"></script>
 <script src="../student-course-registry.js?v=20261119-science-social-student-v2"></script>
-<script src="../../../shared/high-school-schedule-page.js?v=20261201-grade09-review"></script>
+<script src="../../../shared/high-school-schedule-page.js?v=20261201-academic-dashboard"></script>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
 <script>window.VNV_TICKER?.autoPopulate?.({label:"Grade 9 Schedule",max:14});</script>
