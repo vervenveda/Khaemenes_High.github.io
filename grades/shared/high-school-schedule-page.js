@@ -150,7 +150,7 @@ function updateGrade09Readiness(id){
   :"No learner-linked Algebra I readiness attempt was found in the canonical browser records. Student Portfolio can review a separately saved result and offer explicit learner confirmation if eligible. Do not retake an assessment just to repair its link.";
  panel.hidden=false;
 }
-const reviewed=grade==="09"&&document.body.hasAttribute("data-grade09-schedule-review");
+const reviewed=["09","10","11","12"].includes(grade)&&document.body.hasAttribute("data-grade09-schedule-review");
 const academic=reviewed&&document.body.hasAttribute("data-academic-dashboard");
 let dialogRows=[],dialogOwner=null,dialogTrigger=null,academicReady=false;
 const dialog=$("scheduleInformationDialog");
@@ -166,7 +166,7 @@ function showAcademicDialog(key,trigger,courseId=null){
  if(key==="responsibilities")add(body,"These are current course-published next steps, not a complete list of due assignments. Unreported deadlines are unknown.");
  if(key==="records")add(body,"Course snapshots and portfolio indicators are local learning evidence, not certified transcripts or awarded credits.");
  const active=student();
- if(!active||active!==dialogOwner){add(body,"Select your registered Grade 9 learner before viewing private academic evidence.");linkTo(body,"Select My Learner","https://vervenveda.com/Khaemenes_Academy.github.io/family/");}
+ if(!active||active!==dialogOwner){add(body,"Select your registered Grade "+Number(grade)+" learner before viewing private academic evidence.");linkTo(body,"Select My Learner","https://vervenveda.com/Khaemenes_Academy.github.io/family/");}
  else if(!academicReady){add(body,"Course evidence is still loading. Reopen this card after the overview finishes.");}
  else{
   const rows=courseId===null?dialogRows:dialogRows.filter(x=>x.slot===courseId);
@@ -188,14 +188,14 @@ function showAcademicDialog(key,trigger,courseId=null){
    if(["timeline","responsibilities","course"].includes(key)){
     add(card,"Current step: "+(row.detail||"Not yet reported"));
     add(card,"Course status: "+(statuses[row.status]||"Not yet reported"));
-    if(row.url){const a=linkTo(card,row.label||"Open Class",row.url);if(g9?.recordLaunch&&row.id)a.addEventListener("click",()=>{if(student()===active)g9.recordLaunch(row.id,row.url,row.title);});}
+    if(row.url){const a=linkTo(card,row.label||"Open Class",row.url);a.addEventListener("click",e=>{if(student()!==active){e.preventDefault();void render();return;}if(grade==="09"&&g9?.recordLaunch&&row.id)g9.recordLaunch(row.id,row.url,row.title);});}
    }
    if(["records","course"].includes(key)){add(card,"Portfolio indicator: "+flag(row.portfolio));add(card,"Transition indicator: "+flag(row.transition));add(card,"Course completion status: "+(statuses[row.status]||"Not yet reported"));}
    if(key==="course"&&row.assessments.length){const list=element("ul","");for(const assessment of row.assessments)list.append(element("li","",assessment.title+": "+assessment.earned+" / "+assessment.possible));card.append(list);}
    if(row.updatedAt)add(card,"Evidence published: "+row.updatedAt.slice(0,10));else add(card,"Current evidence not published.");
    body.append(card);
   }
-  if(key==="records"){linkTo(body,"Open Student Portfolio","../../../../portfolio/index.html?grade=09");linkTo(body,"Generate Academic Progress Report","../../../../portfolio/index.html?grade=09#homeschoolReport");linkTo(body,"Authorized Parent Profile","https://vervenveda.com/Khaemenes_Academy.github.io/family/");}
+  if(key==="records"){linkTo(body,"Open Student Portfolio","../../../../portfolio/index.html?grade="+grade);linkTo(body,"Generate Academic Progress Report","../../../../portfolio/index.html?grade="+grade+"#homeschoolReport");linkTo(body,"Authorized Parent Profile","https://vervenveda.com/Khaemenes_Academy.github.io/family/");}
  }
  dialogTrigger=trigger;if(!dialog.open)dialog.showModal();
 }
@@ -236,7 +236,7 @@ async function render(){
  const id=student(),grid=$("scheduleGrid"),message=$("scheduleNotice");
  grid.replaceChildren();
  if(reviewed){dialogRows=[];dialogOwner=id;academicReady=false;if(dialog?.open)dialog.close();["countPinned","averageCompletion","averageGrades"].forEach(k=>$(k).textContent="—");}
- if(!id){updateGrade09Readiness(null);message.hidden=false;message.textContent="Select your registered Grade "+Number(grade)+" learner in the Academy to view this private schedule. No other learner's records are displayed."; $("scheduleSummary").textContent="Registered learner required";if(reviewed){const publicSubjects=["Mathematics","Language Arts","Science","Social Studies","Physical Education","Psychology","Foreign Language","Elective"];for(const title of publicSubjects){const card=element("article","schedule-card");card.append(element("h3","",title),element("p","detail","Select your registered learner to see course selection and progress."));grid.append(card);}const select=element("a","schedule-btn","Select My Learner");select.href="https://vervenveda.com/Khaemenes_Academy.github.io/family/";message.append(document.createElement("br"),select); $("evidenceCaption").textContent="Private progress and assessment evidence are unavailable until a registered learner is selected.";}return;}
+ if(!id){updateGrade09Readiness(null);message.hidden=false;message.textContent="Select your registered Grade "+Number(grade)+" learner in the Academy to view this private schedule. No other learner's records are displayed."; $("scheduleSummary").textContent="Registered learner required";if(reviewed){const publicSubjects=(catalog?.slots?.(Number(grade))||[]).map(item=>item.label);for(const title of publicSubjects){const card=element("article","schedule-card");card.append(element("h3","",title),element("p","detail","Select your registered learner to see course selection and progress."));grid.append(card);}const select=element("a","schedule-btn","Select My Learner");select.href="https://vervenveda.com/Khaemenes_Academy.github.io/family/";message.append(document.createElement("br"),select); $("evidenceCaption").textContent="Private progress and assessment evidence are unavailable until a registered learner is selected.";}return;}
  message.hidden=true;
  updateGrade09Readiness(id);
  const rows=slots(),all=records(id),chosen=pins.readPins?.()||[],pinned=new Set(chosen);
