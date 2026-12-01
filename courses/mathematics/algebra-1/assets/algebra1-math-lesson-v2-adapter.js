@@ -316,6 +316,12 @@
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(a,button,input,select,textarea):focus-visible{outline:3px solid #9a773c!important;outline-offset:3px}
     }
     .kme-completion-item{gap:14px!important}
+/* Unit 01 Vocabulary Bridge: one term-definition group per full-width card. */
+#main #rubric-vocabulary-bridge .kme-vocabulary-stack{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px;margin:0;padding:0;min-width:0}
+#main #rubric-vocabulary-bridge .kme-vocabulary-card{box-sizing:border-box;width:100%;min-width:0;padding:16px;border:1px solid #bfb5a2;border-radius:7px;background:#fffdf5;color:#243038;text-align:left;overflow-wrap:break-word}
+html:root:root body #main #rubric-vocabulary-bridge .kme-vocabulary-term{font-size:18px!important;font-weight:444!important;line-height:1.4;margin:0 0 8px;text-align:left;color:#243038}
+html:root:root body #main #rubric-vocabulary-bridge .kme-vocabulary-definition{font-size:16px!important;font-weight:400!important;line-height:1.55;margin:0;text-align:left;color:#243038}
+
 /* Unit 01 canonical pathway and checklist layout. */
 body[data-mode="lesson"][data-algebra-presentation="prealgebra-pilot"] #main [data-checklist-section="pathway-support"] .a1-pathway-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px;align-items:stretch}
 body[data-mode="lesson"][data-algebra-presentation="prealgebra-pilot"] #main .a1-pathway-grid>.a1-pathway-card{display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid #bfb5a2;border-radius:7px!important;text-align:center}
