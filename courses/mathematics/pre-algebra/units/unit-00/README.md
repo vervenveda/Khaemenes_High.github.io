@@ -1,109 +1,32 @@
-# UNIT 0 — Foundations & Readiness
-## STATUS: LOCKED — CONDITIONAL SIX-WEEK REFRESHER
+# Unit 00 — Foundations & Readiness: unified lesson plan
 
-**Course:** Khaemenes Global Pre-Algebra  
-**Route:** Readiness Gateway → Unit 0 when support is indicated → 80% mastery + reasoning corrections → Official Unit 1
+Conditional six-week preparatory pathway. Ready learners enter Unit 01 directly (36 weeks); learners assigned prerequisite support complete Unit 00 first (42 weeks total). Readiness guides support, not labels. The six linked HTML lessons are the only student-facing instructional pages; this document is their shared planning specification, not another lesson engine.
 
-## Purpose
+## Shared weekly cadence
 
-Unit 0 is a **conditional six-week refresher**, not part of the standard 36-week official Pre-Algebra curriculum. Learners who demonstrate readiness enter Official Unit 1 immediately. Learners who need prerequisite reinforcement receive this six-week support unit first, creating a **42-week supported pathway**.
+1. Diagnostic connection: review strand evidence, use fresh confirmation items, and ask for reasoning; never disclose prior diagnostic answers as instruction.
+2. Teach/reteach prerequisite concepts and relationships.
+3. Guided practice: worked examples, contextual reasoning and error analysis.
+4. Independent practice: fresh mixed questions, estimation and verification.
+5. Application and mastery evidence: unfamiliar contextual transfer, written explanation and a fresh ten-item strand check. Week 6 also prepares for the separate exit assessment.
 
-A readiness diagnostic guides support; it does not label or punish a learner.
+Secure strands use brief confirmation, richer unfamiliar applications and error explanation rather than redundant drill. Weak strands receive full reteaching and practice. Every correction identifies the original error, correct principle, worked correction and a new parallel example; include units, representation or verification where applicable.
 
-## Duration
+## Six-week scope
 
-- **6 weeks**
-- **6 substantial refresher lessons**
-- each lesson is designed as one week of focused work
-- recommended weekly cadence: diagnose/confirm → reteach → guided practice → independent practice → application → mastery evidence
-- strong strands may use confirmation/challenge work instead of redundant drill
-
-## Six Readiness Strands
-
-| Week / Lesson | Strand | Essential for direct entry? | Main focus |
+| Week / canonical lesson | Strand | Targets and application | Secure-strand emphasis |
 |---|---|---|---|
-| 1 | Number Foundations | Yes | order of operations, factors/primes, integers, absolute value, exponents |
-| 2 | Rational & Proportional Reasoning | Yes | fractions, decimals, percent, ratios, rates |
-| 3 | Algebraic Reasoning | Yes | expressions, substitution, equations, inequalities |
-| 4 | Functions & Coordinates | Supporting | coordinate plane, input/output, rules, rate of change |
-| 5 | Geometry & Measurement | Supporting | area, perimeter, scale, units, measurement reasoning |
-| 6 | Data & Probability | Supporting | center, probability, data summaries, representative samples |
+| [01](lessons/lesson-01-number-foundations.html) | Number Foundations — essential | Order of operations including left-to-right ties; factors, multiples, primes and composites (1 is neither); signed integer operations, absolute value and powers. Planning problem combining signed change, factor structure and operation order. | Five-item confirmation, two unfamiliar applications, error explanation. |
+| [02](lessons/lesson-02-rational-proportional.html) | Rational & Proportional — essential | Equivalent fractions, common denominators, fraction/decimal operations and conversions, percentages, ratios, unit rates and proportional scaling. Price-per-unit, percent change and scaling comparison. | Conversion sprint, unit-rate and percent applications, explain why additive reasoning fails. |
+| [03](lessons/lesson-03-algebraic-reasoning.html) | Algebraic Reasoning — essential | Variables, terms, coefficients, constants, like terms, substitution, equality-preserving operations, one-step and simple multistep equations, inequalities. Budget/distance/scoring model and substitution check. | Symbolic confirmation, contextual equation and inequality, error analysis. |
+| [04](lessons/lesson-04-functions-coordinates.html) | Functions & Coordinates — supporting | Ordered pairs, quadrant signs, inputs/outputs, tables, rules, constant rate of change and representations. Constant-speed or savings model. | Coordinate confirmation, infer rule, explain rate, translate context to table and rule. |
+| [05](lessons/lesson-05-geometry-measurement.html) | Geometry & Measurement — supporting | Perimeter versus area, rectangle and triangle areas, metric units/conversions, scale drawings and reasonableness checks. Fictional room, garden, poster or map design. | Perimeter/area comparison, triangle explanation, conversion and scale task. |
+| [06](lessons/lesson-06-data-probability.html) | Data & Probability — supporting | Mean, median, mode, outlier effects, tables/displays, theoretical probability, favorable versus equally likely outcomes, biased samples and bounded conclusions. Supplied survey analysis and exit preparation. | Compare center with outlier, probability task, sample critique, bounded conclusion. |
 
-## Weekly Lesson Pattern
+## Mastery, exit and evidence
 
-Each refresher lesson follows the Academy readiness contract:
+Target at least 80% on fresh strand mastery evidence with required reasoning corrections. Separate [Unit 00 exit mastery blueprint](assessment/EXIT_MASTERY_BLUEPRINT.md): at least 80% overall, required corrections complete, essential strands sufficiently ready, no premature answer disclosure. Below mastery: targeted correction and fresh parallel-form retake, not indefinite repetition. Only the existing admission contract permits entry to Unit 01.
 
-1. **Diagnostic connection** — review the learner's strand evidence without exposing prior answers as instruction.
-2. **Teach / reteach** — concise conceptual instruction focused on prerequisite meaning.
-3. **Guided practice** — worked examples with reasoning prompts.
-4. **Independent practice** — new items, not copies of the readiness gateway.
-5. **Application** — contextual transfer and explanation.
-6. **Mastery evidence** — short strand check with reasoning correction when needed.
+NAIB records refresh and readiness separately for each strand using `refresh.<strand>` and `readiness.<strand>`: `number-foundations`, `rational-proportional`, `algebraic-reasoning`, `functions-coordinates`, `geometry-measurement`, `data-probability`. Preserve Course Mastery and Retention records; later refresh/readiness never erases prior completion. Supporting-strand weakness informs targeted support. Use supportive language such as “You are strengthening a few foundations before Pre-Algebra begins,” not labels such as “failed placement.”
 
-## Adaptive Use
-
-Unit 0 is targeted rather than punitive.
-
-- A weak strand receives full reteaching and practice.
-- A secure strand receives a shorter confirmation path, richer applications, and challenge problems.
-- No learner is required to repeat an already-secure skill set through unnecessary drill.
-- The six-week supported route remains available as the full calendar path when prerequisite reinforcement is needed.
-
-## Exit Mastery
-
-Unit 0 ends with a separate **Foundations & Readiness Exit Assessment**.
-
-Requirements to enter Official Unit 1:
-- **80% or higher overall**;
-- all required reasoning corrections completed;
-- essential strands demonstrate sufficient readiness evidence;
-- no premature answer disclosure before submission.
-
-If the first exit attempt is below mastery:
-
-**targeted correction → new parallel-form retake → 80% mastery → Official Unit 1**
-
-Unit 0 never loops a learner indefinitely through the same questions.
-
-## NAIB Record Behavior
-
-Unit 0 produces and updates **Readiness** and **Refresh** evidence. It does not erase or rewrite earlier records.
-
-NAIB keeps separate:
-- **Course Mastery** — what the learner demonstrated during a completed course;
-- **Retention** — what remains fluent later;
-- **Refresh** — what currently needs reinforcement;
-- **Readiness** — whether the learner can successfully enter the next course.
-
-A later readiness or refresh result must never erase or downgrade a prior course-completion record.
-
-## Student-Facing Language
-
-Preferred:
-- "You are strengthening a few foundations before Pre-Algebra begins."
-- "This route gives you extra runway before Official Unit 1."
-- "Your strongest strands will move faster; your refresh priorities receive more practice."
-
-Avoid:
-- "failed placement"
-- "behind"
-- "low student"
-- labels that turn a temporary skill gap into an identity
-
-## Unit 0 Files
-
-- `unit-map.json`
-- `lessons/lesson-01-number-foundations.md`
-- `lessons/lesson-02-rational-proportional.md`
-- `lessons/lesson-03-algebraic-reasoning.md`
-- `lessons/lesson-04-functions-coordinates.md`
-- `lessons/lesson-05-geometry-measurement.md`
-- `lessons/lesson-06-data-probability.md`
-- `assessment/EXIT_MASTERY_BLUEPRINT.md`
-
-## Routing Verdict
-
-**GREEN — LOCKED**
-
-Ready learner: **Readiness Gateway → Official Unit 1 → 36-week official course**  
-Supported learner: **Readiness Gateway → 6-week Unit 0 → Official Unit 1 → 36-week official course = 42-week supported pathway**
+Authoritative routing and data remain in `unit-map.json` and the existing assessment/engine contracts. This plan consolidates the six former Markdown specifications; Git history retains their prior versions. No new runtime, gate or storage contract.
