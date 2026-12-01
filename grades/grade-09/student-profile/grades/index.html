@@ -59,7 +59,8 @@ html:root:root body[data-records-review] footer.footer,html:root:root body[data-
 <nav class="shell crumbs grade09-records-crumbs" aria-label="Breadcrumb"><a href="../../../../">High School</a><span>›</span><a href="../../">Grade 09</a><span>›</span><a href="../">Student Dashboard</a><span>›</span><strong aria-current="page">Grades</strong></nav>
 <div class="top grade09-local-masthead"><div class="shell nav grade09-records-nav"><nav class="navlinks" aria-label="Course Records quick links"><a href="../">Dashboard</a><a href="../daily-lessons/">Daily Lessons</a><a href="../games/">Games</a><a href="../../">Exit to Grade 09</a></nav></div><div class="shell hero"><p class="eyebrow">Khaemenes Academy</p><h1>Course Records</h1><h2 class="grade09-records-subtitle">Grades &amp; Reports · Grade 09</h2><p>This room gathers the course report doors. The individual courses remain the source of truth for grades, mastery, unlocks, and assessment records.</p></div></div>
 <main><section class="section"><div class="shell grid">
-<article class="card col12"><h2>Report Doors</h2><p>Open each course to review official progress. This page can later read synced course snapshots once every course exports a common record format.</p><div class="actions"><button class="btn secondary" onclick="window.print()">Print This Page</button><button class="btn" id="exportGrades">Export Local Summary</button></div></article>
+<article class="card col12"><h2>Report Doors</h2><p>Open each course to review official progress. This page can later read synced course snapshots once every course exports a common record format.</p><div class="actions"><button class="btn secondary" id="printGrades" disabled>Print This Page</button><button class="btn" id="exportGrades" disabled>Export Local Summary</button></div></article>
+<p id="recordsIdentityStatus" class="col12" role="status" style="text-align:center">Verifying registered learner…</p>
 <div id="gradeReportDoors" class="col12 lesson-grid" aria-live="polite"></div>
 <section class="card col12"><h2>Parent Review Note</h2><p>Parents should always be able to open records and export progress. Student profile preferences should never hide grade access from the parent or guardian.</p></section>
 </div></section></main><footer class="footer"><strong>Khaemenes High · Grade 09</strong>Grades and report doors</footer>
@@ -68,11 +69,30 @@ html:root:root body[data-records-review] footer.footer,html:root:root body[data-
 <script src="../student-course-registry.js"></script>
 <script src="https://vervenveda.com/Khaemenes_Academy.github.io/assets/khaemenes-student-profile-v2.js"></script>
 <script src="../student-profile-preferences.js"></script>
+<script src="../../../shared/high-school-profile-grade-context.js"></script>
 <script>
 (()=>{
 "use strict";
 const registry=window.KhaemenesGrade09Courses,pins=window.KhaemenesHighCoursePins,host=document.getElementById('gradeReportDoors');
-if(!registry||!pins||!host)return;
+const status=document.getElementById('recordsIdentityStatus'),exportButton=document.getElementById('exportGrades'),printButton=document.getElementById('printGrades');
+if(!host||!status||!exportButton||!printButton)return;
+let sequence=0,renderedOwner=null;
+function verifiedLearner(){
+ try{
+  const ctx=window.KhaemenesHighProfileGradeContext?.active?.();
+  const profile=window.KhaemenesStudentProfileV2?.activeLearner?.();
+  const entry=window.KhaemenesCourseEntryContract?.readAcademyProfile?.();
+  if(ctx?.grade!=='09'||!ctx.learnerId||profile?.learnerId!==ctx.learnerId||entry?.learnerId!==ctx.learnerId||pins?.activeLearner?.()!==ctx.learnerId)return null;
+  return {learnerId:ctx.learnerId,nickname:ctx.nickname,grade:ctx.grade};
+ }catch{return null}
+}
+function clearView(message){
+ renderedOwner=null;host.replaceChildren();status.textContent=message;exportButton.disabled=true;printButton.disabled=true;
+}
+function currentOwner(owner){return !!owner&&verifiedLearner()?.learnerId===owner}
+function readyOwner(){return currentOwner(renderedOwner)?renderedOwner:null}
+function printRecords(){if(!readyOwner()){void render();return false}window.print();return true}
+if(!registry||!pins){clearView('Course Records unavailable. Reload to reconnect the required course services.');return;}
 const subjects=[
   ["Mathematics",()=>registry.mathPathway()||"pre-algebra"],
   ["Language Arts",()=>"english-9"],
@@ -85,10 +105,16 @@ const subjects=[
 ];
 const make=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n};
 async function render(){
- host.replaceChildren();
+ const ticket=++sequence,owner=verifiedLearner()?.learnerId;
+ clearView(owner?"Loading course records…":"Select a registered Grade 9 learner through Student Home to view private course records.");
+ if(!owner)return;
+ const fragment=document.createDocumentFragment();
+ try{
  for(const [subject,idFn] of subjects){
   const id=idFn(),course=id?registry.getCourse(id):null;
   const next=course?await registry.resolveContinueFor(id):null;
+  if(ticket!==sequence)return;
+  if(!currentOwner(owner)){void render();return;}
   const card=make('article','lesson-card grade09-record-card '+(course?.className||'')),chips=make('div','chip-row');
   chips.append(make('span','chip',subject),make('span','chip','Source course is authoritative'));
   card.append(chips,make('h3','',course?.title||(subject==='World Language'?'Select a Foreign Language':'Choose a Course')),make('p','',course?(next?.detail||'Open the source course for its official grade, mastery, assessment, and evidence records.'):'Choose a language in your Student Profile schedule to connect this course. No grade is inferred.'));
@@ -97,26 +123,37 @@ async function render(){
   if(subject==='World Language'&&!course){const languageDoor=make('a','btn','Choose Foreign Language');languageDoor.href='https://vervenveda.com/Khaemenes_Linguistics.github.io/Halls/';languageDoor.setAttribute('aria-label','Browse Academy foreign language courses');actions.append(languageDoor)}
   if(course&&next?.url&&next.url!==course.home){const cont=make('a','btn secondary',id==='algebra-1'&&/readiness/i.test(next.actionLabel||'')?'Open Readiness':(next.actionLabel||'Continue'));cont.href=next.url;actions.append(cont)}
   if(id==='pre-algebra'){const records=make('a','btn secondary','Math Records');records.href='../../../../courses/mathematics/pre-algebra/records/';actions.append(records)}
-  card.append(actions);host.append(card);
+  for(const link of actions.querySelectorAll('a'))link.addEventListener('click',event=>{if(!currentOwner(owner)||renderedOwner!==owner){event.preventDefault();void render();}});
+  card.append(actions);fragment.append(card);
  }
+ if(ticket!==sequence)return;
+ if(!currentOwner(owner)){void render();return;}
+ host.replaceChildren(fragment);renderedOwner=owner;status.textContent='Registered Grade 9 learner verified.';exportButton.disabled=false;printButton.disabled=false;
+ }catch{if(ticket===sequence)clearView('Course Records could not be loaded. Return to Student Home or reload to try again.');}
 }
 function summary(){
- const learner=window.KhaemenesStudentProfileV2?.activeLearner?.()||null;
- const published=learner?.learnerId?window.KhaemenesLearningContinuation?.readLearner?.(learner.learnerId)||[]:[];
+ const learner=verifiedLearner();
+ if(!learner||learner.learnerId!==readyOwner())return null;
+ const published=(window.KhaemenesLearningContinuation?.readLearner?.(learner.learnerId)||[]).filter(item=>item?.learnerId===learner.learnerId);
  const recordFor=id=>id?published.find(item=>item?.courseId===id)||null:null;
  return {
   kind:'khaemenes-grade09-eight-class-summary',
   createdAt:new Date().toISOString(),
-  learner:learner?{learnerId:learner.learnerId,nickname:learner.nickname||learner.displayName||'Learner',grade:'09'}:null,
+  learner:learner?{learnerId:learner.learnerId,nickname:learner.nickname||learner.displayName||'Learner',grade:learner.grade}:null,
   note:'Not an official transcript. Source course pages remain authoritative for grades, scores, mastery, unlocks, assessments, and certificates. This export includes only currently published continuation evidence.',
   classes:subjects.map(([subject,idFn])=>{const id=idFn(),course=id?registry.getCourse(id):null;return {subject,courseId:id||null,title:course?.title||'Not selected',home:course?.home||null,record:recordFor(id)}})
  };
 }
-document.getElementById('exportGrades').onclick=()=>{
- const b=new Blob([JSON.stringify(summary(),null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');
- a.href=u;a.download='khaemenes-grade09-eight-class-summary.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),800);
+exportButton.onclick=()=>{
+ const data=summary();if(!data||!currentOwner(data.learner.learnerId)){void render();return false;}
+ const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');
+ a.href=u;a.download='khaemenes-grade09-eight-class-summary.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),800);return true;
 };
-window.addEventListener('storage',event=>{if(registry.shouldRefreshForStorageKey(event.key)||String(event.key||'').includes('khaemenes-high-language-choices-v1'))void render()});
+printButton.onclick=printRecords;
+window.addEventListener('beforeprint',()=>{if(!readyOwner())clearView('Select a registered Grade 9 learner to print private course records.');});
+window.addEventListener('storage',event=>{if(['khaemenes_active_learner_v1','khaemenes_family_registry_v1'].includes(event.key)||registry.shouldRefreshForStorageKey(event.key)||String(event.key||'').includes('khaemenes-high-language-choices-v1'))void render()});
+for(const event of ['khaemenes-family-changed','khaemenes-student-profile-changed','pageshow','focus'])window.addEventListener(event,()=>{if(!readyOwner())void render();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!readyOwner())void render();});
 window.addEventListener('khaemenes-course-pins-changed',()=>void render());
 void render();
 })();
@@ -152,8 +189,8 @@ window.KhaemenesClassToolsConfigV1=Object.freeze({
  ],
  actions:{
  language:()=>{const control=document.querySelector("#vnvHeaderAutoPopulate [data-vnv-language-slot] select,#vnvHeaderAutoPopulate [data-vnv-language-slot] button");if(!control)return false;control.focus();return true;},
- print:()=>{window.print();return true;},
- export:()=>{const button=document.getElementById("exportGrades");if(!button||typeof button.onclick!=="function")return false;button.click();return true;}
+ print:()=>{const button=document.getElementById("printGrades");if(!button||button.disabled||typeof button.onclick!=="function")return false;return button.onclick()===true;},
+ export:()=>{const button=document.getElementById("exportGrades");if(!button||button.disabled||typeof button.onclick!=="function")return false;return button.onclick()===true;}
  },
  help:{title:"Verve N Veda Course Records Tools",paragraphs:["Learning, Research and Creative resources come from the canonical ecosystem directory.","Print and Export use the existing Course Records controls. Source courses remain authoritative for grades, mastery and assessment records."]}
 });
