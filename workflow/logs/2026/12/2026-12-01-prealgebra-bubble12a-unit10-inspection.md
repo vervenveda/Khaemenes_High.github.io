@@ -15,4 +15,4 @@ Eight sibling inspection pages built from approved Unit 09 shell. Boundary-aware
 | 7 Linear vs Nonlinear Relationships & Function Notation | 12 | 20 | 4 | 3 | algebra-functions-systems-challenge |
 | 8 Linear Modelling, Prediction & Residual Analysis | 12 | 20 | 4 | 3 | statistics-detective |
 
-Static generation checks passed. Independent remote readback, browser and functional acceptance, and permanent cutover remain outstanding. Inspection paths preserve depth; existing learner gates remain in force. Permanent migration: 74/103; projected after Unit 10 cutover: 82/103.
+Static generation checks passed. Independent remote readback passed: 8/8 original lesson, unit map and vocabulary objects match by value; 96 rubric markers, 160 original scored questions, 32 formative checks with verified answer values, 24 reading cards, eight correct footer identities and eight registered game links. No residual Unit 09 template identifiers detected. Browser and functional acceptance and permanent cutover remain outstanding. Inspection paths preserve depth; existing learner gates remain in force. Permanent migration: 74/103; projected after Unit 10 cutover: 82/103.
