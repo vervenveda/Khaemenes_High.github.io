@@ -135,6 +135,7 @@ document.addEventListener("DOMContentLoaded",guard);
   }
 
   function initializeTheme(){
+    if(document.body.classList.contains("ka-science9-readiness-assessment")){document.documentElement.dataset.theme="light";return;}
     const saved=localStorage.getItem(THEME_KEY);
     const preferred=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
     applyTheme(saved||preferred);
