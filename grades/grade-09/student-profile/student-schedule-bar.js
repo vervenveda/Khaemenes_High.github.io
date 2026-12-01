@@ -4,7 +4,7 @@
 const registry=window.KhaemenesGrade09Courses;
 const pins=window.KhaemenesHighCoursePins;
 const quick=window.KhaemenesGrade09QuickPins;
-if(!registry||!pins)return;
+if(!registry||!pins){document.querySelectorAll("[data-grade09-schedule-bar]").forEach(host=>{host.textContent="Class overview is unavailable. Open My Full Schedule to review your classes.";});return;}
 const languages=[["spanish","Spanish"],["french","French"],["german","German"],["mandarin","Mandarin Chinese"],["japanese","Japanese"],["arabic","Arabic"],["russian","Russian"]];
 const catalog=window.KhaemenesHighEightClass;
 function language(){const value=pins.readLanguageChoices()["9"];return languages.some(([id])=>id===value)?value:""}
@@ -77,7 +77,8 @@ async function renderHost(host){
      card.append(top,info,actions);rail.append(card);
      continue;
    }
-   const current=await registry.resolveContinueFor(id);
+   let current;
+   try{current=await registry.resolveContinueFor(id);}catch{current={url:course.defaultContinue||course.home,detail:"Current step unavailable; open course options."};}
    const pinned=registry.isPinned(id);if(pinned)pinnedCount++;
    const card=el("article","schedule-tile");
    card.dataset.scheduleKind="class";
@@ -116,7 +117,7 @@ async function renderHost(host){
 }
 async function renderAll(){
  const hosts=[...document.querySelectorAll("[data-grade09-schedule-bar]")];
- await Promise.all(hosts.map(renderHost));
+ await Promise.all(hosts.map(async host=>{try{await renderHost(host);}catch{host.textContent="Class overview is unavailable. Open My Full Schedule to review your classes.";}}));
 }
 window.KhaemenesGrade09ScheduleBar=Object.freeze({render:renderAll});
 window.addEventListener("storage",event=>{
