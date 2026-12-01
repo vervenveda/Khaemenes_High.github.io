@@ -150,12 +150,46 @@ function updateGrade09Readiness(id){
   :"No learner-linked Algebra I readiness attempt was found in the canonical browser records. Student Portfolio can review a separately saved result and offer explicit learner confirmation if eligible. Do not retake an assessment just to repair its link.";
  panel.hidden=false;
 }
+const reviewed=grade==="09"&&document.body.hasAttribute("data-grade09-schedule-review");
+let dialogRows=[],dialogOwner=null,dialogTrigger=null;
+const dialog=$("scheduleInformationDialog");
+function showDialog(key,trigger){
+ if(!reviewed||!dialog)return;
+ const titles={classes:"Class Schedule",continue:"Continue Learning",progress:"Course Progress",pins:"My Class Pins",slots:"Subject Slots",pinned:"Pinned Classes",completion:"Average Reported Completion",grades:"Average Reported Class Grade"};
+ const descriptions={classes:"Your eight subject pathways and current course selections.",continue:"Continue through the same Grade 9 course registry used on your profile.",progress:"Completion and quiz/test averages are distinct measures; missing evidence is not a zero.",pins:"Pin classes in the schedule below; your profile uses the same saved choices.",slots:"Eight subject slots are available; placement and course selection determine the actual classes.",pinned:"These are the classes currently pinned for the registered learner.",completion:"Mean completion among subjects reporting valid completion evidence.",grades:"Mean of reported class quiz/test averages, not an official transcript grade."};
+ $("scheduleDialogTitle").textContent=titles[key]||"Schedule Information";
+ const body=$("scheduleDialogBody");body.replaceChildren(element("p","",descriptions[key]||""));
+ const active=student();
+ if(!active||active!==dialogOwner){body.append(element("p","","Select your registered Grade 9 learner to view private course details. The subject overview below is public."));}
+ else{
+  const rows=(key==="pinned"||key==="pins")?dialogRows.filter(x=>x.pinned):dialogRows;
+  if(!rows.length)body.append(element("p","","No matching class records are available yet."));
+  for(const row of rows){
+   const card=element("article","");card.append(element("h3","",row.title));
+   if(["progress","completion","grades"].includes(key)){
+    if(key!=="grades")card.append(element("p","","Completion: "+(valid(row.pct)?fmt(row.pct)+"%":"Not yet reported")));
+    if(key!=="completion")card.append(element("p","","Quiz/test average: "+(valid(row.avg)?fmt(row.avg)+"%":"Not yet reported")));
+   }else{card.append(element("p","",row.detail||"Choose the next learning step."));if(row.pinned)card.append(element("p","","Pinned"));}
+   if(row.url&&["classes","continue","slots","pins","pinned"].includes(key)){const link=element("a","schedule-btn",row.label||"Open Class");link.href=row.url;card.append(link);}
+   body.append(card);
+  }
+ }
+ const jump=element("button","schedule-btn secondary","View My Eight Classes");jump.type="button";jump.addEventListener("click",()=>{dialog.close();$("scheduleHeading").scrollIntoView({block:"start"});});body.append(jump);
+ dialogTrigger=trigger;if(!dialog.open)dialog.showModal();
+}
+if(reviewed&&dialog){
+ document.querySelectorAll("[data-schedule-dialog]").forEach(btn=>btn.addEventListener("click",()=>showDialog(btn.dataset.scheduleDialog,btn)));
+ $("scheduleDialogClose").addEventListener("click",()=>dialog.close());
+ dialog.addEventListener("close",()=>dialogTrigger?.focus());
+ dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+}
 let sequence=0;
 async function render(){
  const current=++sequence;
  const id=student(),grid=$("scheduleGrid"),message=$("scheduleNotice");
  grid.replaceChildren();
- if(!id){updateGrade09Readiness(null);message.hidden=false;message.textContent="Select your registered Grade "+Number(grade)+" learner in the Academy to view this private schedule. No other learner's records are displayed."; $("scheduleSummary").textContent="Registered learner required";return;}
+ if(reviewed){dialogRows=[];dialogOwner=id;if(dialog?.open)dialog.close();["countPinned","averageCompletion","averageGrades"].forEach(k=>$(k).textContent="—");}
+ if(!id){updateGrade09Readiness(null);message.hidden=false;message.textContent="Select your registered Grade "+Number(grade)+" learner in the Academy to view this private schedule. No other learner's records are displayed."; $("scheduleSummary").textContent="Registered learner required";if(reviewed){const publicSubjects=["Mathematics","Language Arts","Science","Social Studies","Physical Education","Psychology","Foreign Language","Elective"];for(const title of publicSubjects){const card=element("article","schedule-card");card.append(element("h3","",title),element("p","detail","Select your registered learner to see course selection and progress."));grid.append(card);}const select=element("a","schedule-btn","Select My Learner");select.href="https://vervenveda.com/Khaemenes_Academy.github.io/family/";message.append(document.createElement("br"),select); $("evidenceCaption").textContent="Private progress and assessment evidence are unavailable until a registered learner is selected.";}return;}
  message.hidden=true;
  updateGrade09Readiness(id);
  const rows=slots(),all=records(id),chosen=pins.readPins?.()||[],pinned=new Set(chosen);
@@ -165,9 +199,10 @@ async function render(){
  const gathered=[];
  for(const [i,item] of rows.entries()){
   const record=latestFor(all,item.id),pct=valid(record?.progress?.percent)?record.progress.percent:null,avg=average(record);
-  const result=await instructionalRoute(item,record);
+  let result;try{result=await instructionalRoute(item,record);}catch{result=null;}
   if(current!==sequence)return;
   gathered.push({pct,average:avg.percent});
+  if(reviewed)dialogRows.push({title:item.title||item.label,pct,avg:avg.percent,pinned:pinned.has(item.id),detail:result?.detail,url:result?.url,label:result?.label});
   const card=element("article","schedule-card");
   // Course title leads every card. A subject label is only shown when it adds
   // genuinely different information; never repeat the title or an ordinal.
@@ -236,5 +271,6 @@ async function render(){
 }
 window.addEventListener("storage",e=>{if(!e.key||/khaemenes.*(pin|language|learner|continuation|profile)/i.test(e.key))void render()});
 window.addEventListener("pageshow",()=>void render());
+if(reviewed){for(const event of ["khaemenes-family-changed","khaemenes-course-pins-changed","khaemenes-learning-continuation-changed","khaemenes-grade09-language-changed"])window.addEventListener(event,()=>void render());}
 void render();
 })();
