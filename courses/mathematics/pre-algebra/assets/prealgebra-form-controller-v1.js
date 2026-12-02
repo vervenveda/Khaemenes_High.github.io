@@ -6,23 +6,26 @@ const fail=m=>{throw Error(m)},object=x=>x!==null&&typeof x==="object"&&!Array.i
 function legacyDraft({unit,learner,lesson,record,storage,scope}){
  if(![1,2].includes(unit)||!learner||scope?.course!=="pre-algebra"||scope.profile?.()?.learnerId!==learner)fail("legacy-owner-unverified");
  if(unit===1)return record?.practiceDrafts?.[lesson]??null;
- const raw=storage.getItem("KHAE_OPEN_PREALGEBRA_FORGE_V2");
+ const courseKey="KHAE_OPEN_PREALGEBRA_FORGE_V2";
+ if(scope.scopedKey(courseKey)!==courseKey+":learner:"+encodeURIComponent(learner))fail("legacy-course-scope-unverified");
+ const raw=storage.getItem(courseKey);
  if(raw===null)return null;
  const course=JSON.parse(raw);
  if(!object(course)||!Array.isArray(course.students))fail("invalid-course-draft-owner");
  const id=course.activeId;
  if(typeof id!=="string"||!course.students.some(s=>s?.id===id))return null;
  const key="khaemenes-prealgebra-lesson-draft-v2:"+id.slice(0,90)+":u02:"+lesson;
- const draft=storage.getItem(key);
- if(draft===null)return null;
+ 
  // Old course ID may differ from Academy identity. Require the existing
  // learner-scope authority to resolve the exact physical key, not a guess.
  if(scope.scopedKey(key)!==key+":learner:"+encodeURIComponent(learner))fail("legacy-draft-scope-unverified");
+ const draft=storage.getItem(key);
+ if(draft===null)return null;
  const value=JSON.parse(draft);
  if(!object(value)||value.schema!==2||value.learner!==id.slice(0,90)||value.unit!==2||value.lesson!==lesson||!Array.isArray(value.answers)||value.answers.length!==20)fail("legacy-draft-invalid");
  return {...value,learner};
 }
-function create({bridge,contract,bank,view,onRecord=()=>{},random=Math.random}){
+function create({bridge,contract,bank,view,onRecord=()=>{},onFailure=()=>{},random=Math.random}){
  const {unit,learner,lesson}=bank.context;
  if(!bridge?.active(unit,lesson)||bridge.active(unit,lesson).learner!==learner)fail("controller-binding-required");
  if(!view||!["render","busy","message","bind"].every(k=>typeof view[k]==="function"))fail("controller-view-required");
@@ -38,7 +41,7 @@ function create({bridge,contract,bank,view,onRecord=()=>{},random=Math.random}){
   pending=true;view.busy(true);
   try{await operation();return true;}
   catch(error){
-   blocked=true;view.message("Assessment state could not be verified. Reload to recover saved work. "+String(error?.message||error));
+   blocked=true;try{await onFailure(error)}catch{}view.message("Assessment state could not be verified. Reload to recover saved work. "+String(error?.message||error));
    return false;
   }finally{pending=false;view.busy(blocked);}
  }
