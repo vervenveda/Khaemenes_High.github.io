@@ -27,10 +27,11 @@
       "title": "Integers in Context",
       "duration": "50–65 minutes",
       "objectives": [
-        "Interpret positive and negative integers in real contexts.",
+        "Define integers and distinguish positive integers, negative integers, and zero.",
         "Place integers accurately on a number line.",
-        "Identify zero as a reference point rather than a positive or negative value.",
-        "Translate words such as rise, fall, credit, debt, above, and below into signed numbers."
+        "Translate real-world situations, including rises, falls, credits, debts, and positions above or below a reference, into signed integers.",
+        "Explain zero as a reference point and why it is neither positive nor negative.",
+        "Interpret sign and magnitude in context and check whether a signed-number statement is reasonable."
       ],
       "vocab_ids": [
         "integer",
@@ -39,7 +40,9 @@
         "zero",
         "number-line",
         "origin",
-        "signed-change"
+        "signed-change",
+        "opposite",
+        "absolute-value"
       ],
       "file": "lessons/lesson-01-integers-in-context.html"
     },
@@ -49,18 +52,23 @@
       "title": "Opposites & Absolute Value",
       "duration": "50–65 minutes",
       "objectives": [
-        "Identify opposites and additive inverses.",
-        "Interpret absolute value as distance from zero.",
-        "Find distance between two integer positions.",
-        "Distinguish a signed value from its magnitude."
+        "Identify the opposite or additive inverse of any integer, including zero.",
+        "Explain that nonzero opposites lie the same distance from zero on opposite sides.",
+        "Evaluate absolute-value expressions and distinguish sign from magnitude.",
+        "Find the distance between two integer positions.",
+        "Interpret absolute value and distance in real-world situations."
       ],
       "vocab_ids": [
-        "opposites",
         "absolute-value",
         "distance",
         "additive-inverse",
         "magnitude",
-        "origin"
+        "origin",
+        "opposite",
+        "integer",
+        "zero",
+        "positive-integer",
+        "negative-integer"
       ],
       "file": "lessons/lesson-02-opposites-absolute-value.html"
     },
@@ -71,9 +79,10 @@
       "duration": "50–65 minutes",
       "objectives": [
         "Compare integers using <, >, and =.",
-        "Order sets of positive and negative integers.",
-        "Use number-line position to justify comparisons.",
-        "Interpret comparisons correctly in context."
+        "Explain and justify comparisons using number-line position.",
+        "Order positive and negative integers from least to greatest or greatest to least.",
+        "Use absolute value without confusing magnitude with numerical order.",
+        "Interpret comparisons correctly in temperature, elevation, money, and other signed contexts."
       ],
       "vocab_ids": [
         "greater-than",
@@ -82,7 +91,12 @@
         "absolute-value",
         "magnitude",
         "elevation",
-        "balance"
+        "balance",
+        "integer",
+        "positive-integer",
+        "negative-integer",
+        "zero",
+        "inequality"
       ],
       "file": "lessons/lesson-03-compare-order-integers.html"
     },
@@ -92,17 +106,25 @@
       "title": "Adding Integers",
       "duration": "55–70 minutes",
       "objectives": [
-        "Add integers using number-line movement.",
-        "Use zero pairs to model sums with unlike signs.",
+        "Add integers with the same sign and explain why the sign is preserved.",
+        "Add integers with different signs by comparing magnitudes.",
+        "Model integer addition using number-line movement and zero pairs.",
+        "Use additive inverses to recognize sums of zero.",
         "Select and justify an efficient addition strategy.",
-        "Interpret integer sums as combined changes or positions."
+        "Solve and check real-world problems involving combined signed changes or positions."
       ],
       "vocab_ids": [
         "sum",
         "zero-pair",
         "signed-change",
         "additive-inverse",
-        "net-change"
+        "net-change",
+        "integer",
+        "positive-integer",
+        "negative-integer",
+        "zero",
+        "absolute-value",
+        "opposite"
       ],
       "file": "lessons/lesson-04-adding-integers.html"
     },
@@ -112,18 +134,22 @@
       "title": "Subtracting Integers",
       "duration": "55–70 minutes",
       "objectives": [
-        "Rewrite subtraction as addition of the opposite.",
-        "Subtract integers accurately using models and rules.",
-        "Interpret subtraction as change or distance.",
-        "Identify and correct common sign errors."
+        "Rewrite subtraction of an integer as addition of its opposite.",
+        "Subtract positive and negative integers accurately using models and rules.",
+        "Model subtraction on a number line and interpret signed differences as change or, using magnitude, as distance.",
+        "Distinguish subtraction from simply comparing magnitudes.",
+        "Identify and correct common sign errors.",
+        "Solve and verify real-world problems involving signed differences and changes."
       ],
       "vocab_ids": [
         "difference",
         "additive-inverse",
-        "opposites",
         "subtraction",
         "signed-change",
-        "distance"
+        "distance",
+        "integer",
+        "opposite",
+        "absolute-value"
       ],
       "file": "lessons/lesson-05-subtracting-integers.html"
     },
@@ -185,10 +211,13 @@
       "title": "Coordinate Plane & Multi-Step Integer Applications",
       "duration": "60–75 minutes",
       "objectives": [
-        "Plot and interpret ordered pairs in all four quadrants.",
-        "Describe horizontal and vertical signed change.",
-        "Evaluate multi-step expressions using all four integer operations.",
-        "Model and solve multi-stage contextual and coordinate problems."
+        "Plot and interpret ordered pairs in all four quadrants and on the axes, including positive, negative, and zero coordinates.",
+        "Describe horizontal and vertical signed movement using integer change.",
+        "Choose the correct integer operation for a contextual or coordinate problem.",
+        "Evaluate multi-step integer expressions using all four operations and the correct order of operations.",
+        "Model and solve multi-stage contextual and coordinate problems.",
+        "Check answers for sign, magnitude, units, and contextual reasonableness.",
+        "Explain a coordinate mission or signed-change model using complete mathematical sentences."
       ],
       "vocab_ids": [
         "coordinate-plane",
@@ -205,7 +234,8 @@
         "difference",
         "product",
         "quotient",
-        "magnitude"
+        "magnitude",
+        "integer"
       ],
       "file": "lessons/lesson-08-multi-step-integer-applications.html"
     }
