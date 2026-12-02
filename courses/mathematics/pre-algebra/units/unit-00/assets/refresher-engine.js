@@ -13,10 +13,80 @@ function questionBank(week,bucket){
  const offset=bucket==="practice"?0:40,count=bucket==="practice"?40:20;
  return make(week,count,offset).map((question,i)=>({...question,id:BANK_VERSION+"-w"+week+"-"+bucket+"-"+(offset+i+1),skill:(offset+i+1)%5}));
 }
+
+const CURRENT_BANK_VERSION="pa-u00-v3";
+function additionalQuestion(week,skill,n){
+ const a=n+2,b=n+3;
+ switch(week){
+ case 1:
+  switch(skill){
+  case 5:return q("How many positive factors does "+(a*a)+" have? Enter a count.",Array.from({length:a*a},(_,i)=>i+1).filter(d=>a*a%d===0).length,"Count each positive divisor once, including the square root.");
+  case 6:return q("Find the "+a+"th positive multiple of "+b+".",a*b,"Multiply by the position, starting with the first positive multiple.");
+  case 7:{const v=[11,12,13,15,17,21][n];return q("Classify "+v+": enter 1 for prime or 2 for composite.",[11,13,17].includes(v)?1:2,"A prime has exactly two positive factors.");}
+  case 8:return q("Evaluate −"+(a*b)+" ÷ "+a+".",-b,"Opposite signs give a negative quotient.");
+  case 9:return q("Evaluate −"+a+" − (−"+b+").",b-a,"Subtracting a negative is adding its opposite.");
+  }break;
+ case 2:
+  switch(skill){
+  case 5:return q("Add 1/"+a+" + 1/"+b+". Enter a decimal rounded to three decimal places.",1/a+1/b,"Use a common denominator, then convert to a decimal.");
+  case 6:return q("Divide 1/"+a+" by 1/"+b+". Enter a decimal rounded to three decimal places.",b/a,"Multiply by the reciprocal of the nonzero divisor.");
+  case 7:return q("Multiply "+a+".5 by 0.2.",(a+.5)*.2,"Multiply the decimals and place the decimal point.");
+  case 8:return q(a+" kilograms cost $"+(a*b)+". Find the unit price in dollars per kilogram.",b,"Divide total price by kilograms.");
+  case 9:return q("A recipe uses "+a+" cups for "+b+" servings. Find cups per serving, rounded to three decimal places.",a/b,"Divide cups by servings.");
+  }break;
+ case 3:
+  switch(skill){
+  case 5:return q("After combining like terms in "+a+"x + "+b+"x − 4, what is the coefficient of x?",a+b,"Add the coefficients of like terms.");
+  case 6:return q("Find the greatest integer x satisfying "+a+"x ≤ "+(a*b)+".",b,"Divide by a positive coefficient; the inequality direction stays the same.");
+  case 7:return q("Find the greatest integer x satisfying −"+a+"x ≥ "+(a*b)+".",-b,"Divide by a negative coefficient and reverse the inequality.");
+  case 8:return q("What is the constant term in "+a+"x − "+b+"?",-b,"The constant is the signed term without a variable.");
+  case 9:return q("A fixed fee of $"+a+" plus $"+b+" per ticket totals $"+(a+b*4)+". How many tickets?",4,"Subtract the fixed fee, then divide by price per ticket.");
+  }break;
+ case 4:
+  switch(skill){
+  case 5:{const x=n%2?-a:a,y=n%3?-b:b;return q("Which quadrant contains ("+x+", "+y+")? Enter 1, 2, 3 or 4.",x>0?(y>0?1:4):(y>0?2:3),"Use the signs of x and y to identify the quadrant.");}
+  case 6:return q("A linear table contains (0, "+a+") and (2, "+(a+2*b)+"). Find the coefficient of x in y = mx + c.",b,"Divide change in output by change in input.");
+  case 7:return q("A linear table contains (1, "+(a+b)+") and (2, "+(a+2*b)+"). Find c in y = "+b+"x + c.",a,"Substitute a point and subtract the product.");
+  case 8:return q("A savings jar starts with $"+a+" and gains $"+b+" each week. Find its balance after 5 weeks.",a+5*b,"Starting value plus rate times elapsed weeks.");
+  case 9:return q("From (−"+a+", "+b+") move "+(a+1)+" units right. Find the new x-coordinate.",1,"Add the horizontal displacement to the original x-coordinate.");
+  }break;
+ case 5:
+  switch(skill){
+  case 5:return q("A "+a+" m by "+b+" m garden needs flooring. Enter 1 for meters or 2 for square meters.",2,"Area is measured in square units.");
+  case 6:return q("Convert "+(a*100+35)+" cm to meters.",a+.35,"Divide centimeters by 100.");
+  case 7:return q("A rectangle has area "+(a*b)+" square meters and width "+a+" m. Find its length in meters.",b,"Divide area by width.");
+  case 8:return q("A scale is 1 cm = "+a+" m. A real path is "+(a*b)+" m. Find its drawing length in centimeters.",b,"Divide real length by meters per centimeter.");
+  case 9:return q("A "+a+" m by "+b+" m rectangle has proposed area "+(a+b)+" square meters. Enter 1 if correct or 2 if incorrect.",a*b===a+b?1:2,"Check the proposed area against length times width.");
+  }break;
+ case 6:
+  switch(skill){
+  case 5:return q("Data "+a+", "+a+", "+a+", "+(a+20)+" contain an outlier. Find the mean.",a+5,"Sum all four observations, then divide by four.");
+  case 6:return q("A school survey interviews only "+a+" chess club members about chess. Enter 1 if this establishes whole-school preference or 2 if it does not.",2,"A restricted sample does not establish a population-wide preference.");
+  case 7:return q("In a survey of "+(a+b)+" volunteers, "+a+" prefer art. Enter 1 if this proves all students prefer art or 2 if it does not.",2,"Conclusions must stay within the evidence and sampling limitations.");
+  case 8:return q("Find the median of "+a+", "+(a+2)+", "+(a+5)+", "+(a+9)+".",a+3.5,"Average the middle two values of the ordered data.");
+  case 9:return q("A table lists "+a+" red counters, "+b+" blue counters and 4 green counters. How many counters are listed in total?",a+b+4,"Add the frequencies.");
+  }break;
+ }
+ throw Error("Invalid supplementary skill");
+}
+function currentQuestionBank(week,bucket){
+ if(!Number.isInteger(week)||week<1||week>6||!["practice","quiz"].includes(bucket))throw Error("Invalid preparatory bank");
+ const count=bucket==="practice"?4:2,offset=bucket==="practice"?0:4;
+ const originals=make(week,count*5,60+offset*5);
+ const items=originals.map((question,i)=>({...question,skill:(i+1)%5}));
+ for(let skill=5;skill<10;skill++)for(let i=0;i<count;i++)items.push({...additionalQuestion(week,skill,offset+i),skill});
+ return items.map((question,i)=>({...question,id:CURRENT_BANK_VERSION+"-w"+week+"-"+bucket+"-"+(i+1)}));
+}
+function formVersion(form){return form[0]?.id?.startsWith(CURRENT_BANK_VERSION+"-")?CURRENT_BANK_VERSION:BANK_VERSION}
+function initialBank(week,bucket,state){
+ const old=questionBank(week,bucket);
+ return state?.activeForm?.version===BANK_VERSION&&restoreForm(old,state.activeForm.ids)?old:currentQuestionBank(week,bucket);
+}
+
 function shuffleForm(items,random=Math.random){const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
 function selectForm(bank,previous=[],random=Math.random){
  const used=new Set(previous),selected=[];
- for(let skill=0;skill<5;skill++){
+ for(const skill of new Set(bank.map(q=>q.skill))){
   const group=bank.filter(q=>q.skill===skill),count=group.length/2;
   const fresh=shuffleForm(group.filter(q=>!used.has(q.id)),random);
   const repeat=shuffleForm(group.filter(q=>used.has(q.id)),random);
@@ -28,12 +98,12 @@ function restoreForm(bank,ids){
  if(!Array.isArray(ids)||ids.length!==bank.length/2||new Set(ids).size!==ids.length)return null;
  const map=new Map(bank.map(q=>[q.id,q])),form=ids.map(id=>map.get(id));
  if(form.some(q=>!q))return null;
- if([0,1,2,3,4].some(skill=>form.filter(q=>q.skill===skill).length!==bank.length/10))return null;
+ if([...new Set(bank.map(q=>q.skill))].some(skill=>form.filter(q=>q.skill===skill).length!==bank.filter(q=>q.skill===skill).length/2))return null;
  return form;
 }
 function chooseActiveForm(bank,state,random=Math.random){
  const saved=restoreForm(bank,state?.activeForm?.ids);
- if(saved&&state.activeForm.version===BANK_VERSION)return saved;
+ if(saved&&state.activeForm.version===formVersion(bank))return saved;
  const previous=state?.attempts?.at(-1)?.questionIds;
  return selectForm(bank,Array.isArray(previous)?previous:[],random);
 }
@@ -41,33 +111,34 @@ window.KhaeRefresher={generate:make};
 const rec=read(key(W.week),{schema_version:"1.0",week:W.week,practice:{attempts:[],best:0},quiz:{attempts:[],best:0},reflection:""});rec.practice??={attempts:[],best:0};rec.quiz??={attempts:[],best:0};rec.practice.attempts=Array.isArray(rec.practice.attempts)?rec.practice.attempts:[];rec.quiz.attempts=Array.isArray(rec.quiz.attempts)?rec.quiz.attempts:[];
 let lastSavedRaw=null;try{if(ownerOK())lastSavedRaw=localStorage.getItem(key(W.week))}catch{}
 function save(){if(!ownerOK())throw new Error("Learner changed; reload before saving.");if(localStorage.getItem(key(W.week))!==lastSavedRaw)throw Error("Assessment record changed; reload");const raw=JSON.stringify(rec);localStorage.setItem(key(W.week),raw);if(localStorage.getItem(key(W.week))!==raw)throw Error("Assessment record could not be verified");lastSavedRaw=raw}function qualifies(v){return typeof v==="number"&&Number.isFinite(v)&&v>=MIN&&v<=100}function mastered(n){const r=read(key(n),{});return qualifies(r?.practice?.best)&&qualifies(r?.quiz?.best)}function preceding(n){for(let i=1;i<n;i++)if(!mastered(i))return false;return true}function entry(){if(!ownerOK())return{ok:false,msg:"Select or reload the Academy learner before continuing."};const p=read(NAIB);if(!p||p.route!=="unit_0_refresher")return{ok:false,msg:"NAIB has not assigned Unit 0. Complete the pre-course Readiness Gateway first."};if(p.correction_status!=="complete")return{ok:false,msg:"Complete the required Readiness Gateway reasoning corrections before beginning Unit 0."};if(!preceding(W.week))return{ok:false,msg:`Week ${W.week} is locked until every preceding week has valid 80% practice and quiz mastery.`};return{ok:true}}
-const banks={practice:questionBank(W.week,"practice"),quiz:questionBank(W.week,"quiz")};
+const banks={practice:initialBank(W.week,"practice",rec.practice),quiz:initialBank(W.week,"quiz",rec.quiz)};
 const forms={practice:chooseActiveForm(banks.practice,rec.practice),quiz:chooseActiveForm(banks.quiz,rec.quiz)};
 let practice=forms.practice,quiz=forms.quiz,formHealthy=true;
-function persistForm(bucket,form,graded=false){rec[bucket].activeForm={version:BANK_VERSION,ids:form.map(q=>q.id),graded};}
+function persistForm(bucket,form,graded=false){rec[bucket].activeForm={version:formVersion(form),ids:form.map(q=>q.id),graded};}
 function persistForms(){
  if(!entry().ok)return false;
- try{for(const bucket of ["practice","quiz"]){const form=forms[bucket],state=rec[bucket].activeForm;if(!state||state.version!==BANK_VERSION||!restoreForm(banks[bucket],state.ids))persistForm(bucket,form);}
+ try{for(const bucket of ["practice","quiz"]){const form=forms[bucket],state=rec[bucket].activeForm;if(!state||state.version!==formVersion(form)||!restoreForm(banks[bucket],state.ids))persistForm(bucket,form);}
  save();return true;}catch{formHealthy=false;return false;}
 }
 function activeFormCurrent(bucket,graded=false){
  if(!ownerOK()||!formHealthy)return false;
  const saved=read(key(W.week),null)?.[bucket]?.activeForm;
- return saved?.version===BANK_VERSION&&!!saved.graded===graded&&JSON.stringify(saved.ids)===JSON.stringify(forms[bucket].map(q=>q.id));
+ return saved?.version===formVersion(forms[bucket])&&!!saved.graded===graded&&JSON.stringify(saved.ids)===JSON.stringify(forms[bucket].map(q=>q.id));
 }
 function startNewForm(bucket){
  if(!entry().ok||!activeFormCurrent(bucket,true))return false;
  if(bucket==="quiz"&&!qualifies(read(key(W.week),{})?.practice?.best))return false;
- const fresh=selectForm(banks[bucket],forms[bucket].map(q=>q.id));
+ const nextBank=currentQuestionBank(W.week,bucket);const fresh=selectForm(nextBank,forms[bucket].map(q=>q.id));
  persistForm(bucket,fresh);
  try{save();}catch{formHealthy=false;return false;}
- forms[bucket]=fresh;if(bucket==="practice")practice=fresh;else quiz=fresh;
+ banks[bucket]=nextBank;forms[bucket]=fresh;if(bucket==="practice")practice=fresh;else quiz=fresh;
  renderQs(bucket==="practice"?"#practiceQuestions":"#quizQuestions",fresh,bucket==="practice"?"p":"q");
  update();return true;
 }
 function renderQs(hostId,list,prefix){const host=$(hostId);if(!host)return;host.innerHTML=list.map((x,i)=>`<article class="question"><label for="${prefix}${i}">${i+1}. ${x.prompt}</label><input id="${prefix}${i}" inputmode="decimal" autocomplete="off" aria-describedby="${prefix}f${i}"><div class="feedback" id="${prefix}f${i}" aria-live="polite"></div></article>`).join("")}
 function numericResponse(raw){if(typeof raw!=="string")return null;const value=raw.trim().replace(/^−/,"-");if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(value))return null;const n=Number(value);return Number.isFinite(n)?n:null}
-function score(list,prefix,bucket){let right=0;list.forEach((x,i)=>{const input=$("#"+prefix+i),f=$("#"+prefix+"f"+i),v=numericResponse(input?.value),ok=v!==null&&Math.abs(v-x.answer)<=.011;if(ok)right++;if(f){f.className=`feedback ${ok?"good":"bad"}`;f.textContent=ok?"Correct.":v===null?"No valid numerical answer entered.":`Review: ${x.explanation} Correct value: ${x.answer}.`}});const percent=Math.round(right/list.length*100),attempt={score:right,total:list.length,percent,at:new Date().toISOString(),questionIds:list.map(q=>q.id),bankVersion:"pa-u00-v2"};rec[bucket].attempts.push(attempt);rec[bucket].latest=percent;rec[bucket].best=Math.max(typeof rec[bucket].best==="number"&&Number.isFinite(rec[bucket].best)&&rec[bucket].best>=0&&rec[bucket].best<=100?rec[bucket].best:0,percent);if(rec[bucket].activeForm)rec[bucket].activeForm.graded=true;save();return attempt}
+function answerMatches(v,question){if(v===null)return false;return question.id?.startsWith("pa-u00-v3-")?v===question.answer:Math.abs(v-question.answer)<=.011;}
+function score(list,prefix,bucket){let right=0;list.forEach((x,i)=>{const input=$("#"+prefix+i),f=$("#"+prefix+"f"+i),v=numericResponse(input?.value),ok=answerMatches(v,x);if(ok)right++;if(f){f.className=`feedback ${ok?"good":"bad"}`;f.textContent=ok?"Correct.":v===null?"No valid numerical answer entered.":`Review: ${x.explanation} Correct value: ${x.answer}.`}});const percent=Math.round(right/list.length*100),attempt={score:right,total:list.length,percent,at:new Date().toISOString(),questionIds:list.map(q=>q.id),bankVersion:list[0]?.id?.startsWith("pa-u00-v3-")?"pa-u00-v3":"pa-u00-v2"};rec[bucket].attempts.push(attempt);rec[bucket].latest=percent;rec[bucket].best=Math.max(typeof rec[bucket].best==="number"&&Number.isFinite(rec[bucket].best)&&rec[bucket].best>=0&&rec[bucket].best<=100?rec[bucket].best:0,percent);if(rec[bucket].activeForm)rec[bucket].activeForm.graded=true;save();return attempt}
 function update(){const e=entry(),p=ownerOK()?rec.practice.best:0,qb=ownerOK()?rec.quiz.best:0;if($("#entryNotice")){$("#entryNotice").hidden=e.ok;$("#entryNotice").textContent=e.msg||""}if($("#submitPractice"))$("#submitPractice").disabled=!e.ok||!formHealthy||!!rec.practice.activeForm?.graded;if($("#practiceStatus"))$("#practiceStatus").textContent=`Best lesson-practice mastery: ${p}% ${qualifies(p)?"· mastered":"· 80% required"}.`;const quizOpen=e.ok&&formHealthy&&qualifies(p);if($("#quizSection"))$("#quizSection").dataset.locked=String(!quizOpen);if($("#quizLock"))$("#quizLock").textContent=quizOpen?`Quiz open. Best weekly-quiz mastery: ${qb}%.`:`Locked: reach 80% on lesson practice first.`;if($("#submitQuiz"))$("#submitQuiz").disabled=!quizOpen||!formHealthy||!!rec.quiz.activeForm?.graded;if($("#quizStatus"))$("#quizStatus").textContent=`Best weekly-quiz mastery: ${qb}% ${qualifies(qb)?"· mastered":"· 80% required"}.`;const done=e.ok&&formHealthy&&qualifies(p)&&qualifies(qb),next=$("#nextLink");if(next){if(done){next.classList.remove("locked");next.removeAttribute("aria-disabled");next.href=W.next;next.textContent=W.week===6?"Open Unit 0 Exit Mastery Assessment →":`Continue to Week ${W.week+1} →`}else{next.classList.add("locked");next.setAttribute("aria-disabled","true");next.href="#mastery";next.textContent="Locked · practice + quiz both require 80%"}}if($("#reflection"))$("#reflection").value=ownerOK()?(rec.reflection||""):"";for(const bucket of ["practice","quiz"]){const cap=bucket==="practice"?"Practice":"Quiz",graded=!!rec[bucket].activeForm?.graded,reset=$("#reset"+cap),fresh=$("#new"+cap+"Form");if(reset)reset.disabled=!e.ok||graded||!formHealthy||(bucket==="quiz"&&!quizOpen);if(fresh)fresh.disabled=!e.ok||!graded||!formHealthy||(bucket==="quiz"&&!quizOpen);const host=$(bucket==="practice"?"#practiceQuestions":"#quizQuestions");if(host)host.querySelectorAll("input").forEach(el=>el.disabled=!e.ok||graded||!formHealthy||(bucket==="quiz"&&!quizOpen));}if(!formHealthy&&$("#entryNotice")){$("#entryNotice").hidden=false;$("#entryNotice").textContent="Assessment form storage unavailable. Reload before continuing; no new mastery is awarded."}}
 persistForms();renderQs("#practiceQuestions",practice,"p");renderQs("#quizQuestions",quiz,"q");for(const bucket of ["practice","quiz"]){const cap=bucket==="practice"?"Practice":"Quiz",reset=$("#reset"+cap);if(!reset)continue;const button=document.createElement("button");button.type="button";button.className="btn";button.id="new"+cap+"Form";button.textContent="Begin fresh "+bucket+" attempt";button.addEventListener("click",()=>{if(!startNewForm(bucket)){update();}});reset.after(button);}$("#submitPractice")?.addEventListener("click",()=>{if(!entry().ok||!activeFormCurrent("practice")){update();return}let a;try{a=score(practice,"p","practice")}catch{formHealthy=false;update();return}$("#practiceStatus").textContent=`Latest: ${a.percent}% · Best: ${rec.practice.best}%. ${rec.practice.best>=MIN?"Lesson practice mastered; weekly quiz unlocked.":"Review corrections and retry."}`;update()});$("#submitQuiz")?.addEventListener("click",()=>{if(!entry().ok||!qualifies(read(key(W.week),{})?.practice?.best)||!activeFormCurrent("quiz")){update();return}let a;try{a=score(quiz,"q","quiz")}catch{formHealthy=false;update();return}$("#quizStatus").textContent=`Latest: ${a.percent}% · Best: ${rec.quiz.best}%. ${rec.quiz.best>=MIN?"Weekly quiz mastered.":"Review corrections and retry."}`;update()});$("#resetPractice")?.addEventListener("click",()=>{if(!entry().ok||!activeFormCurrent("practice"))return;document.querySelectorAll('#practiceQuestions input').forEach(i=>i.value="");$("#practiceStatus").textContent="Visible practice reset. Prior mastery evidence is preserved."});$("#resetQuiz")?.addEventListener("click",()=>{if(!entry().ok||!activeFormCurrent("quiz")||!qualifies(read(key(W.week),{})?.practice?.best))return;document.querySelectorAll('#quizQuestions input').forEach(i=>i.value="");$("#quizStatus").textContent="Visible quiz reset. Prior mastery evidence is preserved."});$("#saveReflection")?.addEventListener("click",()=>{if(!entry().ok||!formHealthy){update();return}rec.reflection=$("#reflection")?.value.trim()||"";try{save()}catch{formHealthy=false;update();return}$("#reflectionStatus").textContent="Reflection saved locally. It is separate from mastery evidence."});update();function refresh(){if(!ownerOK()){document.querySelectorAll("#practiceQuestions input,#quizQuestions input").forEach(x=>x.value="");document.querySelectorAll("#practiceQuestions .feedback,#quizQuestions .feedback").forEach(x=>x.textContent="");update();if($("#saveReflection"))$("#saveReflection").disabled=true}}window.addEventListener("storage",refresh);window.addEventListener("focus",refresh);window.addEventListener("pageshow",refresh);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});document.addEventListener("click",event=>{if(event.target.closest?.("#nextLink")&&(!entry().ok||!formHealthy||!qualifies(read(key(W.week),{})?.practice?.best)||!qualifies(read(key(W.week),{})?.quiz?.best))){event.preventDefault();refresh();update()}},true);
 })();
