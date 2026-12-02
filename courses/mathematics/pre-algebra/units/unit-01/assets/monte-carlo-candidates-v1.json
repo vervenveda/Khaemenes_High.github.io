@@ -899,6 +899,110 @@
           ],
           "answer": 2,
           "explanation": "The two factors are both greater than 1."
+        },
+        {
+          "id": "pa-u01-l03-p-div-2-1",
+          "skill": "divisibility-2",
+          "prompt": "Which listed number near 122 is divisible by 2?",
+          "options": [
+            "122",
+            "121",
+            "123",
+            "125"
+          ],
+          "answer": 0,
+          "explanation": "An integer is divisible by 2 when its last digit is even."
+        },
+        {
+          "id": "pa-u01-l03-p-div-5-1",
+          "skill": "divisibility-5",
+          "prompt": "Which listed number near 125 is divisible by 5?",
+          "options": [
+            "123",
+            "126",
+            "128",
+            "125"
+          ],
+          "answer": 3,
+          "explanation": "An integer is divisible by 5 when its last digit is 0 or 5."
+        },
+        {
+          "id": "pa-u01-l03-p-div-2-2",
+          "skill": "divisibility-2",
+          "prompt": "Which listed number near 142 is divisible by 2?",
+          "options": [
+            "141",
+            "143",
+            "145",
+            "142"
+          ],
+          "answer": 3,
+          "explanation": "An integer is divisible by 2 when its last digit is even."
+        },
+        {
+          "id": "pa-u01-l03-p-div-5-2",
+          "skill": "divisibility-5",
+          "prompt": "Which listed number near 145 is divisible by 5?",
+          "options": [
+            "146",
+            "148",
+            "145",
+            "143"
+          ],
+          "answer": 2,
+          "explanation": "An integer is divisible by 5 when its last digit is 0 or 5."
+        },
+        {
+          "id": "pa-u01-l03-p-div-2-3",
+          "skill": "divisibility-2",
+          "prompt": "Which listed number near 162 is divisible by 2?",
+          "options": [
+            "163",
+            "165",
+            "162",
+            "161"
+          ],
+          "answer": 2,
+          "explanation": "An integer is divisible by 2 when its last digit is even."
+        },
+        {
+          "id": "pa-u01-l03-p-div-5-3",
+          "skill": "divisibility-5",
+          "prompt": "Which listed number near 165 is divisible by 5?",
+          "options": [
+            "168",
+            "165",
+            "163",
+            "166"
+          ],
+          "answer": 1,
+          "explanation": "An integer is divisible by 5 when its last digit is 0 or 5."
+        },
+        {
+          "id": "pa-u01-l03-p-div-2-4",
+          "skill": "divisibility-2",
+          "prompt": "Which listed number near 182 is divisible by 2?",
+          "options": [
+            "185",
+            "182",
+            "181",
+            "183"
+          ],
+          "answer": 1,
+          "explanation": "An integer is divisible by 2 when its last digit is even."
+        },
+        {
+          "id": "pa-u01-l03-p-div-5-4",
+          "skill": "divisibility-5",
+          "prompt": "Which listed number near 185 is divisible by 5?",
+          "options": [
+            "185",
+            "183",
+            "186",
+            "188"
+          ],
+          "answer": 0,
+          "explanation": "An integer is divisible by 5 when its last digit is 0 or 5."
         }
       ],
       "quick": [
