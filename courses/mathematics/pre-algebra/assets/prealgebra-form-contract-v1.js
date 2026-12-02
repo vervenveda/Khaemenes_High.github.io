@@ -62,7 +62,7 @@ function migrateLegacy(b,draft){
   for(let i=0;i<SIZE;i++){if(!validAnswer(draft.answers[i],b.legacy[i]))fail("Invalid legacy answer");answers[i]=draft.answers[i];}
  }else{
   if(b.context.unit!==1)fail("Legacy draft format mismatch");
-  for(const [k,v] of Object.entries(draft)){if(!/^(0|[1-9]\\d*)$/.test(k)||Number(k)>=SIZE||v===null||!validAnswer(v,b.legacy[Number(k)]))fail("Invalid legacy answer");answers[Number(k)]=v;}
+  for(const [k,v] of Object.entries(draft)){if(!/^(0|[1-9][0-9]*)$/.test(k)||Number(k)>=SIZE||v===null||!validAnswer(v,b.legacy[Number(k)]))fail("Invalid legacy answer");answers[Number(k)]=v;}
  }
  return makeState(b,b.legacy,answers);
 }
