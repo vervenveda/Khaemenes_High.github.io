@@ -356,3 +356,23 @@ html:root:root body.ka-science9-readiness-assessment #intro{background:transpare
 html:root:root body.ka-science9-readiness-assessment .readiness-features{background:transparent!important;padding:16px 0!important}
 html:root:root body.ka-science9-readiness-assessment :is(.readiness-about,.readiness-support){background:#fffdf8!important;color:#202724!important}
 }
+
+/* LP03C — local visual polish; canonical toolbar behavior stays intact. */
+@media screen{
+html:root:root body.ka-science9-readiness-assessment .readiness-title .readiness-access{
+ background:#243038!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:7px!important;
+}
+html:root:root body.ka-science9-readiness-assessment .readiness-title .readiness-access>a.btn{
+ background:#243038!important;background-image:none!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;
+ border:1px solid #b9a77e!important;border-radius:7px!important;min-height:44px!important;width:100%!important;box-shadow:none!important;
+}
+html:root:root body.ka-science9-readiness-assessment #vnvClassToolsToolbar{
+ background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+html:root:root body.ka-science9-readiness-assessment #vnvClassToolsToolbar:has(>#vnvClassToolsToggle[aria-expanded="false"]){width:72px!important;min-width:0!important}
+html:root:root body.ka-science9-readiness-assessment #vnvClassToolsToolbar #vnvClassToolsPanel[hidden]{display:none!important}
+html:root:root body.ka-science9-readiness-assessment #vnvClassToolsToggle{width:72px!important;min-width:72px!important;height:44px!important;min-height:44px!important;border-radius:7px!important;background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important}
+html:root:root body.ka-science9-readiness-assessment .readiness-support :is(h2,p){color:#202724!important;-webkit-text-fill-color:#202724!important;opacity:1!important}
+html:root:root body.ka-science9-readiness-assessment .readiness-support p{font-size:16px!important;line-height:1.6!important}
+html:root:root body.ka-science9-readiness-assessment .readiness-support a.btn{background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;border-radius:7px!important}
+}
