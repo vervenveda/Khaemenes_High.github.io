@@ -22,7 +22,7 @@ function ensureTranslatorPanel(root){
 }
 const algebraDiagnostic=/\/mathematics\/algebra-1\/diagnostic\/(?:index\.html)?$/i.test(location.pathname);
 function headerTranslator(){
- if(!algebraDiagnostic&&!document.body.classList.contains('ka-science9-readiness-assessment')&&!document.body.classList.contains('ka-science9-unit00-lesson'))return false;
+ if(!algebraDiagnostic&&!document.body.classList.contains('ka-science9-readiness-assessment')&&!document.body.classList.contains('ka-science9-unit00-lesson')&&!document.body.classList.contains('ka-science-lp04a'))return false;
  const slot=document.querySelector("#vnvHeaderAutoPopulate [data-vnv-language-slot]"),switcher=document.getElementById("vnv-language-switch");
  if(!slot)return false;
  if(switcher&&switcher.parentElement!==slot)slot.append(switcher);
@@ -43,9 +43,10 @@ function openTranslator({root}){
 }
 window.KhaemenesClassToolsConfigV1=Object.freeze({
  id:"high-school-assessment",
- match:()=>/\/Khaemenes_High\.github\.io\/.+\/(assessments|diagnostic|readiness)\//i.test(location.pathname),
- toggleLabel:"Tools",ariaLabel:"Assessment tools",
+ match:()=>document.body.classList.contains("ka-science-lp04a")||/\/Khaemenes_High\.github\.io\/.+\/(assessments|diagnostic|readiness)\//i.test(location.pathname),
+ toggleLabel:"Tools",ariaLabel:document.body.classList.contains("ka-science-lp04a")?"Science unit tools":"Assessment tools",
  tools:[
+  ...(document.body.classList.contains("ka-science-lp04a")?[{type:"link",label:"Lessons",href:"#learning-sequence"},{type:"link",label:"Labs",href:"#required-applications"},{type:"link",label:"Unit record",href:"student-record.html"}]:[]),
   {type:"link",label:"Student",sub:"Learner profile",href:PROFILE},
   {type:"link",label:"Courses",sub:"High School courses",href:ROOT+"courses/"},
   {type:"link",label:"Search",sub:"Search ecosystem",href:"https://vervenveda.com/PLERASearch.github.io/"},
