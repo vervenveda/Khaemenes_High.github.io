@@ -70,7 +70,8 @@ function start(){
  @media print{#kaGrade09AssessmentMentors .ka-g9-mentor-card a{display:none}}
  `;
  document.head.append(css);
- hero.insertAdjacentElement("afterend",section);
+ const slot=document.getElementById("unit00MentorSlot");
+ if(slot)slot.append(section);else hero.insertAdjacentElement("afterend",section);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
