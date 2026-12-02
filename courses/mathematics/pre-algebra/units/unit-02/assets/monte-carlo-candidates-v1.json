@@ -1,0 +1,2118 @@
+{
+  "schema": 1,
+  "status": "candidate-only",
+  "lessons": {
+    "l01": {
+      "practice": [
+        {
+          "id": "pa-u02-l01-p-new-1",
+          "skill": "classification",
+          "prompt": "Which expression near 8 represents an integer?",
+          "options": [
+            "16/2",
+            "17/2",
+            "8.3",
+            "8.7"
+          ],
+          "answer": 0,
+          "explanation": "Simplify the fraction to an integer."
+        },
+        {
+          "id": "pa-u02-l01-p-new-2",
+          "skill": "number-line",
+          "prompt": "A point is 8 units left of zero. What integer labels it?",
+          "options": [
+            "-7",
+            "-9",
+            "-6",
+            "-8"
+          ],
+          "answer": 3,
+          "explanation": "Left of zero is negative."
+        },
+        {
+          "id": "pa-u02-l01-p-new-3",
+          "skill": "reference",
+          "prompt": "A garage uses floor 8 as reference zero. A car is 2 floors above it. What is its signed position relative to that reference?",
+          "options": [
+            "1",
+            "4",
+            "2",
+            "3"
+          ],
+          "answer": 2,
+          "explanation": "Measure from the stated reference."
+        },
+        {
+          "id": "pa-u02-l01-p-new-4",
+          "skill": "signed-change",
+          "prompt": "A balance of −$8 receives $2. What is the signed change, not the final balance?",
+          "options": [
+            "4",
+            "2",
+            "3",
+            "1"
+          ],
+          "answer": 1,
+          "explanation": "The deposit is a positive change."
+        },
+        {
+          "id": "pa-u02-l01-p-new-5",
+          "skill": "magnitude",
+          "prompt": "A hiker is 8 m below a reference elevation. What is the magnitude of the position?",
+          "options": [
+            "8",
+            "9",
+            "7",
+            "10"
+          ],
+          "answer": 0,
+          "explanation": "Magnitude is nonnegative distance."
+        },
+        {
+          "id": "pa-u02-l01-p-new-6",
+          "skill": "classification",
+          "prompt": "Which expression near 11 represents an integer?",
+          "options": [
+            "11.3",
+            "11.7",
+            "22/2",
+            "23/2"
+          ],
+          "answer": 2,
+          "explanation": "Simplify the fraction to an integer."
+        },
+        {
+          "id": "pa-u02-l01-p-new-7",
+          "skill": "number-line",
+          "prompt": "A point is 11 units left of zero. What integer labels it?",
+          "options": [
+            "-9",
+            "-11",
+            "-10",
+            "-12"
+          ],
+          "answer": 1,
+          "explanation": "Left of zero is negative."
+        },
+        {
+          "id": "pa-u02-l01-p-new-8",
+          "skill": "reference",
+          "prompt": "A garage uses floor 11 as reference zero. A car is 3 floors above it. What is its signed position relative to that reference?",
+          "options": [
+            "3",
+            "4",
+            "2",
+            "5"
+          ],
+          "answer": 0,
+          "explanation": "Measure from the stated reference."
+        },
+        {
+          "id": "pa-u02-l01-p-new-9",
+          "skill": "signed-change",
+          "prompt": "A balance of −$11 receives $3. What is the signed change, not the final balance?",
+          "options": [
+            "4",
+            "2",
+            "5",
+            "3"
+          ],
+          "answer": 3,
+          "explanation": "The deposit is a positive change."
+        },
+        {
+          "id": "pa-u02-l01-p-new-10",
+          "skill": "magnitude",
+          "prompt": "A hiker is 11 m below a reference elevation. What is the magnitude of the position?",
+          "options": [
+            "10",
+            "13",
+            "11",
+            "12"
+          ],
+          "answer": 2,
+          "explanation": "Magnitude is nonnegative distance."
+        },
+        {
+          "id": "pa-u02-l01-p-new-11",
+          "skill": "classification",
+          "prompt": "Which expression near 14 represents an integer?",
+          "options": [
+            "28/2",
+            "29/2",
+            "14.3",
+            "14.7"
+          ],
+          "answer": 0,
+          "explanation": "Simplify the fraction to an integer."
+        },
+        {
+          "id": "pa-u02-l01-p-new-12",
+          "skill": "number-line",
+          "prompt": "A point is 14 units left of zero. What integer labels it?",
+          "options": [
+            "-13",
+            "-15",
+            "-12",
+            "-14"
+          ],
+          "answer": 3,
+          "explanation": "Left of zero is negative."
+        },
+        {
+          "id": "pa-u02-l01-p-new-13",
+          "skill": "reference",
+          "prompt": "A garage uses floor 14 as reference zero. A car is 4 floors above it. What is its signed position relative to that reference?",
+          "options": [
+            "3",
+            "6",
+            "4",
+            "5"
+          ],
+          "answer": 2,
+          "explanation": "Measure from the stated reference."
+        },
+        {
+          "id": "pa-u02-l01-p-new-14",
+          "skill": "signed-change",
+          "prompt": "A balance of −$14 receives $4. What is the signed change, not the final balance?",
+          "options": [
+            "6",
+            "4",
+            "5",
+            "3"
+          ],
+          "answer": 1,
+          "explanation": "The deposit is a positive change."
+        },
+        {
+          "id": "pa-u02-l01-p-new-15",
+          "skill": "magnitude",
+          "prompt": "A hiker is 14 m below a reference elevation. What is the magnitude of the position?",
+          "options": [
+            "14",
+            "15",
+            "13",
+            "16"
+          ],
+          "answer": 0,
+          "explanation": "Magnitude is nonnegative distance."
+        },
+        {
+          "id": "pa-u02-l01-p-new-16",
+          "skill": "classification",
+          "prompt": "Which expression near 17 represents an integer?",
+          "options": [
+            "17.3",
+            "17.7",
+            "34/2",
+            "35/2"
+          ],
+          "answer": 2,
+          "explanation": "Simplify the fraction to an integer."
+        },
+        {
+          "id": "pa-u02-l01-p-new-17",
+          "skill": "number-line",
+          "prompt": "A point is 17 units left of zero. What integer labels it?",
+          "options": [
+            "-15",
+            "-17",
+            "-16",
+            "-18"
+          ],
+          "answer": 1,
+          "explanation": "Left of zero is negative."
+        },
+        {
+          "id": "pa-u02-l01-p-new-18",
+          "skill": "reference",
+          "prompt": "A garage uses floor 17 as reference zero. A car is 5 floors above it. What is its signed position relative to that reference?",
+          "options": [
+            "5",
+            "6",
+            "4",
+            "7"
+          ],
+          "answer": 0,
+          "explanation": "Measure from the stated reference."
+        },
+        {
+          "id": "pa-u02-l01-p-new-19",
+          "skill": "signed-change",
+          "prompt": "A balance of −$17 receives $5. What is the signed change, not the final balance?",
+          "options": [
+            "6",
+            "4",
+            "7",
+            "5"
+          ],
+          "answer": 3,
+          "explanation": "The deposit is a positive change."
+        },
+        {
+          "id": "pa-u02-l01-p-new-20",
+          "skill": "magnitude",
+          "prompt": "A hiker is 17 m below a reference elevation. What is the magnitude of the position?",
+          "options": [
+            "16",
+            "19",
+            "17",
+            "18"
+          ],
+          "answer": 2,
+          "explanation": "Magnitude is nonnegative distance."
+        }
+      ]
+    },
+    "l02": {
+      "practice": [
+        {
+          "id": "pa-u02-l02-p-new-1",
+          "skill": "opposite",
+          "prompt": "Find the additive inverse of −8.",
+          "options": [
+            "8",
+            "9",
+            "7",
+            "10"
+          ],
+          "answer": 0,
+          "explanation": "Opposites sum to zero."
+        },
+        {
+          "id": "pa-u02-l02-p-new-2",
+          "skill": "absolute-value",
+          "prompt": "Evaluate −|−10|.",
+          "options": [
+            "-9",
+            "-11",
+            "-8",
+            "-10"
+          ],
+          "answer": 3,
+          "explanation": "Find distance first, then negate."
+        },
+        {
+          "id": "pa-u02-l02-p-new-3",
+          "skill": "distance",
+          "prompt": "How far apart are positions −8 and +2 on a number line?",
+          "options": [
+            "9",
+            "12",
+            "10",
+            "11"
+          ],
+          "answer": 2,
+          "explanation": "Take the absolute difference."
+        },
+        {
+          "id": "pa-u02-l02-p-new-4",
+          "skill": "same-side-distance",
+          "prompt": "Find the distance between −10 and −2.",
+          "options": [
+            "10",
+            "8",
+            "9",
+            "7"
+          ],
+          "answer": 1,
+          "explanation": "Subtract positions and take absolute value."
+        },
+        {
+          "id": "pa-u02-l02-p-new-5",
+          "skill": "signed-versus-distance",
+          "prompt": "A lift moves from floor +2 to floor −8. Which pair gives (signed change, distance)?",
+          "options": [
+            "(−10, 10)",
+            "(10, 10)",
+            "(−6, 6)",
+            "(−10, −10)"
+          ],
+          "answer": 0,
+          "explanation": "Change is final minus initial; distance is nonnegative."
+        },
+        {
+          "id": "pa-u02-l02-p-new-6",
+          "skill": "opposite",
+          "prompt": "Find the additive inverse of −11.",
+          "options": [
+            "10",
+            "13",
+            "11",
+            "12"
+          ],
+          "answer": 2,
+          "explanation": "Opposites sum to zero."
+        },
+        {
+          "id": "pa-u02-l02-p-new-7",
+          "skill": "absolute-value",
+          "prompt": "Evaluate −|−14|.",
+          "options": [
+            "-12",
+            "-14",
+            "-13",
+            "-15"
+          ],
+          "answer": 1,
+          "explanation": "Find distance first, then negate."
+        },
+        {
+          "id": "pa-u02-l02-p-new-8",
+          "skill": "distance",
+          "prompt": "How far apart are positions −11 and +3 on a number line?",
+          "options": [
+            "14",
+            "15",
+            "13",
+            "16"
+          ],
+          "answer": 0,
+          "explanation": "Take the absolute difference."
+        },
+        {
+          "id": "pa-u02-l02-p-new-9",
+          "skill": "same-side-distance",
+          "prompt": "Find the distance between −14 and −3.",
+          "options": [
+            "12",
+            "10",
+            "13",
+            "11"
+          ],
+          "answer": 3,
+          "explanation": "Subtract positions and take absolute value."
+        },
+        {
+          "id": "pa-u02-l02-p-new-10",
+          "skill": "signed-versus-distance",
+          "prompt": "A lift moves from floor +3 to floor −11. Which pair gives (signed change, distance)?",
+          "options": [
+            "(−8, 8)",
+            "(−14, −14)",
+            "(−14, 14)",
+            "(14, 14)"
+          ],
+          "answer": 2,
+          "explanation": "Change is final minus initial; distance is nonnegative."
+        },
+        {
+          "id": "pa-u02-l02-p-new-11",
+          "skill": "opposite",
+          "prompt": "Find the additive inverse of −14.",
+          "options": [
+            "14",
+            "15",
+            "13",
+            "16"
+          ],
+          "answer": 0,
+          "explanation": "Opposites sum to zero."
+        },
+        {
+          "id": "pa-u02-l02-p-new-12",
+          "skill": "absolute-value",
+          "prompt": "Evaluate −|−18|.",
+          "options": [
+            "-17",
+            "-19",
+            "-16",
+            "-18"
+          ],
+          "answer": 3,
+          "explanation": "Find distance first, then negate."
+        },
+        {
+          "id": "pa-u02-l02-p-new-13",
+          "skill": "distance",
+          "prompt": "How far apart are positions −14 and +4 on a number line?",
+          "options": [
+            "17",
+            "20",
+            "18",
+            "19"
+          ],
+          "answer": 2,
+          "explanation": "Take the absolute difference."
+        },
+        {
+          "id": "pa-u02-l02-p-new-14",
+          "skill": "same-side-distance",
+          "prompt": "Find the distance between −18 and −4.",
+          "options": [
+            "16",
+            "14",
+            "15",
+            "13"
+          ],
+          "answer": 1,
+          "explanation": "Subtract positions and take absolute value."
+        },
+        {
+          "id": "pa-u02-l02-p-new-15",
+          "skill": "signed-versus-distance",
+          "prompt": "A lift moves from floor +4 to floor −14. Which pair gives (signed change, distance)?",
+          "options": [
+            "(−18, 18)",
+            "(18, 18)",
+            "(−10, 10)",
+            "(−18, −18)"
+          ],
+          "answer": 0,
+          "explanation": "Change is final minus initial; distance is nonnegative."
+        },
+        {
+          "id": "pa-u02-l02-p-new-16",
+          "skill": "opposite",
+          "prompt": "Find the additive inverse of −17.",
+          "options": [
+            "16",
+            "19",
+            "17",
+            "18"
+          ],
+          "answer": 2,
+          "explanation": "Opposites sum to zero."
+        },
+        {
+          "id": "pa-u02-l02-p-new-17",
+          "skill": "absolute-value",
+          "prompt": "Evaluate −|−22|.",
+          "options": [
+            "-20",
+            "-22",
+            "-21",
+            "-23"
+          ],
+          "answer": 1,
+          "explanation": "Find distance first, then negate."
+        },
+        {
+          "id": "pa-u02-l02-p-new-18",
+          "skill": "distance",
+          "prompt": "How far apart are positions −17 and +5 on a number line?",
+          "options": [
+            "22",
+            "23",
+            "21",
+            "24"
+          ],
+          "answer": 0,
+          "explanation": "Take the absolute difference."
+        },
+        {
+          "id": "pa-u02-l02-p-new-19",
+          "skill": "same-side-distance",
+          "prompt": "Find the distance between −22 and −5.",
+          "options": [
+            "18",
+            "16",
+            "19",
+            "17"
+          ],
+          "answer": 3,
+          "explanation": "Subtract positions and take absolute value."
+        },
+        {
+          "id": "pa-u02-l02-p-new-20",
+          "skill": "signed-versus-distance",
+          "prompt": "A lift moves from floor +5 to floor −17. Which pair gives (signed change, distance)?",
+          "options": [
+            "(−12, 12)",
+            "(−22, −22)",
+            "(−22, 22)",
+            "(22, 22)"
+          ],
+          "answer": 2,
+          "explanation": "Change is final minus initial; distance is nonnegative."
+        }
+      ]
+    },
+    "l03": {
+      "practice": [
+        {
+          "id": "pa-u02-l03-p-new-1",
+          "skill": "negative-order",
+          "prompt": "Which symbol belongs between −8 and −2?",
+          "options": [
+            "<",
+            ">",
+            "=",
+            "+"
+          ],
+          "answer": 0,
+          "explanation": "The more negative value is farther left."
+        },
+        {
+          "id": "pa-u02-l03-p-new-2",
+          "skill": "mixed-order",
+          "prompt": "Order −8, 2, 0 and −2 from greatest to least.",
+          "options": [
+            "−8, −2, 0, 2",
+            "2, 0, −8, −2",
+            "0, 2, −2, −8",
+            "2, 0, −2, −8"
+          ],
+          "answer": 3,
+          "explanation": "Greater values lie farther right."
+        },
+        {
+          "id": "pa-u02-l03-p-new-3",
+          "skill": "magnitude",
+          "prompt": "What is the larger magnitude of −8 and +2?",
+          "options": [
+            "7",
+            "10",
+            "8",
+            "9"
+          ],
+          "answer": 2,
+          "explanation": "Compare absolute values."
+        },
+        {
+          "id": "pa-u02-l03-p-new-4",
+          "skill": "context",
+          "prompt": "Which elevation in meters is higher: −8 or −2?",
+          "options": [
+            "0",
+            "-2",
+            "-1",
+            "-3"
+          ],
+          "answer": 1,
+          "explanation": "The position closer to sea level is higher."
+        },
+        {
+          "id": "pa-u02-l03-p-new-5",
+          "skill": "counterexample",
+          "prompt": "Compare −|8| and −2.",
+          "options": [
+            "<",
+            ">",
+            "=",
+            "×"
+          ],
+          "answer": 0,
+          "explanation": "The outside negative makes the first value more negative."
+        },
+        {
+          "id": "pa-u02-l03-p-new-6",
+          "skill": "negative-order",
+          "prompt": "Which symbol belongs between −11 and −3?",
+          "options": [
+            "=",
+            "+",
+            "<",
+            ">"
+          ],
+          "answer": 2,
+          "explanation": "The more negative value is farther left."
+        },
+        {
+          "id": "pa-u02-l03-p-new-7",
+          "skill": "mixed-order",
+          "prompt": "Order −11, 3, 0 and −3 from greatest to least.",
+          "options": [
+            "0, 3, −3, −11",
+            "3, 0, −3, −11",
+            "−11, −3, 0, 3",
+            "3, 0, −11, −3"
+          ],
+          "answer": 1,
+          "explanation": "Greater values lie farther right."
+        },
+        {
+          "id": "pa-u02-l03-p-new-8",
+          "skill": "magnitude",
+          "prompt": "What is the larger magnitude of −11 and +3?",
+          "options": [
+            "11",
+            "12",
+            "10",
+            "13"
+          ],
+          "answer": 0,
+          "explanation": "Compare absolute values."
+        },
+        {
+          "id": "pa-u02-l03-p-new-9",
+          "skill": "context",
+          "prompt": "Which elevation in meters is higher: −11 or −3?",
+          "options": [
+            "-2",
+            "-4",
+            "-1",
+            "-3"
+          ],
+          "answer": 3,
+          "explanation": "The position closer to sea level is higher."
+        },
+        {
+          "id": "pa-u02-l03-p-new-10",
+          "skill": "counterexample",
+          "prompt": "Compare −|11| and −3.",
+          "options": [
+            "=",
+            "×",
+            "<",
+            ">"
+          ],
+          "answer": 2,
+          "explanation": "The outside negative makes the first value more negative."
+        },
+        {
+          "id": "pa-u02-l03-p-new-11",
+          "skill": "negative-order",
+          "prompt": "Which symbol belongs between −14 and −4?",
+          "options": [
+            "<",
+            ">",
+            "=",
+            "+"
+          ],
+          "answer": 0,
+          "explanation": "The more negative value is farther left."
+        },
+        {
+          "id": "pa-u02-l03-p-new-12",
+          "skill": "mixed-order",
+          "prompt": "Order −14, 4, 0 and −4 from greatest to least.",
+          "options": [
+            "−14, −4, 0, 4",
+            "4, 0, −14, −4",
+            "0, 4, −4, −14",
+            "4, 0, −4, −14"
+          ],
+          "answer": 3,
+          "explanation": "Greater values lie farther right."
+        },
+        {
+          "id": "pa-u02-l03-p-new-13",
+          "skill": "magnitude",
+          "prompt": "What is the larger magnitude of −14 and +4?",
+          "options": [
+            "13",
+            "16",
+            "14",
+            "15"
+          ],
+          "answer": 2,
+          "explanation": "Compare absolute values."
+        },
+        {
+          "id": "pa-u02-l03-p-new-14",
+          "skill": "context",
+          "prompt": "Which elevation in meters is higher: −14 or −4?",
+          "options": [
+            "-2",
+            "-4",
+            "-3",
+            "-5"
+          ],
+          "answer": 1,
+          "explanation": "The position closer to sea level is higher."
+        },
+        {
+          "id": "pa-u02-l03-p-new-15",
+          "skill": "counterexample",
+          "prompt": "Compare −|14| and −4.",
+          "options": [
+            "<",
+            ">",
+            "=",
+            "×"
+          ],
+          "answer": 0,
+          "explanation": "The outside negative makes the first value more negative."
+        },
+        {
+          "id": "pa-u02-l03-p-new-16",
+          "skill": "negative-order",
+          "prompt": "Which symbol belongs between −17 and −5?",
+          "options": [
+            "=",
+            "+",
+            "<",
+            ">"
+          ],
+          "answer": 2,
+          "explanation": "The more negative value is farther left."
+        },
+        {
+          "id": "pa-u02-l03-p-new-17",
+          "skill": "mixed-order",
+          "prompt": "Order −17, 5, 0 and −5 from greatest to least.",
+          "options": [
+            "0, 5, −5, −17",
+            "5, 0, −5, −17",
+            "−17, −5, 0, 5",
+            "5, 0, −17, −5"
+          ],
+          "answer": 1,
+          "explanation": "Greater values lie farther right."
+        },
+        {
+          "id": "pa-u02-l03-p-new-18",
+          "skill": "magnitude",
+          "prompt": "What is the larger magnitude of −17 and +5?",
+          "options": [
+            "17",
+            "18",
+            "16",
+            "19"
+          ],
+          "answer": 0,
+          "explanation": "Compare absolute values."
+        },
+        {
+          "id": "pa-u02-l03-p-new-19",
+          "skill": "context",
+          "prompt": "Which elevation in meters is higher: −17 or −5?",
+          "options": [
+            "-4",
+            "-6",
+            "-3",
+            "-5"
+          ],
+          "answer": 3,
+          "explanation": "The position closer to sea level is higher."
+        },
+        {
+          "id": "pa-u02-l03-p-new-20",
+          "skill": "counterexample",
+          "prompt": "Compare −|17| and −5.",
+          "options": [
+            "=",
+            "×",
+            "<",
+            ">"
+          ],
+          "answer": 2,
+          "explanation": "The outside negative makes the first value more negative."
+        }
+      ]
+    },
+    "l04": {
+      "practice": [
+        {
+          "id": "pa-u02-l04-p-new-1",
+          "skill": "same-sign",
+          "prompt": "Evaluate −8 + (−2).",
+          "options": [
+            "-10",
+            "-9",
+            "-11",
+            "-8"
+          ],
+          "answer": 0,
+          "explanation": "Add magnitudes and retain negative sign."
+        },
+        {
+          "id": "pa-u02-l04-p-new-2",
+          "skill": "unlike-sign",
+          "prompt": "Evaluate −8 + 10.",
+          "options": [
+            "3",
+            "1",
+            "4",
+            "2"
+          ],
+          "answer": 3,
+          "explanation": "Subtract magnitudes and retain the sign of the larger."
+        },
+        {
+          "id": "pa-u02-l04-p-new-3",
+          "skill": "zero-pairs",
+          "prompt": "There are 8 negative counters and 10 positive counters. How many positive counters remain after removing all zero pairs?",
+          "options": [
+            "1",
+            "4",
+            "2",
+            "3"
+          ],
+          "answer": 2,
+          "explanation": "Each negative counter cancels one positive counter."
+        },
+        {
+          "id": "pa-u02-l04-p-new-4",
+          "skill": "strategy",
+          "prompt": "Evaluate 8 + (−2) + (−8) by canceling opposites.",
+          "options": [
+            "0",
+            "-2",
+            "-1",
+            "-3"
+          ],
+          "answer": 1,
+          "explanation": "The first and third terms cancel."
+        },
+        {
+          "id": "pa-u02-l04-p-new-5",
+          "skill": "net-change",
+          "prompt": "A diver starts at −8 m, rises 2 m, then rises another 8 m. Find the final elevation.",
+          "options": [
+            "2",
+            "3",
+            "1",
+            "4"
+          ],
+          "answer": 0,
+          "explanation": "Add starting position and both signed changes."
+        },
+        {
+          "id": "pa-u02-l04-p-new-6",
+          "skill": "same-sign",
+          "prompt": "Evaluate −11 + (−3).",
+          "options": [
+            "-15",
+            "-12",
+            "-14",
+            "-13"
+          ],
+          "answer": 2,
+          "explanation": "Add magnitudes and retain negative sign."
+        },
+        {
+          "id": "pa-u02-l04-p-new-7",
+          "skill": "unlike-sign",
+          "prompt": "Evaluate −11 + 14.",
+          "options": [
+            "5",
+            "3",
+            "4",
+            "2"
+          ],
+          "answer": 1,
+          "explanation": "Subtract magnitudes and retain the sign of the larger."
+        },
+        {
+          "id": "pa-u02-l04-p-new-8",
+          "skill": "zero-pairs",
+          "prompt": "There are 11 negative counters and 14 positive counters. How many positive counters remain after removing all zero pairs?",
+          "options": [
+            "3",
+            "4",
+            "2",
+            "5"
+          ],
+          "answer": 0,
+          "explanation": "Each negative counter cancels one positive counter."
+        },
+        {
+          "id": "pa-u02-l04-p-new-9",
+          "skill": "strategy",
+          "prompt": "Evaluate 11 + (−3) + (−11) by canceling opposites.",
+          "options": [
+            "-2",
+            "-4",
+            "-1",
+            "-3"
+          ],
+          "answer": 3,
+          "explanation": "The first and third terms cancel."
+        },
+        {
+          "id": "pa-u02-l04-p-new-10",
+          "skill": "net-change",
+          "prompt": "A diver starts at −11 m, rises 3 m, then rises another 11 m. Find the final elevation.",
+          "options": [
+            "2",
+            "5",
+            "3",
+            "4"
+          ],
+          "answer": 2,
+          "explanation": "Add starting position and both signed changes."
+        },
+        {
+          "id": "pa-u02-l04-p-new-11",
+          "skill": "same-sign",
+          "prompt": "Evaluate −14 + (−4).",
+          "options": [
+            "-18",
+            "-17",
+            "-19",
+            "-16"
+          ],
+          "answer": 0,
+          "explanation": "Add magnitudes and retain negative sign."
+        },
+        {
+          "id": "pa-u02-l04-p-new-12",
+          "skill": "unlike-sign",
+          "prompt": "Evaluate −14 + 18.",
+          "options": [
+            "5",
+            "3",
+            "6",
+            "4"
+          ],
+          "answer": 3,
+          "explanation": "Subtract magnitudes and retain the sign of the larger."
+        },
+        {
+          "id": "pa-u02-l04-p-new-13",
+          "skill": "zero-pairs",
+          "prompt": "There are 14 negative counters and 18 positive counters. How many positive counters remain after removing all zero pairs?",
+          "options": [
+            "3",
+            "6",
+            "4",
+            "5"
+          ],
+          "answer": 2,
+          "explanation": "Each negative counter cancels one positive counter."
+        },
+        {
+          "id": "pa-u02-l04-p-new-14",
+          "skill": "strategy",
+          "prompt": "Evaluate 14 + (−4) + (−14) by canceling opposites.",
+          "options": [
+            "-2",
+            "-4",
+            "-3",
+            "-5"
+          ],
+          "answer": 1,
+          "explanation": "The first and third terms cancel."
+        },
+        {
+          "id": "pa-u02-l04-p-new-15",
+          "skill": "net-change",
+          "prompt": "A diver starts at −14 m, rises 4 m, then rises another 14 m. Find the final elevation.",
+          "options": [
+            "4",
+            "5",
+            "3",
+            "6"
+          ],
+          "answer": 0,
+          "explanation": "Add starting position and both signed changes."
+        },
+        {
+          "id": "pa-u02-l04-p-new-16",
+          "skill": "same-sign",
+          "prompt": "Evaluate −17 + (−5).",
+          "options": [
+            "-23",
+            "-20",
+            "-22",
+            "-21"
+          ],
+          "answer": 2,
+          "explanation": "Add magnitudes and retain negative sign."
+        },
+        {
+          "id": "pa-u02-l04-p-new-17",
+          "skill": "unlike-sign",
+          "prompt": "Evaluate −17 + 22.",
+          "options": [
+            "7",
+            "5",
+            "6",
+            "4"
+          ],
+          "answer": 1,
+          "explanation": "Subtract magnitudes and retain the sign of the larger."
+        },
+        {
+          "id": "pa-u02-l04-p-new-18",
+          "skill": "zero-pairs",
+          "prompt": "There are 17 negative counters and 22 positive counters. How many positive counters remain after removing all zero pairs?",
+          "options": [
+            "5",
+            "6",
+            "4",
+            "7"
+          ],
+          "answer": 0,
+          "explanation": "Each negative counter cancels one positive counter."
+        },
+        {
+          "id": "pa-u02-l04-p-new-19",
+          "skill": "strategy",
+          "prompt": "Evaluate 17 + (−5) + (−17) by canceling opposites.",
+          "options": [
+            "-4",
+            "-6",
+            "-3",
+            "-5"
+          ],
+          "answer": 3,
+          "explanation": "The first and third terms cancel."
+        },
+        {
+          "id": "pa-u02-l04-p-new-20",
+          "skill": "net-change",
+          "prompt": "A diver starts at −17 m, rises 5 m, then rises another 17 m. Find the final elevation.",
+          "options": [
+            "4",
+            "7",
+            "5",
+            "6"
+          ],
+          "answer": 2,
+          "explanation": "Add starting position and both signed changes."
+        }
+      ]
+    },
+    "l05": {
+      "practice": [
+        {
+          "id": "pa-u02-l05-p-new-1",
+          "skill": "rewrite",
+          "prompt": "Rewrite −8 − (−2) as addition.",
+          "options": [
+            "−8 + 2",
+            "−8 + (−2)",
+            "8 + 2",
+            "8 + (−2)"
+          ],
+          "answer": 0,
+          "explanation": "Subtracting a negative is adding its opposite."
+        },
+        {
+          "id": "pa-u02-l05-p-new-2",
+          "skill": "computation",
+          "prompt": "Evaluate −8 − 2.",
+          "options": [
+            "-9",
+            "-11",
+            "-8",
+            "-10"
+          ],
+          "answer": 3,
+          "explanation": "Add the negative of the subtrahend."
+        },
+        {
+          "id": "pa-u02-l05-p-new-3",
+          "skill": "signed-change",
+          "prompt": "Temperature moves from +2°C to −8°C. Find signed change in degrees.",
+          "options": [
+            "-11",
+            "-8",
+            "-10",
+            "-9"
+          ],
+          "answer": 2,
+          "explanation": "Final minus initial is negative."
+        },
+        {
+          "id": "pa-u02-l05-p-new-4",
+          "skill": "distance",
+          "prompt": "What is the distance between floors −8 and +2?",
+          "options": [
+            "12",
+            "10",
+            "11",
+            "9"
+          ],
+          "answer": 1,
+          "explanation": "Distance is the absolute difference."
+        },
+        {
+          "id": "pa-u02-l05-p-new-5",
+          "skill": "inverse-check",
+          "prompt": "Solve t − (−2) = 8.",
+          "options": [
+            "6",
+            "7",
+            "5",
+            "8"
+          ],
+          "answer": 0,
+          "explanation": "Rewrite as t + y = total, then subtract y."
+        },
+        {
+          "id": "pa-u02-l05-p-new-6",
+          "skill": "rewrite",
+          "prompt": "Rewrite −11 − (−3) as addition.",
+          "options": [
+            "11 + 3",
+            "11 + (−3)",
+            "−11 + 3",
+            "−11 + (−3)"
+          ],
+          "answer": 2,
+          "explanation": "Subtracting a negative is adding its opposite."
+        },
+        {
+          "id": "pa-u02-l05-p-new-7",
+          "skill": "computation",
+          "prompt": "Evaluate −11 − 3.",
+          "options": [
+            "-12",
+            "-14",
+            "-13",
+            "-15"
+          ],
+          "answer": 1,
+          "explanation": "Add the negative of the subtrahend."
+        },
+        {
+          "id": "pa-u02-l05-p-new-8",
+          "skill": "signed-change",
+          "prompt": "Temperature moves from +3°C to −11°C. Find signed change in degrees.",
+          "options": [
+            "-14",
+            "-13",
+            "-15",
+            "-12"
+          ],
+          "answer": 0,
+          "explanation": "Final minus initial is negative."
+        },
+        {
+          "id": "pa-u02-l05-p-new-9",
+          "skill": "distance",
+          "prompt": "What is the distance between floors −11 and +3?",
+          "options": [
+            "15",
+            "13",
+            "16",
+            "14"
+          ],
+          "answer": 3,
+          "explanation": "Distance is the absolute difference."
+        },
+        {
+          "id": "pa-u02-l05-p-new-10",
+          "skill": "inverse-check",
+          "prompt": "Solve t − (−3) = 11.",
+          "options": [
+            "7",
+            "10",
+            "8",
+            "9"
+          ],
+          "answer": 2,
+          "explanation": "Rewrite as t + y = total, then subtract y."
+        },
+        {
+          "id": "pa-u02-l05-p-new-11",
+          "skill": "rewrite",
+          "prompt": "Rewrite −14 − (−4) as addition.",
+          "options": [
+            "−14 + 4",
+            "−14 + (−4)",
+            "14 + 4",
+            "14 + (−4)"
+          ],
+          "answer": 0,
+          "explanation": "Subtracting a negative is adding its opposite."
+        },
+        {
+          "id": "pa-u02-l05-p-new-12",
+          "skill": "computation",
+          "prompt": "Evaluate −14 − 4.",
+          "options": [
+            "-17",
+            "-19",
+            "-16",
+            "-18"
+          ],
+          "answer": 3,
+          "explanation": "Add the negative of the subtrahend."
+        },
+        {
+          "id": "pa-u02-l05-p-new-13",
+          "skill": "signed-change",
+          "prompt": "Temperature moves from +4°C to −14°C. Find signed change in degrees.",
+          "options": [
+            "-19",
+            "-16",
+            "-18",
+            "-17"
+          ],
+          "answer": 2,
+          "explanation": "Final minus initial is negative."
+        },
+        {
+          "id": "pa-u02-l05-p-new-14",
+          "skill": "distance",
+          "prompt": "What is the distance between floors −14 and +4?",
+          "options": [
+            "20",
+            "18",
+            "19",
+            "17"
+          ],
+          "answer": 1,
+          "explanation": "Distance is the absolute difference."
+        },
+        {
+          "id": "pa-u02-l05-p-new-15",
+          "skill": "inverse-check",
+          "prompt": "Solve t − (−4) = 14.",
+          "options": [
+            "10",
+            "11",
+            "9",
+            "12"
+          ],
+          "answer": 0,
+          "explanation": "Rewrite as t + y = total, then subtract y."
+        },
+        {
+          "id": "pa-u02-l05-p-new-16",
+          "skill": "rewrite",
+          "prompt": "Rewrite −17 − (−5) as addition.",
+          "options": [
+            "17 + 5",
+            "17 + (−5)",
+            "−17 + 5",
+            "−17 + (−5)"
+          ],
+          "answer": 2,
+          "explanation": "Subtracting a negative is adding its opposite."
+        },
+        {
+          "id": "pa-u02-l05-p-new-17",
+          "skill": "computation",
+          "prompt": "Evaluate −17 − 5.",
+          "options": [
+            "-20",
+            "-22",
+            "-21",
+            "-23"
+          ],
+          "answer": 1,
+          "explanation": "Add the negative of the subtrahend."
+        },
+        {
+          "id": "pa-u02-l05-p-new-18",
+          "skill": "signed-change",
+          "prompt": "Temperature moves from +5°C to −17°C. Find signed change in degrees.",
+          "options": [
+            "-22",
+            "-21",
+            "-23",
+            "-20"
+          ],
+          "answer": 0,
+          "explanation": "Final minus initial is negative."
+        },
+        {
+          "id": "pa-u02-l05-p-new-19",
+          "skill": "distance",
+          "prompt": "What is the distance between floors −17 and +5?",
+          "options": [
+            "23",
+            "21",
+            "24",
+            "22"
+          ],
+          "answer": 3,
+          "explanation": "Distance is the absolute difference."
+        },
+        {
+          "id": "pa-u02-l05-p-new-20",
+          "skill": "inverse-check",
+          "prompt": "Solve t − (−5) = 17.",
+          "options": [
+            "11",
+            "14",
+            "12",
+            "13"
+          ],
+          "answer": 2,
+          "explanation": "Rewrite as t + y = total, then subtract y."
+        }
+      ]
+    },
+    "l06": {
+      "practice": [
+        {
+          "id": "pa-u02-l06-p-new-1",
+          "skill": "multiply",
+          "prompt": "Evaluate (−8)(2).",
+          "options": [
+            "-16",
+            "-15",
+            "-17",
+            "-14"
+          ],
+          "answer": 0,
+          "explanation": "Unlike signs give a negative product."
+        },
+        {
+          "id": "pa-u02-l06-p-new-2",
+          "skill": "divide",
+          "prompt": "Evaluate −16 ÷ (−2).",
+          "options": [
+            "9",
+            "7",
+            "10",
+            "8"
+          ],
+          "answer": 3,
+          "explanation": "Same nonzero signs give positive quotient."
+        },
+        {
+          "id": "pa-u02-l06-p-new-3",
+          "skill": "zero-one",
+          "prompt": "Evaluate (−1)(−8) + 0.",
+          "options": [
+            "7",
+            "10",
+            "8",
+            "9"
+          ],
+          "answer": 2,
+          "explanation": "Multiply by −1 to find opposite."
+        },
+        {
+          "id": "pa-u02-l06-p-new-4",
+          "skill": "mixed",
+          "prompt": "Evaluate (−8)(−2) ÷ (−2).",
+          "options": [
+            "-6",
+            "-8",
+            "-7",
+            "-9"
+          ],
+          "answer": 1,
+          "explanation": "Multiply first, then divide."
+        },
+        {
+          "id": "pa-u02-l06-p-new-5",
+          "skill": "context",
+          "prompt": "A lift descends 2 floors each minute for 8 minutes. Find total signed change.",
+          "options": [
+            "-16",
+            "-15",
+            "-17",
+            "-14"
+          ],
+          "answer": 0,
+          "explanation": "Multiply repeated negative change."
+        },
+        {
+          "id": "pa-u02-l06-p-new-6",
+          "skill": "multiply",
+          "prompt": "Evaluate (−11)(3).",
+          "options": [
+            "-34",
+            "-31",
+            "-33",
+            "-32"
+          ],
+          "answer": 2,
+          "explanation": "Unlike signs give a negative product."
+        },
+        {
+          "id": "pa-u02-l06-p-new-7",
+          "skill": "divide",
+          "prompt": "Evaluate −33 ÷ (−3).",
+          "options": [
+            "13",
+            "11",
+            "12",
+            "10"
+          ],
+          "answer": 1,
+          "explanation": "Same nonzero signs give positive quotient."
+        },
+        {
+          "id": "pa-u02-l06-p-new-8",
+          "skill": "zero-one",
+          "prompt": "Evaluate (−1)(−11) + 0.",
+          "options": [
+            "11",
+            "12",
+            "10",
+            "13"
+          ],
+          "answer": 0,
+          "explanation": "Multiply by −1 to find opposite."
+        },
+        {
+          "id": "pa-u02-l06-p-new-9",
+          "skill": "mixed",
+          "prompt": "Evaluate (−11)(−3) ÷ (−3).",
+          "options": [
+            "-10",
+            "-12",
+            "-9",
+            "-11"
+          ],
+          "answer": 3,
+          "explanation": "Multiply first, then divide."
+        },
+        {
+          "id": "pa-u02-l06-p-new-10",
+          "skill": "context",
+          "prompt": "A lift descends 3 floors each minute for 11 minutes. Find total signed change.",
+          "options": [
+            "-34",
+            "-31",
+            "-33",
+            "-32"
+          ],
+          "answer": 2,
+          "explanation": "Multiply repeated negative change."
+        },
+        {
+          "id": "pa-u02-l06-p-new-11",
+          "skill": "multiply",
+          "prompt": "Evaluate (−14)(4).",
+          "options": [
+            "-56",
+            "-55",
+            "-57",
+            "-54"
+          ],
+          "answer": 0,
+          "explanation": "Unlike signs give a negative product."
+        },
+        {
+          "id": "pa-u02-l06-p-new-12",
+          "skill": "divide",
+          "prompt": "Evaluate −56 ÷ (−4).",
+          "options": [
+            "15",
+            "13",
+            "16",
+            "14"
+          ],
+          "answer": 3,
+          "explanation": "Same nonzero signs give positive quotient."
+        },
+        {
+          "id": "pa-u02-l06-p-new-13",
+          "skill": "zero-one",
+          "prompt": "Evaluate (−1)(−14) + 0.",
+          "options": [
+            "13",
+            "16",
+            "14",
+            "15"
+          ],
+          "answer": 2,
+          "explanation": "Multiply by −1 to find opposite."
+        },
+        {
+          "id": "pa-u02-l06-p-new-14",
+          "skill": "mixed",
+          "prompt": "Evaluate (−14)(−4) ÷ (−4).",
+          "options": [
+            "-12",
+            "-14",
+            "-13",
+            "-15"
+          ],
+          "answer": 1,
+          "explanation": "Multiply first, then divide."
+        },
+        {
+          "id": "pa-u02-l06-p-new-15",
+          "skill": "context",
+          "prompt": "A lift descends 4 floors each minute for 14 minutes. Find total signed change.",
+          "options": [
+            "-56",
+            "-55",
+            "-57",
+            "-54"
+          ],
+          "answer": 0,
+          "explanation": "Multiply repeated negative change."
+        },
+        {
+          "id": "pa-u02-l06-p-new-16",
+          "skill": "multiply",
+          "prompt": "Evaluate (−17)(5).",
+          "options": [
+            "-86",
+            "-83",
+            "-85",
+            "-84"
+          ],
+          "answer": 2,
+          "explanation": "Unlike signs give a negative product."
+        },
+        {
+          "id": "pa-u02-l06-p-new-17",
+          "skill": "divide",
+          "prompt": "Evaluate −85 ÷ (−5).",
+          "options": [
+            "19",
+            "17",
+            "18",
+            "16"
+          ],
+          "answer": 1,
+          "explanation": "Same nonzero signs give positive quotient."
+        },
+        {
+          "id": "pa-u02-l06-p-new-18",
+          "skill": "zero-one",
+          "prompt": "Evaluate (−1)(−17) + 0.",
+          "options": [
+            "17",
+            "18",
+            "16",
+            "19"
+          ],
+          "answer": 0,
+          "explanation": "Multiply by −1 to find opposite."
+        },
+        {
+          "id": "pa-u02-l06-p-new-19",
+          "skill": "mixed",
+          "prompt": "Evaluate (−17)(−5) ÷ (−5).",
+          "options": [
+            "-16",
+            "-18",
+            "-15",
+            "-17"
+          ],
+          "answer": 3,
+          "explanation": "Multiply first, then divide."
+        },
+        {
+          "id": "pa-u02-l06-p-new-20",
+          "skill": "context",
+          "prompt": "A lift descends 5 floors each minute for 17 minutes. Find total signed change.",
+          "options": [
+            "-86",
+            "-83",
+            "-85",
+            "-84"
+          ],
+          "answer": 2,
+          "explanation": "Multiply repeated negative change."
+        }
+      ]
+    },
+    "l07": {
+      "practice": [
+        {
+          "id": "pa-u02-l07-p-new-1",
+          "skill": "quotient",
+          "prompt": "Evaluate 16 ÷ (−2).",
+          "options": [
+            "-8",
+            "-7",
+            "-9",
+            "-6"
+          ],
+          "answer": 0,
+          "explanation": "Unlike signs give negative quotient."
+        },
+        {
+          "id": "pa-u02-l07-p-new-2",
+          "skill": "inverse",
+          "prompt": "Which multiplication verifies −16 ÷ (−2) = 8?",
+          "options": [
+            "−8 × (−2) = −16",
+            "8 × 2 = −16",
+            "−16 × 2 = 8",
+            "8 × (−2) = −16"
+          ],
+          "answer": 3,
+          "explanation": "Quotient times divisor equals dividend."
+        },
+        {
+          "id": "pa-u02-l07-p-new-3",
+          "skill": "zero",
+          "prompt": "Compare 0 ÷ 8 and 8 ÷ 0.",
+          "options": [
+            "Both undefined.",
+            "First undefined; second 0.",
+            "First is 0; second undefined.",
+            "Both are 0."
+          ],
+          "answer": 2,
+          "explanation": "A zero divisor is undefined."
+        },
+        {
+          "id": "pa-u02-l07-p-new-4",
+          "skill": "expression",
+          "prompt": "Evaluate −|−16| ÷ 2.",
+          "options": [
+            "-6",
+            "-8",
+            "-7",
+            "-9"
+          ],
+          "answer": 1,
+          "explanation": "Evaluate bars, negate, divide."
+        },
+        {
+          "id": "pa-u02-l07-p-new-5",
+          "skill": "rate",
+          "prompt": "An account loses $16 over 2 equal days. Find average signed daily change in dollars.",
+          "options": [
+            "-8",
+            "-7",
+            "-9",
+            "-6"
+          ],
+          "answer": 0,
+          "explanation": "Divide signed change by number of days."
+        },
+        {
+          "id": "pa-u02-l07-p-new-6",
+          "skill": "quotient",
+          "prompt": "Evaluate 33 ÷ (−3).",
+          "options": [
+            "-12",
+            "-9",
+            "-11",
+            "-10"
+          ],
+          "answer": 2,
+          "explanation": "Unlike signs give negative quotient."
+        },
+        {
+          "id": "pa-u02-l07-p-new-7",
+          "skill": "inverse",
+          "prompt": "Which multiplication verifies −33 ÷ (−3) = 11?",
+          "options": [
+            "−33 × 3 = 11",
+            "11 × (−3) = −33",
+            "−11 × (−3) = −33",
+            "11 × 3 = −33"
+          ],
+          "answer": 1,
+          "explanation": "Quotient times divisor equals dividend."
+        },
+        {
+          "id": "pa-u02-l07-p-new-8",
+          "skill": "zero",
+          "prompt": "Compare 0 ÷ 11 and 11 ÷ 0.",
+          "options": [
+            "First is 0; second undefined.",
+            "Both are 0.",
+            "Both undefined.",
+            "First undefined; second 0."
+          ],
+          "answer": 0,
+          "explanation": "A zero divisor is undefined."
+        },
+        {
+          "id": "pa-u02-l07-p-new-9",
+          "skill": "expression",
+          "prompt": "Evaluate −|−33| ÷ 3.",
+          "options": [
+            "-10",
+            "-12",
+            "-9",
+            "-11"
+          ],
+          "answer": 3,
+          "explanation": "Evaluate bars, negate, divide."
+        },
+        {
+          "id": "pa-u02-l07-p-new-10",
+          "skill": "rate",
+          "prompt": "An account loses $33 over 3 equal days. Find average signed daily change in dollars.",
+          "options": [
+            "-12",
+            "-9",
+            "-11",
+            "-10"
+          ],
+          "answer": 2,
+          "explanation": "Divide signed change by number of days."
+        },
+        {
+          "id": "pa-u02-l07-p-new-11",
+          "skill": "quotient",
+          "prompt": "Evaluate 56 ÷ (−4).",
+          "options": [
+            "-14",
+            "-13",
+            "-15",
+            "-12"
+          ],
+          "answer": 0,
+          "explanation": "Unlike signs give negative quotient."
+        },
+        {
+          "id": "pa-u02-l07-p-new-12",
+          "skill": "inverse",
+          "prompt": "Which multiplication verifies −56 ÷ (−4) = 14?",
+          "options": [
+            "−14 × (−4) = −56",
+            "14 × 4 = −56",
+            "−56 × 4 = 14",
+            "14 × (−4) = −56"
+          ],
+          "answer": 3,
+          "explanation": "Quotient times divisor equals dividend."
+        },
+        {
+          "id": "pa-u02-l07-p-new-13",
+          "skill": "zero",
+          "prompt": "Compare 0 ÷ 14 and 14 ÷ 0.",
+          "options": [
+            "Both undefined.",
+            "First undefined; second 0.",
+            "First is 0; second undefined.",
+            "Both are 0."
+          ],
+          "answer": 2,
+          "explanation": "A zero divisor is undefined."
+        },
+        {
+          "id": "pa-u02-l07-p-new-14",
+          "skill": "expression",
+          "prompt": "Evaluate −|−56| ÷ 4.",
+          "options": [
+            "-12",
+            "-14",
+            "-13",
+            "-15"
+          ],
+          "answer": 1,
+          "explanation": "Evaluate bars, negate, divide."
+        },
+        {
+          "id": "pa-u02-l07-p-new-15",
+          "skill": "rate",
+          "prompt": "An account loses $56 over 4 equal days. Find average signed daily change in dollars.",
+          "options": [
+            "-14",
+            "-13",
+            "-15",
+            "-12"
+          ],
+          "answer": 0,
+          "explanation": "Divide signed change by number of days."
+        },
+        {
+          "id": "pa-u02-l07-p-new-16",
+          "skill": "quotient",
+          "prompt": "Evaluate 85 ÷ (−5).",
+          "options": [
+            "-18",
+            "-15",
+            "-17",
+            "-16"
+          ],
+          "answer": 2,
+          "explanation": "Unlike signs give negative quotient."
+        },
+        {
+          "id": "pa-u02-l07-p-new-17",
+          "skill": "inverse",
+          "prompt": "Which multiplication verifies −85 ÷ (−5) = 17?",
+          "options": [
+            "−85 × 5 = 17",
+            "17 × (−5) = −85",
+            "−17 × (−5) = −85",
+            "17 × 5 = −85"
+          ],
+          "answer": 1,
+          "explanation": "Quotient times divisor equals dividend."
+        },
+        {
+          "id": "pa-u02-l07-p-new-18",
+          "skill": "zero",
+          "prompt": "Compare 0 ÷ 17 and 17 ÷ 0.",
+          "options": [
+            "First is 0; second undefined.",
+            "Both are 0.",
+            "Both undefined.",
+            "First undefined; second 0."
+          ],
+          "answer": 0,
+          "explanation": "A zero divisor is undefined."
+        },
+        {
+          "id": "pa-u02-l07-p-new-19",
+          "skill": "expression",
+          "prompt": "Evaluate −|−85| ÷ 5.",
+          "options": [
+            "-16",
+            "-18",
+            "-15",
+            "-17"
+          ],
+          "answer": 3,
+          "explanation": "Evaluate bars, negate, divide."
+        },
+        {
+          "id": "pa-u02-l07-p-new-20",
+          "skill": "rate",
+          "prompt": "An account loses $85 over 5 equal days. Find average signed daily change in dollars.",
+          "options": [
+            "-18",
+            "-15",
+            "-17",
+            "-16"
+          ],
+          "answer": 2,
+          "explanation": "Divide signed change by number of days."
+        }
+      ]
+    },
+    "l08": {
+      "practice": [
+        {
+          "id": "pa-u02-l08-p-new-1",
+          "skill": "quadrant",
+          "prompt": "Which quadrant contains (8, 2)?",
+          "options": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "answer": 0,
+          "explanation": "Use the signs of x and y."
+        },
+        {
+          "id": "pa-u02-l08-p-new-2",
+          "skill": "axis",
+          "prompt": "Which axis contains (0, -8)?",
+          "options": [
+            "x-axis",
+            "Both axes",
+            "Neither axis",
+            "y-axis"
+          ],
+          "answer": 3,
+          "explanation": "One coordinate is zero."
+        },
+        {
+          "id": "pa-u02-l08-p-new-3",
+          "skill": "movement",
+          "prompt": "From (−8, 2), move 10 units right and 4 down. Find final point.",
+          "options": [
+            "(2, 2)",
+            "(−8, −2)",
+            "(2, −2)",
+            "(−2, 2)"
+          ],
+          "answer": 2,
+          "explanation": "Add each signed change to its coordinate."
+        },
+        {
+          "id": "pa-u02-l08-p-new-4",
+          "skill": "net-displacement",
+          "prompt": "A point moves from (−8, 2) to (2, −8). Find signed horizontal change.",
+          "options": [
+            "12",
+            "10",
+            "11",
+            "9"
+          ],
+          "answer": 1,
+          "explanation": "Subtract initial x from final x."
+        },
+        {
+          "id": "pa-u02-l08-p-new-5",
+          "skill": "operation-order",
+          "prompt": "Evaluate 16 ÷ (−2) + 2 × 8 − 2.",
+          "options": [
+            "6",
+            "7",
+            "5",
+            "8"
+          ],
+          "answer": 0,
+          "explanation": "Division and multiplication precede addition and subtraction."
+        },
+        {
+          "id": "pa-u02-l08-p-new-6",
+          "skill": "quadrant",
+          "prompt": "Which quadrant contains (-11, 3)?",
+          "options": [
+            "III",
+            "IV",
+            "II",
+            "I"
+          ],
+          "answer": 2,
+          "explanation": "Use the signs of x and y."
+        },
+        {
+          "id": "pa-u02-l08-p-new-7",
+          "skill": "axis",
+          "prompt": "Which axis contains (11, 0)?",
+          "options": [
+            "Neither axis",
+            "x-axis",
+            "y-axis",
+            "Both axes"
+          ],
+          "answer": 1,
+          "explanation": "One coordinate is zero."
+        },
+        {
+          "id": "pa-u02-l08-p-new-8",
+          "skill": "movement",
+          "prompt": "From (−11, 3), move 14 units right and 6 down. Find final point.",
+          "options": [
+            "(3, −3)",
+            "(−3, 3)",
+            "(3, 3)",
+            "(−11, −3)"
+          ],
+          "answer": 0,
+          "explanation": "Add each signed change to its coordinate."
+        },
+        {
+          "id": "pa-u02-l08-p-new-9",
+          "skill": "net-displacement",
+          "prompt": "A point moves from (−11, 3) to (3, −11). Find signed horizontal change.",
+          "options": [
+            "15",
+            "13",
+            "16",
+            "14"
+          ],
+          "answer": 3,
+          "explanation": "Subtract initial x from final x."
+        },
+        {
+          "id": "pa-u02-l08-p-new-10",
+          "skill": "operation-order",
+          "prompt": "Evaluate 33 ÷ (−3) + 2 × 11 − 3.",
+          "options": [
+            "7",
+            "10",
+            "8",
+            "9"
+          ],
+          "answer": 2,
+          "explanation": "Division and multiplication precede addition and subtraction."
+        },
+        {
+          "id": "pa-u02-l08-p-new-11",
+          "skill": "quadrant",
+          "prompt": "Which quadrant contains (-14, -4)?",
+          "options": [
+            "III",
+            "I",
+            "II",
+            "IV"
+          ],
+          "answer": 0,
+          "explanation": "Use the signs of x and y."
+        },
+        {
+          "id": "pa-u02-l08-p-new-12",
+          "skill": "axis",
+          "prompt": "Which axis contains (0, -14)?",
+          "options": [
+            "x-axis",
+            "Both axes",
+            "Neither axis",
+            "y-axis"
+          ],
+          "answer": 3,
+          "explanation": "One coordinate is zero."
+        },
+        {
+          "id": "pa-u02-l08-p-new-13",
+          "skill": "movement",
+          "prompt": "From (−14, 4), move 18 units right and 8 down. Find final point.",
+          "options": [
+            "(4, 4)",
+            "(−14, −4)",
+            "(4, −4)",
+            "(−4, 4)"
+          ],
+          "answer": 2,
+          "explanation": "Add each signed change to its coordinate."
+        },
+        {
+          "id": "pa-u02-l08-p-new-14",
+          "skill": "net-displacement",
+          "prompt": "A point moves from (−14, 4) to (4, −14). Find signed horizontal change.",
+          "options": [
+            "20",
+            "18",
+            "19",
+            "17"
+          ],
+          "answer": 1,
+          "explanation": "Subtract initial x from final x."
+        },
+        {
+          "id": "pa-u02-l08-p-new-15",
+          "skill": "operation-order",
+          "prompt": "Evaluate 56 ÷ (−4) + 2 × 14 − 4.",
+          "options": [
+            "10",
+            "11",
+            "9",
+            "12"
+          ],
+          "answer": 0,
+          "explanation": "Division and multiplication precede addition and subtraction."
+        },
+        {
+          "id": "pa-u02-l08-p-new-16",
+          "skill": "quadrant",
+          "prompt": "Which quadrant contains (17, -5)?",
+          "options": [
+            "II",
+            "III",
+            "IV",
+            "I"
+          ],
+          "answer": 2,
+          "explanation": "Use the signs of x and y."
+        },
+        {
+          "id": "pa-u02-l08-p-new-17",
+          "skill": "axis",
+          "prompt": "Which axis contains (17, 0)?",
+          "options": [
+            "Neither axis",
+            "x-axis",
+            "y-axis",
+            "Both axes"
+          ],
+          "answer": 1,
+          "explanation": "One coordinate is zero."
+        },
+        {
+          "id": "pa-u02-l08-p-new-18",
+          "skill": "movement",
+          "prompt": "From (−17, 5), move 22 units right and 10 down. Find final point.",
+          "options": [
+            "(5, −5)",
+            "(−5, 5)",
+            "(5, 5)",
+            "(−17, −5)"
+          ],
+          "answer": 0,
+          "explanation": "Add each signed change to its coordinate."
+        },
+        {
+          "id": "pa-u02-l08-p-new-19",
+          "skill": "net-displacement",
+          "prompt": "A point moves from (−17, 5) to (5, −17). Find signed horizontal change.",
+          "options": [
+            "23",
+            "21",
+            "24",
+            "22"
+          ],
+          "answer": 3,
+          "explanation": "Subtract initial x from final x."
+        },
+        {
+          "id": "pa-u02-l08-p-new-20",
+          "skill": "operation-order",
+          "prompt": "Evaluate 85 ÷ (−5) + 2 × 17 − 5.",
+          "options": [
+            "11",
+            "14",
+            "12",
+            "13"
+          ],
+          "answer": 2,
+          "explanation": "Division and multiplication precede addition and subtraction."
+        }
+      ]
+    }
+  }
+}
