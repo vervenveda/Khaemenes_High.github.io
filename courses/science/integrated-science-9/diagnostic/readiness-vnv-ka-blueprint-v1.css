@@ -112,7 +112,7 @@ body.ka-science9-readiness .btn{
 }
 body.ka-science9-readiness .btn:hover{background:#42604d;color:#fff8e9}
 body.ka-science9-readiness .btn:disabled{opacity:.55;cursor:not-allowed}
-body.ka-science9-readiness #diagnostic,body.ka-science9-readiness #results{
+body.ka-science9-readiness :is(#diagnostic,#verification),body.ka-science9-readiness #results{
  width:100%;padding:26px 0 45px;background:#f4f0e7;
 }
 body.ka-science9-readiness .app-layout{
@@ -286,25 +286,25 @@ html:root body.ka-science9-readiness .readiness-theme-toggle{
 
 /* Science 9 readiness · single centered assessment surface, no extra CSS file */
 @media screen{
-body.ka-science9-readiness #diagnostic .app-layout{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;max-width:1100px;margin:0 auto}
-body.ka-science9-readiness #diagnostic .question-panel{width:min(100%,880px);max-width:880px;margin:0 auto;text-align:left}
-body.ka-science9-readiness #diagnostic .question-top{align-items:center;gap:12px;flex-wrap:wrap}
-body.ka-science9-readiness #diagnostic .domain-label{color:#57401c;-webkit-text-fill-color:#57401c;font-size:16px;font-weight:400;letter-spacing:.03em}
-body.ka-science9-readiness #diagnostic .pill{color:#4c3920;-webkit-text-fill-color:#4c3920}
-body.ka-science9-readiness #diagnostic .science-readiness-progress{width:100%;margin:16px 0 22px;border:1px solid #b7a581;border-radius:7px;background:#f7f1e5;color:#202724}
-body.ka-science9-readiness #diagnostic .science-readiness-progress>summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:11px 16px;color:#302719;-webkit-text-fill-color:#302719;font:400 16px/1.5 Nunito,Arial,sans-serif;list-style:none}
-body.ka-science9-readiness #diagnostic .science-readiness-progress>summary::-webkit-details-marker{display:none}
-body.ka-science9-readiness #diagnostic .science-readiness-progress[open]>summary{border-bottom:1px solid #b7a581}
-body.ka-science9-readiness #diagnostic .science-readiness-progress-content{padding:16px}
-body.ka-science9-readiness #diagnostic .question-dots{grid-template-columns:repeat(8,minmax(0,1fr));max-width:520px;margin:10px auto 18px}
-body.ka-science9-readiness #diagnostic .dot{min-width:36px;min-height:36px;font-size:16px}
-body.ka-science9-readiness #diagnostic .science-readiness-submit{display:flex;justify-content:center;margin:18px auto 0}
-body.ka-science9-readiness #diagnostic .science-readiness-submit .btn{min-width:200px}
-body.ka-science9-readiness #diagnostic :is(.question-panel h2,.option,.question-top,.notice){color:#202724;-webkit-text-fill-color:#202724}
-body.ka-science9-readiness #diagnostic .question-panel h2{text-align:center;font-size:clamp(24px,3vw,33px)}
-body.ka-science9-readiness #diagnostic .app-nav{justify-content:center;flex-wrap:wrap;gap:14px}
-body.ka-science9-readiness #diagnostic .option{font-size:16px}
-@media(max-width:560px){body.ka-science9-readiness #diagnostic .question-dots{grid-template-columns:repeat(6,minmax(0,1fr))}body.ka-science9-readiness #diagnostic .question-panel{padding:18px}}
+body.ka-science9-readiness :is(#diagnostic,#verification) .app-layout{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;max-width:1100px;margin:0 auto}
+body.ka-science9-readiness :is(#diagnostic,#verification) .question-panel{width:min(100%,880px);max-width:880px;margin:0 auto;text-align:left}
+body.ka-science9-readiness :is(#diagnostic,#verification) .question-top{align-items:center;gap:12px;flex-wrap:wrap}
+body.ka-science9-readiness :is(#diagnostic,#verification) .domain-label{color:#57401c;-webkit-text-fill-color:#57401c;font-size:16px;font-weight:400;letter-spacing:.03em}
+body.ka-science9-readiness :is(#diagnostic,#verification) .pill{color:#4c3920;-webkit-text-fill-color:#4c3920}
+body.ka-science9-readiness :is(#diagnostic,#verification) .science-readiness-progress{width:100%;margin:16px 0 22px;border:1px solid #b7a581;border-radius:7px;background:#f7f1e5;color:#202724}
+body.ka-science9-readiness :is(#diagnostic,#verification) .science-readiness-progress>summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:11px 16px;color:#302719;-webkit-text-fill-color:#302719;font:400 16px/1.5 Nunito,Arial,sans-serif;list-style:none}
+body.ka-science9-readiness :is(#diagnostic,#verification) .science-readiness-progress>summary::-webkit-details-marker{display:none}
+body.ka-science9-readiness :is(#diagnostic,#verification) .science-readiness-progress[open]>summary{border-bottom:1px solid #b7a581}
+body.ka-science9-readiness :is(#diagnostic,#verification) .science-readiness-progress-content{padding:16px}
+body.ka-science9-readiness :is(#diagnostic,#verification) .question-dots{grid-template-columns:repeat(8,minmax(0,1fr));max-width:520px;margin:10px auto 18px}
+body.ka-science9-readiness :is(#diagnostic,#verification) .dot{min-width:36px;min-height:36px;font-size:16px}
+body.ka-science9-readiness :is(#diagnostic,#verification) .science-readiness-submit{display:flex;justify-content:center;margin:18px auto 0}
+body.ka-science9-readiness :is(#diagnostic,#verification) .science-readiness-submit .btn{min-width:200px}
+body.ka-science9-readiness :is(#diagnostic,#verification) :is(.question-panel h2,.option,.question-top,.notice){color:#202724;-webkit-text-fill-color:#202724}
+body.ka-science9-readiness :is(#diagnostic,#verification) .question-panel h2{text-align:center;font-size:clamp(24px,3vw,33px)}
+body.ka-science9-readiness :is(#diagnostic,#verification) .app-nav{justify-content:center;flex-wrap:wrap;gap:14px}
+body.ka-science9-readiness :is(#diagnostic,#verification) .option{font-size:16px}
+@media(max-width:560px){body.ka-science9-readiness :is(#diagnostic,#verification) .question-dots{grid-template-columns:repeat(6,minmax(0,1fr))}body.ka-science9-readiness :is(#diagnostic,#verification) .question-panel{padding:18px}}
 }
 
 /* LP03: readiness-only canonical shell; preserve Unit 00 and academic state. */
@@ -334,13 +334,13 @@ html:root:root body.ka-science9-readiness-assessment .readiness-feature-grid sum
 html:root:root body.ka-science9-readiness-assessment .readiness-learner-details{margin:20px auto}
 html:root:root body.ka-science9-readiness-assessment .readiness-learner-details summary{cursor:pointer}
 html:root:root body.ka-science9-readiness-assessment .readiness-learner-controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding-top:12px;font-size:16px}
-html:root:root body.ka-science9-readiness-assessment #diagnostic{background:#f4f0e7!important;padding:18px 0!important}
-html:root:root body.ka-science9-readiness-assessment #diagnostic .question-panel{width:100%!important;max-width:960px!important;background:#fffdf8!important;color:#202724!important;padding:clamp(18px,3vw,34px)!important}
-html:root:root body.ka-science9-readiness-assessment #diagnostic .option{background:#f7f1e5!important;color:#202724!important;-webkit-text-fill-color:#202724!important;min-height:44px;font-size:16px!important}
-html:root:root body.ka-science9-readiness-assessment #diagnostic .option:has(input:checked){background:#e9dfcb!important;border:2px solid #426b51!important}
-html:root:root body.ka-science9-readiness-assessment #diagnostic .app-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));max-width:540px;margin:18px auto}
-html:root:root body.ka-science9-readiness-assessment #diagnostic .science-readiness-submit{max-width:540px}
-html:root:root body.ka-science9-readiness-assessment #diagnostic .science-readiness-submit .btn{width:100%}
+html:root:root body.ka-science9-readiness-assessment :is(#diagnostic,#verification){background:#f4f0e7!important;padding:18px 0!important}
+html:root:root body.ka-science9-readiness-assessment :is(#diagnostic,#verification) .question-panel{width:100%!important;max-width:960px!important;background:#fffdf8!important;color:#202724!important;padding:clamp(18px,3vw,34px)!important}
+html:root:root body.ka-science9-readiness-assessment :is(#diagnostic,#verification) .option{background:#f7f1e5!important;color:#202724!important;-webkit-text-fill-color:#202724!important;min-height:44px;font-size:16px!important}
+html:root:root body.ka-science9-readiness-assessment :is(#diagnostic,#verification) .option:has(input:checked){background:#e9dfcb!important;border:2px solid #426b51!important}
+html:root:root body.ka-science9-readiness-assessment :is(#diagnostic,#verification) .app-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));max-width:540px;margin:18px auto}
+html:root:root body.ka-science9-readiness-assessment :is(#diagnostic,#verification) .science-readiness-submit{max-width:540px}
+html:root:root body.ka-science9-readiness-assessment :is(#diagnostic,#verification) .science-readiness-submit .btn{width:100%}
 html:root:root body.ka-science9-readiness-assessment .readiness-support{margin:24px auto}
 html:root:root body.ka-science9-readiness-assessment .footer-inner :is(span){font-size:14px!important}
 @media(max-width:600px){html:root:root body.ka-science9-readiness-assessment :is(.readiness-access,.readiness-feature-grid){grid-template-columns:1fr}html:root:root body.ka-science9-readiness-assessment .course-breadcrumb{grid-template-columns:minmax(0,1fr) 44px}html:root:root body.ka-science9-readiness-assessment .course-breadcrumb .wrap{grid-column:1}html:root:root body.ka-science9-readiness-assessment .readiness-theme-toggle{grid-column:2}}
@@ -375,4 +375,14 @@ html:root:root body.ka-science9-readiness-assessment #vnvClassToolsToggle{width:
 html:root:root body.ka-science9-readiness-assessment .readiness-support :is(h2,p){color:#202724!important;-webkit-text-fill-color:#202724!important;opacity:1!important}
 html:root:root body.ka-science9-readiness-assessment .readiness-support p{font-size:16px!important;line-height:1.6!important}
 html:root:root body.ka-science9-readiness-assessment .readiness-support a.btn{background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;border-radius:7px!important}
+}
+
+/* LP03D: safety verification shares the approved readiness layout. */
+@media screen{
+html:root:root body.ka-science9-safety :is(#verification,#results)[hidden],html:root:root body.ka-science9-safety #intro[hidden]{display:none!important}
+html:root:root body.ka-science9-safety .readiness-about .unit-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;margin:20px auto 0}
+html:root:root body.ka-science9-safety #verification .question-dots{grid-template-columns:repeat(5,minmax(0,1fr))}
+html:root:root body.ka-science9-safety #verification .science-readiness-progress:not([open]) .science-readiness-progress-content{display:none}
+html:root:root body.ka-science9-safety #results .review-item{margin:12px auto;max-width:960px}
+@media(max-width:560px){html:root:root body.ka-science9-safety .readiness-about .unit-nav{grid-template-columns:1fr}}
 }
