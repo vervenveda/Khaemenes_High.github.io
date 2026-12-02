@@ -24,7 +24,7 @@ function additionalQuestion(week,skill,n){
   case 6:return q("Find the "+a+"th positive multiple of "+b+".",a*b,"Multiply by the position, starting with the first positive multiple.");
   case 7:{const v=[11,12,13,15,17,21][n];return q("Classify "+v+": enter 1 for prime or 2 for composite.",[11,13,17].includes(v)?1:2,"A prime has exactly two positive factors.");}
   case 8:return q("Evaluate −"+(a*b)+" ÷ "+a+".",-b,"Opposite signs give a negative quotient.");
-  case 9:return q("Evaluate −"+a+" − (−"+b+").",b-a,"Subtracting a negative is adding its opposite.");
+  case 9:return q("Evaluate −"+a+" − (−"+(b+n)+").",b+n-a,"Subtracting a negative is adding its opposite.");
   }break;
  case 2:
   switch(skill){
@@ -40,7 +40,7 @@ function additionalQuestion(week,skill,n){
   case 6:return q("Find the greatest integer x satisfying "+a+"x ≤ "+(a*b)+".",b,"Divide by a positive coefficient; the inequality direction stays the same.");
   case 7:return q("Find the greatest integer x satisfying −"+a+"x ≥ "+(a*b)+".",-b,"Divide by a negative coefficient and reverse the inequality.");
   case 8:return q("What is the constant term in "+a+"x − "+b+"?",-b,"The constant is the signed term without a variable.");
-  case 9:return q("A fixed fee of $"+a+" plus $"+b+" per ticket totals $"+(a+b*4)+". How many tickets?",4,"Subtract the fixed fee, then divide by price per ticket.");
+  case 9:return q("A fixed fee of $"+a+" plus $"+b+" per ticket totals $"+(a+b*(n+2))+". How many tickets?",n+2,"Subtract the fixed fee, then divide by price per ticket.");
   }break;
  case 4:
   switch(skill){
@@ -48,21 +48,21 @@ function additionalQuestion(week,skill,n){
   case 6:return q("A linear table contains (0, "+a+") and (2, "+(a+2*b)+"). Find the coefficient of x in y = mx + c.",b,"Divide change in output by change in input.");
   case 7:return q("A linear table contains (1, "+(a+b)+") and (2, "+(a+2*b)+"). Find c in y = "+b+"x + c.",a,"Substitute a point and subtract the product.");
   case 8:return q("A savings jar starts with $"+a+" and gains $"+b+" each week. Find its balance after 5 weeks.",a+5*b,"Starting value plus rate times elapsed weeks.");
-  case 9:return q("From (−"+a+", "+b+") move "+(a+1)+" units right. Find the new x-coordinate.",1,"Add the horizontal displacement to the original x-coordinate.");
+  case 9:return q("From (−"+a+", "+b+") move "+(a+n+1)+" units right. Find the new x-coordinate.",n+1,"Add the horizontal displacement to the original x-coordinate.");
   }break;
  case 5:
   switch(skill){
-  case 5:return q("A "+a+" m by "+b+" m garden needs flooring. Enter 1 for meters or 2 for square meters.",2,"Area is measured in square units.");
+  case 5:return q("A "+a+" m by "+b+" m garden needs "+(n%2?"edging":"flooring")+". Enter 1 for meters or 2 for square meters.",n%2?1:2,"Perimeter uses linear units; area uses square units.");
   case 6:return q("Convert "+(a*100+35)+" cm to meters.",a+.35,"Divide centimeters by 100.");
   case 7:return q("A rectangle has area "+(a*b)+" square meters and width "+a+" m. Find its length in meters.",b,"Divide area by width.");
   case 8:return q("A scale is 1 cm = "+a+" m. A real path is "+(a*b)+" m. Find its drawing length in centimeters.",b,"Divide real length by meters per centimeter.");
-  case 9:return q("A "+a+" m by "+b+" m rectangle has proposed area "+(a+b)+" square meters. Enter 1 if correct or 2 if incorrect.",a*b===a+b?1:2,"Check the proposed area against length times width.");
+  case 9:return q("A "+a+" m by "+b+" m rectangle has proposed area "+(n%2?a*b:a+b)+" square meters. Enter 1 if correct or 2 if incorrect.",n%2?1:2,"Check the proposed area against length times width.");
   }break;
  case 6:
   switch(skill){
   case 5:return q("Data "+a+", "+a+", "+a+", "+(a+20)+" contain an outlier. Find the mean.",a+5,"Sum all four observations, then divide by four.");
-  case 6:return q("A school survey interviews only "+a+" chess club members about chess. Enter 1 if this establishes whole-school preference or 2 if it does not.",2,"A restricted sample does not establish a population-wide preference.");
-  case 7:return q("In a survey of "+(a+b)+" volunteers, "+a+" prefer art. Enter 1 if this proves all students prefer art or 2 if it does not.",2,"Conclusions must stay within the evidence and sampling limitations.");
+  case 6:return q("A school survey interviews "+a+" students "+(n%2?"randomly selected from the full school roster":"selected only from chess club")+" about chess. Is selection bias a particular concern because only club members were eligible? Enter 1 for no or 2 for yes.",n%2?1:2,"Random selection across the target population reduces selection bias; a restricted club sample may be biased.");
+  case 7:return q("In a survey of "+(a+b)+" volunteers, "+a+" prefer art. Is the claim that "+(n%2?a+" surveyed volunteers prefer art":"all students prefer art")+" supported? Enter 1 for yes or 2 for no.",n%2?1:2,"Conclusions must stay within the evidence and sampling limitations.");
   case 8:return q("Find the median of "+a+", "+(a+2)+", "+(a+5)+", "+(a+9)+".",a+3.5,"Average the middle two values of the ordered data.");
   case 9:return q("A table lists "+a+" red counters, "+b+" blue counters and 4 green counters. How many counters are listed in total?",a+b+4,"Add the frequencies.");
   }break;
