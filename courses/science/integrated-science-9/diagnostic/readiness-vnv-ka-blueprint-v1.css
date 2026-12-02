@@ -386,3 +386,24 @@ html:root:root body.ka-science9-safety #verification .science-readiness-progress
 html:root:root body.ka-science9-safety #results .review-item{margin:12px auto;max-width:960px}
 @media(max-width:560px){html:root:root body.ka-science9-safety .readiness-about .unit-nav{grid-template-columns:1fr}}
 }
+
+/* LP03E — record page, shared Academy shell, printable academic evidence. */
+@media screen{
+html:root:root body.ka-science9-record .science-record-sheet{width:min(calc(100% - 32px),1100px)!important;max-width:1100px!important;margin:24px auto!important;padding:clamp(18px,3vw,32px)!important;background:#fffdf8!important;color:#202724!important;border:1px solid #cdbf9f!important;border-radius:7px!important}
+html:root:root body.ka-science9-record .science-record-sheet>h2{text-align:center;font-size:24px!important;color:#202724!important}
+html:root:root body.ka-science9-record .record-about{text-align:center;margin:12px auto 24px;color:#202724!important;font-size:16px!important}
+html:root:root body.ka-science9-record .record-disclosure{margin:12px 0;padding:16px;border:1px solid #cdbf9f;border-radius:7px;background:#f4f0e7!important;color:#202724!important}
+html:root:root body.ka-science9-record .record-disclosure>summary{cursor:pointer;font-size:18px!important;text-align:center;color:#202724!important}
+html:root:root body.ka-science9-record .record-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+html:root:root body.ka-science9-record .record-card{min-width:0;border:1px solid #cdbf9f!important;border-radius:7px!important;background:#fffdf8!important;padding:16px!important;text-align:left}
+html:root:root body.ka-science9-record .record-card :is(span,strong),html:root:root body.ka-science9-record .record-disclosure :is(p,.signature-line){color:#202724!important;-webkit-text-fill-color:#202724!important;font-size:16px!important;font-weight:400!important}
+html:root:root body.ka-science9-record .lesson-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:24px auto 0}
+@media(max-width:560px){html:root:root body.ka-science9-record :is(.record-grid,.lesson-actions){grid-template-columns:1fr}}
+}
+@media print{
+body.ka-science9-record :is(.readiness-title,.readiness-learner-details,#vnvHeaderAutoPopulate,#vnv333NetworkTicker,#vnvTickerAutoPopulate,#vnvClassToolsToolbar,#vnvEcosystemUtilityDock,#vnvEcosystemDockToggle,#vnv-global-support){display:none!important}
+body.ka-science9-record .science-record-sheet{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;color:#202724!important;background:white!important}
+body.ka-science9-record .record-disclosure{break-inside:avoid}
+body.ka-science9-record .record-disclosure::details-content{content-visibility:visible!important;height:auto!important}
+body.ka-science9-record .record-disclosure>summary{list-style:none}
+}
