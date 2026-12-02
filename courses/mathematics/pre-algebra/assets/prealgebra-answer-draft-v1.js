@@ -4,6 +4,7 @@
 const lesson=window.LESSON_DATA,map=window.UNIT_MAP_FALLBACK,host=document.getElementById("questionList");
 const unit=Number(map?.unit?.number);
 if(!lesson?.id||!Array.isArray(lesson.questions)||!host||!(unit>=2&&unit<=13))return;
+if(window.KhaemenesPreAlgebraWriterBridge?.active(unit,lesson.id))return; // Versioned controller owns drafts when bound.
 // Course learner ID is the authority for this course's local drafts.
 function learnerScope(){
  try{
