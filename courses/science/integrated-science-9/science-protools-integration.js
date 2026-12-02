@@ -20,7 +20,8 @@
 
   if (!evidenceRelevant && !labRelevant && !atlasRelevant) return;
 
-  const host = document.querySelector("article.lesson-page")
+  const host = document.getElementById("unit00ResearchSlot")
+    || document.querySelector("article.lesson-page")
     || document.querySelector("main article")
     || document.querySelector("main .unit-shell")
     || document.querySelector("main");
