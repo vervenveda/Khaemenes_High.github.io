@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Science 9 · Isolated visual inspection</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f0e7;color:#243038;font:400 16px/1.6 Nunito,Arial,sans-serif}header,footer{text-align:center;background:#243038;color:#fff8e9;padding:22px 16px}h1{font:400 clamp(30px,5vw,55px)/1.2 Cinzel,Georgia,serif;margin:8px 0}main{max-width:1440px;margin:auto;padding:16px}nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px auto}button{font:inherit;background:#243038;color:#fff8e9;border:1px solid #cdbf9f;border-radius:7px;padding:8px 16px;cursor:pointer}button[aria-pressed=true]{outline:3px solid #b8995c;outline-offset:2px}iframe{display:block;width:100%;height:82vh;border:1px solid #cdbf9f;border-radius:7px;background:#fffdf8}p{text-align:center}footer{font-size:14px}
+</style></head><body><header><p>Khaemenes Academy</p><h1>Science 9 · Visual Inspection</h1><p>Read-only demonstration · No learner records or mastery changes</p></header><main><nav id="units" aria-label="Select unit"></nav><p id="status" role="status">Choose a unit.</p><iframe id="preview" title="Isolated unit landing page" sandbox="" referrerpolicy="no-referrer"></iframe></main><footer>Inspection only · Production academic gates remain in force</footer>
+<script>
+"use strict";
+const inventory=Object.freeze({"01":"units/unit-01/index.html","02":"units/unit-02/index.html","03":"units/unit-03/index.html","04":"units/unit-04/index.html","05":"units/unit-05/index.html","06":"units/unit-06/index.html"});
+const nav=document.getElementById("units"),frame=document.getElementById("preview"),status=document.getElementById("status");let generation=0;
+async function inspect(unit){
+ if(!Object.hasOwn(inventory,unit))return;
+ const token=++generation;frame.removeAttribute("srcdoc");status.textContent="Loading Unit "+unit+" source…";
+ for(const button of nav.children)button.setAttribute("aria-pressed",String(button.dataset.unit===unit));
+ try{
+  const url=new URL(inventory[unit],location.href);
+  const response=await fetch(url,{credentials:"omit",cache:"no-store",redirect:"error"});
+  if(!response.ok)throw Error("Source unavailable");
+  const source=await response.text();if(token!==generation)return;
+  const doc=new DOMParser().parseFromString(source,"text/html");
+  if(!doc.querySelector("body.ka-science-unit-index")||!doc.querySelector("main .unit-hero")||!doc.querySelector("#unitCompletionStatus"))throw Error("Unexpected source structure");
+  doc.querySelectorAll("script,iframe,object,embed,base,meta[http-equiv],form,link:not([rel=stylesheet])").forEach(n=>n.remove());
+  for(const node of doc.querySelectorAll("*")){
+   for(const attr of [...node.attributes])if(/^on/i.test(attr.name)||["srcdoc","action","formaction","target","ping","srcset"].includes(attr.name.toLowerCase()))node.removeAttribute(attr.name);
+   if(node.matches("a")){node.removeAttribute("href");node.setAttribute("aria-disabled","true")}
+   if(node.matches("button,input,select,textarea"))node.setAttribute("disabled","");
+  }
+  for(const node of doc.querySelectorAll("link[rel=stylesheet],img[src]")){
+   const attr=node.matches("link")?"href":"src",value=node.getAttribute(attr);
+   try{const resolved=new URL(value,url);if(resolved.protocol!=="https:"||resolved.origin!==location.origin){node.remove();continue}node.setAttribute(attr,resolved.href)}catch{node.remove()}
+  }
+  const csp=doc.createElement("meta");csp.httpEquiv="Content-Security-Policy";csp.content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline' https://vervenveda.com; img-src https://vervenveda.com data:; font-src https://vervenveda.com; connect-src 'none'; form-action 'none'; base-uri 'none'";doc.head.prepend(csp);
+  const note=doc.createElement("p");note.textContent="Inspection only — static source; live progress, navigation, shared chrome and dynamic resources are not mounted.";note.style.cssText="text-align:center;padding:12px;color:#243038;background:#fffdf8";doc.body.prepend(note);
+  frame.srcdoc="<!doctype html>"+doc.documentElement.outerHTML;status.textContent="Unit "+unit+" loaded · static visual proof only.";
+ }catch(error){if(token===generation)status.textContent="Inspection unavailable: "+error.message}
+}
+for(const unit of Object.keys(inventory)){const button=document.createElement("button");button.type="button";button.dataset.unit=unit;button.textContent="Unit "+unit;button.addEventListener("click",()=>inspect(unit));nav.append(button)}
+const initial=new URLSearchParams(location.search).get("unit")||"02";if(Object.hasOwn(inventory,initial))inspect(initial);else status.textContent="Invalid unit selection. Choose Unit 01–06.";
+</script></body></html>
