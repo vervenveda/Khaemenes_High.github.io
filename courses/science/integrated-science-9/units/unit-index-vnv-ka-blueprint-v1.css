@@ -202,3 +202,10 @@ html:root:root body.ka-science-lp04a .footer .footer-inner span{font-size:14px!i
 @media(max-width:800px){html:root:root body.ka-science-lp04a .unit-actions{grid-template-columns:1fr!important}}
 @media(max-width:600px){html:root:root body.ka-science-lp04a .readiness-access{grid-template-columns:1fr!important}}
 }
+
+/* LP04A shell proof: edge-to-edge footer and matched collapsed controls. */
+@media screen{
+html:root:root body.ka-science-lp04a>footer.footer{box-sizing:border-box!important;width:100%!important;max-width:none!important;margin: auto 0 0!important;border-radius:0!important}
+html:root:root body.ka-science-lp04a #vnvClassToolsToggle,html:root:root body.ka-science-lp04a #vnvEcosystemDockToggle[aria-expanded="false"]{box-sizing:border-box!important;width:72px!important;min-width:72px!important;max-width:72px!important;height:44px!important;min-height:44px!important;max-height:44px!important;border-radius:7px!important}
+html:root:root body.ka-science-lp04a #vnvClassToolsToolbar{left:max(12px,env(safe-area-inset-left))!important;bottom:max(12px,env(safe-area-inset-bottom))!important}
+}
