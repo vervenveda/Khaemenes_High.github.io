@@ -363,3 +363,26 @@ html:root:root body.ka-science9-unit00-lesson #khaeHighFormativeEvidence{
 html:root:root body.ka-science9-unit00-lesson #khaeHighFormativeEvidence .khae-high-formative-heading{max-width:none!important}
 html:root:root body.ka-science9-unit00-lesson .lesson-section{box-sizing:border-box!important}
 }
+
+/* LP03L — native instructional disclosures. Existing curriculum and workspaces remain in DOM. */
+@media screen{
+html:root:root body.ka-science9-unit00-lesson .ka-stage-disclosure{box-sizing:border-box;width:100%;max-width:1040px;margin:16px auto!important;border:1px solid #cdbf9f!important;border-radius:7px!important;background:#fffdf8!important;scroll-margin-top:130px}
+html:root:root body.ka-science9-unit00-lesson .ka-stage-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:18px 22px;cursor:pointer;list-style:none;border-radius:7px;background:#243038!important;color:#fff8e9!important}
+html:root:root body.ka-science9-unit00-lesson .ka-stage-summary::-webkit-details-marker{display:none}
+html:root:root body.ka-science9-unit00-lesson .ka-stage-summary::after{content:"+";flex:0 0 24px;text-align:center;font:400 24px/1 Nunito,Arial,sans-serif;color:#fff8e9}
+html:root:root body.ka-science9-unit00-lesson .ka-stage-disclosure[open]>.ka-stage-summary::after{content:"−"}
+html:root:root body.ka-science9-unit00-lesson .ka-stage-summary:focus-visible{outline:3px solid #b8995c;outline-offset:3px}
+html:root:root body.ka-science9-unit00-lesson .ka-stage-label{display:grid;gap:5px;min-width:0}
+html:root:root body.ka-science9-unit00-lesson .ka-stage-summary :is(.ka-lesson-stage-eyebrow,.ka-lesson-stage-title,.ka-lesson-stage-summary){color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;text-align:left!important}
+html:root:root body.ka-science9-unit00-lesson .ka-stage-summary .ka-lesson-stage-title{font-size:24px!important}
+html:root:root body.ka-science9-unit00-lesson .ka-stage-summary .ka-lesson-stage-summary{font-size:16px!important}
+html:root:root body.ka-science9-unit00-lesson .ka-stage-content{padding:0 clamp(8px,2vw,20px) 12px}
+html:root:root body.ka-science9-unit00-lesson .ka-evidence-disclosure #khaeHighFormativeEvidence{margin:12px auto!important}
+@media(max-width:480px){html:root:root body.ka-science9-unit00-lesson .ka-stage-summary{padding:14px 12px}}
+}
+@media print{
+body.ka-science9-unit00-lesson .ka-stage-disclosure{border:0!important;margin:0!important;padding:0!important}
+body.ka-science9-unit00-lesson .ka-stage-summary{list-style:none;break-after:avoid;color:#202724!important;background:transparent!important}
+body.ka-science9-unit00-lesson .ka-stage-summary::marker{content:""}
+body.ka-science9-unit00-lesson .ka-stage-summary::after{display:none!important}
+}
