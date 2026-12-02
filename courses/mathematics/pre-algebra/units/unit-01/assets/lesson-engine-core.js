@@ -1198,5 +1198,6 @@
     recordContinueLearning();
   }
 
+  if(controlled())window.KhaemenesPreAlgebraControlledRecord=Object.freeze({async refresh(record){progress=clone(record);normalizeProgress();persistenceHealthy=true;renderRecord();renderCompletionChecklist();renderNavigation();},failed(){persistenceHealthy=false;renderNavigation();}});
   init();
 })();
