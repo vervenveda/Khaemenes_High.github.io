@@ -48,3 +48,27 @@
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 })();
+/* LP03L: presentation-only navigation and print support for native lesson accordions. */
+(()=>{
+ function init(){
+  if(!document.body.classList.contains("ka-science9-unit00-lesson"))return;
+  const stages=[...document.querySelectorAll("details.ka-stage-disclosure")];
+  if(!stages.length)return;
+  function reveal(hash){
+   const stage=stages.find(s=>"#"+s.id===hash);
+   if(stage)stage.open=true;
+  }
+  document.querySelectorAll(".ka-lesson-roadmap a[href^='#']").forEach(a=>a.addEventListener("click",()=>reveal(a.hash)));
+  window.addEventListener("hashchange",()=>reveal(location.hash));reveal(location.hash);
+  let printState=null;
+  window.addEventListener("beforeprint",()=>{
+   if(printState===null)printState=stages.map(s=>s.open);
+   stages.forEach(s=>s.open=true);
+  });
+  window.addEventListener("afterprint",()=>{
+   if(printState===null)return;
+   stages.forEach((s,i)=>s.open=printState[i]);printState=null;
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
