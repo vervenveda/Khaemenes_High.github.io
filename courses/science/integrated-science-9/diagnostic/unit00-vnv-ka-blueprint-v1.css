@@ -101,3 +101,24 @@ html:root:root body.ka-science9-unit00 .day-grid .day-card:last-child{grid-colum
 html:root:root body.ka-science9-unit00 .task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:650px){html:root:root body.ka-science9-unit00 :is(.requirement-grid,.day-grid,.task-grid,.readiness-about .unit-nav){grid-template-columns:1fr}}
 }
+
+/* LP03K — landing page only: primary learning pathway and independent resource panels. */
+@media screen{
+html:root:root body.ka-science9-unit00 main> :is(.readiness-about,.readiness-learner-details,.unit00-disclosure){box-sizing:border-box!important;width:min(calc(100% - 32px),1200px)!important;max-width:1200px!important;margin:20px auto!important;background:#fffdf8!important;color:#202724!important;padding:clamp(16px,3vw,30px)!important}
+html:root:root body.ka-science9-unit00 main> .unit00-disclosure>summary{font-size:24px!important;line-height:1.4!important;color:#202724!important;-webkit-text-fill-color:#202724!important;text-align:left!important;padding:12px 8px!important}
+html:root:root body.ka-science9-unit00 .unit00-disclosure :is(.section-head,.unit-progress-card,.day-card,.task-card,.requirement){background:#fffdf8!important;color:#202724!important}
+html:root:root body.ka-science9-unit00 .unit00-disclosure :is(.section-head,.unit-progress-card,.day-card,.task-card,.requirement) :is(p,h2,h3,strong,span){color:#202724!important;-webkit-text-fill-color:#202724!important}
+html:root:root body.ka-science9-unit00 .unit00-disclosure .requirement[data-complete="true"]{background:#e7f0e5!important;border-color:#426b51!important}
+html:root:root body.ka-science9-unit00 .day-card{display:flex!important;flex-direction:column!important;min-width:0;padding:22px!important}
+html:root:root body.ka-science9-unit00 .day-card .open-label{display:block!important;margin-top:auto;padding:10px;border-radius:7px;background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;text-align:center}
+html:root:root body.ka-science9-unit00 .task-card{display:flex!important;flex-direction:column!important;min-width:0}
+html:root:root body.ka-science9-unit00 .task-card>a.btn{margin-top:auto}
+html:root:root body.ka-science9-unit00 :is(#kaGrade09AssessmentMentors,#scienceProtoolsDock){box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0!important;background:#fffdf8!important;color:#202724!important;border:0!important;padding:12px!important}
+html:root:root body.ka-science9-unit00 :is(#kaGrade09AssessmentMentors,#scienceProtoolsDock) :is(h2,h3,p,strong,span,b){color:#202724!important;-webkit-text-fill-color:#202724!important;font-weight:400!important}
+html:root:root body.ka-science9-unit00 :is(#kaGrade09AssessmentMentors .ka-g9-mentor-card,#scienceProtoolsDock .science-protool-card,#scienceProtoolsDock .science-protools-flow){background:#f4f0e7!important;color:#202724!important;border:1px solid #cdbf9f!important;border-radius:7px!important;min-width:0}
+html:root:root body.ka-science9-unit00 #kaGrade09AssessmentMentors .ka-g9-mentor-card a{background:#243038!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;border:1px solid #243038!important}
+html:root:root body.ka-science9-unit00 #scienceProtoolsDock .science-protool-card{min-height:0!important;padding:18px!important}
+html:root:root body.ka-science9-unit00 #scienceProtoolsDock .science-protool-card :is(strong,span){font-size:16px!important;line-height:1.6!important}
+html:root:root body.ka-science9-unit00 #vnvHeaderAutoPopulate :is(.vnv-header-logo,.vnv-header-menu-button){box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;flex:0 0 44px!important;border-radius:7px!important}
+@media(max-width:650px){html:root:root body.ka-science9-unit00 :is(.requirement-grid,.day-grid,.task-grid,.ka-g9-mentor-grid,.science-protools-grid){grid-template-columns:minmax(0,1fr)!important}}
+}
