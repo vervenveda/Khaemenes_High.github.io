@@ -407,3 +407,18 @@ body.ka-science9-record .record-disclosure{break-inside:avoid}
 body.ka-science9-record .record-disclosure::details-content{content-visibility:visible!important;height:auto!important}
 body.ka-science9-record .record-disclosure>summary{list-style:none}
 }
+
+/* LP03F/G — Unit 00 agreement and portfolio forms, shared record blueprint. */
+@media screen{
+html:root:root body.ka-science9-unit-form .unit-form-checklist{display:grid;gap:10px;margin:16px 0 0}
+html:root:root body.ka-science9-unit-form .check-row{display:flex;align-items:flex-start;gap:12px;padding:14px!important;margin:0!important;background:#fffdf8!important;border:1px solid #cdbf9f!important;border-radius:7px!important;color:#202724!important;font-size:16px!important;line-height:1.6!important}
+html:root:root body.ka-science9-unit-form .check-row :is(span,strong){color:#202724!important;-webkit-text-fill-color:#202724!important;font-size:16px!important;font-weight:400!important}
+html:root:root body.ka-science9-unit-form .check-row input{flex:0 0 auto;width:20px;height:20px;accent-color:#243038;margin-top:3px}
+html:root:root body.ka-science9-unit-form .form-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+html:root:root body.ka-science9-unit-form .form-grid label{display:grid;gap:8px;min-width:0;color:#202724!important;font-size:16px!important}
+html:root:root body.ka-science9-unit-form .form-grid .full,html:root:root body.ka-science9-unit-form .portfolio-form .form-grid label{grid-column:1/-1}
+html:root:root body.ka-science9-unit-form .form-grid :is(input,select,textarea){box-sizing:border-box;width:100%;min-width:0;min-height:44px;background:#fffdf8!important;color:#202724!important;-webkit-text-fill-color:#202724!important;border:1px solid #b9a77e!important;border-radius:7px!important;padding:10px 12px;font-size:16px!important}
+html:root:root body.ka-science9-unit-form .form-grid textarea{min-height:110px;resize:vertical}
+html:root:root body.ka-science9-unit-form .form-grid :is(input,textarea)::placeholder{color:#47544b!important;opacity:1}
+@media(max-width:560px){html:root:root body.ka-science9-unit-form .form-grid{grid-template-columns:1fr}}
+}
