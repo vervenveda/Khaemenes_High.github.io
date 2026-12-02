@@ -202,10 +202,12 @@
    const items=checklistItems();
    return items.length>0&&items.every(([key,,mode])=>itemComplete(key,mode));
  }
- function setManual(key,value){
+ async function setManual(key,value){
    const entry=ITEMS.find(x=>x[0]===key);
    if(!entry||entry[2]!=="manual")return;
-   const p=ensureProgress(),id=lessonId();
+   const id=lessonId(),unit=Number(window.UNIT_MAP_FALLBACK?.unit?.number),bridge=window.KhaemenesPreAlgebraWriterBridge;
+   if(bridge?.active(unit,id)){try{await bridge.patch(unit,id,"sectionChecks",{[key]:Boolean(value)});}catch(error){console.warn("Checklist evidence not verified",error);const msg=document.getElementById("scoreMessage");if(msg)msg.textContent="Checklist update could not be verified. Retry before continuing.";}renderChecklist();gateNext();return;}
+   const p=ensureProgress();
    p[MANUAL_KEY][id][key]=Boolean(value);
    writeProgress(p);renderChecklist();gateNext();
  }
