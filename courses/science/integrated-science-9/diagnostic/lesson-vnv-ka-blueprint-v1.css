@@ -349,3 +349,17 @@ html:root:root body.ka-science9-unit00-lesson #vnvClassToolsPanel[hidden]{displa
 html:root:root body.ka-science9-unit00-lesson .footer-inner span{font-size:14px!important}
 @media(max-width:480px){html:root:root body.ka-science9-unit00-lesson .lesson-actions{grid-template-columns:1fr}}
 }
+
+/* LP03J — Unit 00 visual proof: match controls and evidence to lesson sections. */
+@media screen{
+html:root:root body.ka-science9-unit00-lesson #vnvHeaderAutoPopulate :is(.vnv-header-logo,.vnv-header-menu-button){
+ box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;flex:0 0 44px!important;border-radius:7px!important;
+}
+html:root:root body.ka-science9-unit00-lesson #vnvHeaderAutoPopulate .vnv-header-logo{font-size:24px!important}
+html:root:root body.ka-science9-unit00-lesson:has(#vnvHeaderAutoPopulate .vnv-header-menu-button) :is(#vnvEcosystemMenuButton,#vnvEnrichedMenuButton,#khaeLocalEcosystemToggle){display:none!important}
+html:root:root body.ka-science9-unit00-lesson #khaeHighFormativeEvidence{
+ box-sizing:border-box!important;width:min(100%,1040px)!important;max-width:1040px!important;margin:18px auto!important;padding:clamp(22px,3vw,40px)!important;
+}
+html:root:root body.ka-science9-unit00-lesson #khaeHighFormativeEvidence .khae-high-formative-heading{max-width:none!important}
+html:root:root body.ka-science9-unit00-lesson .lesson-section{box-sizing:border-box!important}
+}
