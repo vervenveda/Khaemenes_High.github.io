@@ -327,21 +327,8 @@ window.LESSON_DATA = {
   "id": "l01",
   "number": 1,
   "title": "Integers in Context",
-  "objectives": [
-    "Define an integer and distinguish positive integers, negative integers, and zero.",
-    "Translate real-world situations into signed integer values.",
-    "Explain what zero means relative to a stated reference point.",
-    "Interpret the sign and magnitude of an integer in context.",
-    "Check whether a signed-number statement is reasonable for the situation."
-  ],
-  "vocab_ids": [
-    "integer",
-    "positive-integer",
-    "negative-integer",
-    "zero",
-    "opposite",
-    "absolute-value"
-  ],
+  "objectives": ["Define integers and distinguish positive integers, negative integers, and zero.","Place integers accurately on a number line.","Translate real-world situations, including rises, falls, credits, debts, and positions above or below a reference, into signed integers.","Explain zero as a reference point and why it is neither positive nor negative.","Interpret sign and magnitude in context and check whether a signed-number statement is reasonable."],
+  "vocab_ids": ["integer","positive-integer","negative-integer","zero","number-line","origin","signed-change","opposite","absolute-value"],
   "warmup": {
     "prompt": "A thermometer reads 4°F below zero. What integer represents the temperature?",
     "answer": "−4",
@@ -682,7 +669,7 @@ window.UNIT_MAP_FALLBACK = {
     "big_ideas": [
       "An integer's sign communicates direction or position relative to a reference point.",
       "Opposites have equal absolute value because they are equally distant from zero.",
-      "Integer operations can be justified with number lines, zero pairs, patterns, and context.",
+      "Integer operations can be justified with number lines, zero pairs, patterns, inverse relationships, and context.",
       "Subtraction can be understood as adding the opposite.",
       "Coordinates and signed change connect integer reasoning to graphs, finance, science, weather, and movement."
     ],
@@ -694,13 +681,14 @@ window.UNIT_MAP_FALLBACK = {
     {
       "id": "l01",
       "number": 1,
-      "title": "Integers in Context & on the Number Line",
+      "title": "Integers in Context",
       "duration": "50–65 minutes",
       "objectives": [
-        "Interpret positive and negative integers in real contexts.",
+        "Define integers and distinguish positive integers, negative integers, and zero.",
         "Place integers accurately on a number line.",
-        "Identify zero as a reference point rather than a positive or negative value.",
-        "Translate words such as rise, fall, credit, debt, above, and below into signed numbers."
+        "Translate real-world situations, including rises, falls, credits, debts, and positions above or below a reference, into signed integers.",
+        "Explain zero as a reference point and why it is neither positive nor negative.",
+        "Interpret sign and magnitude in context and check whether a signed-number statement is reasonable."
       ],
       "vocab_ids": [
         "integer",
@@ -709,41 +697,49 @@ window.UNIT_MAP_FALLBACK = {
         "zero",
         "number-line",
         "origin",
-        "signed-change"
+        "signed-change",
+        "opposite",
+        "absolute-value"
       ],
       "file": "lessons/lesson-01-integers-in-context.html"
     },
     {
       "id": "l02",
       "number": 2,
-      "title": "Opposites, Absolute Value & Distance",
+      "title": "Opposites & Absolute Value",
       "duration": "50–65 minutes",
       "objectives": [
-        "Identify opposites and additive inverses.",
-        "Interpret absolute value as distance from zero.",
-        "Find distance between two integer positions.",
-        "Distinguish a signed value from its magnitude."
+        "Identify the opposite or additive inverse of any integer, including zero.",
+        "Explain that nonzero opposites lie the same distance from zero on opposite sides.",
+        "Evaluate absolute-value expressions and distinguish sign from magnitude.",
+        "Find the distance between two integer positions.",
+        "Interpret absolute value and distance in real-world situations."
       ],
       "vocab_ids": [
-        "opposites",
         "absolute-value",
         "distance",
         "additive-inverse",
         "magnitude",
-        "origin"
+        "origin",
+        "opposite",
+        "integer",
+        "zero",
+        "positive-integer",
+        "negative-integer"
       ],
       "file": "lessons/lesson-02-opposites-absolute-value.html"
     },
     {
       "id": "l03",
       "number": 3,
-      "title": "Comparing & Ordering Integers",
+      "title": "Compare & Order Integers",
       "duration": "50–65 minutes",
       "objectives": [
-        "Compare integers using <, >, and =.",
-        "Order sets of positive and negative integers.",
-        "Use number-line position to justify comparisons.",
-        "Interpret comparisons correctly in context."
+        "Compare integers using \u003c, >, and =.",
+        "Explain and justify comparisons using number-line position.",
+        "Order positive and negative integers from least to greatest or greatest to least.",
+        "Use absolute value without confusing magnitude with numerical order.",
+        "Interpret comparisons correctly in temperature, elevation, money, and other signed contexts."
       ],
       "vocab_ids": [
         "greater-than",
@@ -752,67 +748,91 @@ window.UNIT_MAP_FALLBACK = {
         "absolute-value",
         "magnitude",
         "elevation",
-        "balance"
+        "balance",
+        "integer",
+        "positive-integer",
+        "negative-integer",
+        "zero",
+        "inequality"
       ],
       "file": "lessons/lesson-03-compare-order-integers.html"
     },
     {
       "id": "l04",
       "number": 4,
-      "title": "Adding Integers with Models & Meaning",
+      "title": "Adding Integers",
       "duration": "55–70 minutes",
       "objectives": [
-        "Add integers using number-line movement.",
-        "Use zero pairs to model sums with unlike signs.",
+        "Add integers with the same sign and explain why the sign is preserved.",
+        "Add integers with different signs by comparing magnitudes.",
+        "Model integer addition using number-line movement and zero pairs.",
+        "Use additive inverses to recognize sums of zero.",
         "Select and justify an efficient addition strategy.",
-        "Interpret integer sums as combined changes or positions."
+        "Solve and check real-world problems involving combined signed changes or positions."
       ],
       "vocab_ids": [
         "sum",
         "zero-pair",
         "signed-change",
         "additive-inverse",
-        "net-change"
+        "net-change",
+        "integer",
+        "positive-integer",
+        "negative-integer",
+        "zero",
+        "absolute-value",
+        "opposite"
       ],
       "file": "lessons/lesson-04-adding-integers.html"
     },
     {
       "id": "l05",
       "number": 5,
-      "title": "Subtracting Integers: Add the Opposite",
+      "title": "Subtracting Integers",
       "duration": "55–70 minutes",
       "objectives": [
-        "Rewrite subtraction as addition of the opposite.",
-        "Subtract integers accurately using models and rules.",
-        "Interpret subtraction as change or distance.",
-        "Identify and correct common sign errors."
+        "Rewrite subtraction of an integer as addition of its opposite.",
+        "Subtract positive and negative integers accurately using models and rules.",
+        "Model subtraction on a number line and interpret signed differences as change or, using magnitude, as distance.",
+        "Distinguish subtraction from simply comparing magnitudes.",
+        "Identify and correct common sign errors.",
+        "Solve and verify real-world problems involving signed differences and changes."
       ],
       "vocab_ids": [
         "difference",
         "additive-inverse",
-        "opposites",
+        "subtraction",
         "signed-change",
-        "distance"
+        "distance",
+        "integer",
+        "opposite",
+        "absolute-value"
       ],
       "file": "lessons/lesson-05-subtracting-integers.html"
     },
     {
       "id": "l06",
       "number": 6,
-      "title": "Multiplying Integers",
-      "duration": "55–70 minutes",
+      "title": "Multiplying & Dividing Integers",
+      "duration": "60–75 minutes",
       "objectives": [
-        "Multiply integers accurately using sign rules.",
-        "Explain multiplication sign rules using patterns and repeated signed change.",
-        "Use zero, one, and negative one structurally.",
-        "Solve contextual problems involving repeated gains, losses, and rates."
+        "Multiply integers with like and unlike signs accurately.",
+        "Divide integers with like and unlike signs accurately.",
+        "Explain the sign rules using patterns, repeated signed change, and inverse relationships.",
+        "Use zero, one, and negative one structurally when multiplying or dividing signed values.",
+        "Evaluate mixed integer expressions involving absolute value, multiplication, and division.",
+        "Solve and verify real-world problems involving repeated signed rates and equal sharing."
       ],
       "vocab_ids": [
+        "integer",
+        "positive-integer",
+        "negative-integer",
+        "absolute-value",
         "product",
         "quotient",
-        "magnitude",
-        "signed-change",
-        "net-change"
+        "factor",
+        "multiplication",
+        "division"
       ],
       "file": "lessons/lesson-06-multiply-divide-integers.html"
     },
@@ -822,22 +842,25 @@ window.UNIT_MAP_FALLBACK = {
       "title": "Dividing Integers",
       "duration": "55–70 minutes",
       "objectives": [
-        "Divide integers accurately using sign rules.",
-        "Use multiplication as an inverse check for integer division.",
-        "Explain why division by zero is undefined.",
-        "Solve contextual problems involving signed rates and equal sharing."
+        "Divide integers with like and unlike signs accurately.",
+        "Explain quotient signs by connecting division to multiplication.",
+        "Verify each integer quotient with the inverse relationship: quotient × divisor = dividend.",
+        "Distinguish zero divided by a nonzero integer from division by zero.",
+        "Evaluate signed division expressions involving absolute value, negatives outside grouping symbols, and simple equations.",
+        "Model real-world signed rates, equal intervals, equal groups, money changes, temperature changes, and elevation changes with integer division."
       ],
       "vocab_ids": [
-        "coordinate-plane",
-        "x-axis",
-        "y-axis",
-        "quadrant",
-        "ordered-pair",
-        "origin",
-        "signed-change",
-        "distance"
+        "integer",
+        "positive-integer",
+        "negative-integer",
+        "absolute-value",
+        "quotient",
+        "dividend",
+        "divisor",
+        "division"
       ],
-      "file": "lessons/lesson-07-coordinate-plane-signed-change.html"
+      "file": "lessons/lesson-07-coordinate-plane-signed-change.html",
+      "file_note": "Legacy filename retained for compatibility; the live lesson content is Dividing Integers."
     },
     {
       "id": "l08",
@@ -845,21 +868,31 @@ window.UNIT_MAP_FALLBACK = {
       "title": "Coordinate Plane & Multi-Step Integer Applications",
       "duration": "60–75 minutes",
       "objectives": [
-        "Plot and interpret ordered pairs in all four quadrants.",
-        "Describe horizontal and vertical signed change.",
-        "Evaluate multi-step expressions using all four integer operations.",
-        "Model and solve multi-stage contextual and coordinate problems."
+        "Plot and interpret ordered pairs in all four quadrants and on the axes, including positive, negative, and zero coordinates.",
+        "Describe horizontal and vertical signed movement using integer change.",
+        "Choose the correct integer operation for a contextual or coordinate problem.",
+        "Evaluate multi-step integer expressions using all four operations and the correct order of operations.",
+        "Model and solve multi-stage contextual and coordinate problems.",
+        "Check answers for sign, magnitude, units, and contextual reasonableness.",
+        "Explain a coordinate mission or signed-change model using complete mathematical sentences."
       ],
       "vocab_ids": [
-        "net-change",
-        "balance",
-        "elevation",
+        "coordinate-plane",
+        "x-axis",
+        "y-axis",
+        "quadrant",
+        "ordered-pair",
+        "x-coordinate",
+        "y-coordinate",
+        "origin",
         "signed-change",
+        "net-change",
         "sum",
         "difference",
         "product",
         "quotient",
-        "magnitude"
+        "magnitude",
+        "integer"
       ],
       "file": "lessons/lesson-08-multi-step-integer-applications.html"
     }
@@ -869,29 +902,40 @@ window.UNIT_MAP_FALLBACK = {
       "id": "foundation",
       "title": "Foundation Practice",
       "file": "practice/foundation.html",
-      "description": "Scaffolded integer models, number lines, hints, and smaller steps."
+      "description": "Scaffolded integer models, number lines, hints, and smaller steps.",
+      "questions": 20,
+      "threshold": 80,
+      "hints": true
     },
     {
       "id": "core",
       "title": "Core Practice",
       "file": "practice/core.html",
-      "description": "Complete unit-level practice across all integer skills."
+      "description": "Complete unit-level practice across all integer skills.",
+      "questions": 20,
+      "threshold": 80,
+      "hints": false
     },
     {
       "id": "extended",
       "title": "Extended Practice",
       "file": "practice/extended.html",
-      "description": "Unfamiliar contexts, counterexamples, coordinate reasoning, and multi-step challenges."
+      "description": "Unfamiliar contexts, counterexamples, coordinate reasoning, and multi-step challenges.",
+      "questions": 20,
+      "threshold": 80,
+      "hints": false
     }
   ],
   "assessment": {
     "title": "Unit 2 Mastery Check",
     "file": "assessment/mastery-check.html",
     "threshold": 80,
-    "questions": 24,
+    "questions": 25,
     "version": "2.0",
     "evidence_model": "domain + skill + item outcome; learner-facing result stays local",
-    "program_signal": "privacy-safe curriculum-quality summary generated locally; no transmission is implemented in this unit"
+    "program_signal": "privacy-safe curriculum-quality summary generated locally; no transmission is implemented in this unit",
+    "pass_count": 20,
+    "scoring_note": "The existing 25-question official unit mastery check requires 20 correct for 80% mastery. Historical learner results are unchanged."
   },
   "project": {
     "title": "Signed Data Investigation",
@@ -907,6 +951,22 @@ window.UNIT_MAP_FALLBACK = {
       "file": "family-guide.html"
     }
   ],
+  "print_resources": {
+    "hub": "worksheets/index.html",
+    "lesson_worksheets": [
+      "worksheets/lesson-01-worksheet.html",
+      "worksheets/lesson-02-worksheet.html",
+      "worksheets/lesson-03-worksheet.html",
+      "worksheets/lesson-04-worksheet.html",
+      "worksheets/lesson-05-worksheet.html",
+      "worksheets/lesson-06-worksheet.html",
+      "worksheets/lesson-07-worksheet.html",
+      "worksheets/lesson-08-worksheet.html"
+    ],
+    "cumulative_review": "worksheets/unit-02-cumulative-review.html",
+    "project_planner": "worksheets/signed-data-investigation-planner.html",
+    "teacher_answer_key": "worksheets/teacher-answer-key.html"
+  },
   "integrated_learning": {
     "status": "introduced",
     "project": "projects/signed-data-investigation.html",
@@ -953,6 +1013,14 @@ window.UNIT_MAP_FALLBACK = {
     ],
     "privacy": "Gateway record is local unless deliberately exported. Program signal excludes parent choice and family note.",
     "routing_status": "advisory-v1; shared preparatory/acceleration destinations to be connected at course level"
+  },
+  "support_resources": {
+    "teacher_guide": "teacher-guide.html",
+    "family_guide": "family-guide.html",
+    "standards_map": "standards-map.json",
+    "vocabulary": "vocabulary.json",
+    "project": "projects/signed-data-investigation.html",
+    "print_center": "worksheets/index.html"
   }
 };
 
@@ -1010,7 +1078,7 @@ window.VOCAB_FALLBACK = {
     {
       "id": "opposites",
       "en": "opposites",
-      "definition": "Two numbers the same distance from zero on opposite sides.",
+      "definition": "Numbers whose sum is zero; nonzero opposites lie the same distance from zero on opposite sides. Zero is its own opposite.",
       "es": "opuestos",
       "fr": "opposés",
       "ar": "عددان متعاكسان",
@@ -1217,11 +1285,92 @@ window.VOCAB_FALLBACK = {
     {
       "id": "opposite",
       "en": "opposite",
-      "definition": "A number the same distance from zero as another number but on the other side of zero.",
+      "definition": "The additive inverse of a number: the same distance from zero in the opposite direction. Zero is its own opposite.",
       "es": "opuesto",
       "fr": "opposé",
       "ar": "المعاكس",
       "pt": "oposto"
+    },
+    {
+      "id": "inequality",
+      "en": "inequality",
+      "definition": "A mathematical statement that compares quantities using symbols such as \u003c or >.",
+      "es": "desigualdad",
+      "fr": "inégalité",
+      "ar": "متباينة",
+      "pt": "desigualdade"
+    },
+    {
+      "id": "subtraction",
+      "en": "subtraction",
+      "definition": "An operation that finds a difference; with integers, subtracting a number is equivalent to adding its opposite.",
+      "es": "resta",
+      "fr": "soustraction",
+      "ar": "الطرح",
+      "pt": "subtração"
+    },
+    {
+      "id": "factor",
+      "en": "factor",
+      "definition": "A number or quantity being multiplied by another number or quantity.",
+      "es": "factor",
+      "fr": "facteur",
+      "ar": "عامل",
+      "pt": "fator"
+    },
+    {
+      "id": "multiplication",
+      "en": "multiplication",
+      "definition": "An operation that combines equal groups or scales one quantity by another; with integers, the signs of the factors determine the sign of the product.",
+      "es": "multiplicación",
+      "fr": "multiplication",
+      "ar": "الضرب",
+      "pt": "multiplicação"
+    },
+    {
+      "id": "dividend",
+      "en": "dividend",
+      "definition": "The quantity being divided in a division expression.",
+      "es": "dividendo",
+      "fr": "dividende",
+      "ar": "المقسوم",
+      "pt": "dividendo"
+    },
+    {
+      "id": "divisor",
+      "en": "divisor",
+      "definition": "The nonzero quantity by which another quantity is divided.",
+      "es": "divisor",
+      "fr": "diviseur",
+      "ar": "المقسوم عليه",
+      "pt": "divisor"
+    },
+    {
+      "id": "division",
+      "en": "division",
+      "definition": "An operation that separates a quantity into equal groups or determines a rate; division is the inverse of multiplication.",
+      "es": "división",
+      "fr": "division",
+      "ar": "القسمة",
+      "pt": "divisão"
+    },
+    {
+      "id": "x-coordinate",
+      "en": "x-coordinate",
+      "definition": "The first value in an ordered pair; it gives horizontal position.",
+      "es": "coordenada x",
+      "fr": "coordonnée x",
+      "ar": "الإحداثي السيني",
+      "pt": "coordenada x"
+    },
+    {
+      "id": "y-coordinate",
+      "en": "y-coordinate",
+      "definition": "The second value in an ordered pair; it gives vertical position.",
+      "es": "coordenada y",
+      "fr": "coordonnée y",
+      "ar": "الإحداثي الصادي",
+      "pt": "coordenada y"
     }
   ]
 };
