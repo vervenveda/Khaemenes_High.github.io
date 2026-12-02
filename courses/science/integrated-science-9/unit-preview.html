@@ -5,7 +5,7 @@ body{display:flex;flex-direction:column;min-height:100dvh}main{flex:1;width:100%
 </style></head><body data-canonical-header-owner="true"><div id="inspectionChrome" hidden></div><header id="inspectionHero"><p>Khaemenes Academy</p><h1>Science 9 · Visual Inspection</h1><p>Read-only demonstration · No learner records or mastery changes</p></header><main><nav id="units" aria-label="Select unit"></nav><p id="status" role="status">Choose a unit.</p><iframe id="preview" title="Isolated unit landing page" sandbox="" referrerpolicy="no-referrer"></iframe></main><footer>Inspection only · Production academic gates remain in force</footer>
 <script>
 "use strict";
-const inventory=Object.freeze({"01":"units/unit-01/index.html","02":"units/unit-02/index.html","03":"units/unit-03/index.html","04":"units/unit-04/index.html","05":"units/unit-05/index.html","06":"units/unit-06/index.html"});
+const inventory=Object.freeze({"01":"units/unit-01/index.html","02":"units/unit-02/index.html","03":"units/unit-03/index.html","04":"units/unit-04/index.html","05":"units/unit-05/index.html","06":"units/unit-06/index.html","07":"units/unit-07/index.html","08":"units/unit-08/index.html","09":"units/unit-09/index.html","10":"units/unit-10/index.html","11":"units/unit-11/index.html","12":"units/unit-12/index.html"});
 const nav=document.getElementById("units"),frame=document.getElementById("preview"),status=document.getElementById("status");let generation=0;
 async function inspect(unit){
  if(!Object.hasOwn(inventory,unit))return;
@@ -34,7 +34,7 @@ async function inspect(unit){
  }catch(error){if(token===generation)status.textContent="Inspection unavailable: "+error.message}
 }
 for(const unit of Object.keys(inventory)){const button=document.createElement("button");button.type="button";button.dataset.unit=unit;button.textContent="Unit "+unit;button.addEventListener("click",()=>inspect(unit));nav.append(button)}
-const initial=new URLSearchParams(location.search).get("unit")||"02";if(Object.hasOwn(inventory,initial))inspect(initial);else status.textContent="Invalid unit selection. Choose Unit 01–06.";
+const initial=new URLSearchParams(location.search).get("unit")||"02";if(Object.hasOwn(inventory,initial))inspect(initial);else status.textContent="Invalid unit selection. Choose Unit 01–12.";
 </script><script>
 window.KhaemenesClassToolsConfigV1=Object.freeze({id:"high-school-science-landing",match:()=>true,toggleLabel:"Tools",ariaLabel:"Science inspection tools",tools:[{type:"action",label:"Overview",action:"overview"},{type:"action",label:"Reset",action:"reset"},{type:"link",label:"Course",href:"./"},{type:"link",label:"Student",href:"/Khaemenes_High.github.io/grades/grade-09/student-profile/"},{type:"action",label:"Translate",action:"translate"},{type:"help",label:"Help"}],actions:{overview:()=>document.getElementById("units").scrollIntoView(),reset:()=>document.querySelector("#units [aria-pressed=true]")?.click(),translate:()=>document.querySelector("#vnvHeaderAutoPopulate [data-vnv-language-slot] select")?.focus()},help:{title:"Visual inspection",paragraphs:["Only the outer navigation shell is live. The isolated unit frame is read-only; academic scripts are not executed."]}});
 </script>
