@@ -334,3 +334,18 @@ html:root:root body.ka-science9-lesson .lesson-actions{
  body.ka-science9-lesson .ka-lesson-stage{break-after:avoid!important;border-top:1px solid #888}
  body.ka-science9-lesson .lesson-section{break-inside:auto!important}
 }
+
+@media screen{
+html:root:root body.ka-science9-unit00-lesson #vnvHeaderAutoPopulate{background:#f4f0e7!important;border-top:0!important;color:#202724!important}
+html:root:root body.ka-science9-unit00-lesson #vnvHeaderAutoPopulate .vnv-header-inner{min-height:43px!important;padding:5px 11px!important}
+html:root:root body.ka-science9-unit00-lesson #vnvHeaderAutoPopulate :is(.vnv-header-title,.vnv-header-subtitle){color:#202724!important;-webkit-text-fill-color:#202724!important;font-size:16px!important}
+html:root:root body.ka-science9-unit00-lesson .lesson-learner-details{margin:0 auto 20px;padding:16px;background:#fffdf8!important;color:#202724!important;border:1px solid #cdbf9f;border-radius:7px;text-align:center}
+html:root:root body.ka-science9-unit00-lesson .lesson-learner-details summary{cursor:pointer;font-size:16px}
+html:root:root body.ka-science9-unit00-lesson .readiness-learner-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px}
+html:root:root body.ka-science9-unit00-lesson .lesson-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+html:root:root body.ka-science9-unit00-lesson #vnvClassToolsToolbar{background:transparent!important;border:0!important;box-shadow:none!important}
+html:root:root body.ka-science9-unit00-lesson #vnvClassToolsToolbar:has(>#vnvClassToolsToggle[aria-expanded="false"]){width:72px!important}
+html:root:root body.ka-science9-unit00-lesson #vnvClassToolsPanel[hidden]{display:none!important}
+html:root:root body.ka-science9-unit00-lesson .footer-inner span{font-size:14px!important}
+@media(max-width:480px){html:root:root body.ka-science9-unit00-lesson .lesson-actions{grid-template-columns:1fr}}
+}
