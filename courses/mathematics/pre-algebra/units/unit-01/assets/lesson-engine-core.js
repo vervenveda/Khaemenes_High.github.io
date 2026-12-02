@@ -103,7 +103,15 @@
     progress.reviewedLessons = [...reviewed];
   }
 
+  const writerBridge=()=>window.KhaemenesPreAlgebraWriterBridge;
+  const controlled=()=>!!writerBridge()?.active(1,lesson.id);
+  async function patchControlled(field,value){
+    try{progress=await writerBridge().patch(1,lesson.id,field,value);normalizeProgress();persistenceHealthy=true;}
+    catch(error){persistenceHealthy=false;console.warn("Controlled evidence write rejected",error);}
+    return persistenceHealthy;
+  }
   function saveProgress() {
+    if(controlled()){persistenceHealthy=false;return false;}
     normalizeProgress();
     if(window.KhaemenesPreAlgebraLessonV2){try{const stored=JSON.parse(localStorage.getItem(PROGRESS_KEY)||"null");if(stored?.sectionChecks)progress.sectionChecks=stored.sectionChecks;if(stored?.lessonNotes&&typeof stored.lessonNotes==="object")progress.lessonNotes=stored.lessonNotes;if(stored?.quickChecks&&typeof stored.quickChecks==="object")progress.quickChecks=stored.quickChecks;}catch{}}
     persistenceHealthy=saveJSON(PROGRESS_KEY, progress);
@@ -195,9 +203,10 @@
     if(summary) setTimeout(()=>summary.focus({preventScroll:true}),350);
   }
 
-  function setManualChecklistItem(key, checked) {
+  async function setManualChecklistItem(key, checked) {
     const item=CHECKLIST_ITEMS.find(entry=>entry.key===key);
     if(!item || item.mode!=="manual") return;
+    if(controlled()){await patchControlled("sectionChecks",{[key]:Boolean(checked)});renderCompletionChecklist();renderNavigation();return;}
     if(!progress.sectionChecks[lesson.id] || typeof progress.sectionChecks[lesson.id]!=="object"){
       progress.sectionChecks[lesson.id]={};
     }
@@ -588,7 +597,7 @@
       </article>`).join("");
   }
 
-  function checkQuick(index) {
+  async function checkQuick(index) {
     const check = lesson.quick_checks?.[index];
     const feedback = $(`#quick-feedback-${index}`);
     if (!Number.isInteger(index) || !check || !feedback) return;
@@ -601,6 +610,7 @@
       return;
     }
     const correct = Number(selected.value) === check.answer;
+    if(controlled()){await patchControlled("quickChecks",{[index]:correct});feedback.className=`feedback ${correct?"correct":"incorrect"}`;feedback.textContent=`${correct?"Correct.":"Try again."} ${check.explanation||""}${persistenceHealthy?"":" Evidence could not be verified as saved."}`;renderCompletionChecklist();renderNavigation();return;}
     try {
       const raw = localStorage.getItem(PROGRESS_KEY);
       const current = raw === null ? clone(progress) : JSON.parse(raw);
@@ -663,8 +673,9 @@
     if (panel) panel.textContent = lesson.pathways?.[pathway] || "";
   }
 
-  function selectPathway(pathway) {
+  async function selectPathway(pathway) {
     if (!validPathway(pathway)) return;
+    if(controlled()){await patchControlled("pathway",pathway);renderPathways();return;}
     progress.pathway = pathway;
     saveProgress();
     renderPathways();
@@ -741,6 +752,7 @@
   }
 
   function savePracticeDraft() {
+    if(controlled())return; // Versioned form controller owns answers when installed.
     const draft = {};
     (lesson.questions || []).forEach((_, index) => {
       const selected = document.querySelector(`input[name="q${index}"]:checked`);
@@ -769,6 +781,7 @@
   }
 
   function scorePractice() {
+    if(controlled())return; // Versioned form controller owns submission when installed.
     const questions = lesson.questions || [];
     if (!questions.length) {
       setMessage("#scoreMessage", "No practice questions are available.");
@@ -827,6 +840,7 @@
   }
 
   function resetPractice() {
+    if(controlled())return; // Versioned form controller owns reset when installed.
     $$('#questionList input[type="radio"]').forEach(input => { input.checked = false; });
     $$(".feedback", $("#questionList") || document).forEach(feedback => {
       feedback.hidden = true;
@@ -867,8 +881,9 @@
     if (reflection) reflection.value = progress.reflections[lesson.id] || "";
   }
 
-  function toggleReviewed() {
+  async function toggleReviewed() {
     const reviewed = progress.reviewedLessons.includes(lesson.id);
+    if(controlled()){await patchControlled("reviewedLessons",!reviewed);renderRecord();renderCompletionChecklist();renderNavigation();return;}
     progress.reviewedLessons = reviewed
       ? progress.reviewedLessons.filter(id => id !== lesson.id)
       : [...progress.reviewedLessons, lesson.id];
@@ -885,9 +900,10 @@
     if (notes) notes.value = typeof progress.lessonNotes?.[lesson.id] === "string" ? progress.lessonNotes[lesson.id] : "";
   }
 
-  function saveNotes() {
+  async function saveNotes() {
     const notes = notesField();
     if (!notes) return;
+    if(controlled()){await patchControlled("lessonNotes",notes.value.trim());setMessage("#notesMessage",persistenceHealthy?"Guided notes saved in this browser.":"Guided notes could not be verified as saved. Copy your notes before leaving and retry.");renderCompletionChecklist();renderNavigation();return;}
     try {
       const raw = localStorage.getItem(PROGRESS_KEY);
       const current = raw === null ? clone(progress) : JSON.parse(raw);
@@ -911,9 +927,10 @@
     renderNavigation();
   }
 
-  function saveReflection() {
+  async function saveReflection() {
     const field = $("#reflection");
     if (!field) return;
+    if(controlled()){await patchControlled("reflections",field.value.trim());setMessage("#reflectionMessage",persistenceHealthy?"Reflection saved in this browser.":"Reflection could not be verified as saved.");renderCompletionChecklist();renderNavigation();return;}
     progress.reflections[lesson.id] = field.value.trim();
     saveProgress();
     setMessage("#reflectionMessage", "Reflection saved in this browser.");
