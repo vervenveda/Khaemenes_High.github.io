@@ -10,7 +10,7 @@
   const context = `${title} ${path} ${bodyText}`;
 
   // Independent assessment surfaces stay free of research/editorial assistance.
-  if (/readiness-diagnostic|safety-verification|mastery-quiz|unit-assessment|midterm|final-exam|exam/.test(path)) return;
+  if (/readiness-diagnostic|safety-verification|student-record|mastery-quiz|unit-assessment|midterm|final-exam|exam/.test(path)) return;
   if (/independent attempt/.test(context) && /quiz|assessment/.test(context)) return;
   if (document.querySelector("#scienceProtoolsDock")) return;
 
