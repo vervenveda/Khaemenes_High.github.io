@@ -16,23 +16,7 @@ function choose(){
  const id=safeLegacyId(raw.trim());if(!id){window.alert("Invalid legacy learner ID; no record was changed.");return false}
  try{sessionStorage.setItem(LEGACY_ACTIVE,id);window.location.reload();return true}catch{window.alert("Browser session storage is unavailable; no record was changed.");return false}
 }
-function recoverLegacy(){
- window.alert("Historical Unit 00 records remain preserved. Direct academic recovery is paused pending reviewed reconciliation.");return false;
- /*
- const target=key();if(!target){window.alert("Select an Academy learner first, or use legacy recovery if no Academy profile is available.");return false}
- try{
-  const raw=localStorage.getItem(ORIGINAL);
-  if(!raw){window.alert("No earlier shared Unit 00 record was found on this browser.");return false}
-  if(localStorage.getItem(target)!==null){window.alert("This learner already has a Unit 00 record. No data was changed.");return false}
-  const parsed=JSON.parse(raw);if(!parsed||typeof parsed!=="object"||Array.isArray(parsed)){window.alert("Legacy record format is invalid; nothing was changed.");return false}
-  const blob=new Blob([raw],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="KH-SCI9-U00-legacy-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
-  const label=academyProfile()?.name||active();
-  if(!window.confirm("A backup download was requested. Continue only if the preserved shared-browser Unit 00 record belongs to '"+label+"'. The original will remain untouched."))return false;
-  localStorage.setItem(target,raw);window.location.reload();return true;
- }catch{window.alert("Recovery was not completed. Original records remain unchanged.");return false}
- */
-}
+function recoverLegacy(){window.alert("Historical Unit 00 records remain preserved. Direct academic recovery is paused pending reviewed reconciliation.");return false;}
 function guard(){
  const academy=academyProfile(),id=active();
  if(id){
@@ -165,7 +149,7 @@ document.addEventListener("DOMContentLoaded",guard);
     const set=new Set(state.completedPages);
     if(set.has(id))set.delete(id);else set.add(id);
     state.completedPages=[...set];
-    save();
+    if(!save())return;
     toast(set.has(id)?"Lesson marked complete.":"Lesson completion removed.");
   }
 
@@ -211,7 +195,7 @@ document.addEventListener("DOMContentLoaded",guard);
       studentName:$("#agreementName")?.value.trim()||"",
       date:$("#agreementDate")?.value||new Date().toISOString().slice(0,10)
     };
-    save();
+    if(!save())return;
     toast("Safety agreement recorded locally.");
   }
 
@@ -228,7 +212,7 @@ document.addEventListener("DOMContentLoaded",guard);
       goal:$("#scienceGoal")?.value.trim()||"",
       date:new Date().toISOString().slice(0,10)
     };
-    save();
+    if(!save())return;
     toast("Science portfolio setup recorded.");
   }
 
