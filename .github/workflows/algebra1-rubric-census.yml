@@ -1,0 +1,26 @@
+name: Algebra I curriculum rubric census
+on:
+  pull_request:
+    paths:
+      - 'courses/mathematics/algebra-1/**'
+      - 'courses/mathematics/assets/math-rubric-contract-v1.js'
+      - 'tools/audit-algebra1-rubric-census.mjs'
+      - '.github/workflows/algebra1-rubric-census.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/audit-algebra1-rubric-census.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: algebra1-rubric-census
+          path: reports/algebra1-rubric-census.json
+          if-no-files-found: warn
