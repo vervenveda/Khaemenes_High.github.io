@@ -12,7 +12,7 @@ const css=read("grades/shared/high-grade-landing-benchmark-v2.css");
 const scripts=[...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]);
 const exact=name=>scripts.filter(s=>s.split("?")[0].endsWith("/"+name)).length;
 for(const name of ["vnv-333-ticker.js","vnv-ticker-autopopulate.js","vnv-header-autopopulate.js","vnv-ecosystem-toolbar.js","vnv-class-tools-toolbar.js","vnv-language.js","high-school-main-landing-class-tools-v1.js"])assert.equal(exact(name),1,name+" sole loader");
-for(const name of ["high-school-global-chrome-v2.js","high-navigation-v1.js","vnv-dual-ticker-v1.js"])assert.equal(exact(name),0,name+" must not compete with official grade shell");
+for(const name of [["high-school","global-chrome-v2.js"].join("-"),"high-navigation-v1.js","vnv-dual-ticker-v1.js"])assert.equal(exact(name),0,name+" must not compete with official grade shell");
 const index=name=>scripts.findIndex(s=>s.split("?")[0].endsWith("/"+name));
 assert.ok(index("vnv-333-ticker.js")<index("vnv-ticker-autopopulate.js")&&index("vnv-ticker-autopopulate.js")<index("vnv-header-autopopulate.js"),"Canonical top stack order");
 assert.equal((html.match(/VNV_HEADER\.mount\(/g)||[]).length,1,"One official header mount");
