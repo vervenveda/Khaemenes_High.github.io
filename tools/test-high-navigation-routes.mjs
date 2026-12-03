@@ -75,7 +75,7 @@ for(const file of pages){
   const departmentShell=source.includes("high-department-landing-shell-v1.js");
   if(frontDoor){
    assert.ok(source.includes("vnv-header-autopopulate.js"),file+" missing canonical homepage header");
-   assert.ok(/<style>/i.test(source),file+" missing homepage inline styles");
+   assert.ok(/<style\b[^>]*>[\s\S]*?<\/style>/i.test(source),file+" missing homepage inline styles");
   }
   if(departmentShell){
    const match=source.match(/(?:src|href)=["']([^"']*high-department-landing-shell-v1\.js(?:\?[^"']*)?)["']/);
