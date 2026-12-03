@@ -120,9 +120,11 @@
   function assessmentPassed(){return assessmentEvidencePassed(state.assessment,"assessment")}
   function nextAssessmentEvidence(prior,field,score,total){
     if(!validPair(score,total,field))return null;
-    const previous=prior?.passed===true?bestEvidence(prior,field):null;
+    const candidate=bestEvidence(prior,field);
+    const previous=candidate&&(prior?.passed===true||5*candidate.score<4*candidate.total)?candidate:null;
     const best=previous&&previous.score*total>score*previous.total?previous:{score,total};
-    return {bestScore:best.score,bestTotal:best.total,bestPercent:Math.round(100*best.score/best.total),passed:5*best.score>=4*best.total};
+    const historicalReview=prior?.historicalReview??(prior?.attempts>0&&prior.bestTotal===undefined?{score:prior.score,total:prior.total,bestScore:prior.bestScore,bestPercent:prior.bestPercent,passed:prior.passed,lastFormId:prior.lastFormId}:null);
+    return {bestScore:best.score,bestTotal:best.total,bestPercent:Math.round(100*best.score/best.total),passed:5*best.score>=4*best.total,...(historicalReview?{historicalReview}:{})};
   }
   function microscopyPassed(){return !!state.microscopy.passed&&Number(state.microscopy.bestScore||state.microscopy.score||0)>=5}
   function verificationPassed(){const v=state.verification||{};return !!v.complete&&Number(v.modelScore)>=32&&Number(v.cr1Score)>=16&&Number(v.cr2Score)>=16}
