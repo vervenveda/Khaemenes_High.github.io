@@ -4,7 +4,7 @@ const allowed=()=>!!KEY&&SCOPE?.key?.()===KEY&&window.KhaemenesUnit02?.identityS
 if(!allowed())return;
 if(!MC||BANK.length<FORM_COUNT){console.error("Monte Carlo assessment unavailable",MC?.audit?.(BANK));return}
 const SESSION=MC.openSession(MC_KEY,BANK,{kind:FIELD,count:FORM_COUNT,sourceQuotas:{quiz:10,assessment:15}}),QUESTIONS=MC.materialize(BANK,SESSION),responses=MC.getResponses(MC_KEY,SESSION.id);
-let answers=QUESTIONS.map(q=>Number.isInteger(Number(responses[q.id]))?Number(responses[q.id]):null),current=0,activitySnapshot=localStorage.getItem(KEY);
+let answers=QUESTIONS.map(q=>Number.isInteger(responses[q.id])&&responses[q.id]>=0&&responses[q.id]<q.options.length?responses[q.id]:null),current=0,activitySnapshot=localStorage.getItem(KEY);
 const $=(s,p=document)=>p.querySelector(s),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}}
 function saveResult(score,domains){const state=load(),prior=state[FIELD]||{attempts:0,bestScore:0},attempt=(Number(prior.attempts)||0)+1,evidence=window.KhaemenesUnit02.nextAssessmentEvidence(prior,FIELD,score,FORM_COUNT);if(!evidence)return false;const passed=evidence.passed;state[FIELD]={...prior,...evidence,score,lastScore:score,total:FORM_COUNT,attempts:attempt,lastCompletedAt:new Date().toISOString(),domainResults:domains,lastFormId:SESSION.id,bankSize:BANK.length};if(passed&&!prior.passed)state[FIELD].firstPassedAt=new Date().toISOString();state.updatedAt=new Date().toISOString();if(!allowed()||!window.KhaemenesUnit02.saveState(state))return false;activitySnapshot=localStorage.getItem(KEY);return true}
