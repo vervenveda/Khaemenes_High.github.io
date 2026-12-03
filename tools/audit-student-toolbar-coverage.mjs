@@ -16,6 +16,32 @@ function walk(dir){
     records.push({page:rel,course:rel.split("/").slice(0,3).join("/"),studentFacing,status:studentFacing?toolbarStatus(html,rel):"excluded"});
   }
 }
+// Guard exact exceptional surfaces against accidental reclassification.
+const inspectionPaths=Array.from({length:6},(_,i)=>"courses/mathematics/algebra-1/units/unit-01/inspection/lesson-0"+(i+1)+"-blueprint.html");
+for(const file of inspectionPaths){
+  if(!fs.existsSync(file))continue; // removal of a retired specimen is permitted
+  const html=fs.readFileSync(file,"utf8");
+  if(isStudentFacing(file,html))throw new Error("Inspection boundary changed: "+file);
+  if(!isStudentFacing(file,html.replace("Blueprint inspection only","Active lesson")))throw new Error("Inspection exclusion must not hide an active lesson: "+file);
+}
+const alias="courses/electives/fine-arts-visual-studio/index.html";
+if(fs.existsSync(alias)){
+  const html=fs.readFileSync(alias,"utf8");
+  if(isStudentFacing(alias,html)||!isStudentFacing(alias,html.replace('http-equiv="refresh"','data-disabled-refresh="true"')))throw new Error("Fine Arts redirect boundary changed");
+  for(const dest of ["courses/electives/art-101/index.html","courses/electives/art-201/index.html"]){
+    const src=fs.readFileSync(dest,"utf8");
+    if(!isStudentFacing(dest,src)||toolbarStatus(src,dest)==="uncovered")throw new Error("Art destination must retain toolbar coverage: "+dest);
+  }
+}
+const offline="courses/electives/career-professional-studies/offline.html";
+if(fs.existsSync(offline)){
+  const html=fs.readFileSync(offline,"utf8");
+  if(isStudentFacing(offline,html)||!isStudentFacing(offline,html.replace("Career Studies · Offline","Career Studies · Course")))throw new Error("Offline recovery boundary changed");
+  for(const dest of ["lessons/index.html","portfolio/index.html","index.html"]){
+    const file=path.posix.join(path.posix.dirname(offline),dest),src=fs.readFileSync(file,"utf8");
+    if(!isStudentFacing(file,src)||toolbarStatus(src,file)==="uncovered")throw new Error("Offline recovery destination must retain toolbar coverage: "+file);
+  }
+}
 walk(root);
 
 const totals={direct:0,shared:0,uncovered:0,excluded:0};
