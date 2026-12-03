@@ -83,7 +83,7 @@
     if(validPair(r.bestScore,r.bestTotal,field))pairs.push({score:r.bestScore,total:r.bestTotal});
     // Old fixed forms stored bestScore without bestTotal. Accept only when
     // the recorded percent agrees and no Monte Carlo form marker exists.
-    if(!r.lastFormId&&r.bestTotal===undefined&&validPair(r.bestScore,r.total,field)&&r.bestPercent===Math.round(100*r.bestScore/r.total))pairs.push({score:r.bestScore,total:r.total});
+    if(!r.lastFormId&&r.bestTotal===undefined&&r.total===(field==="quiz"?20:30)&&validPair(r.bestScore,r.total,field)&&r.bestPercent===Math.round(100*r.bestScore/r.total))pairs.push({score:r.bestScore,total:r.total});
     return pairs.sort((a,b)=>b.score*a.total-a.score*b.total)[0]||null;
   }
   function assessmentEvidencePassed(record,field){const best=bestEvidence(record,field);return record?.passed===true&&!!best&&5*best.score>=4*best.total}
@@ -91,7 +91,7 @@
   function assessmentPassed(){return assessmentEvidencePassed(state.assessment,"assessment")}
   function nextAssessmentEvidence(prior,field,score,total){
     if(!validPair(score,total,field))return null;
-    const previous=bestEvidence(prior,field);
+    const previous=prior?.passed===true?bestEvidence(prior,field):null;
     const best=previous&&previous.score*total>score*previous.total?previous:{score,total};
     return {bestScore:best.score,bestTotal:best.total,bestPercent:Math.round(100*best.score/best.total),passed:5*best.score>=4*best.total};
   }
