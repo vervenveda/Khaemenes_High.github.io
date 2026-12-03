@@ -49,7 +49,14 @@ window.KhaemenesClassToolsConfigV1=Object.freeze({
    /\/Khaemenes_High\.github\.io\/courses\/(mathematics|language-arts|science|social-studies|physical-education|electives)\/(?:index\.html)?$/i.test(location.pathname)||
    /\/Khaemenes_High\.github\.io\/courses\/electives\/(art-101|art-201|career-professional-studies|computing-digital-technology|fine-arts-visual-studio|health-wellness-human-development|music-music-theory|psychology-101|world-languages-linguistics)\/(?:index\.html)?$/i.test(location.pathname),
  toggleLabel:"Tools",ariaLabel:(labels[subject]||"High School")+" tools",
- tools:((subject==="science"||subject==="social-studies")&&parts.length<=4&&(parts.length===3||parts[3]==="index.html")?[
+ tools:(subject==="language-arts"&&parts.length<=4&&(parts.length===3||parts[3]==="index.html")?[
+ {type:"link",label:"Student",sub:"Learner profile",href:ROOT+"#student-portal"},
+ {type:"link",label:"Courses",sub:"Course catalog",href:ROOT+"courses/language-arts/#ela-catalog"},
+ {type:"link",label:"Writing",sub:"Writing and research tools",href:ROOT+"courses/language-arts/#tools"},
+ {type:"link",label:"Standards",sub:"Standards and teacher resources",href:ROOT+"courses/language-arts/#standards"},
+ {type:"link",label:"Planning",sub:"Assessment and academic planning",href:ROOT+"courses/language-arts/#ela-assessments"},
+ {type:"action",label:"Translate",sub:"Change language",action:"translate"}
+ ]:(subject==="science"||subject==="social-studies")&&parts.length<=4&&(parts.length===3||parts[3]==="index.html")?[
  {type:"link",label:"Student",sub:"Learner profile",href:ROOT+"#student-portal"},
  {type:"link",label:"Courses",sub:"Course catalog",href:ROOT+"courses/"+subject+"/#"+(subject==="science"?"science-catalog":"social-catalog")},
  {type:"link",label:subject==="science"?"Labs":"Inquiry",sub:"Academic pathways",href:ROOT+"courses/"+subject+"/#"+(subject==="science"?"science-labs":"social-inquiry")},
