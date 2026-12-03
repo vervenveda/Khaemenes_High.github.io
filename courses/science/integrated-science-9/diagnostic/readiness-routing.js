@@ -3,7 +3,7 @@
   const contract = window.KhaemenesCourseEntryContract;
   const profile = contract?.readAcademyProfile?.();
   const scoped = key => contract?.scopedKey?.(key, profile) || key;
-  const U00_KEY = scoped("khaemenes_science_u00_v1");
+  const api=window.KhaemenesUnit00;
   const NAIB_KEY = scoped("khaemenes_naib_readiness_science9_v1");
   const ASSESSMENT_ID = "science9-readiness-gateway";
   const ASSESSMENT_VERSION = "2.0";
@@ -17,7 +17,7 @@
     catch { return fallback; }
   };
   const writeJSON = (key, value) => {
-    if (!profile) throw new Error("Select an Academy learner before saving readiness evidence.");
+    if (!profile||!api?.identityStable()) throw new Error("Select an Academy learner before saving readiness evidence.");
     if (contract?.identityRaw?.() !== JSON.stringify(profile.learnerId)) throw new Error("The Academy learner changed.");
     localStorage.setItem(key, JSON.stringify(value));
   };
@@ -96,29 +96,20 @@
     }
   }
 
-  function captureAfterSubmit() {
-    setTimeout(() => {
-      const state = readJSON(U00_KEY, {});
-      const result = state.diagnostic;
-      if (!result || !result.completed) return;
-      const analysis = analyze(result);
-      const record = buildRecord(result, analysis);
-      const history = readJSON(NAIB_KEY, []);
-      history.push(record);
-      writeJSON(NAIB_KEY, history);
-
-      state.readinessRoute = record.route;
-      state.readinessPercent = record.overall_percent;
-      state.readinessProfileUpdatedAt = record.timestamp;
-      state.supportedPathway = record.route === "unit_0_refresher";
-      writeJSON(U00_KEY, state);
-      renderRouting(record);
-    }, 0);
+  function captureAfterSubmit(event) {
+    const result=event.detail;
+    if(!api?.identityStable()||!api.validDiagnostic(result))return;
+    const current=api.loadState()?.diagnostic;
+    if(JSON.stringify(current)!==JSON.stringify(result))return;
+    const analysis=analyze(result),record=buildRecord(result,analysis);
+    const history=readJSON(NAIB_KEY,[]);
+    if(!Array.isArray(history))return;
+    if(!api.saveState({readinessRoute:record.route,readinessPercent:record.overall_percent,readinessProfileUpdatedAt:record.timestamp,supportedPathway:record.route==="unit_0_refresher"}))return;
+    try{writeJSON(NAIB_KEY,[...history,record]);renderRouting(record)}catch{api.toast("Readiness score saved; routing history could not be saved.")}
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    const submit = $("#submitButton");
-    if (submit) submit.addEventListener("click", captureAfterSubmit);
+    document.addEventListener("science9-readiness-saved",captureAfterSubmit);
 
     const history = readJSON(NAIB_KEY, []);
     const latest = history[history.length - 1];
