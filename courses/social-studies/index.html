@@ -325,6 +325,24 @@ body[data-social-studies-department-shell="v1"] .feature-grid>.course-feature{di
 body[data-social-studies-department-shell="v1"] .feature-grid>.course-feature>button{box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:44px!important;height:auto;padding:8px 10px!important;border:1px solid #243038!important;border-radius:7px!important;background:#243038!important;color:#fff8e9!important;font:400 16px/1.25 "Brandon Grotesque",Nunito,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important;overflow-wrap:anywhere;width:100%;margin-top:auto!important}
 body[data-social-studies-department-shell="v1"] .feature-grid>.course-feature>p{margin-bottom:16px}
 }
+
+/* HS-DL01: department presentation only; canonical VNV components own behavior. */
+@media screen {
+html:root body[data-high-subject-shell="true"]{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+html:root body[data-high-subject-shell="true"]>main{flex:1 0 auto;display:flex;flex-direction:column;min-width:0}
+html:root body[data-high-subject-shell="true"] :is(main>footer,body>footer){margin-top:auto;flex-shrink:0;background:#243038!important;color:#fff8e9!important;text-align:center;font-size:14px!important;padding:24px 16px}
+html:root body[data-high-subject-shell="true"] footer :is(div,span,a,p,small,nav){color:#fff8e9!important;font-size:14px!important;text-align:center}
+html:root body[data-high-subject-shell="true"] :is(.breadcrumb .wrap,.subject-breadcrumbs){display:flex;justify-content:center!important;align-items:center;flex-wrap:wrap;text-align:center;margin-inline:auto;font-size:16px!important}
+html:root body[data-high-subject-shell="true"] :is(.department-intro,.hero) h1{color:#fff8e9!important;font-size:66px!important;line-height:1.1;visibility:visible!important;opacity:1!important;display:block!important;-webkit-text-fill-color:#fff8e9!important}
+html:root body[data-high-subject-shell="true"] :is(.department-academy,.hero .eyebrow){font-size:33px!important;color:#fff8e9!important}
+html:root body[data-high-subject-shell="true"] :is(.department-descriptor,.academy-comment){font-size:24px!important;color:#fff8e9!important}
+html:root body[data-high-subject-shell="true"] main :is(.btn,.course-card-action,.extension-card-action,.course-feature>button,.feature-dialog-actions>a,.feature-dialog-actions>button,.department-donation a){border-radius:7px!important;background:#243038!important;color:#fff8e9!important;font-size:16px!important;min-height:44px;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
+html:root body[data-high-subject-shell="true"] main :is(.btn,.course-card-action,.extension-card-action,.course-feature>button,.feature-dialog-actions>a,.feature-dialog-actions>button,.department-donation a) :is(span,small,strong,em){color:inherit!important}
+html:root body[data-high-subject-shell="true"] main :is(.department-access a,.high-subject-access a,.department-shortcuts a,.quick-nav a){background:#fff8e9!important;color:#243038!important;border-radius:7px!important;font-size:16px!important}
+html:root body[data-high-subject-shell="true"] main :is(.card,.course-feature,.grade-card,.department-about,.math-about){border-radius:7px!important}
+html:root body[data-high-subject-shell="true"] #vnvClassToolsToggle{box-sizing:border-box!important;width:72px!important;min-width:72px!important;height:44px!important;min-height:44px!important;padding:4px!important;border-radius:7px!important}
+@media(max-width:700px){html:root body[data-high-subject-shell="true"] :is(.department-intro,.hero) h1{font-size:clamp(33px,9vw,66px)!important}html:root body[data-high-subject-shell="true"] :is(.department-academy,.hero .eyebrow){font-size:clamp(24px,5vw,33px)!important}}
+}
 </style>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js?v=20261129-top-stack" defer></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js?v=20261129-top-stack" defer></script>
@@ -427,9 +445,9 @@ document.querySelectorAll(".feature-dialog").forEach(dialog=>dialog.addEventList
 <script src="../../assets/high-school-subject-landing-class-tools-v1.js?v=20261129-header-owner" defer data-high-subject-tools="v1"></script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
-<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.2" defer></script>
 <script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer data-official-vnv-language="true"></script>
-<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1" defer data-vnv-class-tools="high-subject-landing"></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.3" defer data-vnv-class-tools="high-subject-landing"></script>
 
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
 </body>
