@@ -6,7 +6,7 @@
 "use strict";
 if(global.KhaemenesScience9RecordHandoff)return;
 const VERSION="1.0";
-function safeLearner(v){return typeof v==="string"&&/^[a-z0-9_-]{3,32}$/i.test(v)?v.toLowerCase():null}
+function safeLearner(v){try{const p=global.KhaemenesCourseEntryContract?.readAcademyProfile?.();return typeof v==="string"&&v.length&&p?.learnerId===v?v:null}catch{return null}}
 function cleanRecord(r){
  if(!r||typeof r.activity!=="string"||typeof r.notes!=="string")return null;
  if(!/^units\/unit-(?:0[2-9]|1[0-2])\/[^/]+\.html$/.test(r.activity))return null;
@@ -19,7 +19,7 @@ function cleanRecord(r){
 }
 function build(input){
  const learnerId=safeLearner(input?.learnerId);
- if(!learnerId)throw new Error("A valid selected learner is required.");
+ if(!learnerId)throw new Error("The exact active Academy learner is required.");
  const records=(Array.isArray(input?.records)?input.records:[]).map(cleanRecord).filter(Boolean);
  return{
    schemaVersion:"1.0",
