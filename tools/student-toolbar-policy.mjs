@@ -13,6 +13,20 @@ export function isStudentFacing(rel,html=""){
   const page=String(rel||"").replaceAll(path.sep,"/");
   if(!/\.html$/i.test(page))return false;
   if(/KHAEMENES_(?:WEEK|VERSION)_COMPAT_REDIRECT/.test(html))return false;
+  // Explicit non-instructional boundaries: do not mount learner chrome on
+  // static inspection specimens, redirect-only aliases, or offline recovery.
+  if(/^courses\/mathematics\/algebra-1\/units\/unit-01\/inspection\/lesson-0[1-6]-blueprint\.html$/i.test(page)
+    && /<meta\b[^>]*name=["']robots["'][^>]*content=["']noindex["']/i.test(html)
+    && /<title[^>]*>[^<]*Blueprint inspection only<\/title>/i.test(html)
+    && !/<script\b[^>]*\bsrc\s*=/i.test(html))return false;
+  if(page==="courses/electives/fine-arts-visual-studio/index.html"
+    && /<meta\b[^>]*http-equiv=["']refresh["'][^>]*content=["']0;\s*url=\.\.\/art-101\/["']/i.test(html)
+    && /<link\b[^>]*rel=["']canonical["'][^>]*href=["']\.\.\/art-101\/["']/i.test(html)
+    && !/<script\b/i.test(html))return false;
+  if(page==="courses/electives/career-professional-studies/offline.html"
+    && /<title>Career Studies · Offline<\/title>/i.test(html)
+    && !/<script\b/i.test(html)
+    && ["lessons/index.html","portfolio/index.html","index.html"].every(href=>html.includes('href="'+href+'"')))return false;
   if(nonStudentPath.test(page)||nonStudentFile.test(page))return false;
   if(/data-student-facing=["']false["']/i.test(html))return false;
   const title=(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]||"").replace(/<[^>]+>/g," ").trim();
