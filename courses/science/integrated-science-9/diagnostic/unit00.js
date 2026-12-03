@@ -17,6 +17,8 @@ function choose(){
  try{sessionStorage.setItem(LEGACY_ACTIVE,id);window.location.reload();return true}catch{window.alert("Browser session storage is unavailable; no record was changed.");return false}
 }
 function recoverLegacy(){
+ window.alert("Historical Unit 00 records remain preserved. Direct academic recovery is paused pending reviewed reconciliation.");return false;
+ /*
  const target=key();if(!target){window.alert("Select an Academy learner first, or use legacy recovery if no Academy profile is available.");return false}
  try{
   const raw=localStorage.getItem(ORIGINAL);
@@ -29,6 +31,7 @@ function recoverLegacy(){
   if(!window.confirm("A backup download was requested. Continue only if the preserved shared-browser Unit 00 record belongs to '"+label+"'. The original will remain untouched."))return false;
   localStorage.setItem(target,raw);window.location.reload();return true;
  }catch{window.alert("Recovery was not completed. Original records remain unchanged.");return false}
+ */
 }
 function guard(){
  const academy=academyProfile(),id=active();
