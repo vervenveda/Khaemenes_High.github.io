@@ -4,7 +4,7 @@ const fs=require("node:fs"),path=require("node:path"),assert=require("node:asser
 const root=path.resolve(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const matrix=JSON.parse(read("courses/shared/course-execution-matrix-v1.json"));
 const sw=read("service-worker.js");
-assert(sw.includes('khaemenes-high-v44-topology-hardening-20261123'),"Service worker cache generation is stale");
+assert(sw.includes('khaemenes-high-v45-grade-benchmark-20261201'),"Service worker cache generation is stale");
 const missing=[];
 for(const course of matrix.courses){
   if(!sw.includes("./"+course.entry)&&!sw.includes(course.entry))missing.push(course.id+" -> "+course.entry);
