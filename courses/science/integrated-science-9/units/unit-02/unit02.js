@@ -30,8 +30,8 @@
       return {learner,target,source,raw,assessmentSummary,lessonCount:new Set(record.completedPages).size};
     }catch{return null}
   }
-  function recoveryPackage(candidate){
-    if(!candidate||!window.KhaemenesUnit02?.identityStable?.()||active()!==candidate.learner||key()!==candidate.target)return null;
+  function recoveryPackage(candidate,ownershipAttested){
+    if(ownershipAttested!==true||!candidate||!window.KhaemenesUnit02?.identityStable?.()||active()!==candidate.learner||key()!==candidate.target)return null;
     const kind=candidate.source===ORIGINAL?"shared":"named";
     const legacyId=kind==="named"?candidate.source.slice(PREFIX.length,-(":"+ORIGINAL).length):"";
     const current=recoveryCandidate(kind,legacyId);
@@ -47,7 +47,7 @@
     let candidate=null;const reset=()=>{candidate=null;check.checked=false;out.disabled=true;status.textContent=""};
     select.onchange=reset;input.oninput=reset;check.onchange=()=>{out.disabled=!candidate||!check.checked};
     dialog.querySelector("[data-preview]").onclick=()=>{reset();candidate=recoveryCandidate(select.value,input.value.trim());status.textContent=candidate?"Record available for review: "+candidate.lessonCount+" distinct lesson markers. Verify ownership before exporting.":"No eligible record found, or learner changed. Nothing was modified."};
-    out.onclick=()=>{if(!check.checked)return;const pkg=recoveryPackage(candidate);if(!pkg){reset();status.textContent="Record or learner changed. Check again.";return}const url=URL.createObjectURL(new Blob([JSON.stringify(pkg,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="KH-SCI9-U02-legacy-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent="Review package download requested. Original and active records remain unchanged.";out.disabled=true;candidate=null;check.checked=false};
+    out.onclick=()=>{if(!check.checked)return;const pkg=recoveryPackage(candidate,check.checked);if(!pkg){reset();status.textContent="Record or learner changed. Check again.";return}const url=URL.createObjectURL(new Blob([JSON.stringify(pkg,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="KH-SCI9-U02-legacy-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent="Review package download requested. Original and active records remain unchanged.";out.disabled=true;candidate=null;check.checked=false};
     dialog.querySelector("[data-close]").onclick=()=>dialog.close();
     dialog.addEventListener("close",()=>dialog.remove(),{once:true});
     dialog.querySelectorAll("button").forEach(button=>button.style.cssText="min-height:44px;padding:8px 12px;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;font:400 16px Nunito,Arial,sans-serif");
