@@ -92,7 +92,7 @@ for(const d of departments){
   await expect(page.locator('#vnvHeaderAutoPopulate [data-vnv-language-slot] #vnv-language-switch')).toHaveCount(1,{timeout:30000});
   const toggle=page.locator('#vnvClassToolsToggle');await toggle.click();
   const tools=page.locator('#vnvClassToolsPanel .vct-tool');await expect(tools).toHaveCount(6);
-  for(const link of await tools.locator('xpath=self::a').all()){
+  for(const link of await page.locator('#vnvClassToolsPanel a.vct-tool').all()){
    const href=await link.getAttribute('href');expect(href).toBeTruthy();
    const target=new URL(href,page.url());
    if(target.pathname===new URL(page.url()).pathname&&target.hash)await expect(page.locator(target.hash)).toHaveCount(1);
