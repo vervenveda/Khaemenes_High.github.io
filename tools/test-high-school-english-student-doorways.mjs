@@ -43,7 +43,9 @@ assert.ok(!daily.includes('const link=slot.href&&/^https:'),"Old public course-h
 const grade09=read("grades/grade-09/student-profile/student-course-registry.js");
 assert.ok(grade09.includes('learnerSubject&&saved===course.home'),"English 9 public-landing resume guard missing");
 const schedule=read("grades/grade-09/student-profile/student-schedule-bar.js");
-assert.ok(schedule.includes("const current=await registry.resolveContinueFor(id)"),"Grade 09 Schedule must resolve continuing lesson");
+assert.match(schedule,/\bcurrent\s*=\s*await\s+registry\.resolveContinueFor\(id\)/,"Grade 09 Schedule must resolve continuing lesson");
+assert.match(schedule,/addCourseActions\(card,course,id,current,pinned\)/,"Grade 09 Schedule must pass resolved continuation to course actions");
+assert.match(schedule,/const destination=current\?\.url\|\|first;[\s\S]*?open\.href=destination;/,"Grade 09 Schedule must route Open to resolved continuation");
 assert.ok(schedule.includes("KhaemenesHighEightClass?.FIRST_STEPS"),"Grade 09 Schedule must use the canonical eight-class first-step registry");
 assert.ok(schedule.includes("current?.url||first"),"Grade 09 Schedule must prefer learner continuation over a public course home");
 const grade09Daily=read("grades/grade-09/student-profile/daily-lessons/index.html");
