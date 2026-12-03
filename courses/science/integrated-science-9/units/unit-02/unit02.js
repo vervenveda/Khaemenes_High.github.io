@@ -1,17 +1,13 @@
-/* Science 9 Unit 02 learner isolation pilot. No legacy records are moved or deleted. */
+/* Science 9 Unit 02 Academy identity authority. No legacy records are moved or deleted. */
 (function(){
   "use strict";
-  const ACTIVE="kh_sci9_u04_active_learner_v1",PREFIX="kh_sci9_u02_learner_v1:";
+  const PREFIX="kh_sci9_u02_learner_v1:";
   const ORIGINAL="khaemenes_science_u02_v1";
-  const safeId=v=>typeof v==="string"&&/^[a-z0-9_-]{3,32}$/i.test(v)?v.toLowerCase():null;
-  function active(){try{const selected=safeId(sessionStorage.getItem(ACTIVE));const academy=window.KhaemenesCourseEntryContract?.readAcademyProfile?.();if(academy&&selected&&safeId(String(academy.learnerId||""))!==selected)return null;return selected}catch{return null}}
-  function key(){const id=active();return id?PREFIX+id+":"+ORIGINAL:null}
-  function choose(){
-    const raw=window.prompt("Science 9 Unit 02: enter a learner ID (3–32 letters, numbers, - or _). Use the same ID on this device to resume. Existing shared-browser records stay preserved separately.","");
-    if(raw===null)return false;
-    const id=safeId(raw.trim());if(!id){window.alert("Invalid learner ID; no record was changed.");return false}
-    try{sessionStorage.setItem(ACTIVE,id);window.location.reload();return true}catch{window.alert("Browser session storage is unavailable; no record was changed.");return false}
-  }
+  const PROFILE="https://vervenveda.com/Khaemenes_High.github.io/grades/grade-09/student-profile/";
+  function academyProfile(){try{return window.KhaemenesCourseEntryContract?.readAcademyProfile?.()||null}catch{return null}}
+  function active(){const p=academyProfile();return typeof p?.learnerId==="string"&&p.learnerId.length?p.learnerId:null}
+  function key(){const id=active();try{return id?PREFIX+encodeURIComponent(id)+":"+ORIGINAL:null}catch{return null}}
+  function choose(){window.location.href=PROFILE;return false}
   function recoverLegacy(){
     const target=key();if(!target){window.alert("Select a learner first.");return false}
     try{
@@ -33,8 +29,8 @@
       if(!document.getElementById("scienceLearnerSwitch")){
         const bar=document.createElement("div");bar.id="scienceLearnerSwitch";
         bar.style.cssText="position:fixed;z-index:9998;right:8px;bottom:8px;padding:8px 12px;border:1px solid #8c826b;border-radius:7px;background:#fff;color:#181818;font:14px Arial,sans-serif";
-        const name=document.createElement("span");name.textContent="Science 9 learner: "+active()+" ";
-        const switchButton=document.createElement("button");switchButton.type="button";switchButton.textContent="Switch learner";switchButton.style.cssText="margin-left:8px;border-radius:7px;padding:6px 10px";
+        const name=document.createElement("span");name.textContent="Academy learner: "+(academyProfile()?.name||"Learner")+" ";
+        const switchButton=document.createElement("button");switchButton.type="button";switchButton.textContent="Student Profile";switchButton.style.cssText="margin-left:8px;border-radius:7px;padding:6px 10px";
         switchButton.addEventListener("click",choose);const restoreButton=document.createElement("button");restoreButton.type="button";restoreButton.textContent="Recover legacy";restoreButton.style.cssText="margin-left:8px;border-radius:7px;padding:6px 10px";restoreButton.addEventListener("click",recoverLegacy);bar.append(name,switchButton,restoreButton);document.body.append(bar);
       }
       return true;
@@ -44,12 +40,12 @@
     panel.id="scienceLearnerGuard";panel.setAttribute("role","alert");
     panel.style.cssText="position:fixed;z-index:2147483647;inset:0;background:#f7f3e9;color:#181818;display:grid;place-items:center;padding:24px";
     const inner=document.createElement("div");inner.style.cssText="max-width:580px;background:white;border:1px solid #aaa;border-radius:7px;padding:24px;text-align:center";
-    const title=document.createElement("h2");title.textContent="Choose a Science 9 learner record";
-    const msg=document.createElement("p");msg.textContent="This Unit 02 pilot keeps selected learners in separate local browser records. Earlier shared records are preserved, not assigned automatically. This is not password-protected authentication, and other units and labs are not yet isolated.";
-    const button=document.createElement("button");button.type="button";button.textContent="Select learner";button.style.cssText="border-radius:7px;padding:12px 20px;cursor:pointer";button.onclick=choose;
+    const title=document.createElement("h2");title.textContent="Select an Academy learner";
+    const msg=document.createElement("p");msg.textContent="Unit 02 follows the active Academy Student Profile. Select your existing Academy learner to continue. Earlier Science 9 records remain preserved; unmatched legacy IDs are not automatically assigned.";
+    const button=document.createElement("button");button.type="button";button.textContent="Open Student Profile";button.style.cssText="border-radius:7px;padding:12px 20px;cursor:pointer";button.onclick=choose;
     inner.append(title,msg,button);panel.append(inner);document.body.append(panel);return false;
   }
-  window.KhaemenesScienceU02Scope={active,key,choose,guard,recoverLegacy,legacyKey:ORIGINAL};
+  window.KhaemenesScienceU02Scope={active,key,choose,guard,recoverLegacy,legacyKey:ORIGINAL,academyProfile};
   document.addEventListener("DOMContentLoaded",guard);
 })();
 
