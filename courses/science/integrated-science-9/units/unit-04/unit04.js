@@ -82,9 +82,29 @@
   }
   state.completedPages = Array.isArray(saved.completedPages) ? saved.completedPages : [];
 
+  function validPair(score,total,field){return Number.isInteger(score)&&Number.isInteger(total)&&score>=0&&score<=total&&({quiz:[15,20],assessment:[25,30],lab:[8]}[field]||[]).includes(total)}
+  function bestEvidence(record,field){
+    const r=record||{},pairs=[];
+    if(validPair(r.score,r.total,field))pairs.push({score:r.score,total:r.total});
+    if(validPair(r.bestScore,r.bestTotal,field))pairs.push({score:r.bestScore,total:r.bestTotal});
+    // Old fixed forms stored bestScore without bestTotal. Accept only when
+    // the recorded percent agrees and no Monte Carlo form marker exists.
+    if(!r.lastFormId&&r.bestTotal===undefined&&r.total===(field==="quiz"?20:30)&&validPair(r.bestScore,r.total,field)&&r.bestPercent===Math.round(100*r.bestScore/r.total))pairs.push({score:r.bestScore,total:r.total});
+    return pairs.sort((a,b)=>b.score*a.total-a.score*b.total)[0]||null;
+  }
+  function assessmentEvidencePassed(record,field){const best=bestEvidence(record,field);return record?.passed===true&&!!best&&5*best.score>=4*best.total}
+  function nextAssessmentEvidence(prior,field,score,total){
+    if(!validPair(score,total,field))return null;
+    const previous=prior?.passed===true?bestEvidence(prior,field):null;
+    const best=previous&&previous.score*total>score*previous.total?previous:{score,total};
+    return {bestScore:best.score,bestTotal:best.total,bestPercent:Math.round(100*best.score/best.total),passed:5*best.score>=4*best.total};
+  }
+  function objectiveText(record,field){const best=bestEvidence(record,field);return best?`${best.score} of ${best.total}${assessmentEvidencePassed(record,field)?" · Mastery":""}`:"No valid score recorded"}
+  function labPassed(record){return record?.passed===true&&validPair(record.score,record.total,"lab")&&5*record.score>=4*record.total}
   function isComplete(id) {
     if (/^day/.test(id)) return state.completedPages.includes(id);
-    if (["cycle","meiosis","quiz","assessment"].includes(id)) return Boolean(state[id].passed);
+    if (["cycle","meiosis"].includes(id)) return labPassed(state[id]);
+    if (["quiz","assessment"].includes(id)) return assessmentEvidencePassed(state[id],id);
     if (["probability","variation"].includes(id)) return Boolean(state[id].complete);
     if (id === "case") return Boolean(state.case.submitted);
     if (id === "reflection") return Boolean(state.reflection.complete);
@@ -134,14 +154,14 @@
     $("#recordStatus").textContent = unitComplete() ? "Complete" : "In progress";
     $("#recordLessons").textContent = `${state.completedPages.filter(x => /^day/.test(x)).length} of 15`;
     $("#recordLabs").textContent = `${[
-      state.cycle.passed,
-      state.meiosis.passed,
+      labPassed(state.cycle),
+      labPassed(state.meiosis),
       state.probability.complete,
       state.variation.complete
     ].filter(Boolean).length} of 4`;
     $("#recordCase").textContent = state.case.submitted ? "Submitted" : "Not submitted";
-    $("#recordQuiz").textContent = `${state.quiz.score || 0} of ${state.quiz.total || 15}${state.quiz.passed && Number(state.quiz.score) / Number(state.quiz.total || 15) >= 0.8 ? " · Passed" : ""}`;
-    $("#recordAssessment").textContent = `${state.assessment.score || 0} of ${state.assessment.total || 25}${state.assessment.passed && Number(state.assessment.score) / Number(state.assessment.total || 25) >= 0.8 ? " · Passed" : ""}`;
+    $("#recordQuiz").textContent = objectiveText(state.quiz,"quiz");
+    $("#recordAssessment").textContent = objectiveText(state.assessment,"assessment");
     $("#recordReflection").textContent = state.reflection.complete ? "Recorded" : "Not recorded";
     $("#recordReflectionText").textContent = state.reflection.text || "No reflection recorded.";
   }
@@ -236,6 +256,7 @@
   });
 
   window.KhaemenesUnit04 = {
+    nextAssessmentEvidence,
     loadState: () => state,
     saveState: next => {
       state = {...state, ...next};
