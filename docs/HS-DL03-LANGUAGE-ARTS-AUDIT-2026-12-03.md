@@ -1,0 +1,9 @@
+# HS-DL03 — Language Arts expansion and button topology
+
+PR #453 verified merged. Four course cards now have native information dialogs and direct course links; seven collapsed sections retain the original academic content, six Grade 9 preview units, eight connected tools, and add balanced grade-level course/planning/teacher-guide access. Existing framework gains a fourth portfolio/publication card. Canonical toolbar adapter adds six Language Arts actions only on the department landing route. No lesson or assessment files changed.
+
+## Button and destination audit
+- All 36 original href occurrences retain their destinations; branch has 55 href occurrences (40 unique). Nine same-page anchor destinations found; zero missing anchors or duplicate IDs. Four dialog triggers match four dialogs, four native close forms, seven expandable sections.
+- GitHub source retrieval confirms four English course landing files, six Grade 9 unit files, four teacher guides, one standards crosswalk, high school and course directory files, student portal anchor, family profile, enrollment, gateway support anchor, and seven of eight connected resources (Evidence & Citation Studio, ARSHIF, Verifier, Bazaar Art, Linguistics, PLERA Search, KhaeClean).
+- PROSE editorial suite existing target returned HTTP 404 from GitHub contents API; resource hub index still advertises that exact path and its alternate PROSE gateway also returned 404. Kept existing link pending authoritative route repair rather than guessing. This is an unresolved destination; not a live HTTP conclusion.
+- Browser network unavailable (DNS resolution failure); no live click, computed CSS, keyboard, external navigation, toolbar or translation runtime tests were completed. Static target verification does not certify functionality. All original academic routes remain gated as before. No edits to Science, Social Studies or Mathematics in this increment.
