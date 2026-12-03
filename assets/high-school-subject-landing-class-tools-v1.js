@@ -49,7 +49,14 @@ window.KhaemenesClassToolsConfigV1=Object.freeze({
    /\/Khaemenes_High\.github\.io\/courses\/(mathematics|language-arts|science|social-studies|physical-education|electives)\/(?:index\.html)?$/i.test(location.pathname)||
    /\/Khaemenes_High\.github\.io\/courses\/electives\/(art-101|art-201|career-professional-studies|computing-digital-technology|fine-arts-visual-studio|health-wellness-human-development|music-music-theory|psychology-101|world-languages-linguistics)\/(?:index\.html)?$/i.test(location.pathname),
  toggleLabel:"Tools",ariaLabel:(labels[subject]||"High School")+" tools",
- tools:(document.body?.dataset.electiveLanding==="v1"?[
+ tools:((subject==="science"||subject==="social-studies")&&parts.length<=4&&(parts.length===3||parts[3]==="index.html")?[
+ {type:"link",label:"Student",sub:"Learner profile",href:ROOT+"#student-portal"},
+ {type:"link",label:"Courses",sub:"Course catalog",href:ROOT+"courses/"+subject+"/#"+(subject==="science"?"science-catalog":"social-catalog")},
+ {type:"link",label:subject==="science"?"Labs":"Inquiry",sub:"Academic pathways",href:ROOT+"courses/"+subject+"/#"+(subject==="science"?"science-labs":"social-inquiry")},
+ {type:"link",label:subject==="science"?"Assess":"Research",sub:"Learning resources",href:ROOT+"courses/"+subject+"/#"+(subject==="science"?"science-assessments":"social-tools")},
+ {type:"link",label:"Planning",sub:"Academic planning",href:ROOT+"courses/"+subject+"/#"+(subject==="science"?"science-planning":"social-records")},
+ {type:"action",label:"Translate",sub:"Change language",action:"translate"}
+ ]:document.body?.dataset.electiveLanding==="v1"?[
   {type:"link",label:"Student",sub:"Learner profile",href:ROOT+"#student-portal"},
   {type:"link",label:"Courses",sub:"Course directory",href:ROOT+"courses/"},
   {type:"link",label:"Search",sub:"Search ecosystem",href:"https://vervenveda.com/PLERASearch.github.io/"},
