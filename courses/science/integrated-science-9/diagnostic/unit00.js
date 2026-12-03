@@ -58,7 +58,9 @@ document.addEventListener("DOMContentLoaded",guard);
 
 "use strict";
 (() => {
-  const KEY = window.KhaemenesScienceU00Scope.key() || "kh_sci9_u00_unselected_v1";
+  const scope=window.KhaemenesScienceU00Scope, learner=scope.academyProfile()?.learnerId, KEY=learner?scope.key():null;
+  const stable=()=>!!KEY&&scope.academyProfile()?.learnerId===learner&&scope.key()===KEY;
+  let snapshot=stable()?localStorage.getItem(KEY):null;
   const ROOT_KEY = window.KhaemenesScienceU00Scope.active() ? "kh_sci9_learner_v1:"+window.KhaemenesScienceU00Scope.active()+":khaemenes_science_integrated9_v1" : "kh_sci9_u00_root_unselected_v1";
   const THEME_KEY = "khaemenes_theme";
   const REQUIREMENTS = ["day01","day02","day03","day04","day05","readiness","safety","agreement","portfolio"];
@@ -76,7 +78,7 @@ document.addEventListener("DOMContentLoaded",guard);
 
   function parse(raw,fallback){ try{return JSON.parse(raw) ?? fallback}catch{return fallback} }
   function load(){
-    const saved=parse(localStorage.getItem(KEY),{});
+    const saved=parse(snapshot,{});
     return {
       ...DEFAULT,...saved,
       completedPages:Array.isArray(saved.completedPages)?saved.completedPages:[],
@@ -88,16 +90,19 @@ document.addEventListener("DOMContentLoaded",guard);
   let state=load();
 
   function save(){
+    if(!stable()||localStorage.getItem(KEY)!==snapshot){toast("Learner or record changed. Reload before saving.");return false}
     state.updatedAt=new Date().toISOString();
-    localStorage.setItem(KEY,JSON.stringify(state));
+    try{localStorage.setItem(KEY,JSON.stringify(state));snapshot=localStorage.getItem(KEY)}catch{return false}
     syncRoot();
-    updatePage();
+    updatePage();return true;
   }
 
+  function validDiagnostic(r){return r?.completed===true&&r.total===24&&Number.isInteger(r.score)&&r.score>=0&&r.score<=24}
+  function validSafety(r){return r?.passed===true&&r.total===15&&r.score===15}
   function requirementComplete(id){
     if(id.startsWith("day")) return state.completedPages.includes(id);
-    if(id==="readiness") return Boolean(state.diagnostic?.completed);
-    if(id==="safety") return Boolean(state.safety?.passed);
+    if(id==="readiness") return validDiagnostic(state.diagnostic);
+    if(id==="safety") return validSafety(state.safety);
     if(id==="agreement") return Boolean(state.agreement?.accepted);
     if(id==="portfolio") return Boolean(state.portfolio?.ready);
     return false;
@@ -106,6 +111,7 @@ document.addEventListener("DOMContentLoaded",guard);
   function unitComplete(){return REQUIREMENTS.every(requirementComplete)}
 
   function syncRoot(){
+    if(!stable()||localStorage.getItem(KEY)!==snapshot)return;
     const isComplete=unitComplete();
     const root=parse(localStorage.getItem(ROOT_KEY),{});
     const completed=new Set(Array.isArray(root.completedUnits)?root.completedUnits:[]);
@@ -224,6 +230,7 @@ document.addEventListener("DOMContentLoaded",guard);
   }
 
   function exportRecord(){
+    if(!stable()||localStorage.getItem(KEY)!==snapshot)return;
     const payload={schema:"khaemenes-science-u00-v1",course:"KH-SCI-IIS9",unit:"u00",exportedAt:new Date().toISOString(),state};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
     const url=URL.createObjectURL(blob);
@@ -238,8 +245,8 @@ document.addEventListener("DOMContentLoaded",guard);
     if(!$("#recordStatus"))return;
     $("#recordStatus").textContent=unitComplete()?"Complete":"In progress";
     $("#recordLessons").textContent=`${state.completedPages.filter(id=>/^day0[1-5]$/.test(id)).length} of 5`;
-    $("#recordReadiness").textContent=state.diagnostic?.completed?`${state.diagnostic.score} of ${state.diagnostic.total}`:"Not completed";
-    $("#recordSafety").textContent=state.safety?.passed?`${state.safety.score} of ${state.safety.total} · Passed`:"Not passed";
+    $("#recordReadiness").textContent=validDiagnostic(state.diagnostic)?`${state.diagnostic.score} of ${state.diagnostic.total}`:"Not completed";
+    $("#recordSafety").textContent=validSafety(state.safety)?`${state.safety.score} of ${state.safety.total} · Passed`:"Not passed";
     $("#recordAgreement").textContent=state.agreement?.accepted?`Recorded ${state.agreement.date||""}`:"Not recorded";
     $("#recordPortfolio").textContent=state.portfolio?.ready?`Ready · ${state.portfolio.format||"format selected"}`:"Not ready";
     $("#recordGoal").textContent=state.portfolio?.goal||"No goal recorded";
@@ -257,7 +264,7 @@ document.addEventListener("DOMContentLoaded",guard);
     syncRoot();
     updatePage();
   }
-  window.KhaemenesUnit00={loadState:()=>state,saveState(next){state={...state,...next};save();},toast};
+  window.KhaemenesUnit00={identityStable:stable,validDiagnostic,validSafety,loadState:()=>stable()?JSON.parse(JSON.stringify(state)):null,saveState(next){if(!stable())return false;const prior=state;state={...state,...next};if(save())return true;state=prior;return false},toast};
   document.addEventListener("DOMContentLoaded",initialize);
 })();
 /* Shared redesigned-gateway theme layer. */
