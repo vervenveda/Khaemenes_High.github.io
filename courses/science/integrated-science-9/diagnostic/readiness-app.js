@@ -3,20 +3,12 @@ const READINESS_QUESTIONS=[{"id": "r01", "domain": "Scientific practices", "prom
 (() => {
   const contract=window.KhaemenesCourseEntryContract;
   const profile=contract?.readAcademyProfile?.();
-  const KEY=contract?.scopedKey?.("khaemenes_science_u00_v1",profile)||"khaemenes_science_u00_v1";
+  const api=window.KhaemenesUnit00;
   const answers=new Array(READINESS_QUESTIONS.length).fill(null);
   let current=0;
   const $=(s,p=document)=>p.querySelector(s);
 
-  function loadState(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}}
-  function saveResult(result){
-    if(!profile) throw new Error("Select an Academy learner before saving readiness evidence.");
-    if(contract?.identityRaw?.()!==JSON.stringify(profile.learnerId)) throw new Error("The Academy learner changed.");
-    const state=loadState();
-    state.diagnostic=result;
-    state.updatedAt=new Date().toISOString();
-    localStorage.setItem(KEY,JSON.stringify(state));
-  }
+  function saveResult(result){return api?.identityStable()&&api.saveState({diagnostic:result})===true}
   function escape(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
   function render(){
     const q=READINESS_QUESTIONS[current];
@@ -43,7 +35,7 @@ const READINESS_QUESTIONS=[{"id": "r01", "domain": "Scientific practices", "prom
     return ["Core or Extended readiness","The learner shows broad readiness. Begin Core and use Extended work where challenge is appropriate."];
   }
   function submit(){
-    if(!profile){
+    if(!profile||!api?.identityStable()||!answers.every((v,i)=>Number.isInteger(v)&&v>=0&&v<READINESS_QUESTIONS[i].options.length)){
       $("#resultMessage").textContent="Select your learner in the Academy Family Portal before recording readiness evidence.";
       return;
     }
@@ -56,7 +48,8 @@ const READINESS_QUESTIONS=[{"id": "r01", "domain": "Scientific practices", "prom
     });
     const [label,message]=recommendation(score);
     const result={completed:true,score,total:READINESS_QUESTIONS.length,recommendation:label,domainScores:domain,answers,completedAt:new Date().toISOString()};
-    saveResult(result);
+    if(!saveResult(result)){alert("Readiness result was not saved. Reload from Student Profile.");return}
+    document.dispatchEvent(new CustomEvent("science9-readiness-saved",{detail:result}));
     $("#diagnostic").hidden=true;$("#intro").hidden=true;$("#results").hidden=false;
     $("#score").textContent=`${score} / ${READINESS_QUESTIONS.length}`;
     $("#recommendation").textContent=label;
