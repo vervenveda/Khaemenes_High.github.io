@@ -3,6 +3,9 @@
 ## Mastery principle
 Unit 02 follows the course-wide **≥80% mastery standard**. Objective tests, performance tasks, and constructed responses are separate forms of evidence. Submission or page completion is not equivalent to mastery.
 
+## Objective assessment scoring
+Current randomized forms: mastery quiz **12/15**, objective assessment **20/25**. Historical fixed forms may retain **16/20** and **24/30** evidence respectively. Compare the earned score to its own recorded denominator using the exact 80% threshold; do not combine a maximum score from one form with another form's denominator. Ambiguous historical maxima require review or fresh evidence. The objective scores do not replace the constructed-response or performance requirements below.
+
 ## Cell Model Performance Task — 40 points
 Score each dimension from 0–5. A score of **32/40 or higher** is required.
 
