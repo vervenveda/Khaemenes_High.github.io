@@ -267,7 +267,7 @@
 
     html:root:root body{font-size:16px!important;line-height:1.68!important}
     html:root:root body :is(p,li,label,button,input,select,textarea,summary,.feedback,.notice){font-size:max(16px,1em)!important}
-    html:root:root body :is(.eyebrow,.kicker,.dialog-eyebrow,.dialog-kicker,.worksheet-kicker){font-size:14px!important;line-height:1.35!important;letter-spacing:.12em!important}
+    html:root:root body :is(.eyebrow,.kicker,.dialog-eyebrow,.dialog-kicker,.worksheet-kicker){font-size:16px!important;line-height:1.35!important;letter-spacing:.12em!important}
     #main{max-width:100%;overflow-x:clip}
     #main .wrap{width:min(calc(100% - 33px),1180px);margin-inline:auto}
     details.kme-algebra-stage{margin:14px auto;border-radius:7px;overflow:hidden}
@@ -296,7 +296,10 @@
       html:root:root body[data-algebra-shared-ready="true"] #main #algebraSharedRubricStack .practice-side{position:static!important;width:100%!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .hero .algebra-lesson-title{font-size:24px!important;line-height:1.35!important;margin:10px auto 14px;max-width:850px}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .block>.wrap.grid{grid-template-columns:minmax(0,1fr)!important;max-width:1040px;gap:14px!important}
-      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main .block>.wrap.grid > *{grid-column:1/-1!important;width:100%;min-width:0}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] > #main{box-sizing:border-box;width:100%!important;max-width:100%!important;margin-inline:auto!important;min-width:0!important;grid-column:1/-1!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main > .block > .wrap.grid{box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-columns:minmax(0,1fr)!important;width:min(calc(100% - 24px),1040px)!important;margin-inline:auto!important;min-width:0!important}
+      html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main > .block > .wrap.grid > *{box-sizing:border-box;grid-column:1/-1!important;width:100%!important;max-width:100%!important;min-width:0!important;justify-self:stretch!important;margin-inline:0!important}
+      html:root:root body[data-algebra-shared-ready="true"][data-algebra-presentation="prealgebra-pilot"] #main > #algebraSharedRubricStack > .wrap{box-sizing:border-box;width:min(calc(100% - 24px),1040px)!important;max-width:1040px!important;margin-inline:auto!important;min-width:0!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(.card,.question,.notice,.lab,.boss,.movement,.deep-section,.lesson-reading,.lesson-panel,.unit-drawer,.kme-completion-card){background:#fffdf5!important;color:#202724!important;border-color:#bfb5a2!important;box-shadow:none!important;border-radius:7px!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(.card,.question,.notice,.lab,.boss,.movement,.deep-section,.lesson-reading,.lesson-panel,.unit-drawer,.kme-completion-card) :is(h1,h2,h3,h4,p,li,strong,legend,label,span,small,summary){color:#202724!important}
       html:root:root body[data-algebra-presentation="prealgebra-pilot"] #main :is(.card,.question,.notice,.lesson-reading) a:not(.btn){color:#304b40!important}
