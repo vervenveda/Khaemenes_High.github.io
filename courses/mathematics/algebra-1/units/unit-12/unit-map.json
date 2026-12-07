@@ -64,5 +64,12 @@
   ],
   "title": "Statistics, Financial Mathematics & Evidence",
   "weeks": 3,
-  "mastery_target": 80
+  "mastery_target": 80,
+  "practice": [
+    "practice/foundation.html",
+    "practice/core.html",
+    "practice/extended.html"
+  ],
+  "mastery": "assessment/mastery-check.html",
+  "project": "projects/evidence-financial-decision-audit.html"
 }
