@@ -263,6 +263,12 @@
    const style=document.createElement("style"); style.id="khaemenesAlgebraFineTune";
    style.textContent=`
 /* Course-owned lesson headings; do not style shared VNV chrome. */
+html:root:root body #main{font-family:"Brandon Grotesque",Nunito,"Avenir Next",Arial,sans-serif!important;font-size:16px!important}
+html:root:root body #main :is(p,li,dt,dd,span,small,label,a,button,input,select,textarea,legend,th,td,figcaption,output){font-size:max(16px,1em)!important}
+html:root:root body #main :is(h1,h2,h3,h4,h5,h6,details.kme-algebra-stage>summary){font-family:Cinzel,Georgia,serif!important}
+html:root:root body #main :is(details.kme-algebra-stage>summary,h4,h5,h6){font-size:max(16px,1em)!important}
+html:root:root body :is(footer.kme-footer,footer.kme-footer p){font-size:16px!important}
+
 .khaemenes-math-engine :is(.section-head h2,.lesson-section>h2,.visual-card>h2,.kme-completion-card h2,.kme-geometry-completion h2,.kme-algebra2-completion h2){text-align:center}
 
     html:root:root body{font-size:16px!important;line-height:1.68!important}
