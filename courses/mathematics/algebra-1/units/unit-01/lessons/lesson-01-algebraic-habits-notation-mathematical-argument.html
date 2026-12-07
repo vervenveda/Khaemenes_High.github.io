@@ -63,6 +63,27 @@ html:root:root body :is(.hero, .header, .page-header, .section-head, .lesson-hea
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" defer></script>
 <script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0" defer></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{const anchor=document.getElementById("mathLessonChrome");try{window.VNV333Ticker?.mount();const a=document.getElementById("vnv333NetworkTicker");if(a)document.body.insertBefore(a,anchor);window.VNV_TICKER?.autoPopulate({label:"Algebra I · Unit 01 · Lesson 01",max:14,before:"#mathLessonChrome"});const b=document.getElementById("vnvTickerAutoPopulate");if(b)document.body.insertBefore(b,anchor);window.VNV_HEADER?.mount({title:"Khaemenes Academy",subtitle:"Algebra I",icon:"K",home:"https://vervenveda.com/",actions:[]});const h=document.getElementById("vnvHeaderAutoPopulate");if(h)document.body.insertBefore(h,anchor)}catch(e){console.warn("Preview chrome unavailable",e)}},{once:true});</script>
+
+<style id="a1-va01b-layout-pilot">
+/* A1-VA01B: presentation only; outer lesson stack, not nested instructional grids. */
+@media screen {
+  html:root:root body[data-mode="lesson"][data-lesson="1"] > #main {
+    box-sizing: border-box; width: 100% !important; max-width: 100% !important;
+    margin-inline: auto !important; min-width: 0 !important; grid-column: 1 / -1 !important;
+  }
+  html:root:root body[data-mode="lesson"][data-lesson="1"] #main > .block > .wrap.grid {
+    box-sizing: border-box; display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important; grid-auto-columns: minmax(0, 1fr) !important;
+    width: min(calc(100% - 24px), 1040px) !important; max-width: 1040px !important;
+    margin-inline: auto !important; min-width: 0 !important;
+  }
+  html:root:root body[data-mode="lesson"][data-lesson="1"] #main > .block > .wrap.grid > * {
+    box-sizing: border-box; grid-column: 1 / -1 !important;
+    width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+    justify-self: stretch !important; margin-inline: 0 !important;
+  }
+}
+</style>
 </head><body data-mode="lesson" data-lesson="1" data-canonical-algebra-pilot="true"><div id="mathLessonChrome" hidden></div><main id="main" data-khaemenes-math-engine></main><script src="../assets/unit01-data.js"></script><script src="../../../assets/question-bank.js"></script><script src="../assets/unit01-abundant-bank-v1.js"></script><script src="../../../assets/misconception-resolver-v1.js"></script><script src="../../../assets/readiness-entry-gate-v1.js"></script><script src="../assets/unit01.js"></script><script src="https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1"></script><script>if(document.body.dataset.algebra1LessonRender==="ready"&&document.body.dataset.algebra1EntryLocked!=="true"&&document.querySelector("#main article.card"))window.KhaemenesMathEngine?.mount({level:"high-school",courseId:"algebra-1",unitId:"unit-01",lessonId:"lesson-01",evidenceMode:"procedural",assessmentMode:false,closedBook:false,tools:["calculator","notepad","whiteboard","number-line"],resources:["worksheet","game"],masteryAuthority:"unit-01-core"});</script><script src="../../../assets/deep-lesson-engine-v1.js"></script><script src="../../../assets/lesson-resource-map.js"></script><script src="../../../assets/lesson-resource-bridge-v1.js"></script><script src="../../../../assets/shared-game-launcher.js" data-game="algebra-evidence-interval-lab" data-course="algebra1" data-unit="01" data-lesson="01" data-mode="argument" data-title="Evidence &amp; Interval Studio"></script><script src="../../../assets/algebra1-math-lesson-v2-adapter.js?v=2.3.0"></script><!-- KHAEMENES_HIGH_FORMATIVE_EVIDENCE_V1 -->
 <script src="../../../../../shared/high-school-learning-context-v1.js"></script>
 <script src="../../../../../shared/high-school-formative-evidence-v1.js"></script>
