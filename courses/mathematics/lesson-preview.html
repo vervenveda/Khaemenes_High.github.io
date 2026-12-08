@@ -262,6 +262,32 @@ async function load(){
    external("https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1");
    add('window.KhaemenesMathEngine?.mount({level:"high-school",courseId:"algebra-1",unitId:"unit-01",lessonId:"lesson-01",evidenceMode:"procedural",assessmentMode:false,closedBook:false,masteryAuthority:"isolated-demonstration"});');
    add(core);add(adapter);
+   // Display the authored companion without executing the production launcher or relaxing the sandbox.
+   const companion=scripts.find(s=>s.dataset.game==="algebra-evidence-interval-lab"&&s.dataset.course==="algebra1"&&s.dataset.unit==="01"&&s.dataset.lesson==="01"&&s.dataset.mode==="argument");
+   if(companion){
+     const title=companion.dataset.title||"Evidence & Interval Studio";
+     add("("+function(title){
+       function show(){
+         const main=document.getElementById("main");if(!main||document.getElementById("inspectionMathBreak"))return;
+         const section=document.createElement("section");section.id="inspectionMathBreak";section.className="block";
+         const wrap=document.createElement("div");wrap.className="wrap";
+         const card=document.createElement("article");card.className="card full";
+         const heading=document.createElement("h2");heading.textContent="Math Break";
+         const game=document.createElement("h3");game.textContent=title;
+         const copy=document.createElement("p");copy.textContent="Practice mathematical arguments, equality preservation and counterexamples. Optional skill practice, not a mastery assessment.";
+         const note=document.createElement("p");note.textContent="Game launch is disabled inside this isolated lesson inspection. Open the game separately using the inspection controls below.";
+         card.append(heading,game,copy,note);wrap.append(card);section.append(wrap);
+         const first=main.querySelector(":scope > .hero");if(first)first.after(section);else main.prepend(section);
+       }
+       document.readyState==="loading"?document.addEventListener("DOMContentLoaded",show,{once:true}):show();
+     }.toString()+")("+JSON.stringify(title).replace(/</g,"\\u003c")+");");
+     if(!document.getElementById("inspectionGameLink")){
+       const link=document.createElement("a");link.id="inspectionGameLink";link.className="btn";link.textContent="Open Evidence & Interval Studio separately";
+       link.href=new URL("assets/learning-games/algebra-evidence-interval-lab/index.html?course=algebra1&unit=01&lesson=01&mode=argument&level=2",location.href).href;
+       link.target="_blank";link.rel="noopener noreferrer";
+       const nav=document.createElement("p");nav.append(link);document.getElementById("inspectionControls").append(nav);
+     }
+   }
  }else{
    add(dataText);
    external("https://vervenveda.com/assets/khaemenes-math-engine-v1.js?v=1.0.1");
