@@ -108,7 +108,7 @@ textarea{min-height:180px!important;padding:14px!important}
 .kme-algebra2-completion h2{text-align:center;margin-top:0}
 .kme-algebra2-completion-list{display:grid;gap:11px;margin:18px 0}
 .kme-algebra2-completion-item{display:grid;grid-template-columns:33px minmax(0,1fr);gap:11px;align-items:center;border:1px solid #272033;border-radius:7px;padding:11px;background:#fffaf0}
-.kme-algebra2-completion-jump{border:0;background:transparent;text-align:left;color:inherit;padding:0;cursor:pointer}
+.kme-algebra2-completion-jump{border:0;background:transparent;text-align:left;color:inherit;padding:10px 14px;box-sizing:border-box;min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word;cursor:pointer}
 .kme-engine-locked{pointer-events:none;opacity:.55}
 @media(max-width:900px){.lesson-side{grid-template-columns:1fr!important}}
 @media(max-width:760px){#main.wrap,.lesson-shell{width:min(calc(100% - 24px),1180px)!important}}

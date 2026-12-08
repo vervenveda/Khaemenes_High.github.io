@@ -237,6 +237,19 @@ async function load(){
    add("("+visualInspectionInteraction.toString()+")();");
  }else if(geometry||algebra2){
    add("("+visualInspectionInteraction.toString()+")();");
+   const game=doc.querySelector("[data-math-break-game]");
+   if(game){
+     const slug=geometry?"geometry-foundations-sort":"operation-stepper";
+     if(game.dataset.mathBreakGame!==slug)throw Error("Unexpected game mapping");
+     game.textContent="Open separately using the inspection controls below";
+     const previous=document.getElementById("inspectionGameLink");
+     if(previous)previous.remove();
+     const link=document.createElement("a");link.id="inspectionGameLink";link.className="btn";
+     link.textContent=geometry?"Open Geometry Foundations Sort separately":"Open Operation Stepper separately";
+     link.href=new URL("assets/learning-games/"+slug+"/index.html?course="+(geometry?"geometry":"algebra2")+"&unit=01&lesson=u01-l01",location.href).href;
+     link.target="_blank";link.rel="noopener noreferrer";
+     document.getElementById("inspectionControls").append(link);
+   }
  }else if(algebra){
    const main=doc.getElementById("main");if(!main||doc.body.dataset.lesson!=="1")throw Error("Unexpected Algebra I lesson root");
    main.setAttribute("data-khaemenes-math-engine","");doc.body.dataset.lessonId="u01-l01";

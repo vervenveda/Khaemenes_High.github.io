@@ -112,7 +112,7 @@
    .kme-geometry-completion h2{text-align:center;margin-top:0}
    .kme-geometry-completion-list{display:grid;gap:11px;margin:18px 0}
    .kme-geometry-completion-item{display:grid;grid-template-columns:33px minmax(0,1fr);gap:11px;align-items:center;border:1px solid #272033;border-radius:7px;padding:11px;background:#fffaf0}
-   .kme-geometry-completion-jump{border:0;background:transparent;text-align:left;color:inherit;padding:0;cursor:pointer}
+   .kme-geometry-completion-jump{border:0;background:transparent;text-align:left;color:inherit;padding:10px 14px;box-sizing:border-box;min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word;cursor:pointer}
    .kme-geometry-status{margin:14px 0}
    .kme-engine-locked{pointer-events:none;opacity:.55}
    @media screen{
