@@ -1,0 +1,30 @@
+name: High School Schedule Course Options
+
+on:
+  pull_request:
+    paths:
+      - 'grades/shared/high-school-schedule-page.js'
+      - 'grades/grade-09/student-profile/schedule/index.html'
+      - 'grades/grade-10/student-profile/schedule/index.html'
+      - 'grades/grade-11/student-profile/schedule/index.html'
+      - 'grades/grade-12/student-profile/schedule/index.html'
+      - 'tests/high-school-schedule-course-options.audit.mjs'
+      - '.github/workflows/high-school-schedule-course-options.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  course-options:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Grade 9-12 schedule course options
+        run: node tests/high-school-schedule-course-options.audit.mjs
