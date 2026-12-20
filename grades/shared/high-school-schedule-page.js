@@ -8,6 +8,40 @@ const profile=window.KhaemenesStudentProfileV2,contract=window.KhaemenesCourseEn
 const g9=window.KhaemenesGrade09Courses;
 const pathBase="https://vervenveda.com/Khaemenes_High.github.io/grades/grade-"+grade+"/student-profile/";
 const languageDirectory="https://vervenveda.com/Khaemenes_Linguistics.github.io/Halls/high-school-language-directory/?grade="+grade;
+const electiveDirectory="https://vervenveda.com/Khaemenes_High.github.io/courses/electives/";
+const healthWellnessByGrade=Object.freeze({
+ "09":"https://vervenveda.com/medicament-hub.github.io/academy/high-school-health/courses/health-wellness/grade-09/",
+ "10":"https://vervenveda.com/medicament-hub.github.io/academy/high-school-health/courses/health-wellness/grade-10/",
+ "11":"https://vervenveda.com/medicament-hub.github.io/academy/high-school-health/courses/health-wellness/grade-11/",
+ "12":"https://vervenveda.com/medicament-hub.github.io/academy/high-school-health/courses/health-wellness/grade-12/"
+});
+const mathOptionsByGrade=Object.freeze({
+ "09":["pre-algebra","algebra-1"],
+ "10":["algebra-1","geometry"],
+ "11":["geometry","algebra-2"],
+ "12":["algebra-2"]
+});
+function gradeCourseOptions(row){
+ const subject=row?.slot,id=row?.id;
+ if(subject==="math"){
+  return (mathOptionsByGrade[grade]||[]).map(courseId=>{
+   const meta=pins?.COURSE_META?.[courseId];
+   return meta?{title:meta.title,detail:meta.subtitle,url:meta.href,note:"Mathematics placement/readiness remains course-owned."}:null;
+  }).filter(Boolean);
+ }
+ if(subject==="foreignLanguage")return [{title:"World Language Pathways",detail:"Choose from the Academy's approved language pathways. Upper-grade level placement is not inferred from grade alone.",url:languageDirectory,note:"Language choice does not award placement, grade, or credit."}];
+ if(subject==="elective")return [{title:"Elective Directory",detail:"Browse available and developing elective pathways. Only production-approved selectable electives may be saved.",url:electiveDirectory,note:"The elective catalog remains the selection authority."}];
+ if(subject==="peHealth"){
+  const options=[];
+  const pe=id&&pins?.COURSE_META?.[id];
+  if(pe)options.push({title:pe.title,detail:pe.subtitle,url:pe.href,note:"Physical Education course pathway."});
+  const health=healthWellnessByGrade[grade];
+  if(health)options.push({title:"Health & Wellness "+Number(grade),detail:"Grade "+Number(grade)+" mastery-based Health & Wellness pathway.",url:health,note:"Health & Wellness uses its own ≥80% mastery authority."});
+  return options;
+ }
+ const meta=id&&pins?.COURSE_META?.[id];
+ return meta?[{title:meta.title,detail:meta.subtitle,url:meta.href,note:"This is the canonical Grade "+Number(grade)+" course for this subject slot."}]:[];
+}
 const $=id=>document.getElementById(id);
 const valid=n=>typeof n==="number"&&Number.isFinite(n)&&n>=0&&n<=100;
 const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
@@ -144,7 +178,7 @@ let dialogRows=[],dialogOwner=null,dialogTrigger=null,academicReady=false;
 const dialog=$("scheduleInformationDialog");
 function showAcademicDialog(key,trigger,courseId=null){
  if(!academic||!dialog)return;
- const titles={timeline:"Academic Timeline",performance:"Academic Performance",responsibilities:"Academic Responsibilities",records:"Academic Records",course:"Class Details"};
+ const titles={timeline:"Academic Timeline",performance:"Academic Performance",responsibilities:"Academic Responsibilities",records:"Academic Records",options:"Course Options",pins:"My Class Pins",course:"Class Details"};
  $("scheduleDialogTitle").textContent=titles[key]||"Academic Information";
  const body=$("scheduleDialogBody");body.replaceChildren();
  const add=(parent,copy)=>parent.append(element("p","",copy));
@@ -153,6 +187,8 @@ function showAcademicDialog(key,trigger,courseId=null){
  if(key==="performance")add(body,"Reported completion, quiz/test averages and course-reported mastery are separate measures. No official grade or credit is inferred.");
  if(key==="responsibilities")add(body,"These are current course-published next steps, not a complete list of due assignments. Unreported deadlines are unknown.");
  if(key==="records")add(body,"Course snapshots and portfolio indicators are local learning evidence, not certified transcripts or awarded credits.");
+ if(key==="options")add(body,"Grade "+Number(grade)+" course options are shown from approved Academy pathways. Opening an option does not by itself change placement, enrollment, mastery, grades, or credit.");
+ if(key==="pins")add(body,"Pinned classes are learner preferences for navigation. Pins do not award enrollment, mastery, grades, or credit.");
  const active=student();
  if(!active||active!==dialogOwner){add(body,"Select your registered Grade "+Number(grade)+" learner before viewing private academic evidence.");linkTo(body,"Select My Learner","https://vervenveda.com/Khaemenes_Academy.github.io/family/");}
  else if(!academicReady){add(body,"Course evidence is still loading. Reopen this card after the overview finishes.");}
@@ -161,9 +197,29 @@ function showAcademicDialog(key,trigger,courseId=null){
   const pc=n=>valid(n)?fmt(n)+"%":"Not yet reported";
   const flag=n=>n===true?"Recorded":n===false?"Not recorded":"Not yet reported";
   const statuses={continue:"Continue learning",practice:"Practice",corrections:"Corrections required",mastery:"Mastery step required",assessment:"Assessment step",complete:"Course reports complete",paused:"Paused"};
-  if(!rows.length)add(body,"No matching course evidence is available.");
+  if(!rows.length)add(body,key==="options"?"No course options are available for this subject.":"No matching course evidence is available.");
   for(const row of rows){
-   const card=element("article","");card.append(element("h3","",row.title));
+   const card=element("article","");
+   card.append(element("h3","",key==="options"?(row.subjectLabel||row.title):row.title));
+   if(key==="options"){
+    const options=gradeCourseOptions(row);
+    if(!options.length)add(card,"No additional approved course option is published for this subject.");
+    for(const option of options){
+     const optionBlock=element("section","schedule-course-option");
+     optionBlock.append(element("h4","",option.title),element("p","",option.detail));
+     if(option.note)add(optionBlock,option.note);
+     if(option.url)linkTo(optionBlock,"Open "+option.title,option.url);
+     card.append(optionBlock);
+    }
+    body.append(card);
+    continue;
+   }
+   if(key==="pins"){
+    add(card,row.pinned?"Pinned to this learner's schedule navigation.":"Not currently pinned.");
+    if(row.url)linkTo(card,row.pinned?"Open Pinned Class":"Open Class",row.url);
+    body.append(card);
+    continue;
+   }
    if(["timeline","performance","course"].includes(key)){
     add(card,"Completion: "+pc(row.pct));
     if(Number.isFinite(row.completed)&&Number.isFinite(row.total)&&row.total>0&&row.completed>=0&&row.completed<=row.total)add(card,"Reported learning items: "+row.completed+" of "+row.total);
@@ -237,7 +293,7 @@ async function render(){
   let result;try{result=await instructionalRoute(item,record);}catch{result=null;}
   if(current!==sequence||student()!==id){if(current===sequence)void render();return;}
   gathered.push({pct,average:avg.percent});
-  if(reviewed)dialogRows.push({slot:item.subject,id:item.id,title:item.title||item.label,pct,avg:avg.percent,pinned:pinned.has(item.id),detail:result?.detail,url:result?.url,label:result?.label,completed:record?.progress?.completed,total:record?.progress?.total,status:record?.status,masteryBest:record?.mastery?.best,mastered:typeof record?.mastery?.mastered==="boolean"&&valid(record?.mastery?.best)?record.mastery.mastered:null,portfolio:record?.evidence?.portfolioRecorded,transition:record?.evidence?.transitionRecorded,updatedAt:record?.updatedAt,assessmentCount:avg.count,assessments:(Array.isArray(record?.assessments)?record.assessments:[]).filter(a=>a&&["quiz","test"].includes(a.kind)&&Number.isFinite(a.earned)&&Number.isFinite(a.possible)&&a.earned>=0&&a.possible>0&&a.earned<=a.possible).map(a=>({title:a.title||a.id,earned:a.earned,possible:a.possible}))});
+  if(reviewed)dialogRows.push({slot:item.subject,subjectLabel:item.label,id:item.id,title:item.title||item.label,pct,avg:avg.percent,pinned:pinned.has(item.id),detail:result?.detail,url:result?.url,label:result?.label,completed:record?.progress?.completed,total:record?.progress?.total,status:record?.status,masteryBest:record?.mastery?.best,mastered:typeof record?.mastery?.mastered==="boolean"&&valid(record?.mastery?.best)?record.mastery.mastered:null,portfolio:record?.evidence?.portfolioRecorded,transition:record?.evidence?.transitionRecorded,updatedAt:record?.updatedAt,assessmentCount:avg.count,assessments:(Array.isArray(record?.assessments)?record.assessments:[]).filter(a=>a&&["quiz","test"].includes(a.kind)&&Number.isFinite(a.earned)&&Number.isFinite(a.possible)&&a.earned>=0&&a.possible>0&&a.earned<=a.possible).map(a=>({title:a.title||a.id,earned:a.earned,possible:a.possible}))});
   const card=element("article","schedule-card");
   // Course title leads every card. A subject label is only shown when it adds
   // genuinely different information; never repeat the title or an ordinal.
@@ -289,7 +345,12 @@ async function render(){
    actions.append(btn);
   }
   card.append(actions);
-  if(academic){const details=element("button","schedule-btn secondary academic-class-details","Class Details");details.type="button";details.setAttribute("aria-haspopup","dialog");details.addEventListener("click",()=>showAcademicDialog("course",details,item.subject));card.append(details);}
+  if(academic){
+   const extra=element("div","card-actions academic-card-actions");
+   const options=element("button","schedule-btn secondary academic-course-options","Course Options");options.type="button";options.setAttribute("aria-haspopup","dialog");options.addEventListener("click",()=>showAcademicDialog("options",options,item.subject));
+   const details=element("button","schedule-btn secondary academic-class-details","Class Details");details.type="button";details.setAttribute("aria-haspopup","dialog");details.addEventListener("click",()=>showAcademicDialog("course",details,item.subject));
+   extra.append(options,details);card.append(extra);
+  }
   // Course selection is a separate authority from Pin/Unpin. Keep the
   // two-button class action row intact and expose language changes discreetly.
   if(item.subject==="foreignLanguage"&&item.id&&grade==="09"){
