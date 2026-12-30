@@ -34,7 +34,9 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=(v='')=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const uid=()=>`s_${Date.now().toString(36)}${Math.random().toString(36).slice(2,7)}`;
 const stamp=()=>new Date().toLocaleString();
-let selectedWeek=Math.max(1,Math.min(18,Number(new URLSearchParams(location.search).get('week'))||1));
+function normalizeWeek(n){const value=Number(n);return Number.isInteger(value)?Math.max(1,Math.min(18,value)):1}
+let selectedWeek=normalizeWeek(new URLSearchParams(location.search).get('week'));
+let renderRevision=0;
 const VALID_VIEWS=['dashboard','week','scope','exams','reports','standards'];
 const ROUTE_PARAMS=new URLSearchParams(location.search);
 let view=VALID_VIEWS.includes(ROUTE_PARAMS.get('view'))?ROUTE_PARAMS.get('view'):'dashboard';
@@ -67,6 +69,7 @@ function loadDB(){
 let db;
 try{db=loadDB()}catch(error){console.error(error);db=freshDB();savedSnapshot="__blocked__";}
 if(view==='week'&&!ROUTE_PARAMS.has('week'))selectedWeek=currentWeek(activeStudent());
+if(view==='week')reconcileWeekRoute();
 function saveDB(){
  const owner=requireAcademyOwner();
  if(!KEY||savedSnapshot==="__blocked__")throw Error("Record recovery is required before saving.");
@@ -112,9 +115,30 @@ function weekMastered(s,w){
 }
 function courseMastered(s){return !!s&&COURSE.weeks.every(w=>weekMastered(s,w))&&finalMastered(s)}
 function currentWeek(s){if(!s)return 1;for(const w of COURSE.weeks){if(!weekMastered(s,w))return w.week}return 18}
+// Keep the selected lesson, browser route and active learner's mastery in agreement.
+function reconcileWeekRoute(){
+ if(view!=='week')return;
+ selectedWeek=normalizeWeek(selectedWeek);
+ selectedWeek=Math.min(selectedWeek,currentWeek(activeStudent()));
+ const url=new URL(location.href);
+ if(url.searchParams.get('view')!=='week'||url.searchParams.get('week')!==String(selectedWeek)){
+   url.searchParams.set('view','week');url.searchParams.set('week',String(selectedWeek));
+   history.replaceState(null,'',url.pathname+url.search+url.hash);
+ }
+}
+function weekWriteStudent(week,studentId,revision){
+ const s=activeStudent();
+ if(!s||s.id!==studentId||view!=='week'||selectedWeek!==week||revision!==renderRevision||week>currentWeek(s)){
+   alert('The active learner or lesson changed. Reopen the current week before saving.');return null;
+ }
+ try{if(savedSnapshot==='__blocked__'||academyRead(KEY)!==savedSnapshot)throw Error('stale record')}
+ catch{alert('The learner record changed or is unavailable. Reload before saving.');return null}
+ return s;
+}
 function setView(v){
  if(!VALID_VIEWS.includes(v))v='dashboard';
  view=v;
+ if(view==='week')reconcileWeekRoute();
  const url=new URL(location.href);
  url.searchParams.set('view',view);
  if(view==='week')url.searchParams.set('week',String(selectedWeek));
@@ -125,22 +149,23 @@ function setView(v){
  render();
 }
 function setWeek(n){
- const requested=Math.max(1,Math.min(18,+n)),unlocked=currentWeek(activeStudent());
+ const requested=normalizeWeek(n),unlocked=currentWeek(activeStudent());
  if(requested>unlocked){
    const midtermNote=unlocked===9?' The Financial Literacy Midterm must also be mastered at 80% before Week 10.':'';
    alert(`Week ${requested} is locked. Complete Week ${unlocked}: five lessons, three submitted assignments with a written response, evidence note, or identified attachment, the constructed response, and the weekly quiz at 80%+.${midtermNote}`);
    selectedWeek=unlocked;
  }else selectedWeek=requested;
- view='week';{const url=new URL(location.href);url.searchParams.set('view','week');url.searchParams.set('week',String(selectedWeek));history.replaceState(null,'',url.pathname+url.search+url.hash)};renderSidebarWeeks();render();scrollTo({top:0,behavior:'smooth'})
+ view='week';reconcileWeekRoute();renderSidebarWeeks();render();scrollTo({top:0,behavior:'smooth'})
 }
 function renderStudentControls(){
  const s=$('#studentSelect');
  s.innerHTML=db.students.length?db.students.map(x=>`<option value="${x.id}" ${x.id===db.activeId?'selected':''}>${esc(x.name)}</option>`).join(''):'<option value="">No student added</option>';
 }
 function renderSidebarWeeks(){
+ reconcileWeekRoute();
  const s=activeStudent(),unlocked=currentWeek(s);
  $('#weekList').innerHTML=COURSE.weeks.map(w=>{
-   const locked=!!s&&w.week>unlocked;
+   const locked=w.week>unlocked;
    const mastered=!!s&&weekMastered(s,w);
    const status=locked?'🔒':(mastered?'✓':(s?.completedLessons?.[w.week]||[]).filter(Boolean).length+'/5');
    return `<button class="weekBtn ${selectedWeek===w.week?'active':''} ${locked?'locked':''}" data-week="${w.week}" ${locked?'disabled aria-disabled="true"':''}><span><strong>Week ${w.week}</strong><br><small>${esc(w.title)}</small></span><span>${status}</span></button>`;
@@ -148,6 +173,8 @@ function renderSidebarWeeks(){
  $$('#weekList .weekBtn:not([disabled])').forEach(b=>b.onclick=()=>setWeek(b.dataset.week));
 }
 function render(){
+ reconcileWeekRoute();
+ renderRevision++;
  applySettings();
  const c=$('#content');
  if(view==='dashboard')c.innerHTML=dashboardHTML();
@@ -253,21 +280,25 @@ function frameworkRole(name){
  return'Supporting framework.';
 }
 function wireView(){
+ const week=selectedWeek,studentId=activeStudent()?.id,revision=renderRevision;
+ const current=()=>weekWriteStudent(week,studentId,revision);
  $$('[data-go]').forEach(b=>b.onclick=()=>setView(b.dataset.go));
  $$('[data-week]').forEach(b=>b.onclick=()=>setWeek(b.dataset.week));
  $('#continueBtn')?.addEventListener('click',()=>setWeek(currentWeek(activeStudent())));
- $$('.lessonCheck').forEach(ch=>ch.onchange=()=>{const s=activeStudent();if(!s){alert('Add a student first.');ch.checked=false;return}const arr=s.completedLessons[selectedWeek]||[false,false,false,false,false];arr[+ch.dataset.index]=ch.checked;s.completedLessons[selectedWeek]=arr;saveDB();renderSidebarWeeks()});
- $$('.saveAssignment').forEach(b=>b.onclick=()=>saveAssignment(b.dataset.key,false));
- $$('.submitAssignment').forEach(b=>b.onclick=()=>saveAssignment(b.dataset.key,true));
- $('#submitQuiz')?.addEventListener('click',()=>scoreQuiz(true));
- $('#saveQuiz')?.addEventListener('click',()=>scoreQuiz(false));
+ $$('.lessonCheck').forEach(ch=>ch.onchange=()=>{const s=current();if(!s){ch.checked=!ch.checked;return}const arr=s.completedLessons[week]||[false,false,false,false,false];arr[+ch.dataset.index]=ch.checked;s.completedLessons[week]=arr;saveDB();renderSidebarWeeks()});
+ $$('.saveAssignment').forEach(b=>b.onclick=()=>{if(current())saveAssignment(b.dataset.key,false)});
+ $$('.submitAssignment').forEach(b=>b.onclick=()=>{if(current())saveAssignment(b.dataset.key,true)});
+ $('#submitQuiz')?.addEventListener('click',()=>{if(current())scoreQuiz(true)});
+ $('#saveQuiz')?.addEventListener('click',()=>{if(current())scoreQuiz(false)});
  $('#speakReading')?.addEventListener('click',()=>{if(!('speechSynthesis'in window))return alert('Text-to-speech is unavailable in this browser.');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance($('#readingText').value))});
  $('#exportBtn')?.addEventListener('click',exportBackup);
  $('#importFile')?.addEventListener('change',importBackup);
 }
 function saveAssignment(key,submit){
  const s=activeStudent();if(!s)return alert('Add a student first.');
- const ta=$(`[data-assignment="${key}"]`),prev=s.assignments[key]||{},text=ta.value.trim();
+ if(!COURSE.weeks[selectedWeek-1].assignments.some(a=>key===`${selectedWeek}-${a.number}`))return alert('Reopen the current assignment before saving.');
+ const ta=$(`[data-assignment="${key}"]`);if(!ta)return;
+ const prev=s.assignments[key]||{},text=ta.value.trim();
  if(submit&&!text)return alert('Add the student response, evidence note, or a note identifying the submitted attachment before marking this assignment submitted.');
  s.assignments[key]={...prev,text:ta.value,submitted:submit||prev.submitted||false,updated:stamp()};saveDB();render();
 }
