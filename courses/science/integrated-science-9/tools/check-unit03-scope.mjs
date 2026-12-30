@@ -7,12 +7,13 @@ for(const file of ["unit03.js","quiz-app.js","assessment-app.js","circulation-ap
   const source=fs.readFileSync(new URL(file,dir),"utf8");
   new vm.Script(source,{filename:file});
   assert.ok(source.includes("KhaemenesScienceU03Scope"),file+" must use the shared Unit 03 scope contract");
-  const hasScopedKey=source.includes("KhaemenesScienceU03Scope.key()") ||
+  const hasScopedKey=source.includes("KhaemenesScienceU03Scope.key()") || source.includes("KEY=scope.key()") ||
     /SCOPE\?\.key\?\.\(\)/.test(source) ||
     /scienceActivityKey=window\.KhaemenesScienceU03Scope\.key\(\)/.test(source);
   assert.ok(hasScopedKey,file+" must obtain its storage key from the Unit 03 scope helper");
   if(/quiz-app\.js|assessment-app\.js|circulation-app\.js|feedback-app\.js|lessons\/assessment-app\.js/.test(file)){
-    assert.ok(/unselected_v1/.test(source),file+" must use a separate unselected fallback namespace");
+    assert.ok(source.includes("identityStable"),file+" must reject writes outside the bound Academy learner");
+    if(/quiz-app\.js|^assessment-app\.js/.test(file))assert.ok(source.includes("if(!allowed())return"),file+" must reject an unselected assessment");
   }
 }
 const quiz=fs.readFileSync(new URL("quiz-app.js",dir),"utf8");
@@ -26,4 +27,15 @@ for(const [name,source] of [["quiz-app.js",quiz],["assessment-app.js",assessment
 const controller=fs.readFileSync(new URL("unit03.js",dir),"utf8");
 assert.ok(controller.includes("recoverLegacy"),"recovery path should remain available");
 assert.ok(controller.includes("kh_sci9_learner_v1:"),"root course record namespace is required");
-console.log("PASS: Unit 03 syntax, scoped keys, fallback namespaces, session guards, and recovery/root contract.");
+for(const file of ["index.html","circulation-pathway.html","exercise-response-lab.html","feedback-laboratory.html","homeostasis-simulator.html","mastery-quiz.html","student-record.html","systems-case-study.html","unit-assessment.html",...Array.from({length:15},(_,i)=>"lessons/day-"+String(i+1).padStart(2,"0")+".html")]){
+ const html=fs.readFileSync(new URL(file,dir),"utf8");
+ const scripts=[...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]);
+ const contract=scripts.findIndex(x=>x.endsWith("/shared/course-entry-contract.js"));
+ const unit=scripts.findIndex(x=>x.endsWith("unit03.js"));
+ assert.ok(contract>=0&&unit>contract,file+" must load Academy identity before Unit 03");
+ assert.equal(scripts.filter(x=>x.endsWith("/shared/course-entry-contract.js")).length,1,file+" must load identity once");
+ assert.ok(fs.existsSync(new URL(scripts[contract],new URL(file,dir))),file+" identity reference must resolve");
+}
+assert.ok(controller.includes("unsigned-review-only"),"Historical recovery remains a review export");
+assert.ok(controller.includes("function identityStable()"),"Unit 03 must bind its learner before reading or writing");
+console.log("PASS: Unit 03 syntax, Academy identity load order (24 pages), scoped activities, session guards and non-destructive recovery.");

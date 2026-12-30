@@ -1,6 +1,6 @@
 "use strict";
 (()=>{const UNIT="03",FIELD="quiz",FORM_COUNT=15,PASSING=Math.ceil(FORM_COUNT*.80),SCOPE=window.KhaemenesScienceU03Scope,KEY=SCOPE?.key?.(),MC=window.KhaeMonteCarloAssessment,BANK=(window.KhaemenesScience9QuestionBanks||{})["unit-03"]||[],MC_KEY=KEY+"::mc::"+FIELD;
-const allowed=()=>!!KEY&&SCOPE?.key?.()===KEY&&window.KhaemenesUnit03?.prerequisiteMet?.()===true;if(!allowed())return;
+const allowed=()=>!!KEY&&SCOPE?.key?.()===KEY&&window.KhaemenesUnit03?.prerequisiteMet?.()===true&&window.KhaemenesUnit03?.identityStable?.()===true;if(!allowed())return;
 if(!MC||BANK.length<FORM_COUNT){console.error("Monte Carlo assessment unavailable",MC?.audit?.(BANK));return}
 const SESSION=MC.openSession(MC_KEY,BANK,{kind:FIELD,count:FORM_COUNT,sourceQuotas:{quiz:9,assessment:6}}),QUESTIONS=MC.materialize(BANK,SESSION),responses=MC.getResponses(MC_KEY,SESSION.id);
 let answers=QUESTIONS.map(q=>Number.isInteger(responses[q.id])&&responses[q.id]>=0&&responses[q.id]<q.options.length?responses[q.id]:null),current=0,activitySnapshot=localStorage.getItem(KEY);

@@ -24,9 +24,9 @@ for(let i=5;i<=12;i++){
 for(let i=5;i<=12;i++){
  const n=String(i).padStart(2,"0");
  const source=read("units/unit-"+n+"/unit"+n+".js");
- assert(source.includes("function verifiedScore(item)"),"Unit "+n+" must validate scored mastery");
- assert(source.includes("score/total>=0.8"),"Unit "+n+" must enforce 80%");
- assert(source.includes("return verifiedScore(state[id])"),"Unit "+n+" must not trust passed flags alone");
+ assert(source.includes("function assessmentEvidencePassed(record,field)")&&source.includes("function validPair(score,total,field)"),"Unit "+n+" must validate paired scored mastery");
+ assert(source.includes("5*best.score>=4*best.total")&&source.includes("5*record.score>=4*record.total"),"Unit "+n+" must enforce 80%");
+ assert(source.includes("return assessmentEvidencePassed(state[id],id)")&&source.includes("return labPassed(state[id])"),"Unit "+n+" must not trust passed flags alone");
  assert(source.includes("if(!window.KhaemenesScienceU"+n+"Scope.active())"),"Unit "+n+" must require selected learner before saving/sync");
 }
 
