@@ -2,13 +2,25 @@ name: Mathematics Course Engine Evidence Regression
 
 on:
   push:
+    branches: [main]
     paths:
-      - "courses/mathematics/pre-algebra/assets/prealgebra-cumulative-gates-v1.js"
-      - "courses/mathematics/pre-algebra/workflow/tests/validate-engine-evidence-chain.mjs"
-      - "courses/mathematics/algebra-1/assets/mastery-authority-v1.js"
-      - "courses/mathematics/algebra-1/workflow/tests/validate-engine-evidence-chain.mjs"
-      - "courses/mathematics/geometry/assets/unit-index-gates.js"
-      - "courses/mathematics/geometry/workflow/tests/validate-engine-evidence-chain.mjs"
+      - "courses/mathematics/pre-algebra/**"
+      - "courses/mathematics/algebra-1/**"
+      - "courses/mathematics/geometry/**"
+      - "courses/mathematics/algebra-2/**"
+      - "courses/mathematics/assets/**"
+      - "courses/shared/course-entry-contract.js"
+      - "courses/shared/learner-scope-v1.js"
+      - ".github/workflows/math-course-engine-evidence-regression.yml"
+  pull_request:
+    paths:
+      - "courses/mathematics/pre-algebra/**"
+      - "courses/mathematics/algebra-1/**"
+      - "courses/mathematics/geometry/**"
+      - "courses/mathematics/algebra-2/**"
+      - "courses/mathematics/assets/**"
+      - "courses/shared/course-entry-contract.js"
+      - "courses/shared/learner-scope-v1.js"
       - ".github/workflows/math-course-engine-evidence-regression.yml"
   workflow_dispatch:
 
@@ -32,3 +44,7 @@ jobs:
         run: node courses/mathematics/algebra-1/workflow/tests/validate-engine-evidence-chain.mjs
       - name: Geometry evidence-chain regression
         run: node courses/mathematics/geometry/workflow/tests/validate-engine-evidence-chain.mjs
+      - name: Geometry formal unit assessment prerequisites and submission
+        run: node courses/mathematics/geometry/workflow/tests/validate-unit-assessment-prerequisites.mjs
+      - name: Algebra II evidence and HOLD regression
+        run: node courses/mathematics/algebra-2/workflow/tests/validate-engine-holds.mjs
