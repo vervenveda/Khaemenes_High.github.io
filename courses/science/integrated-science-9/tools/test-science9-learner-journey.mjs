@@ -47,12 +47,12 @@ for(let i=1;i<=12;i++){
  const unit=String(i).padStart(2,"0"),src=read("units/unit-"+unit+"/unit"+unit+".js");
  const common="learner_a",other="learner_b";
  check(activeFromSource(src,i,common,null,common).selected===common,"Unit "+unit+" accepts matching Academy learner");
- if(i===1||i===2)check(activeFromSource(src,i,common,null,other).selected===other,"Unit "+unit+" gives the Academy learner authority over a legacy selection");
+ if(i>=1&&i<=3)check(activeFromSource(src,i,common,null,other).selected===other,"Unit "+unit+" gives the Academy learner authority over a legacy selection");
  else check(activeFromSource(src,i,common,null,other).selected===null,"Unit "+unit+" rejects conflicting Academy learner");
  check(activeFromSource(src,i,null,null,null).selected===null,"Unit "+unit+" blocks an absent learner");
- if(i===2){
-   check(activeFromSource(src,i,null,null,other).selected===other,"Unit 02 accepts the Academy learner without a legacy selection");
-   check(activeFromSource(src,i,common,null,null).selected===null,"Unit 02 does not accept a legacy selection without an Academy learner");
+ if(i===2||i===3){
+   check(activeFromSource(src,i,null,null,other).selected===other,"Unit "+unit+" accepts the Academy learner without a legacy selection");
+   check(activeFromSource(src,i,common,null,null).selected===null,"Unit "+unit+" does not accept a legacy selection without an Academy learner");
  }
  if(i>=5){
    const recovered=activeFromSource(src,i,null,other,null);
@@ -85,22 +85,22 @@ for(let i=1;i<=12;i++){
 }
 // Execute the actual Unit 02 controller and shared Academy identity contract
 // against synthetic in-memory records. No browser storage or real learner data.
-function exerciseUnit02(){
-  const src=read("units/unit-02/unit02.js");
+function exerciseAcademyUnit(unit){
+  const src=read("units/unit-"+unit+"/unit"+unit+".js");
   const entry=read("../../shared/course-entry-contract.js");
   const A="Synthetic_A", B="Synthetic_B";
   const activeKey="khaemenes_active_learner_v1";
   const registryKey="khaemenes_family_registry_v1";
-  const original="khaemenes_science_u02_v1";
-  const unitKey=id=>"kh_sci9_u02_learner_v1:"+encodeURIComponent(id)+":"+original;
+  const original="khaemenes_science_u"+unit+"_v1";
+  const unitKey=id=>"kh_sci9_u"+unit+"_learner_v1:"+encodeURIComponent(id)+":"+original;
   const rootKey=id=>"kh_sci9_learner_v1:"+id+":khaemenes_science_integrated9_v1";
   const memory=new Map([
     [registryKey,JSON.stringify({learners:{[A]:{learnerId:A},[B]:{learnerId:B}}})],
     [activeKey,JSON.stringify(A)],
     [unitKey(A),JSON.stringify({completedPages:["day01"]})],
     [unitKey(B),JSON.stringify({completedPages:["day02"]})],
-    [rootKey(A),JSON.stringify({completedUnits:["u01"]})],
-    [rootKey(B),JSON.stringify({completedUnits:["u01"]})],
+    [rootKey(A),JSON.stringify({completedUnits:["u"+String(Number(unit)-1).padStart(2,"0")]})],
+    [rootKey(B),JSON.stringify({completedUnits:["u"+String(Number(unit)-1).padStart(2,"0")]})],
     [original,JSON.stringify({completedPages:["day04"]})]
   ]);
   const writes=[], alerts=[];
@@ -118,51 +118,52 @@ function exerciseUnit02(){
       addEventListener(){}
     };
     const events={};
-    const window={localStorage,sessionStorage,location:{pathname:"/courses/science/integrated-science-9/units/unit-02/",href:"https://example.test/courses/science/integrated-science-9/units/unit-02/"},
+    const window={localStorage,sessionStorage,location:{pathname:"/courses/science/integrated-science-9/units/unit-"+unit+"/",href:"https://example.test/courses/science/integrated-science-9/units/unit-"+unit+"/"},
       addEventListener:(name,listener)=>{events[name]=listener},alert:message=>alerts.push(message)};
     const ctx=vm.createContext({window,document,localStorage,sessionStorage,location:window.location,URL});
     vm.runInContext(entry,ctx);
     vm.runInContext(src,ctx);
-    return {scope:window.KhaemenesScienceU02Scope,unit:window.KhaemenesUnit02,events};
+    return {scope:window["KhaemenesScienceU"+unit+"Scope"],unit:window["KhaemenesUnit"+unit],events};
   }
   const a=openUnit();
   const bBefore=memory.get(unitKey(B)), legacyBefore=memory.get(original);
-  check(a.scope.active()===A&&a.scope.key()===unitKey(A)&&a.unit.identityStable(),"Unit 02 actual controller binds the exact Academy identity");
-  check(a.unit.loadState().completedPages.join()==="day01","Unit 02 reads only the selected learner record");
-  check(a.unit.saveState({completedPages:["day01","day03"]})===true,"Unit 02 accepts a valid save for the bound learner");
-  check(memory.get(unitKey(B))===bBefore&&memory.get(original)===legacyBefore,"Unit 02 valid save leaves the other learner and legacy record unchanged");
+  check(a.scope.active()===A&&a.scope.key()===unitKey(A)&&a.unit.identityStable(),"Unit "+unit+" actual controller binds the exact Academy identity");
+  check(a.unit.loadState().completedPages.join()==="day01","Unit "+unit+" reads only the selected learner record");
+  check(a.unit.saveState({completedPages:["day01","day03"]})===true,"Unit "+unit+" accepts a valid save for the bound learner");
+  check(memory.get(unitKey(B))===bBefore&&memory.get(original)===legacyBefore,"Unit "+unit+" valid save leaves the other learner and legacy record unchanged");
   const aAfter=memory.get(unitKey(A)),aRootAfter=memory.get(rootKey(A)),bRootBefore=memory.get(rootKey(B));
   // Change the active Academy identity while A's original page is still open.
   memory.set(activeKey,JSON.stringify(B));
   const count=writes.length;
-  check(!a.unit.identityStable(),"Unit 02 old page detects a changed Academy learner");
-  check(a.unit.loadState().completedPages.length===0,"Unit 02 old page no longer returns its bound record after a learner switch");
-  check(a.unit.saveState({completedPages:["day05"]})!==true,"Unit 02 stale page rejects writes");
-  check(writes.length===count&&memory.get(unitKey(A))===aAfter&&memory.get(unitKey(B))===bBefore&&memory.get(rootKey(A))===aRootAfter&&memory.get(rootKey(B))===bRootBefore,"Unit 02 rejected save writes neither learner's evidence nor course progress");
+  check(!a.unit.identityStable(),"Unit "+unit+" old page detects a changed Academy learner");
+  check(a.unit.loadState().completedPages.length===0,"Unit "+unit+" old page no longer returns its bound record after a learner switch");
+  check(a.unit.saveState({completedPages:["day05"]})!==true,"Unit "+unit+" stale page rejects writes");
+  check(writes.length===count&&memory.get(unitKey(A))===aAfter&&memory.get(unitKey(B))===bBefore&&memory.get(rootKey(A))===aRootAfter&&memory.get(rootKey(B))===bRootBefore,"Unit "+unit+" rejected save writes neither learner's evidence nor course progress");
   const b=openUnit();
-  check(b.scope.active()===B&&b.unit.identityStable()&&b.unit.loadState().completedPages.join()==="day02","Unit 02 freshly opened page resumes the newly selected learner");
+  check(b.scope.active()===B&&b.unit.identityStable()&&b.unit.loadState().completedPages.join()==="day02","Unit "+unit+" freshly opened page resumes the newly selected learner");
   const pending=b.scope.recoveryCandidate("shared","");
-  check(!!pending&&b.scope.recoveryPackage(pending,false)===null,"Unit 02 legacy recovery requires explicit ownership attestation");
+  check(!!pending&&b.scope.recoveryPackage(pending,false)===null,"Unit "+unit+" legacy recovery requires explicit ownership attestation");
   const beforeExport=writes.length;
   const review=b.scope.recoveryPackage(pending,true);
-  check(review?.authority==="unsigned-review-only"&&review.proposedLearnerId===B&&writes.length===beforeExport&&memory.get(original)===legacyBefore,"Unit 02 recovery export does not assign or mutate academic records");
+  check(review?.authority==="unsigned-review-only"&&review.proposedLearnerId===B&&writes.length===beforeExport&&memory.get(original)===legacyBefore,"Unit "+unit+" recovery export does not assign or mutate academic records");
   // A second tab has saved a newer record under B while this tab is open.
   const newer=JSON.stringify({completedPages:["day02","day07"]});
   memory.set(unitKey(B),newer);
   const beforeStale=writes.length;
-  check(b.unit.saveState({completedPages:["day08"]})!==true,"Unit 02 rejects a stale same-learner tab");
-  check(writes.length===beforeStale&&memory.get(unitKey(B))===newer,"Unit 02 preserves newer same-learner work");
+  check(b.unit.saveState({completedPages:["day08"]})!==true,"Unit "+unit+" rejects a stale same-learner tab");
+  check(writes.length===beforeStale&&memory.get(unitKey(B))===newer,"Unit "+unit+" preserves newer same-learner work");
   // A selected identity which is absent from the Academy registry is not valid.
   memory.set(activeKey,JSON.stringify("Synthetic_Unknown"));
   const unknown=openUnit();
   const beforeUnknown=writes.length;
-  check(unknown.scope.active()===null&&!unknown.unit.identityStable(),"Unit 02 refuses an unregistered Academy learner");
-  check(unknown.unit.saveState({completedPages:["day06"]})!==true&&writes.length===beforeUnknown,"Unit 02 unregistered learner cannot write evidence");
+  check(unknown.scope.active()===null&&!unknown.unit.identityStable(),"Unit "+unit+" refuses an unregistered Academy learner");
+  check(unknown.unit.saveState({completedPages:["day06"]})!==true&&writes.length===beforeUnknown,"Unit "+unit+" unregistered learner cannot write evidence");
   memory.delete(activeKey);
   const guest=openUnit();
-  check(guest.scope.active()===null&&!guest.unit.identityStable(),"Unit 02 guest cannot select the legacy ID as an Academy learner");
+  check(guest.scope.active()===null&&!guest.unit.identityStable(),"Unit "+unit+" guest cannot select the legacy ID as an Academy learner");
   const beforeGuest=writes.length;
-  check(guest.unit.saveState({completedPages:["day06"]})!==true&&writes.length===beforeGuest,"Unit 02 guest cannot write academic evidence");
+  check(guest.unit.saveState({completedPages:["day06"]})!==true&&writes.length===beforeGuest,"Unit "+unit+" guest cannot write academic evidence");
 }
-exerciseUnit02();
+exerciseAcademyUnit("02");
+exerciseAcademyUnit("03");
 console.log("PASS: "+tests+" source-backed learner isolation and mastery scenarios.");
