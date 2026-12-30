@@ -48,59 +48,53 @@ const port=server.address().port;
 const origin=`http://127.0.0.1:${port}`;
 
 const browser=await chromium.launch({headless:true});
-const context=await browser.newContext();
-await context.addInitScript(()=>{
-  const learnerId="browser-regression-learner";
+// Each representative lesson starts in its own disposable learner context.
+// Seed only the prerequisite evidence for earlier units; never pre-score the
+// lesson being exercised, and never rewrite the fixture on a reload.
+const learnerId="browser-regression-learner";
+async function newLessonContext(unit,{priorMasteryOnly=false}={}){
+ const context=await browser.newContext();
+ await context.addInitScript(({learnerId,unit,priorMasteryOnly})=>{
+  const marker="algebra1-browser-regression-fixture-v2";
+  if(localStorage.getItem(marker))return;
   const scoped=base=>`${base}:learner:${encodeURIComponent(learnerId)}`;
   localStorage.setItem("khaemenes_active_learner_v1",JSON.stringify(learnerId));
   localStorage.setItem("khaemenes_family_registry_v1",JSON.stringify({
-    version:1,
-    learners:{
-      [learnerId]:{learnerId,nickname:"Browser Regression Learner"}
-    }
+    version:1,learners:{[learnerId]:{learnerId,nickname:"Browser Regression Learner"}}
   }));
   localStorage.setItem(scoped("khaemenes-algebra1-diagnostic-result-v1"),JSON.stringify({
     attempt_history:[{submitted_at:"2026-10-25T00:00:00.000Z",overall_percent:100}]
   }));
-  const mastery=(unit)=>{
-    const key=scoped(`khaemenes-algebra1-unit${String(unit).padStart(2,"0")}-a3-v1`);
-    let record={attempts:[],best:{}};
-    try{record=JSON.parse(localStorage.getItem(key)||"{}")||record}catch{}
-    record.attempts=Array.isArray(record.attempts)?record.attempts:[];
-    record.best=record.best&&typeof record.best==="object"?record.best:{};
-    record.best.mastery=100;
-    localStorage.setItem(key,JSON.stringify(record));
-  };
-  mastery(1);
-  mastery(2);
-  mastery(3);
-  mastery(4);
-  mastery(5);
-  mastery(6);
-  mastery(7);
-  mastery(8);
-  localStorage.setItem(scoped("khaemenes-algebra1-midterm-result-v1"),JSON.stringify({
+  // Unit 01–08 lesson/week structure as defined by the canonical mastery
+  // authority. Real runtime gates must see complete prior-unit evidence.
+  const priorPlan=[[6,2,3],[7,4,6],[7,7,9],[6,10,11],[7,12,14],[8,15,18],[7,19,21],[6,22,23]];
+  const weeks={};
+  for(let i=1;i<unit;i++){
+    const [count,first,last]=priorPlan[i-1],best={mastery:100};
+    if(!priorMasteryOnly){
+      for(let n=1;n<=count;n++)best["lesson-"+n]=100;
+      for(let w=first;w<=last;w++)weeks[w]={best:100,attempts:[]};
+    }
+    localStorage.setItem(scoped(`khaemenes-algebra1-unit${String(i).padStart(2,"0")}-a3-v1`),JSON.stringify({attempts:[],best}));
+  }
+  localStorage.setItem(scoped("khaemenes-algebra1-weekly-mastery-v2"),JSON.stringify({weeks}));
+  if(unit>=7)localStorage.setItem(scoped("khaemenes-algebra1-midterm-result-v1"),JSON.stringify({
     attempt_history:[{
-      mastery:true,
-      legacy_selected_only:false,
-      overall_percent:100,
+      mastery:true,legacy_selected_only:false,overall_percent:100,
       constructed_response:{review_complete:true,review_id:"a1-review-browser-seed-midterm"},
       evaluator_review:{
-        schema:"khaemenes-algebra1-evaluator-review-v1",
-        review_id:"a1-review-browser-seed-midterm",
-        reviewer_name:"Browser Regression Reviewer",
-        reviewer_role:"teacher",
+        schema:"khaemenes-algebra1-evaluator-review-v1",review_id:"a1-review-browser-seed-midterm",
+        reviewer_name:"Browser Regression Reviewer",reviewer_role:"teacher",
         reviewer_note:"Seeded structured Midterm review for browser progression regression.",
-        attestation:true,
-        review_complete:true,
-        reviewed_at:"2026-10-25T16:00:00.000Z",
-        authoritative:false,
-        identity_authenticated:false,
-        digitally_signed:false
+        attestation:true,review_complete:true,reviewed_at:"2026-10-25T16:00:00.000Z",
+        authoritative:false,identity_authenticated:false,digitally_signed:false
       }
     }]
   }));
-});
+  localStorage.setItem(marker,"true");
+ },{learnerId,unit,priorMasteryOnly});
+ return context;
+}
 
 const cases=[
  {
@@ -178,21 +172,52 @@ const cases=[
 ];
 
 const results=[];
+// Negative control: formal mastery alone must not unlock the next unit.
+{
+ const context=await newLessonContext(2,{priorMasteryOnly:true});
+ const page=await context.newPage();
+ const test=cases[1];
+ await page.goto(`${origin}/courses/mathematics/algebra-1/units/unit-${test.unit}/lessons/${test.file}`,{waitUntil:"domcontentloaded",timeout:30000});
+ await page.waitForFunction(()=>document.body.dataset.masteryLocked==="true");
+ assert.match(await page.locator("#main h1").innerText(),/Unit 02 is locked/i,"Expected the actual prerequisite gate, not a missing dependency");
+ assert.equal(await page.locator("#main #score").count(),0,"Incomplete prerequisite must not expose graded practice");
+ await context.close();
+ console.log("[browser] Unit 02 negative prerequisite control: PASS");
+}
 
+const practiceCard=page=>page.locator("#main article.card:has(#score)");
 async function questions(page){
-  return await page.locator(".question > strong").allTextContents();
+  return await practiceCard(page).locator(".question > strong").allTextContents();
 }
 async function firstOptionTexts(page){
-  return await page.locator(".question label.option:first-of-type").allTextContents();
+  return await practiceCard(page).locator(".question label.option:first-of-type").allTextContents();
 }
 async function answerAllFirst(page){
-  const qs=page.locator(".question");
+  const qs=practiceCard(page).locator(".question");
   const n=await qs.count();
   assert.equal(n,10,"representative lesson must render exactly 10 questions");
   for(let i=0;i<n;i++)await qs.nth(i).locator('input[type="radio"]').first().check();
 }
 async function readRecord(page,key){
-  return await page.evaluate(k=>JSON.parse(localStorage.getItem(k)||"null"),key);
+  return await page.evaluate(({key,learnerId})=>{
+    const scoped=key+":learner:"+encodeURIComponent(learnerId);
+    if(!Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).includes(scoped))return null;
+    return JSON.parse(localStorage.getItem(scoped)||"null");
+  },{key,learnerId});
+}
+async function openPractice(page){
+  const score=page.locator("#main #score");
+  await score.waitFor({state:"attached",timeout:15000});
+  await page.waitForFunction(()=>Boolean(window.KhaemenesAlgebra1LessonV2?.version)&&window.KhaemenesAlgebra1LessonV2.version===document.documentElement.dataset.khaemenesMathEngineActive);
+  // Navigate the actual visible accordion summaries instead of forcing CSS,
+  // toggling attributes with evaluate, or bypassing the learner-facing UI.
+  for(let i=0;i<10;i++){
+    const closed=score.locator("xpath=ancestor::details[not(@open)]").first();
+    if(!await closed.count())break;
+    const summary=closed.locator(":scope > summary");
+    await summary.click();
+  }
+  await score.waitFor({state:"visible",timeout:15000});
 }
 function distribution(values){
   const counts=[0,0,0,0];
@@ -202,6 +227,7 @@ function distribution(values){
 
 for(const test of cases){
   console.log(`[browser] Unit ${test.unit} · opening representative lesson`);
+  const context=await newLessonContext(Number(test.unit));
   const page=await context.newPage();
   const url=`${origin}/courses/mathematics/algebra-1/units/unit-${test.unit}/lessons/${test.file}`;
   const consoleErrors=[];
@@ -210,7 +236,7 @@ for(const test of cases){
   await page.goto(url,{waitUntil:"domcontentloaded",timeout:30000});
   await page.waitForFunction(()=>document.readyState==="interactive"||document.readyState==="complete");
   try{
-    await page.locator("#score").waitFor({state:"visible",timeout:15000});
+    await openPractice(page);
   }catch(error){
     const diagnostic=await page.evaluate(()=>({
       pathname:location.pathname,
@@ -222,8 +248,11 @@ for(const test of cases){
     console.error(`[browser] Unit ${test.unit} did not expose #score`,JSON.stringify({diagnostic,consoleErrors},null,2));
     throw error;
   }
-  await page.waitForFunction(()=>document.querySelectorAll(".question").length===10);
+  await page.waitForFunction(()=>document.querySelector("#main #score")?.closest("article.card")?.querySelectorAll(".question").length===10);
 
+  const initialRecord=await readRecord(page,test.key);
+  assert.equal(initialRecord?.attempts?.length||0,0,`Unit ${test.unit}: tested lesson must start without seeded attempts`);
+  assert.equal(initialRecord?.best?.["lesson-1"]??null,null,`Unit ${test.unit}: tested lesson must start without seeded score evidence`);
   const initialPrompts=await questions(page);
   const initialFirstOptions=await firstOptionTexts(page);
   assert.equal(new Set(initialPrompts).size,10,`Unit ${test.unit}: first form contains duplicate prompts`);
@@ -232,7 +261,7 @@ for(const test of cases){
   await page.locator("#score").click();
   await page.waitForFunction(()=>document.querySelector("#score")?.disabled===true);
 
-  assert.equal(await page.locator('.question input[type="radio"]:not(:disabled)').count(),0,`Unit ${test.unit}: submitted answers were not locked`);
+  assert.equal(await practiceCard(page).locator('.question input[type="radio"]:not(:disabled)').count(),0,`Unit ${test.unit}: submitted answers were not locked`);
   const retry=page.locator("#practiceRetry");
   await retry.waitFor({state:"visible"});
   assert.equal(await retry.isEnabled(),true,`Unit ${test.unit}: retake is not enabled after grading`);
@@ -253,7 +282,7 @@ for(const test of cases){
     const wrong=a1.answerSnapshot.filter(x=>x.selectedDisplayIndex!==x.correctDisplayIndex);
     assert.ok(wrong.length>0,`Unit ${test.unit}: representative first form did not exercise wrong-answer feedback`);
     assert.ok(wrong.every(x=>x.misconceptionTag&&x.misconceptionMapVersion&&x.misconceptionMapSource==="dedicated"),`Unit ${test.unit}: wrong-answer misconception evidence is incomplete`);
-    const misconceptionFeedback=await page.locator(".feedback.bad").allTextContents();
+    const misconceptionFeedback=await practiceCard(page).locator(".feedback.bad").allTextContents();
     assert.equal(misconceptionFeedback.length,wrong.length,`Unit ${test.unit}: wrong-answer feedback count does not match saved evidence`);
     if(test.misconceptionPolicy==="reviewed"){
       assert.ok(wrong.every(x=>x.misconceptionLearnerFeedback===true),`Unit ${test.unit}: reviewed mappings were not marked learner-feedback eligible`);
@@ -271,7 +300,8 @@ for(const test of cases){
   }
 
   await retry.click();
-  await page.waitForFunction(()=>document.querySelector("#score")?.disabled===false&&document.querySelectorAll(".question").length===10);
+  await openPractice(page);
+  await page.waitForFunction(()=>document.querySelector("#score")?.disabled===false&&document.querySelector("#main #score")?.closest("article.card")?.querySelectorAll(".question").length===10);
   const retakePrompts=await questions(page);
   const retakeFirstOptions=await firstOptionTexts(page);
 
@@ -310,7 +340,7 @@ for(const test of cases){
 
   const bestBeforeReload=secondRecord.best?.["lesson-1"];
   await page.reload({waitUntil:"load"});
-  await page.locator("#score").waitFor({state:"visible"});
+  await openPractice(page);
   const afterReload=await readRecord(page,test.key);
   assert.equal(afterReload.attempts.length,2,`Unit ${test.unit}: reload lost attempt history`);
   assert.equal(afterReload.best?.["lesson-1"],bestBeforeReload,`Unit ${test.unit}: reload lost best-score evidence`);
@@ -325,7 +355,7 @@ for(const test of cases){
     savedAttemptsAfterReload:afterReload.attempts.length,
     bestAfterReload:afterReload.best?.["lesson-1"]??null
   });
-  await page.close();
+  await context.close();
 }
 
 await browser.close();
@@ -342,7 +372,9 @@ console.log(JSON.stringify({
     "reviewed misconception-aware learner feedback plus provisional-feedback suppression",
     "balanced learner-visible correct positions",
     "Unit 01 Lesson 01 and Units 02–09 Lesson 01 use 30-item abundant pools with low-overlap blueprint retakes",
-    "fresh retake with aligned alternates for Units 05 and 09",
+    "visible lesson-practice accordion opened through its summary",
+    "complete prior-unit mastery fixtures and negative prerequisite control",
+    "fresh blueprint-balanced, low-overlap retakes",
     "reload preserves attempt history and best score",
     "no browser/page console errors"
   ],
