@@ -39,6 +39,43 @@ assert.ok(a.local.getItem(a.api.legacyKey),"legacy record must be preserved");
 const invalid=setup("bad id!",true);
 assert.equal(invalid.api.choose(),false);
 assert.equal(invalid.api.active(),null);
+// Run the production Unit 04 controller in an isolated browser-like context.
+// The existing scoped record tests above remain unchanged.
+const controller=fs.readFileSync(path.join(here,"../units/unit-04/unit04.js"),"utf8");
+const location=new URL("https://example.test/courses/science/integrated-science-9/units/unit-04/");
+const local=store(),session=store({"kh_sci9_u04_active_learner_v1":"student_a"});
+const window={location,addEventListener(){},alert(){}};
+const document={querySelector(){return null},querySelectorAll(){return []},getElementById(){return null},addEventListener(){},createElement(){return {dataset:{}}},head:{append(){}},currentScript:{src:new URL("unit04.js",location).href}};
+vm.runInNewContext(controller,{window,document,location,localStorage:local,sessionStorage:session,URL,Blob,setTimeout(){},console},{filename:"unit04.js",timeout:2000});
+const evidence=window.KhaemenesUnit04.nextAssessmentEvidence;
+assert.equal(typeof evidence,"function","real controller must export the scoring authority");
+let evidenceChecks=0;
+function check(actual,expected,message){assert.equal(actual,expected,message);evidenceChecks++}
+for(const [field,total,historicalTotal] of [["quiz",15,20],["assessment",25,30]]){
+ const pass=Math.ceil(total*.80);
+ for(let score=0;score<=total;score++){
+  const e=evidence({},field,score,total);
+  check(e.passed,score>=pass,field+" boundary at "+score);
+  check(e.bestScore,score,field+" score at "+score);
+  check(e.bestTotal,total,field+" denominator at "+score);
+ }
+ const mastered=evidence({},field,pass,total);
+ const retry=evidence(mastered,field,pass-1,total);
+ check(retry.passed,true,field+" lower retake preserves mastery");
+ check(retry.bestScore,pass,field+" lower retake preserves best score");
+ check(retry.bestTotal,total,field+" lower retake preserves denominator");
+ const historicScore=Math.ceil(historicalTotal*.8);
+ const historic={score:historicScore,total:historicalTotal,passed:true};
+ const retained=evidence(historic,field,pass-1,total);
+ check(retained.passed,true,field+" historical mastery retained");
+ check(retained.bestTotal,historicalTotal,field+" historical denominator retained");
+ check(evidence({...historic,passed:false},field,pass-1,total).passed,false,field+" unconfirmed historical score cannot grant mastery");
+ for(const [score,denominator] of [[-1,total],[total+1,total],[1.5,total],[pass,0],[pass,total+1],["12",total]]){
+  check(evidence({},field,score,denominator),null,field+" invalid evidence rejected");
+ }
+}
+console.log("PASS: "+evidenceChecks+" Unit 04 production scoring authority checks.");
+
 for(const [file,contract] of [
  ["quiz-app.js",{formCount:15}],
  ["assessment-app.js",{formCount:25}],
@@ -51,7 +88,8 @@ for(const [file,contract] of [
  if(contract.formCount){
    assert.ok(src.includes("FORM_COUNT="+contract.formCount),file+" form count changed; review mastery threshold");
    assert.ok(src.includes("PASSING=Math.ceil(FORM_COUNT*.80)"),file+" should derive pass threshold from 80% mastery");
-   assert.ok(src.includes("passed=best>=PASSING"),file+" should derive saved mastery from best score and 80% threshold");
+   assert.ok(src.includes("window.KhaemenesUnit04.nextAssessmentEvidence(prior,FIELD,score,FORM_COUNT)"),file+" must delegate to the denominator-aware scoring authority");
+   assert.ok(src.includes("const passed=evidence.passed")&&src.includes("...prior,...evidence"),file+" must preserve the scoring authority's returned evidence");
    assert.equal(Math.ceil(contract.formCount*.80),contract.formCount===15?12:20,file+" expected 80% threshold");
  }else{
    assert.ok(src.includes("passed:bestScore>="+contract.literalThreshold),file+" missing best-score threshold");

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
+import vm from "node:vm";
 import {fileURLToPath} from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
@@ -67,12 +68,35 @@ for(const [unit,names] of Object.entries({"07":["bonding","energy","equation","s
 // Public academic bridge: standalone, linked on both entry pages, without learner-state access.
 const network=read("academic-network-bridge.js");
 for(const entry of ["index.html","science-evidence-portfolio.html"]){
- if(!read(entry).includes('src="academic-network-bridge.js"'))problems.push("Academic bridge not loaded by "+entry);
+ const tags=[...read(entry).matchAll(/<script\b[^>]*\bsrc=["']academic-network-bridge\.js["'][^>]*>/gi)];
+ if(tags.length!==1)problems.push("Expected exactly one academic bridge on "+entry);
+ if(tags.length===1&&!/\bdefer\b/i.test(tags[0][0]))problems.push("Academic bridge must load deferred on "+entry);
 }
 for(const label of ["Academy","High School","Mathematics","Language Arts","Linguistics","Research & writing","Creative learning","Vervenveda"]){
  if(!network.includes('"'+label+'"'))problems.push("Academic bridge missing "+label);
 }
 if(/localStorage|sessionStorage|fetch\(|XMLHttpRequest/.test(network))problems.push("Academic navigation must stay stateless and dependency-free");
+// Exercise the same public navigation module that both entry pages load.
+// No browser identity, storage, or network mock is supplied.
+function navigationFixture(){
+ const mounted=new Map(),footer={before(node){mounted.set(node.id,node)}};
+ const make=tag=>({tag,children:[],attrs:{},append(...nodes){this.children.push(...nodes)},setAttribute(key,value){this.attrs[key]=value}});
+ const document={readyState:"complete",getElementById:id=>mounted.get(id)||null,
+  createElement:make,querySelector:selector=>selector==="footer"?footer:null,
+  body:{append(node){mounted.set(node.id,node)}},head:{append(node){this.style=node}}};
+ const context=vm.createContext({document});
+ vm.runInContext(network,context,{filename:"academic-network-bridge.js"});
+ vm.runInContext(network,context,{filename:"academic-network-bridge.js"});
+ const nav=mounted.get("khAcademicNetwork");
+ assert.equal(mounted.size,1,"Repeated bridge loading must not duplicate navigation");
+ assert.equal(nav?.attrs["aria-label"],"Vervenveda academic network","Accessible navigation landmark");
+ const links=nav.children.find(node=>node.className==="kh-academic-grid")?.children||[];
+ assert.equal(links.length,9,"All nine existing academic connections retained");
+ assert.equal(links.filter(link=>link.href==="academic-research-desk.html").length,1,"Research desk available from the navigation");
+ assert(links.every(link=>link.tag==="a"&&link.href&&link.children.length===2),"Navigation uses ordinary descriptive links");
+ assert(document.head.style.textContent.includes("@media print{.kh-academic-network{display:none"),"Navigation remains excluded from printable evidence");
+}
+navigationFixture();
 const formative=read("science-formative-evidence.js");
 const portfolio=read("science-evidence-portfolio.js");
 for(const check of ['portfolioLink.textContent="Open student evidence portfolio"','unitLink.textContent="Return to unit lessons"']){
