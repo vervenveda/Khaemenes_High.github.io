@@ -28,6 +28,7 @@ on:
       - 'tools/validate-high-school-program-contract-v1.cjs'
       - 'mentor-contract.json'
       - 'tools/validate-high-school-learning-architecture.mjs'
+      - 'tools/test-personal-finance-mastery-routes.mjs'
       - 'tools/test-social-studies-grade10-session-bridge.mjs'
       - 'tools/test-social-studies-grade10-record-ownership.mjs'
       - '.github/workflows/high-school-learning-architecture-regression.yml'
@@ -44,6 +45,7 @@ on:
       - 'tools/validate-high-school-program-contract-v1.cjs'
       - 'mentor-contract.json'
       - 'tools/validate-high-school-learning-architecture.mjs'
+      - 'tools/test-personal-finance-mastery-routes.mjs'
   workflow_dispatch:
 
 permissions:
@@ -63,6 +65,8 @@ jobs:
           node-version: '24'
       - name: Validate High School program contract
         run: node tools/validate-high-school-program-contract-v1.cjs
+      - name: Verify Personal Finance learner mastery routes
+        run: node tools/test-personal-finance-mastery-routes.mjs
       - name: Validate High School learning architecture
         run: node tools/validate-high-school-learning-architecture.mjs
       - name: Verify Grade 10 learner-bound Monte Carlo sessions
