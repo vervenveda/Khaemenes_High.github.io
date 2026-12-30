@@ -10,7 +10,15 @@ assert.equal(count('class="academy-eyebrow">Khaemenes Academy'),1);
 assert.equal(count('class="requirement" data-requirement='),23,"All 23 mastery requirements are required");
 assert.equal((html.match(/href="lessons\/day-\d\d\.html"/g)||[]).length,16,"Fifteen daily lesson links and one launch are expected");
 for(const x of ["homeostasis-simulator.html","circulation-pathway.html","exercise-response-lab.html","feedback-laboratory.html","systems-case-study.html","mastery-quiz.html","unit-assessment.html","student-record.html"])assert.ok(html.includes('href="'+x+'"'),x+" must be retained");
-for(const id of ["themeToggle","unitCompletionStatus","unitProgressFill","unitProgressCount","unitProgressPercent","exportUnitRecord"])assert.equal(count('id="'+id+'"'),1,id+" remains unique");
+for(const id of ["unitCompletionStatus","unitProgressFill","unitProgressCount","unitProgressPercent","exportUnitRecord"])assert.equal(count('id="'+id+'"'),1,id+" remains unique");
+// The canonical shell has no required local toggle. Preserve the theme layer,
+ // saved preference/system fallback and optional control without adding legacy chrome.
+assert.ok(count('id="themeToggle"')<=1,"No duplicate local theme controls");
+assert.ok(js.includes("science-theme-loader.js")&&js.includes("data-science-theme-loader"),"Shared Science 9 theme loader retained");
+assert.ok(js.includes('document.documentElement.dataset.theme=v')&&js.includes('localStorage.getItem(THEME)')&&js.includes('prefers-color-scheme: light'),"Saved and system theme preference retained");
+const themeLoader=fs.readFileSync(path.join(root,"courses/science/integrated-science-9/science-theme-loader.js"),"utf8");
+assert.ok(themeLoader.includes("science-theme.css")&&themeLoader.includes("data-science-theme-layer"),"Canonical shared theme stylesheet mounted");
+assert.ok(js.includes("science9-academy-shell-v1.js"),"Canonical Academy shell retained");
 assert.ok(css.includes("background:#243038!important"),"Charcoal hero");
 assert.ok(css.includes("background:#fffdf8!important"),"Parchment cards");
 assert.ok(css.includes("max-width:1120px!important"),"Centered layout");
