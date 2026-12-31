@@ -12,6 +12,9 @@ on:
       - 'courses/science/integrated-science-9/tools/test-portfolio-behavior.mjs'
       - 'courses/science/integrated-science-9/science-formative-evidence.js'
       - 'courses/science/integrated-science-9/science-evidence-portfolio.js'
+      - 'courses/science/integrated-science-9/science-evidence-portfolio.html'
+      - 'courses/science/integrated-science-9/science-evidence-portfolio-shell.css'
+      - 'courses/science/integrated-science-9/tools/test-full-portfolio.mjs'
       - 'courses/science/integrated-science-9/science9-dashboard-app-v1.js'
       - 'courses/shared/course-entry-contract.js'
       - '.github/workflows/science9-unit04-blueprint.yml'
@@ -26,6 +29,9 @@ on:
       - 'courses/science/integrated-science-9/tools/test-portfolio-behavior.mjs'
       - 'courses/science/integrated-science-9/science-formative-evidence.js'
       - 'courses/science/integrated-science-9/science-evidence-portfolio.js'
+      - 'courses/science/integrated-science-9/science-evidence-portfolio.html'
+      - 'courses/science/integrated-science-9/science-evidence-portfolio-shell.css'
+      - 'courses/science/integrated-science-9/tools/test-full-portfolio.mjs'
       - 'courses/science/integrated-science-9/science9-dashboard-app-v1.js'
       - 'courses/shared/course-entry-contract.js'
       - '.github/workflows/science9-unit04-blueprint.yml'
@@ -60,6 +66,7 @@ jobs:
         run: |
           node courses/science/integrated-science-9/tools/test-unit04-learner-scope.mjs
           node courses/science/integrated-science-9/tools/test-portfolio-behavior.mjs
+          node courses/science/integrated-science-9/tools/test-full-portfolio.mjs
       - name: Install Playwright Chromium
         run: |
           npm install --no-save playwright@1.56.1
