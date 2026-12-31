@@ -10,7 +10,7 @@ for(let n=1;n<=4;n++){
  const id=String(n).padStart(2,"0"), controller=read("units/unit-"+id+"/unit"+id+".js");
  new vm.Script(controller);
  if(!controller.includes('kh_sci9_learner_v1:'))throw Error("Unit "+id+" does not match dashboard course scope");
- if(n===2||n===3){
+ if(n===2||n===3||n===4){
   if(!controller.includes("academyProfile")||!controller.includes("identityStable")||!controller.includes("unsigned-review-only"))throw Error("Unit "+id+" Academy record authority missing");
  }else{
   if(!controller.includes('kh_sci9_u04_active_learner_v1'))throw Error("Unit "+id+" legacy selector missing");
