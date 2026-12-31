@@ -7,14 +7,15 @@ The previous PASS report described the original Geometry package before the stri
 ## Current release contract to validate
 
 - 36 weeks / 180 study sessions
-- 13 units / 90 detailed visual printable lesson pages / 90 teacher answer keys
+- 13 official units (01–13) / 90 detailed visual printable lesson pages / 90 teacher answer keys
+- separate advisory Unit 00: six weeks of preparatory readiness support, outside the 36-week official course and official grades
 - 90 lesson evidence gates at ≥80%
 - 36 weekly mastery gates with 10 questions each
 - 360 globally unique weekly mastery prompts
 - five weekly depth dimensions, two questions per dimension per week
-- 13 formal unit mastery checks with 20 questions each
+- 13 formal unit mastery checks with 25 questions each
 - every formal unit check represents every instructional week in the unit
-- every formal unit check contains four questions in each of the five depth dimensions
+- every formal unit check contains five questions in each of the five depth dimensions
 - all 13 unit index pages load strict progression gating
 - 40-question non-gating readiness diagnostic
 - diagnostic coverage is balanced across linear equations, proportion/scale, coordinate graphing, radicals/exponents, and measurement/reasoning

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import {PREPARATION_INDEX,validateUnitInventory} from './unit-index-inventory.mjs';
 
 const ROOT=path.resolve('courses/mathematics/geometry');
 const DIMS=['procedural-fluency','multi-step-application','representation-interpretation','error-analysis','transfer-reasoning'];
@@ -34,13 +35,22 @@ const files=walk(ROOT);
 for(const file of files){const r=rel(file);if(r.endsWith('.json')){try{JSON.parse(fs.readFileSync(file,'utf8'))}catch(e){fail(r+': invalid JSON: '+e.message)}}if(r.endsWith('.js')){try{new vm.Script(fs.readFileSync(file,'utf8'),{filename:r})}catch(e){fail(r+': JavaScript syntax error: '+e.message)}}}
 ok('All Geometry JSON parses and JavaScript compiles');
 
-try{const d=evalWindow('course-data.js').GEOMETRY_DATA;assert(d?.weeks?.length===36,'course-data: expected 36 weeks');assert(d?.units?.length===13,'course-data: expected 13 units');assert(d?.units?.reduce((n,u)=>n+(u.lessons?.length||0),0)===90,'course-data: expected 90 lessons')}catch(e){fail('course-data evaluation failed: '+e.message)}
+let courseData,courseMap;
+try{courseData=evalWindow('course-data.js').GEOMETRY_DATA;assert(courseData?.weeks?.length===36,'course-data: expected 36 weeks')}catch(e){fail('course-data evaluation failed: '+e.message)}
+try{courseMap=JSON.parse(read('course-map.json'))}catch(e){fail('course-map evaluation failed: '+e.message)}
+errors.push(...validateUnitInventory(files.map(rel),courseData,courseMap));
+if(exists(PREPARATION_INDEX)){
+ const prep=read(PREPARATION_INDEX);
+ assert(/data-khae-course-entry-mode\s*=\s*["']identity-only["']/.test(prep),'Unit 00: expected advisory identity-only entry');
+ assert(prep.includes('assets/geometry-refresher-v1.js')&&exists('units/unit-00/assets/geometry-refresher-v1.js'),'Unit 00: independent preparation runtime missing');
+ assert(!prep.includes('unit-index-gates.js'),'Unit 00: must not mount official unit progression gate');
+}
+ok('13 official unit indexes and separate advisory Unit 00 verified');
 const lessonPages=files.filter(f=>/\/units\/unit-\d{2}\/lessons\/u\d{2}-l\d{2}\.html$/.test(f)).length;
 const teacherKeys=files.filter(f=>/\/teacher-keys\/u\d{2}-l\d{2}-key\.html$/.test(f)).length;
-const unitIndexes=files.filter(f=>/\/units\/unit-\d{2}\/index\.html$/.test(f)).length;
 const unitMasteries=files.filter(f=>/\/units\/unit-\d{2}\/assessment\/mastery-check\.html$/.test(f)).length;
 const projects=files.filter(f=>/\/units\/unit-\d{2}\/projects\/\d{2}-project\.html$/.test(f)).length;
-assert(lessonPages===90,'expected 90 lesson pages, found '+lessonPages);assert(teacherKeys===90,'expected 90 teacher keys, found '+teacherKeys);assert(unitIndexes===13,'expected 13 unit indexes, found '+unitIndexes);assert(unitMasteries===13,'expected 13 unit mastery pages, found '+unitMasteries);assert(projects===13,'expected 13 applied investigation pages, found '+projects);ok('Course structural counts verified');
+assert(lessonPages===90,'expected 90 lesson pages, found '+lessonPages);assert(teacherKeys===90,'expected 90 teacher keys, found '+teacherKeys);assert(unitMasteries===13,'expected 13 unit mastery pages, found '+unitMasteries);assert(projects===13,'expected 13 applied investigation pages, found '+projects);ok('Course structural counts verified');
 
 try{const q=evalWindow('assets/question-bank.js').GEOMETRY_QUESTIONS;assert(Array.isArray(q)&&q.length===156,'cumulative source bank: expected 156 items, found '+q?.length);const ids=new Set();(q||[]).forEach((item,i)=>{assertQuestion(item,'source bank item '+(i+1));assert(!ids.has(item.id),'source bank duplicate id '+item.id);ids.add(item.id)})}catch(e){fail('question-bank evaluation failed: '+e.message)}ok('156-item cumulative source bank verified');
 
