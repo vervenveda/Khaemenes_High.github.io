@@ -14,7 +14,10 @@ assert.ok(html.includes("vnv-header-autopopulate.js"),"Canonical Academy header 
 assert.equal(count('class="requirement" data-requirement='),17,"All 17 mastery requirements must remain visible");
 assert.equal((html.match(/href="lessons\/day-\d\d\.html"/g)||[]).length,11,"All ten lesson routes and Day 1 launch must remain intact");
 for(const p of ["mastery-quiz.html","unit-assessment.html","student-record.html","paper-helicopter-investigation.html","dataset-laboratory.html","investigation-design-task.html"])assert.ok(html.includes('href="'+p+'"'),p+" route");
-for(const id of ["themeToggle","unitCompletionStatus","unitProgressFill","unitProgressCount","unitProgressPercent","exportUnitRecord"])assert.equal(count('id="'+id+'"'),1,id);
+for(const id of ["unitCompletionStatus","unitProgressFill","unitProgressCount","unitProgressPercent","exportUnitRecord"])assert.equal(count('id="'+id+'"'),1,id);
+assert.match(html,/<html[^>]*data-theme="light"/,"Official landing is intentionally light");
+assert.equal(count('id="themeToggle"'),0,"Do not reintroduce the retired standalone landing theme control");
+assert.equal(count('data-official-vnv-ecosystem-toolbar="true"'),1,"Canonical ecosystem toolbar retained");
 assert.ok(html.includes('src="unit01.js"'));
 assert.ok(html.includes("data-requirement=\"verification\""),"Human verification cannot be omitted");
 assert.ok(html.includes("Human-scored evidence requires Design Task"),"Mastery explanation unchanged");

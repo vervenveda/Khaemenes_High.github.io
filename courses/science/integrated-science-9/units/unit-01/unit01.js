@@ -19,17 +19,19 @@
     try{
       const source=kind==="shared"?ORIGINAL:kind==="unselected"?"kh_sci9_u01_unselected_v1":LEGACY_PREFIX+encodeURIComponent(legacyId)+":"+ORIGINAL;
       const raw=localStorage.getItem(source);
-      if(!raw||raw.length>2000000)return null;
-      const record=JSON.parse(raw);
+      const sessions=["quiz","assessment"].map(field=>({key:source+"::mc::"+field,raw:localStorage.getItem(source+"::mc::"+field)})).filter(item=>item.raw!==null);
+      if((raw===null&&!sessions.length)||(raw!==null&&raw.length>2000000)||sessions.some(item=>item.raw.length>2000000))return null;
+      // Preserve the exact assessment bytes, even if an earlier session is malformed.
+      const record=raw===null?{}:JSON.parse(raw);
       if(!record||typeof record!=="object"||Array.isArray(record))return null;
-      return {learner,target,source,raw,kind,legacyId,lessonCount:new Set(Array.isArray(record.completedPages)?record.completedPages.filter(x=>/^day(?:0[1-9]|10)$/.test(x)):[]).size};
+      return {learner,target,source,raw,sessions,kind,legacyId,lessonCount:new Set(Array.isArray(record.completedPages)?record.completedPages.filter(x=>/^day(?:0[1-9]|10)$/.test(x)):[]).size};
     }catch{return null}
   }
   function recoveryPackage(candidate,ownershipAttested){
     if(ownershipAttested!==true||!candidate||!window.KhaemenesUnit01?.identityStable?.())return null;
     const current=recoveryCandidate(candidate.kind,candidate.legacyId);
-    if(!current||current.learner!==candidate.learner||current.target!==candidate.target||current.source!==candidate.source||current.raw!==candidate.raw)return null;
-    return {schema:"khaemenes-science-u01-legacy-review-v1",authority:"unsigned-review-only",proposedLearnerId:current.learner,sourceKey:current.source,ownershipAttested:true,exportedAt:new Date().toISOString(),originalRecordRaw:current.raw};
+    if(!current||current.learner!==candidate.learner||current.target!==candidate.target||current.source!==candidate.source||current.raw!==candidate.raw||JSON.stringify(current.sessions)!==JSON.stringify(candidate.sessions))return null;
+    return {schema:"khaemenes-science-u01-legacy-review-v1",authority:"unsigned-review-only",proposedLearnerId:current.learner,sourceKey:current.source,ownershipAttested:true,exportedAt:new Date().toISOString(),originalRecordRaw:current.raw,originalAssessmentSessions:current.sessions};
   }
   function recoverLegacy(){
     if(!window.KhaemenesUnit01?.identityStable?.())return false;
@@ -39,7 +41,7 @@
     const select=dialog.querySelector("select"),input=dialog.querySelector("input[type=text]"),check=dialog.querySelector("input[type=checkbox]"),status=dialog.querySelector("[role=status]"),out=dialog.querySelector("[data-export]");
     let candidate=null;const reset=()=>{candidate=null;check.checked=false;out.disabled=true;status.textContent=""};
     select.onchange=reset;input.oninput=reset;check.onchange=()=>{out.disabled=!candidate||!check.checked};
-    dialog.querySelector("[data-preview]").onclick=()=>{reset();candidate=recoveryCandidate(select.value,input.value.trim());status.textContent=candidate?"Record available for review: "+candidate.lessonCount+" distinct lesson markers. Verify ownership before exporting.":"No eligible record found, or learner changed. Nothing was modified."};
+    dialog.querySelector("[data-preview]").onclick=()=>{reset();candidate=recoveryCandidate(select.value,input.value.trim());status.textContent=candidate?"Record available for review: "+candidate.lessonCount+" distinct lesson markers; "+candidate.sessions.length+" earlier assessment session records. Verify ownership before exporting.":"No eligible record found, or learner changed. Nothing was modified."};
     out.onclick=()=>{if(!check.checked)return;const pkg=recoveryPackage(candidate,check.checked);if(!pkg){reset();status.textContent="Record or learner changed. Check again.";return}const url=URL.createObjectURL(new Blob([JSON.stringify(pkg,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="KH-SCI9-U01-legacy-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent="Review package download requested. Original and active academic records remain unchanged.";out.disabled=true;candidate=null;check.checked=false};
     dialog.querySelector("[data-close]").onclick=()=>dialog.close();
     dialog.addEventListener("close",()=>dialog.remove(),{once:true});
