@@ -10,13 +10,20 @@ on:
       - "courses/mathematics/precalculus-trigonometry/**"
       - "courses/mathematics/calculus-1/**"
       - "tools/validate-math-engine-version-sync.mjs"
+      - "tools/math-engine-adapter-policy.mjs"
+      - "tools/test-math-engine-pilot-policy.mjs"
+      - "tests/math-engine-pilot-browser.cjs"
       - "tools/audit-retired-math-engine-hooks-v1.mjs"
       - ".github/workflows/math-engine-lesson-shell-integrity.yml"
       - "workflow/blueprints/khaemenes-mathematics-engine-blueprint-v1.md"
   pull_request:
     paths:
+      - ".github/workflows/math-engine-lesson-shell-integrity.yml"
       - "courses/mathematics/**"
       - "tools/validate-math-engine-version-sync.mjs"
+      - "tools/math-engine-adapter-policy.mjs"
+      - "tools/test-math-engine-pilot-policy.mjs"
+      - "tests/math-engine-pilot-browser.cjs"
       - "workflow/blueprints/khaemenes-mathematics-engine-blueprint-v1.md"
 
 permissions:
@@ -35,3 +42,24 @@ jobs:
 
       - name: Validate Mathematics Engine adapter versions and assessment firewall
         run: node tools/validate-math-engine-version-sync.mjs
+
+      - name: Verify existing Algebra II pilot boundary and loader
+        run: |
+          node courses/mathematics/algebra-2/tools/validate-engine-readiness.mjs
+          node tools/test-math-engine-pilot-policy.mjs
+  pilot-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned browser test runtime
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify actual Mathematics pilot and legacy lesson loading
+        run: node tests/math-engine-pilot-browser.cjs

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import {validateAlgebra2Lesson,validateAlgebra2Runtime} from "./math-engine-adapter-policy.mjs";
 
 /*
  * Khaemenes Mathematics Engine guarded lesson-shell contract.
@@ -13,7 +14,7 @@ const baseline=Object.freeze({
   "pre-algebra":{lessons:97,adapter:"prealgebra-math-lesson-v2-adapter.js"},
   "algebra-1":{lessons:87,adapter:"algebra1-math-lesson-v2-adapter.js"},
   "geometry":{lessons:90,adapter:"geometry-math-lesson-v2-adapter.js"},
-  "algebra-2":{lessons:92,adapter:"algebra2-math-lesson-v2-adapter.js",rollout:"pending"}
+  "algebra-2":{lessons:92,adapter:"algebra2-math-lesson-v2-adapter.js",rollout:"pilot-hold"}
 });
 const protectedRoute=/(^|\/)(assessment|assessments|diagnostic|diagnostics|midterm|midterms|final|finals)(\/|$)/i;
 const standardLesson=/^units\/unit-(?:0[1-9]|1[0-3])\/lessons\/[^/]+\.html$/i;
@@ -67,9 +68,10 @@ for(const [course,expected] of Object.entries(baseline)){
       continue;
     }
     if(!isStandard(course,rel))continue;
+    if(expected.rollout==="pilot-hold")failures.push(...validateAlgebra2Lesson(rel,html,version));
     if(localCount!==1){
       if(localCount===0)missing++;
-      if(expected.rollout!=="pending" || localCount>1)
+      if(expected.rollout!=="pilot-hold" || localCount>1)
         failures.push(course+": "+rel+" requires exactly one "+expected.adapter+" (found "+localCount+")");
     }else{
       adopted++;
@@ -80,8 +82,9 @@ for(const [course,expected] of Object.entries(baseline)){
     if(names.some(name=>name!==expected.adapter))
       failures.push(course+": foreign lesson engine adapter found: "+rel);
   }
-  if(expected.rollout==="pending"){
-    if(adopted!==0)failures.push(course+": partial adapter rollout "+adopted+"/"+expected.lessons+"; perform representative lesson acceptance and authorize atomic rollout before certification");
+  if(expected.rollout==="pilot-hold"){
+    if(adopted!==1||missing!==expected.lessons-1)failures.push(course+": expected exactly one existing explicit pilot and "+(expected.lessons-1)+" legacy native-loader lessons; full clean-shell rollout remains on HOLD");
+    failures.push(...validateAlgebra2Runtime(fs.readFileSync(path.join(courseRoot,"assets/lesson-tools.js"),"utf8"),fs.readFileSync(path.join(courseRoot,"service-worker.js"),"utf8"),version));
   }else if(adopted!==expected.lessons)failures.push(course+": adopted lessons "+adopted+" / "+expected.lessons);
   report.push({course,rollout:expected.rollout||"certified-source",version,expected:expected.lessons,standard:standard.length,adopted,missing,protectedHits});
 }
@@ -100,4 +103,4 @@ if(failures.length){
   console.error("\nMathematics Engine integrity FAIL ("+failures.length+" issue(s))");
   for(const msg of failures)console.error(" - "+msg);
   process.exitCode=1;
-}else console.log("\nMathematics Engine integrity PASS for certified course rollouts. Algebra II is explicitly pending (0/92), not certified.");
+}else console.log("\nMathematics Engine integrity PASS for certified course rollouts. Algebra II: one existing explicit pilot, 91 legacy native-loader lessons; full clean-shell rollout HOLD, not certified.");
