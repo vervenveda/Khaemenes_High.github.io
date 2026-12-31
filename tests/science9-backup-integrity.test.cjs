@@ -33,5 +33,5 @@ assert.ok(!portal.includes("state=x.state;ensure();save()"),"Old destructive imp
 const unit02=read("courses/science/integrated-science-9/units/unit-02/unit02.js");
 new vm.Script(unit02,{filename:"unit02.js"});
 assert.ok(!unit02.includes("showPrerequisiteGate()()"));
-assert.ok(unit02.includes("if(!prerequisiteMet()){showPrerequisiteGate();return}"));
+assert.ok(unit02.includes("if(!prerequisiteMet()){showPrerequisiteGate();return false}"));
 console.log("PASS Science 9: learner identity, missing-only evidence, grade preservation, legacy backup isolation, concurrent-save guard, Unit 02 blocked-save syntax.");

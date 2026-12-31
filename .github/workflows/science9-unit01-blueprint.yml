@@ -51,7 +51,7 @@ jobs:
       - name: Verify Unit 01 identity and historical record protection
         run: node courses/science/integrated-science-9/tools/validate-unit01-learner-scope.mjs
   browser-authority:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
