@@ -7,6 +7,13 @@ on:
       - 'courses/science/integrated-science-9/units/unit-04/unit04-vnv-ka-blueprint-v1.css'
       - 'courses/science/integrated-science-9/units/unit-04/unit04.js'
       - 'tests/science9-unit04-blueprint.test.cjs'
+      - 'courses/science/integrated-science-9/tools/browser-unit04-recovery.cjs'
+      - 'courses/science/integrated-science-9/tools/test-unit04-learner-scope.mjs'
+      - 'courses/science/integrated-science-9/tools/test-portfolio-behavior.mjs'
+      - 'courses/science/integrated-science-9/science-formative-evidence.js'
+      - 'courses/science/integrated-science-9/science-evidence-portfolio.js'
+      - 'courses/science/integrated-science-9/science9-dashboard-app-v1.js'
+      - 'courses/shared/course-entry-contract.js'
       - '.github/workflows/science9-unit04-blueprint.yml'
   pull_request:
     paths:
@@ -14,6 +21,14 @@ on:
       - 'courses/science/integrated-science-9/units/unit-04/unit04-vnv-ka-blueprint-v1.css'
       - 'courses/science/integrated-science-9/units/unit-04/unit04.js'
       - 'tests/science9-unit04-blueprint.test.cjs'
+      - 'courses/science/integrated-science-9/tools/browser-unit04-recovery.cjs'
+      - 'courses/science/integrated-science-9/tools/test-unit04-learner-scope.mjs'
+      - 'courses/science/integrated-science-9/tools/test-portfolio-behavior.mjs'
+      - 'courses/science/integrated-science-9/science-formative-evidence.js'
+      - 'courses/science/integrated-science-9/science-evidence-portfolio.js'
+      - 'courses/science/integrated-science-9/science9-dashboard-app-v1.js'
+      - 'courses/shared/course-entry-contract.js'
+      - '.github/workflows/science9-unit04-blueprint.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,3 +45,24 @@ jobs:
           node-version: '22'
       - name: Verify Science 9 Unit 04 page, genetics labs and mastery
         run: node tests/science9-unit04-blueprint.test.cjs
+
+  recovery-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Unit 04 identity and historical evidence isolation
+        run: |
+          node courses/science/integrated-science-9/tools/test-unit04-learner-scope.mjs
+          node courses/science/integrated-science-9/tools/test-portfolio-behavior.mjs
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Run Unit 04 historical evidence browser journey
+        run: node courses/science/integrated-science-9/tools/browser-unit04-recovery.cjs

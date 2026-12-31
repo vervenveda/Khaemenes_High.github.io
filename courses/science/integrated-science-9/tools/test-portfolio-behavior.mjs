@@ -23,9 +23,9 @@ function run(initial=[],learner="student01"){
 const legacyKey=(id,path)=>"kh_sci9_formative_v1:"+id+":"+path;
 const key=(id,path)=>path.startsWith("units/unit-04/")?"kh_sci9_formative_u04_academy_v2:"+encodeURIComponent(id)+":"+path:legacyKey(id,path);
 const paths=["units/unit-02/virtual-microscopy.html","units/unit-04/cell-cycle-laboratory.html","units/unit-06/atomic-composition-lab.html","units/unit-09/circuit-data-lab.html","units/unit-12/decision-matrix-lab.html"];
-const records=paths.map((activity,i)=>({activity,notes:"Evidence "+(i+1),observation:"Data "+(i+1),updatedAt:"2026-10-20T22:00:00.000Z"}));
+const records=paths.map((activity,i)=>({activity,...(i===1?{authority:"academy-unit04-exact-id-v2"}:{}),notes:"Evidence "+(i+1),observation:"Data "+(i+1),updatedAt:"2026-10-20T22:00:00.000Z"}));
 const original=JSON.stringify({schema:"khaemenes-science-formative-v1",learner:"student01",...records[0]});
-const legacy=JSON.stringify({schema:"khaemenes-science-formative-v1",learner:"student01",...records[1]});
+const legacy=JSON.stringify({schema:"khaemenes-science-formative-v1",learner:"student01",...records[1],authority:undefined});
 const env=run([[legacyKey("student01",paths[1]),legacy],[key("student01",paths[0]),original],[key("student02",paths[1]),JSON.stringify({schema:"khaemenes-science-formative-v1",learner:"student02",...records[1]})]]);
 assert.match(env.get("portfolioStatus").textContent,/1 saved/);
 const file={size:5000,text:async()=>JSON.stringify({schema:"khaemenes-science-formative-portfolio-v1",learner:"student01",records})};
@@ -45,4 +45,9 @@ const rejected=run();rejected.get("portfolioImport").files=[{size:100,text:async
 await rejected.get("portfolioImport").fire("change");
 assert.match(rejected.get("portfolioPreview").textContent,/not accepted/);
 assert.equal(rejected.entries.size,0,"wrong learner wrote a record");
+const ambiguous=run();
+ambiguous.get("portfolioImport").files=[{size:100,text:async()=>JSON.stringify({schema:"khaemenes-science-formative-portfolio-v1",learner:"student01",records:[{...records[1],authority:undefined}]})}];
+await ambiguous.get("portfolioImport").fire("change");
+assert.match(ambiguous.get("portfolioPreview").textContent,/historical ownership review/);
+assert.equal(ambiguous.entries.size,0,"legacy lower-case backup cannot become canonical Unit 04 evidence");
 console.log("PASS portfolio behavior: 5-unit restore; legacy Unit 04 notes preserved and not automatically displayed, no overwrite, second learner isolation, switch clearing, wrong-learner rejection");

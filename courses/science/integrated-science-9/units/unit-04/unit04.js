@@ -4,6 +4,9 @@
   // The old lowercase keys may be ambiguous, even when they happen to match an Academy ID.
   const PREFIX="kh_sci9_u04_learner_v2:",LEGACY_PREFIX="kh_sci9_u04_learner_v1:";
   const ORIGINAL="khaemenes_science_u04_v1";
+  const REVIEW_PREFIX="kh_sci9_u04_review_v1:";
+  const reviewKey=id=>REVIEW_PREFIX+encodeURIComponent(id);
+  const reviewStatus=()=>{if(!window.KhaemenesUnit04?.identityStable?.())return null;try{const id=active(),raw=localStorage.getItem(reviewKey(id)),r=JSON.parse(raw||"null");return r?.schema==="khaemenes-science-u04-review-receipt-v1"&&r.learnerId===id&&Array.isArray(r.receipts)?r:null}catch{return null}};
   const PROFILE="https://vervenveda.com/Khaemenes_High.github.io/grades/grade-09/student-profile/";
   function academyProfile(){try{return window.KhaemenesCourseEntryContract?.readAcademyProfile?.()||null}catch{return null}}
   function active(){const p=academyProfile();return typeof p?.learnerId==="string"&&p.learnerId.length?p.learnerId:null}
@@ -19,8 +22,19 @@
     const source=kind==="shared"?ORIGINAL:LEGACY_PREFIX+legacyId+":"+ORIGINAL;
     if(source===target)return null;
     try{
-      const raw=localStorage.getItem(source);if(!raw||raw.length>2000000)return null;
-      const record=JSON.parse(raw);
+      const raw=localStorage.getItem(source);if(raw&&raw.length>2000000)return null;
+      const notes=[];
+      if(kind==="named")for(let i=0;i<localStorage.length;i++){
+        const k=localStorage.key(i),prefix="kh_sci9_formative_v1:"+legacyId+":units/unit-04/";
+        if(!k?.startsWith(prefix))continue;
+        const activity=k.slice(("kh_sci9_formative_v1:"+legacyId+":").length);
+        if(!/^units\/unit-04\/[a-z0-9-]+\.html$/.test(activity))continue;
+        const bytes=localStorage.getItem(k);if(!bytes||bytes.length>200000)continue;
+        let n;try{n=JSON.parse(bytes)}catch{continue}
+        if(n?.schema==="khaemenes-science-formative-v1"&&n.learner===legacyId&&n.activity===activity&&typeof n.notes==="string"&&n.notes.length<=100000)notes.push({key:k,raw:bytes});
+      }
+      notes.sort((a,b)=>a.key.localeCompare(b.key));if(notes.length>24||(!raw&&!notes.length))return null;
+      const record=raw?JSON.parse(raw):{completedPages:[]};
       if(!record||typeof record!=="object"||Array.isArray(record)||!Array.isArray(record.completedPages)||!record.completedPages.every(x=>typeof x==="string"&&/^day(?:0[1-9]|1[0-5])$/.test(x)))return null;
       const assessmentSummary={};
       for(const [field,totals] of [["quiz",[15,20]],["assessment",[25,30]]]){
@@ -28,7 +42,7 @@
         const valid=Number.isInteger(score)&&totals.includes(total)&&score>=0&&score<=total;
         assessmentSummary[field]=valid?{score,total,meetsNumericThreshold:5*score>=4*total,requiresReview:true}:{requiresReview:true};
       }
-      return {learner,target,source,raw,assessmentSummary,lessonCount:new Set(record.completedPages).size};
+      return {learner,target,source,raw,notes,assessmentSummary,lessonCount:new Set(record.completedPages).size};
     }catch{return null}
   }
   function recoveryPackage(candidate,ownershipAttested){
@@ -36,19 +50,33 @@
     const kind=candidate.source===ORIGINAL?"shared":"named";
     const legacyId=kind==="named"?candidate.source.slice(LEGACY_PREFIX.length,-(":"+ORIGINAL).length):"";
     const current=recoveryCandidate(kind,legacyId);
-    if(!current||current.source!==candidate.source||current.raw!==candidate.raw)return null;
-    return {schema:"khaemenes-science-u04-legacy-review-v1",authority:"unsigned-review-only",proposedLearnerId:current.learner,sourceKey:current.source,ownershipAttested:true,exportedAt:new Date().toISOString(),assessmentSummary:current.assessmentSummary,originalRecord:JSON.parse(current.raw)};
+    if(!current||current.source!==candidate.source||current.raw!==candidate.raw||JSON.stringify(current.notes)!==JSON.stringify(candidate.notes))return null;
+    return {schema:"khaemenes-science-u04-legacy-review-v1",authority:"unsigned-review-only",proposedLearnerId:current.learner,sourceKey:current.source,ownershipAttested:true,exportedAt:new Date().toISOString(),assessmentSummary:current.assessmentSummary,originalRecord:current.raw?JSON.parse(current.raw):null,originalFormativeNotes:current.notes.map(n=>({sourceKey:n.key,record:JSON.parse(n.raw)}))};
+  }
+  // Record an attested review request, never a grade, mastery flag, or ownership certificate.
+  function recordReview(candidate,attested){
+    const pkg=recoveryPackage(candidate,attested);if(!pkg)return false;
+    const target=reviewKey(pkg.proposedLearnerId);
+    try{
+      const before=localStorage.getItem(target),prior=before?reviewStatus():null;
+      if(before&&!prior)return false;
+      const receipts=prior?.receipts||[];
+      if(receipts.some(r=>r.sourceKey===pkg.sourceKey))return true;
+      if(receipts.length>=24||!window.KhaemenesUnit04.identityStable()||localStorage.getItem(target)!==before)return false;
+      const next=JSON.stringify({schema:"khaemenes-science-u04-review-receipt-v1",learnerId:pkg.proposedLearnerId,receipts:[...receipts,{sourceKey:pkg.sourceKey,status:"pending-review",requestedAt:pkg.exportedAt}]});
+      localStorage.setItem(target,next);return localStorage.getItem(target)===next;
+    }catch{return false}
   }
   function recoverLegacy(){
     if(!window.KhaemenesUnit04?.identityStable?.())return false;
     const dialog=document.createElement("dialog");dialog.setAttribute("aria-label","Historical evidence recovery");
     dialog.style.cssText="width:min(540px,calc(100% - 32px));max-height:85vh;overflow:auto;padding:24px;border:1px solid #cdbf9f;border-radius:7px;background:#fffdf8;color:#243038;font:400 16px/1.6 Nunito,Arial,sans-serif";
-    dialog.innerHTML='<h2 style="background:#243038;color:#fff8e9;padding:12px;border-radius:7px;text-align:center;font-weight:400">Historical Evidence Recovery</h2><p>Prepare an unsigned review package for the active Academy learner. No grades or mastery will be restored automatically.</p><label>Original record type<select style="display:block;width:100%;font-size:16px"><option value="shared">Earlier shared-browser record</option><option value="named">Known legacy learner ID</option></select></label><label>Exact legacy ID (lowercase, for named records only)<input type="text" maxlength="32" autocomplete="off" style="display:block;width:100%;font-size:16px"></label><button type="button" data-preview>Check record</button><p role="status" aria-live="polite"></p><label><input type="checkbox"> I have verified that this historical work belongs to the active Academy learner.</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px"><button type="button" data-export disabled>Export for review</button><button type="button" data-close>Close</button></div>';
+    dialog.innerHTML='<h2 style="background:#243038;color:#fff8e9;padding:12px;border-radius:7px;text-align:center;font-weight:400">Historical Evidence Recovery</h2><p>Prepare an unsigned review package for the active Academy learner. No grades or mastery will be restored automatically. Legacy records may be ambiguous. Only an authorized reviewer can establish ownership; the local attestation is not proof.</p><label>Original record type<select style="display:block;width:100%;font-size:16px"><option value="shared">Earlier shared-browser record</option><option value="named">Known legacy learner ID</option></select></label><label>Exact legacy ID (lowercase, for named records and notes)<input type="text" maxlength="32" autocomplete="off" style="display:block;width:100%;font-size:16px"></label><button type="button" data-preview>Check record</button><p role="status" aria-live="polite"></p><label><input type="checkbox"> I attest that this work belongs to the active Academy learner and request review.</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px"><button type="button" data-export disabled>Export for review</button><button type="button" data-close>Close</button></div>';
     const select=dialog.querySelector("select"),input=dialog.querySelector("input[type=text]"),check=dialog.querySelector("input[type=checkbox]"),status=dialog.querySelector("[role=status]"),out=dialog.querySelector("[data-export]");
     let candidate=null;const reset=()=>{candidate=null;check.checked=false;out.disabled=true;status.textContent=""};
     select.onchange=reset;input.oninput=reset;check.onchange=()=>{out.disabled=!candidate||!check.checked};
-    dialog.querySelector("[data-preview]").onclick=()=>{reset();candidate=recoveryCandidate(select.value,input.value.trim());status.textContent=candidate?"Record available for review: "+candidate.lessonCount+" distinct lesson markers. Verify ownership before exporting.":"No eligible record found, or learner changed. Nothing was modified."};
-    out.onclick=()=>{if(!check.checked)return;const pkg=recoveryPackage(candidate,check.checked);if(!pkg){reset();status.textContent="Record or learner changed. Check again.";return}const url=URL.createObjectURL(new Blob([JSON.stringify(pkg,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="KH-SCI9-U04-legacy-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent="Review package download requested. Original and active records remain unchanged.";out.disabled=true;candidate=null;check.checked=false};
+    dialog.querySelector("[data-preview]").onclick=()=>{reset();candidate=recoveryCandidate(select.value,input.value.trim());status.textContent=candidate?"Record available for review: "+candidate.lessonCount+" distinct lesson markers; "+candidate.notes.length+" formative notes. Verify ownership before exporting.":"No eligible record found, or learner changed. Nothing was modified."};
+    out.onclick=()=>{if(!check.checked)return;const pkg=recoveryPackage(candidate,check.checked);if(!pkg){reset();status.textContent="Record or learner changed. Check again.";return}const recorded=recordReview(candidate,true);const url=URL.createObjectURL(new Blob([JSON.stringify(pkg,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="KH-SCI9-U04-legacy-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent="Review package download requested. "+(recorded?"Pending review recorded locally. ":"Local review receipt unavailable. ")+"Original and active academic records remain unchanged.";out.disabled=true;candidate=null;check.checked=false};
     dialog.querySelector("[data-close]").onclick=()=>dialog.close();
     dialog.addEventListener("close",()=>dialog.remove(),{once:true});
     dialog.querySelectorAll("button").forEach(button=>button.style.cssText="min-height:44px;padding:8px 12px;border:1px solid #243038;border-radius:7px;background:#243038;color:#fff8e9;font:400 16px Nunito,Arial,sans-serif");
@@ -59,7 +87,7 @@
       if(!document.getElementById("scienceLearnerSwitch")){
         const bar=document.createElement("div");bar.id="scienceLearnerSwitch";
         bar.style.cssText="position:fixed;z-index:9998;right:8px;bottom:8px;padding:8px 12px;border:1px solid #8c826b;border-radius:7px;background:#fff;color:#181818;font:14px Arial,sans-serif";
-        const name=document.createElement("span");name.textContent="Academy learner: "+(academyProfile()?.name||"Learner")+" ";
+        const name=document.createElement("span");name.textContent="Academy learner: "+(academyProfile()?.name||"Learner")+" "+(reviewStatus()?.receipts.length?"· Historical review pending ":"");
         const switchButton=document.createElement("button");switchButton.type="button";switchButton.textContent="Student Profile";switchButton.style.cssText="margin-left:8px;border-radius:7px;padding:6px 10px";
         switchButton.addEventListener("click",choose);const restoreButton=document.createElement("button");restoreButton.type="button";restoreButton.textContent="Recover legacy";restoreButton.style.cssText="margin-left:8px;border-radius:7px;padding:6px 10px";restoreButton.addEventListener("click",recoverLegacy);bar.append(name,switchButton,restoreButton);document.body.append(bar);
       }
@@ -75,7 +103,7 @@
     const button=document.createElement("button");button.type="button";button.textContent="Open Student Profile";button.style.cssText="border-radius:7px;padding:12px 20px;cursor:pointer";button.onclick=choose;
     inner.append(title,msg,button);panel.append(inner);document.body.append(panel);return false;
   }
-  window.KhaemenesScienceU04Scope={active,key,choose,guard,recoverLegacy,recoveryCandidate,recoveryPackage,legacyKey:ORIGINAL,academyProfile};
+  window.KhaemenesScienceU04Scope={active,key,choose,guard,recoverLegacy,recoveryCandidate,recoveryPackage,recordReview,reviewStatus,legacyKey:ORIGINAL,academyProfile};
   document.addEventListener("DOMContentLoaded",guard);
 })();
 
@@ -152,17 +180,20 @@
     return false;
   }
   function unitComplete() { return REQUIREMENTS.every(isComplete); }
-  function syncRoot(){
+  function syncRoot(previousCanonical=true){
     if(!identityStable()||scienceConflict||readRaw(KEY)!==scienceLastSeen||scienceLastSeen==null)return false;
     const isComplete=unitComplete();
     const rootRaw=readRaw(ROOT_KEY);if(!validRecord(rootRaw))return false;
     const root=parse(rootRaw,{});
     const completed=new Set(Array.isArray(root.completedUnits)?root.completedUnits:[]);
+    // Preserve any pre-v2 completion claim before replacing it with verified v2 state.
+    const historical=(!previousCanonical&&completed.has("u04")&&!root.unit04HistoricalReview)?{status:"pending-review",previousCompletionMarker:true,recordedAt:new Date().toISOString()}:root.unit04HistoricalReview;
     if(isComplete) completed.add("u04");
     else completed.delete("u04");
     const courseSequenceComplete=["u00","u01","u02","u03","u04","u05","u06","u07","u08","u09","u10","u11","u12"].every(id=>completed.has(id));
     const serialized=JSON.stringify({
       ...root,
+      ...(historical?{unit04HistoricalReview:historical}:{}),
       pathway:root.pathway||"Core",
       completedUnits:[...completed],
       notes:root.notes&&typeof root.notes==="object"?root.notes:{},
@@ -170,7 +201,7 @@
       courseSequenceComplete,
       updatedAt:new Date().toISOString()
     });
-    try{localStorage.setItem(ROOT_KEY,serialized);return readRaw(ROOT_KEY)===serialized}catch{return false}
+    try{if(!identityStable()||readRaw(ROOT_KEY)!==rootRaw)return false;localStorage.setItem(ROOT_KEY,serialized);return readRaw(ROOT_KEY)===serialized}catch{return false}
   }
   let scienceLastSeen=identityStable()?readRaw(KEY):undefined,scienceConflict=!validRecord(scienceLastSeen);
   window.addEventListener("storage",event=>{
@@ -184,10 +215,11 @@
   function save(){
     if(!requireIdentity())return false;
     if(scienceConflict||scienceLastSeen===undefined||readRaw(KEY)!==scienceLastSeen){scienceConflict=true;window.alert("Unit 04 has newer work or storage is unavailable. Reload before saving.");return false}
+    const hadCanonical=scienceLastSeen!==null;
     const next={...state,updatedAt:new Date().toISOString()},serialized=JSON.stringify(next);
     try{localStorage.setItem(KEY,serialized);if(readRaw(KEY)!==serialized)throw Error("unverified write")}catch{window.alert("Unit 04 evidence could not be verified in browser storage. No saved mastery is claimed.");return false}
     state=next;scienceLastSeen=serialized;
-    if(!syncRoot())window.alert("Unit 04 work was saved, but course progress could not be refreshed. Reopen the unit to retry synchronization.");
+    if(!syncRoot(hadCanonical))window.alert("Unit 04 work was saved, but course progress could not be refreshed. Reopen the unit to retry synchronization.");
     updatePage();return true;
   }
   function toast(message) {
@@ -304,7 +336,7 @@
     });
     $("#printPage")?.addEventListener("click", () => {if(requireIdentity())window.print()});
     $("#exportUnitRecord")?.addEventListener("click", exportRecord);
-    if(identityStable()){if(scienceLastSeen!==null)syncRoot();updatePage();}
+    if(identityStable()){if(scienceLastSeen!==null)syncRoot(unitComplete());updatePage();}
   });
 
   window.KhaemenesUnit04 = {
