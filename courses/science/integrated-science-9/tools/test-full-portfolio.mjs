@@ -14,8 +14,12 @@ for(let n=7;n<=12;n++){const id=String(n).padStart(2,"0"),src=read("units/unit-"
 assert(bridge.includes("khUpperEvidence")&&formative.includes("#khUpperEvidence"),"upper unit evidence not connected");
 for(const src of [portfolio,formative,bridge])assert(!src.includes("completedUnits=")&&!src.includes("verifiedScore="),"formative work must not set mastery");
 const page=read("science-evidence-portfolio.html");
-assert(page.includes("@media(max-width:280px)"),"255px compact presentation rules missing");
-assert(page.includes("input[type=file]{max-width:100%"),"mobile backup file input overflow guard missing");
+const cssLinks=[...page.matchAll(/<link\b[^>]*href=["'](science-evidence-portfolio-shell\.css)(?:\?[^"']*)?["'][^>]*>/g)];
+assert.equal(cssLinks.length,1,"Portfolio must load its scoped responsive stylesheet exactly once");
+const shellCss=read(cssLinks[0][1]);
+assert(shellCss.includes("@media(max-width:280px)"),"255px compact presentation rules missing");
+assert(/input\[type=file\]\{[^}]*max-width:100%[^}]*min-width:0/.test(shellCss),"mobile backup file input overflow guard missing");
+assert(shellCss.includes("grid-template-columns:minmax(0,1fr)"),"stress-width grid must allow shrinking");
 assert(portfolio.includes("Learner changed during file loading"),"async backup-read learner guard missing");
 assert(portfolio.includes("Learner changed before restoration"),"post-confirm learner guard missing");
 assert(portfolio.includes("Learner changed during restore"),"per-record learner guard missing");

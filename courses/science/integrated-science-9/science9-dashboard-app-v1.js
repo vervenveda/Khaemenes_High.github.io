@@ -30,9 +30,17 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&l
 function avg(a){return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0}
 function portalReviewedDays(){return Object.values(active().days||{}).reduce((n,o)=>n+Object.values(o).filter(Boolean).length,0)}
 function detailedUnitRecord(unitNumber){
- const learner=ENTRY_PROFILE?.learnerId;if(!learner)return null;
- const u=String(unitNumber).padStart(2,"0"),key=`kh_sci9_u${u}_learner_v1:${encodeURIComponent(String(learner))}:khaemenes_science_u${u}_v1`;
+ const learner=ENTRY_PROFILE?.learnerId;if(!learner||ENTRY?.readAcademyProfile?.()?.learnerId!==learner)return null;
+ const u=String(unitNumber).padStart(2,"0"),key=`kh_sci9_u${u}_learner_v${u==="04"?2:1}:${encodeURIComponent(String(learner))}:khaemenes_science_u${u}_v1`;
  try{const record=JSON.parse(localStorage.getItem(key)||"null");return record&&typeof record==="object"&&!Array.isArray(record)?record:null}catch{return null}
+}
+function unit04ReviewPending(){
+ const learner=ENTRY_PROFILE?.learnerId;if(!learner||ENTRY?.readAcademyProfile?.()?.learnerId!==learner)return false;
+ try{
+  const receipt=JSON.parse(localStorage.getItem("kh_sci9_u04_review_v1:"+encodeURIComponent(learner))||"null");
+  const root=JSON.parse(localStorage.getItem("kh_sci9_learner_v1:"+learner+":khaemenes_science_integrated9_v1")||"null");
+  return !!(receipt?.schema==="khaemenes-science-u04-review-receipt-v1"&&receipt.learnerId===learner&&receipt.receipts?.some(r=>r.status==="pending-review")||root?.unit04HistoricalReview?.status==="pending-review"||!detailedUnitRecord(4)&&(root?.completedUnits?.includes("u04")||localStorage.getItem("khaemenes_science_u04_v1")!==null||localStorage.getItem("kh_sci9_u04_learner_v1:"+learner.toLowerCase()+":khaemenes_science_u04_v1")!==null));
+ }catch{return false}
 }
 function detailedDayId(w,lessonIndex){const weeks=APP.weeks.filter(row=>row.unitNumber===w.unitNumber),wi=Math.max(0,weeks.findIndex(row=>row.week===w.week));return "day"+String(wi*5+lessonIndex+1).padStart(2,"0")}
 function detailedLessonComplete(w,lessonIndex){
@@ -61,6 +69,7 @@ function renderDashboard(){
  const s=active(),sc=scores(),mastered=masteredWeeks(),reviewed=reviewedWeeks(),next=APP.weeks.find(w=>Number(s.scores?.[w.week]||0)<APP.passingTarget)||APP.weeks[35];
  $("#content").innerHTML=`<div class="grid">
  <div class="card kpi"><strong>${mastered}/36</strong><span>Weeks mastered</span></div><div class="card kpi"><strong>${reviewed}/36</strong><span>Weeks reviewed</span></div><div class="card kpi"><strong>${completedDetailedLessons()}/180</strong><span>Detailed lessons complete</span></div><div class="card kpi"><strong>${avg(sc)}%</strong><span>Mastery average</span></div>
+ ${unit04ReviewPending()?'<div class="card col12" role="status"><h3>Unit 04 historical evidence may require review</h3><p>Earlier work remains preserved. Historical completion is not counted as verified detailed progress until reviewed. <a href="units/unit-04/index.html">Open Unit 04 and select Recover legacy</a> to prepare evidence for review.</p></div>':""}
  <div class="card col8"><span class="pill good">KH-SCI-IIS9</span><span class="pill">${esc(s.pathway)} pathway</span><h3>Continue with Week ${next.week}</h3><h4>${esc(next.title)}</h4><p>${esc(next.essentialQuestion)}</p><div class="progressbar"><span style="width:${Math.round(mastered/36*100)}%"></span></div><p class="small">${Math.round(mastered/36*100)}% of weekly mastery gates cleared · next week unlocks at ${APP.passingTarget}%.</p><div class="actions"><button data-open="${next.week}">Open Week ${next.week}</button><a class="button secondary" href="${next.unitUrl}">Open Current Detailed Unit</a></div></div>
  <div class="card col4"><h3>Course identity</h3><p>Biology, chemistry, physics, Earth and space science, environmental science, engineering, and scientific information literacy.</p><div class="actions"><a class="button ghost" href="${APP.links.courseCharter}">Course Charter</a></div></div>
  <div class="card col3"><h4>Safety & Diagnostic</h4><p>Verify readiness and laboratory-safety expectations.</p><a class="button secondary" href="${APP.links.diagnostic}">Open Diagnostic</a></div>

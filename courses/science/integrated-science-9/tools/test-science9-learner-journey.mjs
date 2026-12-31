@@ -47,10 +47,10 @@ for(let i=1;i<=12;i++){
  const unit=String(i).padStart(2,"0"),src=read("units/unit-"+unit+"/unit"+unit+".js");
  const common="learner_a",other="learner_b";
  check(activeFromSource(src,i,common,null,common).selected===common,"Unit "+unit+" accepts matching Academy learner");
- if(i>=1&&i<=3)check(activeFromSource(src,i,common,null,other).selected===other,"Unit "+unit+" gives the Academy learner authority over a legacy selection");
+ if(i>=1&&i<=4)check(activeFromSource(src,i,common,null,other).selected===other,"Unit "+unit+" gives the Academy learner authority over a legacy selection");
  else check(activeFromSource(src,i,common,null,other).selected===null,"Unit "+unit+" rejects conflicting Academy learner");
  check(activeFromSource(src,i,null,null,null).selected===null,"Unit "+unit+" blocks an absent learner");
- if(i===2||i===3){
+ if(i===2||i===3||i===4){
    check(activeFromSource(src,i,null,null,other).selected===other,"Unit "+unit+" accepts the Academy learner without a legacy selection");
    check(activeFromSource(src,i,common,null,null).selected===null,"Unit "+unit+" does not accept a legacy selection without an Academy learner");
  }
@@ -92,7 +92,7 @@ function exerciseAcademyUnit(unit){
   const activeKey="khaemenes_active_learner_v1";
   const registryKey="khaemenes_family_registry_v1";
   const original="khaemenes_science_u"+unit+"_v1";
-  const unitKey=id=>"kh_sci9_u"+unit+"_learner_v1:"+encodeURIComponent(id)+":"+original;
+  const unitKey=id=>"kh_sci9_u"+unit+"_learner_v"+(unit==="04"?2:1)+":"+encodeURIComponent(id)+":"+original;
   const rootKey=id=>"kh_sci9_learner_v1:"+id+":khaemenes_science_integrated9_v1";
   const memory=new Map([
     [registryKey,JSON.stringify({learners:{[A]:{learnerId:A},[B]:{learnerId:B}}})],
@@ -166,4 +166,5 @@ function exerciseAcademyUnit(unit){
 }
 exerciseAcademyUnit("02");
 exerciseAcademyUnit("03");
+exerciseAcademyUnit("04");
 console.log("PASS: "+tests+" source-backed learner isolation and mastery scenarios.");

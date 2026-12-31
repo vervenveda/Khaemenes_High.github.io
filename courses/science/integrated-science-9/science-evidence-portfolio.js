@@ -1,15 +1,18 @@
 "use strict";
 (()=>{
 const $=id=>document.getElementById(id);
-const keyPrefix="kh_sci9_formative_v1:";
+const keyPrefix="kh_sci9_formative_v1:",unit04Prefix="kh_sci9_formative_u04_academy_v2:";
+const canonical04Authority="academy-unit04-exact-id-v2";
+const is04=activity=>activity.startsWith("units/unit-04/");
+const keyFor=(id,activity)=>activity.startsWith("units/unit-04/")?unit04Prefix+encodeURIComponent(id)+":"+activity:keyPrefix+id+":"+activity;
 function active(){try{const profile=window.KhaemenesCourseEntryContract?.readAcademyProfile?.();return typeof profile?.learnerId==="string"&&profile.learnerId.length?profile.learnerId:null}catch{return null}}
 function fetchRecords(id){
- const prefix=keyPrefix+id+":";const records=[];
+ const prefix=keyPrefix+id+":",canonical04=unit04Prefix+encodeURIComponent(id)+":";const records=[];
  for(let i=0;i<localStorage.length;i++){
-  const key=localStorage.key(i);if(!key?.startsWith(prefix))continue;
-  try{const record=JSON.parse(localStorage.getItem(key));if(record?.schema!=="khaemenes-science-formative-v1"||record.learner!==id||typeof record.activity!=="string"||typeof record.notes!=="string"||record.notes.length>100000||key!==prefix+record.activity)continue;
+  const key=localStorage.key(i);if(!key?.startsWith(prefix)&&!key?.startsWith(canonical04))continue;
+  try{const record=JSON.parse(localStorage.getItem(key));if(record?.schema!=="khaemenes-science-formative-v1"||record.learner!==id||typeof record.activity!=="string"||typeof record.notes!=="string"||record.notes.length>100000||key!==keyFor(id,record.activity)||is04(record.activity)&&record.authority!==canonical04Authority)continue;
   if(!/^units\/unit-(?:0[2-9]|1[0-2])\/[^/]+\.html$/.test(record.activity))continue;
-  records.push({activity:record.activity,notes:record.notes,observation:typeof record.observation==="string"&&record.observation.length<=20000?record.observation:"",updatedAt:record.updatedAt||""});}catch{}
+  records.push({activity:record.activity,...(is04(record.activity)?{authority:canonical04Authority}:{}),notes:record.notes,observation:typeof record.observation==="string"&&record.observation.length<=20000?record.observation:"",updatedAt:record.updatedAt||""});}catch{}
  }
  return records.sort((a,b)=>a.activity.localeCompare(b.activity));
 }
@@ -28,9 +31,10 @@ function setupRestore(id){
    const seen=new Set(),valid=[];
    for(const record of data.records){
     if(typeof record?.activity!=="string"||!/^units\/unit-(?:0[2-9]|1[0-2])\/[^/]+\.html$/.test(record.activity)||seen.has(record.activity)||typeof record.notes!=="string"||record.notes.length>100000||typeof record.observation!=="string"||record.observation.length>20000)throw Error("Invalid or duplicated activity entry.");
+    if(is04(record.activity)&&record.authority!==canonical04Authority)throw Error("Earlier Unit 04 notes require separate historical ownership review. Open Unit 04 and select Recover legacy.");
     seen.add(record.activity);valid.push(record);
    }
-   const missing=valid.filter(r=>localStorage.getItem(keyPrefix+id+":"+r.activity)===null);
+   const missing=valid.filter(r=>localStorage.getItem(keyFor(id,r.activity))===null);
    candidate={valid,missing};
    preview.textContent=valid.length+" valid entries for learner "+id+": "+missing.length+" missing and eligible for restore; "+(valid.length-missing.length)+" existing entries will remain unchanged.";
    button.disabled=!missing.length;
@@ -38,13 +42,13 @@ function setupRestore(id){
  });
  button.addEventListener("click",()=>{
   if(!candidate||active()!==id){preview.textContent="Learner changed or preview expired.";button.disabled=true;return}
-  const pending=candidate.missing.filter(r=>localStorage.getItem(keyPrefix+id+":"+r.activity)===null);
+  const pending=candidate.missing.filter(r=>localStorage.getItem(keyFor(id,r.activity))===null);
   if(!pending.length){preview.textContent="Nothing missing to restore.";button.disabled=true;return}
   if(!window.confirm("Restore "+pending.length+" missing investigation records for learner "+id+"? Existing records will not be overwritten."))return;
   if(active()!==id){candidate=null;preview.textContent="Learner changed before restoration. No records were restored.";button.disabled=true;return}
   let count=0;
-  try{for(const r of pending){if(active()!==id)throw Error("Learner changed during restore");const key=keyPrefix+id+":"+r.activity;if(localStorage.getItem(key)!==null)continue;
-    localStorage.setItem(key,JSON.stringify({schema:"khaemenes-science-formative-v1",learner:id,activity:r.activity,notes:r.notes,observation:r.observation,updatedAt:r.updatedAt||new Date().toISOString()}));count++;
+  try{for(const r of pending){if(active()!==id)throw Error("Learner changed during restore");const key=keyFor(id,r.activity);if(localStorage.getItem(key)!==null)continue;
+    localStorage.setItem(key,JSON.stringify({schema:"khaemenes-science-formative-v1",...(is04(r.activity)?{authority:canonical04Authority}:{}),learner:id,activity:r.activity,notes:r.notes,observation:r.observation,updatedAt:r.updatedAt||new Date().toISOString()}));count++;
   }}catch{preview.textContent="Storage stopped after "+count+" records. Export your backup and review storage space.";button.disabled=true;return}
   preview.textContent="Restored "+count+" missing records. Portfolio refreshed.";candidate=null;button.disabled=true;renderRecords(id);
  });
