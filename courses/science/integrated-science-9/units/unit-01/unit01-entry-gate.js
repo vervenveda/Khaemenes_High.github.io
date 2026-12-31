@@ -1,79 +1,27 @@
 "use strict";
 (() => {
-  const DIAGNOSTIC_KEY="khaemenes_naib_readiness_science9_v1";
-  const FOUNDATIONS_KEY="khaemenes_science_foundations_v1";
-  const UNIT_KEY="khaemenes_science_u01_v1";
-  const ROOT_KEY="khaemenes_science_integrated9_v1";
   const MARKER="/courses/science/integrated-science-9/";
-
+  const path=window.location.pathname,at=path.indexOf(MARKER);
+  const courseBase=at>=0?path.slice(0,at+MARKER.length):new URL("../../",window.location.href).pathname;
+  const url=relative=>courseBase+relative;
+  const contract=window.KhaemenesCourseEntryContract,profile=contract?.readAcademyProfile?.();
+  const id=profile?.learnerId, stable=()=>!!id&&contract.readAcademyProfile()?.learnerId===id&&contract.identityRaw()===JSON.stringify(id);
   const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
-  const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
-  const path=window.location.pathname;
-  const markerAt=path.indexOf(MARKER);
-  const courseBase=markerAt>=0?path.slice(0,markerAt+MARKER.length):new URL("../../",window.location.href).pathname;
-  const url=(relative)=>`${courseBase}${relative.replace(/^\/+/,"")}`;
-
-  function hasExistingUnitProgress(){
-    const u=read(UNIT_KEY,{});
-    if(Array.isArray(u.completedPages)&&u.completedPages.length)return true;
-    if(u.helicopter?.complete||u.dataset?.complete||u.design?.submitted||u.reflection?.complete)return true;
-    if((u.quiz?.attempts||0)>0||(u.assessment?.attempts||0)>0)return true;
-    if(u.verification?.reviewedAt)return true;
-    return false;
-  }
-
-  function latestDiagnostic(){
-    const history=read(DIAGNOSTIC_KEY,[]);
-    return Array.isArray(history)&&history.length?history[history.length-1]:null;
-  }
-
-  function foundationRecord(){
-    const state=read(FOUNDATIONS_KEY,{});
-    return state?.readiness||null;
-  }
-
-  function priorAdmission(){
-    return read(ROOT_KEY,{})?.readinessAdmission||null;
-  }
-
+  const scoped=(key,fallback)=>stable()?read(contract.scopedKey(key,profile),fallback):fallback;
+  const destination=(title,message,route,label)=>({allow:false,title,message,destination:url(route),label});
   function decision(){
-    if(hasExistingUnitProgress()) return {allow:true,source:"existing_unit_progress",pathway:priorAdmission()?.pathway||"legacy_or_active",message:"Existing Unit 01 progress preserved."};
-
-    const admission=priorAdmission();
-    if(admission?.allowed&&["core_36_week","supported_42_week"].includes(admission.pathway)){
-      return {allow:true,source:admission.source||"prior_admission",pathway:admission.pathway,message:"Previously verified Unit 01 admission preserved."};
-    }
-
-    const foundation=foundationRecord();
-    if(foundation?.route==="advance"&&foundation?.status==="mastered"){
-      return {allow:true,source:"science_foundations",pathway:"supported_42_week",message:`Science Foundations mastered${foundation.overall_percent!=null?` at ${foundation.overall_percent}%`:""}.`};
-    }
-
-    const diagnostic=latestDiagnostic();
-    if(diagnostic&&(diagnostic.route==="advance"||diagnostic.route==="advance_with_targeted_refresh")){
-      return {allow:true,source:"readiness_gateway",pathway:"core_36_week",message:`Readiness gateway cleared${diagnostic.overall_percent!=null?` at ${diagnostic.overall_percent}%`:""}.`};
-    }
-
-    if(diagnostic?.route==="unit_0_refresher"){
-      return {allow:false,source:"readiness_gateway",pathway:"supported_42_week",destination:url("foundations/"),title:"Science Foundations comes first",message:"Your readiness profile recommends the six-week Science Foundations Refresher before Official Unit 1. Complete the bridge and its ≥80% mastery gateway, then Unit 1 opens directly."};
-    }
-
-    if(foundation&&foundation.route!=="advance"){
-      return {allow:false,source:"science_foundations",pathway:"supported_42_week",destination:url("foundations/mastery-assessment.html"),title:"Finish the Foundations mastery gateway",message:"Your Science Foundations record is not yet cleared for Unit 1. Complete targeted corrections or reassessment until the ≥80% mastery rule and essential-strand requirement are met."};
-    }
-
-    return {allow:false,source:"none",pathway:"unassigned",destination:url("diagnostic/readiness-diagnostic.html"),title:"Begin with the Science 9 Readiness Gateway",message:"Before Official Unit 1, complete the readiness diagnostic. Students who are ready enter the 36-week core course; students needing reinforcement receive the six-week refresher and a 42-week supported pathway."};
+    if(!stable())return {allow:false,title:"Select an Academy learner",message:"Reopen the Science 9 entrance from the active Student Profile.",destination:"https://vervenveda.com/Khaemenes_High.github.io/grades/grade-09/student-profile/",label:"Student Profile"};
+    const u=read("kh_sci9_u01_learner_v2:"+encodeURIComponent(id)+":khaemenes_science_u01_v1",{});
+    if(Array.isArray(u.completedPages)&&u.completedPages.length||u.helicopter?.complete||u.dataset?.complete||u.design?.submitted||u.reflection?.complete||u.quiz?.attempts>0||u.assessment?.attempts>0||u.verification?.reviewedAt)return {allow:true,source:"existing_unit_progress",pathway:"existing",message:"Existing Academy Unit 01 progress remains accessible."};
+    const foundation=scoped("khaemenes_science_foundations_v1",{})?.readiness;
+    if(foundation?.route==="advance"&&foundation?.status==="mastered")return {allow:true,source:"science_foundations",pathway:"supported_42_week",message:"Science Foundations mastery recorded."};
+    const history=scoped("khaemenes_naib_readiness_science9_v1",[]),diagnostic=contract.latest(history);
+    if(contract.isReady(history,["Scientific practices","Measurement","Data and evidence"],"integrated-science-9"))return {allow:true,source:"readiness_gateway",pathway:"core_36_week",message:"Science 9 readiness gateway cleared."};
+    if(diagnostic?.route==="unit_0_refresher")return destination("Science Foundations comes first","Complete the supported Science Foundations pathway and mastery gateway.","foundations/","Open Science Foundations");
+    if(foundation&&foundation.route!=="advance")return destination("Finish the Foundations mastery gateway","Complete targeted corrections or reassessment.","foundations/mastery-assessment.html","Return to Mastery Gateway");
+    return destination("Begin with the Science 9 Readiness Gateway","Complete the readiness diagnostic for the active Academy learner.","diagnostic/readiness-diagnostic.html","Take Readiness Diagnostic");
   }
-
-  function recordAdmission(d){
-    const root=read(ROOT_KEY,{});
-    const pathway=d.pathway==="supported_42_week"?"Supported 42-week":"Core 36-week";
-    root.readinessAdmission={allowed:true,source:d.source,pathway:d.pathway,checkedAt:new Date().toISOString()};
-    root.pathway=pathway;
-    root.updatedAt=new Date().toISOString();
-    write(ROOT_KEY,root);
-  }
-
+  window.KhaemenesScience9Unit01Entry=Object.freeze({decision,allowed:()=>decision().allow});
   function mountGate(d){
     if(document.querySelector(".readiness-gate"))return;
     document.documentElement.dataset.readinessGate="locked";
@@ -89,16 +37,18 @@
     gate.setAttribute("aria-labelledby","readinessGateTitle");
     gate.innerHTML=`<section class="readiness-gate-card"><p class="eyebrow">NAIB · Science 9 Entry Check</p><h1 id="readinessGateTitle">${d.title}</h1><p>${d.message}</p><p class="readiness-gate-note">This gateway supports placement and does not erase prior course-completion records or legitimate Unit 01 progress.</p><div class="readiness-gate-actions"><a class="primary" href="${d.destination}">Open Recommended Path</a><a href="${url("")}">Science 9 Home</a></div></section>`;
     document.body.append(gate);
+    if(stable()&&window.KhaemenesScienceU01Scope){const recovery=document.createElement("button");recovery.type="button";recovery.textContent="Export historical evidence for review";recovery.onclick=()=>window.KhaemenesScienceU01Scope.recoverLegacy();gate.querySelector(".readiness-gate-actions").append(recovery);}
     gate.querySelector("a")?.focus();
   }
 
   function run(){
     const d=decision();
     window.KhaemenesScience9EntryDecision=d;
-    if(d.allow){recordAdmission(d);document.documentElement.dataset.readinessGate="open";return;}
+    if(d.allow){document.documentElement.dataset.readinessGate="open";return;}
     mountGate(d);
   }
 
+  if(path.endsWith("/entry.html"))return;
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});
   else run();
 })();

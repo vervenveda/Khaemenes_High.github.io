@@ -1,10 +1,11 @@
+import "./validate-unit01-learner-scope.mjs";
 import fs from "node:fs";
 import vm from "node:vm";
 import assert from "node:assert/strict";
 const root=new URL("../",import.meta.url);
 function store(){const map=new Map();return {getItem:k=>map.has(k)?map.get(k):null,setItem:(k,v)=>map.set(k,String(v))};}
 const localStorage=store();
-for(const unit of ["01","02","03","04"]){
+for(const unit of ["02","03","04"]){
   const file="units/unit-"+unit+"/unit"+unit+".js";
   const source=fs.readFileSync(new URL(file,root),"utf8");
   const declaration=source.match(/let scienceLastSeen=localStorage\.getItem\(KEY\),scienceConflict=false;/);

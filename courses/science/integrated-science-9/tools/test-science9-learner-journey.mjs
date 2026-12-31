@@ -50,7 +50,7 @@ for(let i=1;i<=12;i++){
  if(i>=1&&i<=3)check(activeFromSource(src,i,common,null,other).selected===other,"Unit "+unit+" gives the Academy learner authority over a legacy selection");
  else check(activeFromSource(src,i,common,null,other).selected===null,"Unit "+unit+" rejects conflicting Academy learner");
  check(activeFromSource(src,i,null,null,null).selected===null,"Unit "+unit+" blocks an absent learner");
- if(i===2||i===3){
+ if(i>=1&&i<=3){
    check(activeFromSource(src,i,null,null,other).selected===other,"Unit "+unit+" accepts the Academy learner without a legacy selection");
    check(activeFromSource(src,i,common,null,null).selected===null,"Unit "+unit+" does not accept a legacy selection without an Academy learner");
  }
