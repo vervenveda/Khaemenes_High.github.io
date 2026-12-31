@@ -3,14 +3,20 @@ on:
   push:
     branches: [main]
     paths:
-      - 'courses/science/integrated-science-9/units/unit-01/index.html'
+      - 'courses/science/integrated-science-9/units/unit-01/**'
+      - 'courses/science/integrated-science-9/tools/validate-unit01-learner-scope.mjs'
+      - 'courses/science/integrated-science-9/tools/browser-unit01-authority.cjs'
+      - 'courses/science/integrated-science-9/units/unit-02/unit02.js'
       - 'courses/science/integrated-science-9/units/unit-01/unit01-vnv-ka-blueprint-v1.css'
       - 'courses/science/integrated-science-9/units/unit-01/unit01.js'
       - 'tests/science9-unit01-blueprint.test.cjs'
       - '.github/workflows/science9-unit01-blueprint.yml'
   pull_request:
     paths:
-      - 'courses/science/integrated-science-9/units/unit-01/index.html'
+      - 'courses/science/integrated-science-9/units/unit-01/**'
+      - 'courses/science/integrated-science-9/tools/validate-unit01-learner-scope.mjs'
+      - 'courses/science/integrated-science-9/tools/browser-unit01-authority.cjs'
+      - 'courses/science/integrated-science-9/units/unit-02/unit02.js'
       - 'courses/science/integrated-science-9/units/unit-01/unit01-vnv-ka-blueprint-v1.css'
       - 'courses/science/integrated-science-9/units/unit-01/unit01.js'
       - 'tests/science9-unit01-blueprint.test.cjs'
@@ -29,4 +35,34 @@ jobs:
         with:
           node-version: '22'
       - name: Verify Science 9 Unit 01 layout and existing learner evidence
-        run: node tests/science9-unit01-blueprint.test.cjs
+        run: |
+          node tests/science9-unit01-blueprint.test.cjs
+          node --test courses/science/integrated-science-9/units/unit-01/tests/unit01-lesson-blueprint.test.cjs
+  learner-authority:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Unit 01 identity and historical record protection
+        run: node courses/science/integrated-science-9/tools/validate-unit01-learner-scope.mjs
+  browser-authority:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser test runtime
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test actual Unit 01 and Unit 02 learner routes
+        run: node courses/science/integrated-science-9/tools/browser-unit01-authority.cjs

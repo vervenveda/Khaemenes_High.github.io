@@ -14,7 +14,7 @@ function run(initial=[],learner="student01"){
  const entries=new Map(initial),session={id:learner},events={},downloads=[];
  const localStorage={get length(){return entries.size},key(i){return [...entries.keys()][i]??null},getItem(k){return entries.get(k)??null},setItem(k,v){entries.set(k,v)}};
  const document={readyState:"complete",getElementById:get,createElement:()=>new Element(),addEventListener:(e,f)=>{events[e]=f},hidden:false};
- const window={addEventListener:(e,f)=>{events[e]=f},confirm:()=>true,print:()=>{}};
+ const window={KhaemenesCourseEntryContract:{readAcademyProfile:()=>session.id?{learnerId:session.id}:null},addEventListener:(e,f)=>{events[e]=f},confirm:()=>true,print:()=>{}};
  const URLMock={createObjectURL:()=>"/download",revokeObjectURL:()=>{}};
  const context={document,window,localStorage,sessionStorage:{getItem:()=>session.id},URL:URLMock,Blob:class{},console,setTimeout:()=>{},Date};
  vm.runInNewContext(src,context);

@@ -31,7 +31,7 @@ function avg(a){return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0}
 function portalReviewedDays(){return Object.values(active().days||{}).reduce((n,o)=>n+Object.values(o).filter(Boolean).length,0)}
 function detailedUnitRecord(unitNumber){
  const learner=ENTRY_PROFILE?.learnerId;if(!learner)return null;
- const u=String(unitNumber).padStart(2,"0"),key=`kh_sci9_u${u}_learner_v1:${encodeURIComponent(String(learner))}:khaemenes_science_u${u}_v1`;
+ const u=String(unitNumber).padStart(2,"0"),key=`kh_sci9_u${u}_learner_v${u==="01"?2:1}:${encodeURIComponent(String(learner))}:khaemenes_science_u${u}_v1`;
  try{const record=JSON.parse(localStorage.getItem(key)||"null");return record&&typeof record==="object"&&!Array.isArray(record)?record:null}catch{return null}
 }
 function detailedDayId(w,lessonIndex){const weeks=APP.weeks.filter(row=>row.unitNumber===w.unitNumber),wi=Math.max(0,weeks.findIndex(row=>row.week===w.week));return "day"+String(wi*5+lessonIndex+1).padStart(2,"0")}

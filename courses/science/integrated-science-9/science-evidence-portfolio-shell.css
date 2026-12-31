@@ -60,3 +60,17 @@ html:root:root:root body.ka-science-evidence-portfolio #main .portfolio-workspac
 html:root:root:root body.ka-science-evidence-portfolio #main .feature-card>button:hover,html:root:root:root body.ka-science-evidence-portfolio #main #portfolioActions>button:not(:disabled):hover{border-color:#a68b55!important}
 html:root:root:root body.ka-science-evidence-portfolio footer.portfolio-footer{font-size:14px!important}
 }
+
+/* Stress width: retain readable body text and accessible controls, not page-wide clipping. */
+@media(max-width:280px){
+ .ka-science-evidence-portfolio .portfolio-hero{padding:24px 8px}
+ .ka-science-evidence-portfolio .portfolio-hero h1{font-size:clamp(26px,11vw,34px)}
+ .ka-science-evidence-portfolio .portfolio-content{width:calc(100% - 12px)}
+ .ka-science-evidence-portfolio .portfolio-content>section{padding:10px}
+ .ka-science-evidence-portfolio .portfolio-review,.ka-science-evidence-portfolio .portfolio-row{padding:10px}
+ .ka-science-evidence-portfolio .portfolio-content h2{font-size:24px;overflow-wrap:anywhere}
+ .ka-science-evidence-portfolio .profile-access a{min-width:0;width:100%;max-width:100%}
+ .ka-science-evidence-portfolio .toolbar,.ka-science-evidence-portfolio .feature-grid{grid-template-columns:minmax(0,1fr)}
+ .ka-science-evidence-portfolio input[type=file]{max-width:100%;min-width:0;padding:4px;font-size:16px}
+ html:root:root:root body.ka-science-evidence-portfolio #main .portfolio-workspace input[type=file]::file-selector-button{max-width:100%;padding:4px;font-size:16px}
+}

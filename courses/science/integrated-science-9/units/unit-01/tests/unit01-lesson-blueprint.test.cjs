@@ -8,7 +8,7 @@ const read=p=>fs.readFileSync(path.join(base,p),"utf8");
 const count=(s,p)=>(s.match(p)||[]).length;
 const stageIds=["prepare","learn","deepen","reflect"];
 const expectedSectionCounts=[12,11,11,12,14,12,15,14,14,13];
-const expectedResponseCounts=[7,5,8,5,5,4,7,5,5,4];
+const expectedResponseCounts=[8,5,8,5,5,4,7,5,5,4];
 for(let n=1;n<=10;n++){
  const day=String(n).padStart(2,"0");
  test("Unit 01 Day "+day+" full Academy four-stage lesson contract",()=>{
@@ -31,6 +31,7 @@ for(let n=1;n<=10;n++){
   }
   assert.equal(count(html,/<section class="lesson-section">/g),expectedSectionCounts[n-1]);
   assert.equal(count(html,/class="response-lines"/g),expectedResponseCounts[n-1]);
+  if(n===1)assert.match(html,/Before marking this lesson complete/,"Additional Day 01 self-check must remain");
   assert.match(html,/src="\.\.\/unit01\.js"/);
   assert.match(html,/high-school-learning-context-v1\.js/);
   assert.match(html,/high-school-formative-evidence-v1\.js/);
